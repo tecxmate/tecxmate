@@ -15,7 +15,7 @@ const StoriesSection = dynamic(() =>
 )
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const HOME_TITLE = "TECXMATE — Frontier AI-native products"
+const HOME_TITLE = "TECXMATE — Frontier AI products"
 const HOME_DESCRIPTION =
   "TECXMATE builds AI-native products: TecxMap (Taiwan business map), DataTecx (sovereign AI for Taiwan data), AlphaTecx (Taiwan stock AI) and eTecx."
 
