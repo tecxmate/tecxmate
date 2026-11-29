@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from "react"
 import Link from "next/link"
 import { Wordmark } from "@/components/brand/logo"
+import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { Menu, X, Globe, ChevronDown, ArrowUpRight } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
@@ -37,6 +38,7 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
+  const onVoiceTecx = pathname?.startsWith("/products/voicetecx") ?? false
   const { language, setLanguage, t } = useLanguage()
 
   useEffect(() => {
@@ -94,11 +96,21 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border/40 bg-background/95 md:bg-background/80 md:backdrop-blur-2xl shadow-sm"
       >
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="text-2xl text-primary dark:text-white">
-            <Wordmark className="block h-[0.78em] w-auto" />
-          </span>
-        </Link>
+        {/* On the VoiceTecx pages the bar shows the product's name, so it reads with the section titles below
+            (Niko, 2026-11-29); everywhere else, the company wordmark. */}
+        {onVoiceTecx ? (
+          <Link href="/products/voicetecx" className="flex items-baseline gap-2" aria-label="VoiceTecx">
+            <span className="text-2xl">
+              <ProductWordmark name="VoiceTecx" className="block h-[0.78em] w-auto text-foreground" />
+            </span>
+          </Link>
+        ) : (
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="text-2xl text-primary dark:text-white">
+              <Wordmark className="block h-[0.78em] w-auto" />
+            </span>
+          </Link>
+        )}
         <nav className="hidden md:flex gap-6">
           <Link
             href="/"
