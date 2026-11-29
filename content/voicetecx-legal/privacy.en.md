@@ -37,20 +37,23 @@ version it covers. It is checked on your Mac with no connection to us and is sto
 
 ## 4. When you buy
 
-- **In Taiwan** payment is processed by **ECPay** (綠界科技), which also issues the electronic uniform invoice
-  (電子發票). **Outside Taiwan** our reseller **Paddle** (Paddle.com Market Ltd) is the merchant of record and processes
-  payment and tax. We never see or store your full card number.
+- Our reseller **Paddle** (Paddle.com Market Ltd) is the merchant of record: it processes payment and tax and sends
+  your receipt. We never see or store your full card number.
 - We keep: your name, email, order number, plan, the licence key issued, and the invoice records the law requires.
 - Purposes: delivering and supporting your licence, refunds, invoicing and accounting, and answering your messages.
-- Retention: for as long as your licence is supported, and invoices and accounting records for the period Taiwan's
-  tax law requires.
-- We do not sell or share your data, except with ECPay or Paddle to process the payment, and with authorities
-  where the law requires.
+- Retention: for as long as your licence is supported, and invoices and accounting records for the period tax law
+  requires.
+- Where it is kept: by Paddle, and by us in Vietnam, where TECXMATE is based. Your order data may therefore be
+  transferred outside the country where you live.
+- We do not sell or share your data, except with Paddle to process the payment, and with authorities where the law
+  requires.
 
 ## 5. Your rights
 
-Under Taiwan's Personal Data Protection Act (個人資料保護法) you may ask to see, copy, correct, or delete your data, or
-ask us to stop using it, except where the law requires us to keep it. If you do not give a name and email, we cannot
+TECXMATE COMPANY LIMITED is a Vietnamese company, so we handle personal data under Vietnam's Law on Personal Data
+Protection (Law No. 91/2025/QH15). For customers in Taiwan, Taiwan's Personal Data Protection Act (個人資料保護法)
+also applies. Under these laws you may ask to see, copy, correct, or delete your data, withdraw your consent, or ask
+us to stop using it, except where the law requires us to keep it. If you do not give a name and email, we cannot
 issue a licence. Write to **official@tecxmate.com**.
 
 ## 6. Changes
