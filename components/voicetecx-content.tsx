@@ -423,10 +423,6 @@ function PrivateArt() {
           <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
           <FileText className="h-7 w-7 text-white" strokeWidth={1.75} />
         </div>
-        <p className="mt-6 text-center">
-          <span className="text-3xl font-semibold text-white tabular-nums">0 GB</span>{" "}
-          <span className="text-sm text-white/60">{t("vt_fn_priv_idle")}</span>
-        </p>
       </div>
       <div className="text-center shrink-0">
         <CloudOff className="h-10 w-10 text-white/40 mx-auto" strokeWidth={1.5} />
