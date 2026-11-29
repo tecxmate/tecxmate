@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react"
 import {
-  Building2, Calculator, ChevronDown, FileAudio, Landmark, Laptop, Monitor, Scale, ServerCog, ShieldCheck,
-  Stethoscope, Trash2, Type, Users, type LucideIcon,
+  ArrowDown, ArrowRight, Building2, Calculator, ChevronDown, DatabaseZap, FileAudio, FileText, Landmark, Laptop, Mic,
+  Monitor, Scale, ServerCog, ShieldCheck, Stethoscope, Trash2, Type, Users, type LucideIcon,
 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
@@ -13,6 +13,8 @@ import { ProductWordmark } from "@/components/brand/product-wordmark"
  * Facts only from tecxmate/voicetecx DESKTOP-ENTERPRISE-PLAN.md and docs/SERVER-API.md (draft v0). It is a pilot:
  * server mode is being built, Windows comes later, and server speed is measured on each firm's hardware, so the page
  * makes no speed or accuracy claims of its own and marks what is not built yet as "coming".
+ * Niko (2026-11-29): VoiceTecx Enterprise is part of the upcoming DataTecx system, its voice input: what the team says
+ * becomes text that DataTecx (the knowledge system on the same server) can search and answer from.
  */
 
 type T = ReturnType<typeof useLanguage>["t"]
@@ -36,6 +38,13 @@ const FEATURES: { icon: LucideIcon; title: Key; body: Key; soon?: boolean }[] = 
   { icon: FileAudio, title: "vte_f_files", body: "vte_f_files_d" },
   { icon: Laptop, title: "vte_f_older", body: "vte_f_older_d" },
   { icon: Monitor, title: "vte_f_windows", body: "vte_f_windows_d", soon: true },
+]
+
+/** Speech → text → DataTecx, all on the firm's own server. */
+const FLOW: { icon: LucideIcon; title: Key; body: Key; soon?: boolean }[] = [
+  { icon: Mic, title: "vte_dt_1", body: "vte_dt_1_d" },
+  { icon: FileText, title: "vte_dt_2", body: "vte_dt_2_d" },
+  { icon: DatabaseZap, title: "vte_dt_3", body: "vte_dt_3_d", soon: true },
 ]
 
 const STEPS: { title: Key; body: Key }[] = [
@@ -156,6 +165,10 @@ export function VoiceTecxEnterprise() {
       <section className="pt-28 pb-14 md:pt-32 md:pb-20">
         <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div>
+            <a href="#datatecx" className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">
+              {t("vte_part_of")}
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
             <h1 className="mb-5">
               <span className="flex flex-wrap items-baseline gap-x-3 text-5xl md:text-6xl">
                 <ProductWordmark name="VoiceTecx" className="block h-[0.78em] w-auto max-w-full text-foreground" />
@@ -214,8 +227,46 @@ export function VoiceTecxEnterprise() {
         </div>
       </Section>
 
+      {/* Part of DataTecx: the voice input for the knowledge system on the same server */}
+      <section id="datatecx" className="bg-muted py-16 md:py-24 scroll-mt-20">
+        <div className="container px-4 md:px-6 max-w-6xl">
+          <div className="mb-10 max-w-3xl">
+            <p className="text-sm font-semibold text-primary mb-2">{t("vte_part_of")}</p>
+            <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground mb-4 [text-wrap:balance]">{t("vte_dt_t")}</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">{t("vte_dt_d")}</p>
+          </div>
+          <div className="rounded-2xl border-2 border-dashed border-primary/40 p-4 md:p-6">
+            <p className="mb-4 text-sm font-semibold text-primary">{t("vte_dt_box")}</p>
+            <ol className="flex flex-col md:flex-row md:items-stretch gap-3">
+              {FLOW.map(({ icon: Icon, title, body, soon }, i) => (
+                <li key={title} className="contents">
+                  {i > 0 && (
+                    <span className="flex items-center justify-center text-primary" aria-hidden="true">
+                      <ArrowDown className="h-5 w-5 md:hidden" />
+                      <ArrowRight className="hidden h-5 w-5 md:block" />
+                    </span>
+                  )}
+                  <div className={`flex-1 border p-5 ${i === 2 ? "border-[#16151c] bg-[#16151c] text-white" : "border-border bg-card"}`}>
+                    <Icon className="h-7 w-7 mb-3 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                    <h3 className={`text-lg font-semibold mb-1 ${i === 2 ? "text-white" : "text-foreground"}`}>
+                      {t(title)}
+                      {soon && (
+                        <span className="ml-2 align-middle rounded-full border border-white/25 px-2 py-0.5 text-xs font-medium text-white/70">{t("vte_soon")}</span>
+                      )}
+                    </h3>
+                    <p className={`text-sm leading-relaxed ${i === 2 ? "text-white/70" : "text-muted-foreground"}`}>{t(body)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">{t("vte_dt_note")}</p>
+          <a href="/products/datatecx" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
+        </div>
+      </section>
+
       {/* How it runs */}
-      <Section title="vte_how_t" lead="vte_how_d" muted>
+      <Section title="vte_how_t" lead="vte_how_d">
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {STEPS.map(({ title, body }, i) => (
             <li key={title} className="bg-card border border-border p-6">

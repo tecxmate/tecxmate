@@ -382,7 +382,7 @@
   "vte_how_t": "怎麼運作",
   "vte_how_d": "我們和你的 IT 一起架設，同事照原本的方式工作。",
   "vte_s1": "我們安裝伺服器",
-  "vte_s1_d": "裝在你自己的 Linux 伺服器上（有沒有 GPU 都可以），或使用我們提供的 TECXMATE 伺服器。",
+  "vte_s1_d": "裝在你自己的 Linux 伺服器上（有沒有 GPU 都可以），或使用我們提供的 DataTecx 伺服器。",
   "vte_s2": "每台 Mac 連上伺服器",
   "vte_s2_d": "在 VoiceTecx 設定裡選「辦公室伺服器」，輸入團隊金鑰。連不上伺服器時，Mac 會自己辨識。",
   "vte_s3": "按下快捷鍵，開口說",
@@ -404,5 +404,17 @@
   "vte_q4_a": "只有每個帳號的使用分鐘和使用紀錄（時間、帳號、長度），從不保留聲音或文字。",
   "vte_q5": "可以加入我們自己的用詞嗎？",
   "vte_q5_a": "可以。管理者加一次團隊用詞，每個帳號都會用到；每個人也能再加自己的詞。",
-  "vte_note": "VoiceTecx 企業版目前為試行階段，細節與每家機構個別確認。"
+  "vte_note": "VoiceTecx 企業版目前為試行階段，細節與每家機構個別確認。",
+  "vte_part_of": "DataTecx 的一部分",
+  "vte_dt_t": "DataTecx 的語音入口",
+  "vte_dt_d": "VoiceTecx 企業版是 DataTecx 的一部分。DataTecx 是在你自己的伺服器上離線運作的知識系統。同事說的話變成文字，DataTecx 就能搜尋、回答。",
+  "vte_dt_box": "你自己的伺服器，離線",
+  "vte_dt_1": "說",
+  "vte_dt_1_d": "同事用 VoiceTecx 口述筆記、紀錄和會議。",
+  "vte_dt_2": "文字",
+  "vte_dt_2_d": "乾淨的繁體中文和英文，標點和臺灣名稱都寫對。",
+  "vte_dt_3": "DataTecx",
+  "vte_dt_3_d": "搜尋、提問，每個回答都附上來源和日期。",
+  "vte_dt_note": "語音伺服器本身仍然什麼都不保留，只有團隊選擇存下的文字才會進入 DataTecx。",
+  "vte_dt_link": "認識 DataTecx"
 }
