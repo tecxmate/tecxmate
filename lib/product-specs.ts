@@ -33,7 +33,7 @@ export type ProductSpec = {
 
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
+export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
 
 export const PRODUCT_SPECS: ProductSpec[] = [
   {
@@ -247,15 +247,16 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。完全離線，私密又安全。",
     ),
     // The notarized beta (#60): VoiceTecx.dmg is always the latest release.
-    status: b("Free public beta · Mac with Apple silicon", "免費公開測試中 · 搭載 Apple 晶片的 Mac"),
+    status: b("Public beta · Mac with Apple silicon", "公開測試中 · 搭載 Apple 晶片的 Mac"),
     ctas: [
-      { label: b("Download the beta", "下載測試版"), href: VOICETECX_DMG, primary: true },
+      { label: b("Download beta for Mac", "下載 Mac 測試版"), href: VOICETECX_DMG, primary: true },
       { label: b("Join the early-bird list", "加入早鳥名單"), href: "/products/voicetecx/early-bird" },
+      { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
-      "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded. No account, no subscription.",
-      "為臺灣打造的語音輸入：繁體中文標點一次到位、英文名稱拼得正確，什麼都不上傳。不需帳號，不用訂閱。",
+      "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded.",
+      "為臺灣打造的語音輸入：繁體中文標點一次到位、英文名稱拼得正確，什麼都不上傳。",
     ),
     groups: [
       {

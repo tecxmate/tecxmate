@@ -1,9 +1,10 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { VoiceTecxContent, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
+import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
-import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
-import { productSpec } from "@/lib/product-specs"
+import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
@@ -40,25 +41,64 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [voiceTecxShareImage.url] },
 }
 
+// Structured data for search engines and AI answers (Niko, 2026-11-29: the invented name is what makes VoiceTecx
+// uniquely findable, so give it one exact spelling, with the spaced spelling as an alternate). Only the free beta is
+// listed as an offer: paid plans are added here when buying opens on Paddle.
+const voiceTecxJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "VoiceTecx",
+  alternateName: ["Voice Tecx", "VoiceTecx by Tecxmate"],
+  description,
+  url: `${baseUrl}/products/voicetecx`,
+  image: voiceTecxShareImage.url,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "macOS 14 or later (Apple silicon)",
+  inLanguage: ["zh-TW", "en"],
+  downloadUrl: VOICETECX_DMG,
+  offers: {
+    "@type": "Offer",
+    name: "Public beta",
+    price: "0",
+    priceCurrency: "TWD",
+    url: `${baseUrl}/products/voicetecx`,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Tecxmate",
+    legalName: "TECXMATE COMPANY LIMITED",
+    alternateName: "特科盟",
+    url: baseUrl,
+  },
+}
+
 export default function VoiceTecxPage() {
+  const spec = productSpec("voicetecx")!
   return (
     <div className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(voiceTecxJsonLd).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <main>
-        {/* Niko, 2026-11-26: the spec sheet on top, like every product page, with the test results right after its hero (Niko); the selling sections below. */}
-        {/* Niko, 2026-11-29: what it is (hero), what it can do for you, the benchmarks, the specifications, then questions. */}
+        {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
+            features as tiles, the benchmarks with the details folded away, then who it is for, the specs and questions. */}
         <ProductSpecPage
-          spec={productSpec("voicetecx")!}
-          heroArt={<VoiceTecxHeroArt />}
+          spec={spec}
+          customHero={<VoiceTecxHero spec={spec} />}
           afterHero={
             <>
               <VoiceTecxIntro />
               <VoiceTecxResults />
+              <VoiceTecxAudience />
             </>
           }
         />
         <VoiceTecxContent />
+        <VoiceTecxCta ctas={spec.ctas} />
       </main>
+      <VoiceTecxFooterLinks />
       <Footer />
     </div>
   )

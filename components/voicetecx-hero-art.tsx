@@ -1,15 +1,15 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Check, Volume2 } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Check } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 
 /**
  * The VoiceTecx hero (Niko, 2026-11-29): a MacBook Pro 16-inch screen (thin bezel, no notch), the VoiceTecx pill at
- * the top as in the app, the ⌥ Space shortcut, a person speaking, and the text appearing at the cursor.
- * It loops silently. When the visitor presses ⌥ Space themselves (or taps the keys), it runs once with the app's own
- * start and stop sounds (tecxmate/voicetecx Resources/sounds). Browsers allow sound only after a visitor's action,
- * so the loop never plays sound. With reduced motion it shows the finished text.
+ * the top as in the app, a shortcut key, a person speaking, and the text appearing at the cursor. The key says
+ * "Shortcut", not ⌥ Space: people set their own (Niko, 2026-11-29).
+ * It loops silently, as a picture only: no sound and no "try it" (Niko: pressing a shortcut can't really dictate on a
+ * web page). With reduced motion it shows the finished text.
  */
 const LINES = {
   zh: {
@@ -18,8 +18,7 @@ const LINES = {
     typed: "明天跟 David 開 meeting，記得帶報告。",
     listening: "聆聽中",
     done: "完成",
-    space: "空白鍵",
-    try: "試試看：按 ⌥ 空白鍵",
+    key: "快捷鍵",
   },
   en: {
     app: "Notes",
@@ -27,8 +26,7 @@ const LINES = {
     typed: "Send the deck to Amy by Friday, thanks.",
     listening: "Listening",
     done: "Done",
-    space: "Space",
-    try: "Try it: press ⌥ Space",
+    key: "Shortcut",
   },
 }
 
@@ -51,19 +49,6 @@ export function VoiceTecxHeroArt() {
   const [phase, setPhase] = useState<Phase>("hold")
   const [chars, setChars] = useState(L.typed.length)
   const [still, setStill] = useState(true)
-  const userRun = useRef(false)
-  const sounds = useRef<{ start?: HTMLAudioElement; stop?: HTMLAudioElement }>({})
-
-  const play = (which: "start" | "stop") => {
-    if (!userRun.current) return
-    const s = sounds.current
-    s[which] ??= new Audio(`/products/voicetecx-sounds/${which}.mp3`)
-    const a = s[which]!
-    a.currentTime = 0
-    a.volume = 0.6
-    a.play().catch(() => {})
-  }
-
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     setStill(reduce)
@@ -77,8 +62,6 @@ export function VoiceTecxHeroArt() {
     if (still) return
     const id = window.setTimeout(() => {
       const next = NEXT[phase]
-      if (next === "write") play("stop")
-      if (next === "idle") userRun.current = false
       setPhase(next)
     }, TIMES[phase])
     return () => window.clearTimeout(id)
@@ -93,30 +76,6 @@ export function VoiceTecxHeroArt() {
     return () => window.clearInterval(id)
   }, [phase, still, L.typed.length])
 
-  /** The visitor pressed the shortcut: start a run now, with the app's sounds. */
-  const trigger = useCallback(() => {
-    userRun.current = true
-    play("start")
-    if (still) {
-      window.setTimeout(() => play("stop"), 900)
-      return
-    }
-    setPhase("press")
-  }, [still])
-
-  // ⌥ Space on the visitor's own keyboard (not while typing in a field).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (!e.altKey || e.code !== "Space") return
-      const el = e.target as HTMLElement | null
-      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return
-      e.preventDefault()
-      trigger()
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [trigger])
-
   const pressed = phase === "press" || phase === "speak"
   const pill = phase === "press" || phase === "speak" || phase === "write"
   const speaking = phase === "speak"
@@ -129,14 +88,9 @@ export function VoiceTecxHeroArt() {
         <div className="flex-1 min-w-0">
           <div className="rounded-[16px] bg-[#0b0b0c] p-[1.1%] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/40">
             <div className="relative aspect-[3456/2234] overflow-hidden rounded-[11px] bg-[#f5f5f7] dark:bg-[#2c2c2e]">
-              {/* menu bar with the VoiceTecx item */}
-              <div className="flex h-[6%] items-center justify-end gap-1.5 bg-white/80 px-[3%] dark:bg-black/30">
-                <span className="h-[3px] w-[10%] rounded-full bg-zinc-300 dark:bg-zinc-600" />
-                <Mark className={`h-[70%] aspect-square ${pill ? "ring-2 ring-primary" : ""}`} />
-              </div>
               {/* the VoiceTecx pill, at the top as in the app: listens, then done */}
               <div
-                className={`absolute left-1/2 top-[9%] z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#141414]/95 px-3 py-1.5 text-white shadow-lg transition-all duration-300 ${
+                className={`absolute left-1/2 top-[5%] z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#141414]/95 px-3 py-1.5 text-white shadow-lg transition-all duration-300 ${
                   pill ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
                 }`}
               >
@@ -160,7 +114,7 @@ export function VoiceTecxHeroArt() {
                 )}
               </div>
               {/* the note window */}
-              <div className="absolute left-[8%] right-[8%] top-[22%] bottom-[8%] rounded-md bg-white shadow-sm dark:bg-[#1c1c1e]">
+              <div className="absolute left-[8%] right-[8%] top-[18%] bottom-[8%] rounded-md bg-white shadow-sm dark:bg-[#1c1c1e]">
                 <div className="flex items-center gap-1 border-b border-zinc-200 px-[4%] py-[2.5%] dark:border-zinc-700">
                   {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
                     <span key={c} className="h-[7px] w-[7px] rounded-full" style={{ background: c }} />
@@ -176,10 +130,10 @@ export function VoiceTecxHeroArt() {
           </div>
         </div>
 
-        {/* The person, speaking */}
-        <div className="relative hidden w-[24%] shrink-0 sm:block">
+        {/* The person, speaking: on the left, facing the screen, the sound going right towards it (Niko, 2026-11-29) */}
+        <div className="relative hidden w-[24%] shrink-0 sm:block order-first">
           <div
-            className={`absolute bottom-[calc(100%+10px)] right-0 w-[230%] rounded-2xl rounded-br-sm border border-border bg-card px-3 py-2 text-xs sm:text-sm text-foreground shadow-md transition-all duration-300 ${
+            className={`absolute bottom-[calc(100%+10px)] left-0 w-[230%] rounded-2xl rounded-bl-sm border border-border bg-card px-3 py-2 text-xs sm:text-sm text-foreground shadow-md transition-all duration-300 ${
               speaking ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
             }`}
           >
@@ -204,35 +158,21 @@ export function VoiceTecxHeroArt() {
         </div>
       </div>
 
-      {/* The shortcut: press it on your keyboard, or tap it, to try it with sound */}
-      <button
-        type="button"
-        onClick={trigger}
-        className="group mx-auto mt-5 flex flex-col items-center gap-2 focus-visible:outline-none"
-        aria-label={L.try}
-      >
-        <span className="flex items-center justify-center gap-2" aria-hidden="true">
-          {[
-            { k: "⌥", w: "w-11" },
-            { k: L.space, w: "w-32" },
-          ].map(({ k, w }) => (
-            <span
-              key={k}
-              className={`${w} h-10 rounded-md border text-sm font-medium flex items-center justify-center transition-all duration-150 group-focus-visible:ring-2 group-focus-visible:ring-primary ${
-                pressed
-                  ? "translate-y-[2px] border-primary bg-primary text-white shadow-none"
-                  : "border-zinc-300 bg-white text-zinc-700 shadow-[0_2px_0_#d4d4d8] group-hover:border-primary dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-[0_2px_0_#3f3f46]"
-              }`}
-            >
-              {k}
-            </span>
-          ))}
-        </span>
-        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary">
-          <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-          {L.try}
-        </span>
-      </button>
+      {/* The shortcut, pressed by the animation */}
+      <div className="mx-auto mt-5 flex items-center justify-center gap-2" aria-hidden="true">
+        {[{ k: L.key, w: "w-40" }].map(({ k, w }) => (
+          <span
+            key={k}
+            className={`${w} h-10 rounded-md border text-sm font-medium flex items-center justify-center transition-all duration-150 ${
+              pressed
+                ? "translate-y-[2px] border-primary bg-primary text-white shadow-none"
+                : "border-zinc-300 bg-white text-zinc-700 shadow-[0_2px_0_#d4d4d8] dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-[0_2px_0_#3f3f46]"
+            }`}
+          >
+            {k}
+          </span>
+        ))}
+      </div>
 
       {/* On phones the person is hidden: the spoken sentence shows under the keys instead */}
       <p

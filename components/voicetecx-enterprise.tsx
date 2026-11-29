@@ -62,9 +62,9 @@ const FAQ: { q: Key; a: Key }[] = [
 ]
 
 const btnPrimary =
-  "whitespace-nowrap px-6 py-3.5 font-semibold border-[1.5px] border-primary bg-primary text-white hover:bg-[#6b3fcc] hover:border-[#6b3fcc] transition-colors"
+  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-primary bg-primary text-white hover:bg-[#6b3fcc] hover:border-[#6b3fcc] transition-colors"
 const btnSecondary =
-  "whitespace-nowrap px-6 py-3.5 font-semibold border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
+  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
 
 /** The office network: Macs talk to the office server; nothing goes out to the cloud. */
 function OfficeDiagram() {
@@ -196,7 +196,7 @@ export function VoiceTecxEnterprise() {
       <Section title="vte_who_t" lead="vte_who_d" muted>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {WHO.map(({ icon: Icon, title, body }) => (
-            <article key={title} className="bg-card border border-border p-6">
+            <article key={title} className="rounded-3xl bg-card border border-border p-6">
               <Icon className="h-7 w-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
               <h3 className="text-lg font-semibold text-foreground mb-1">{t(title)}</h3>
               <p className="text-sm text-muted-foreground">{t(body)}</p>
@@ -235,7 +235,7 @@ export function VoiceTecxEnterprise() {
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground mb-4 [text-wrap:balance]">{t("vte_dt_t")}</h2>
             <p className="text-lg leading-relaxed text-muted-foreground">{t("vte_dt_d")}</p>
           </div>
-          <div className="rounded-2xl border-2 border-dashed border-primary/40 p-4 md:p-6">
+          <div className="rounded-3xl border-2 border-dashed border-primary/40 p-4 md:p-6">
             <p className="mb-4 text-sm font-semibold text-primary">{t("vte_dt_box")}</p>
             <ol className="flex flex-col md:flex-row md:items-stretch gap-3">
               {FLOW.map(({ icon: Icon, title, body, soon }, i) => (
@@ -246,7 +246,7 @@ export function VoiceTecxEnterprise() {
                       <ArrowRight className="hidden h-5 w-5 md:block" />
                     </span>
                   )}
-                  <div className={`flex-1 border p-5 ${i === 2 ? "border-[#16151c] bg-[#16151c] text-white" : "border-border bg-card"}`}>
+                  <div className={`flex-1 rounded-2xl border p-5 ${i === 2 ? "border-[#16151c] bg-[#16151c] text-white" : "border-border bg-card"}`}>
                     <Icon className="h-7 w-7 mb-3 text-primary" strokeWidth={1.75} aria-hidden="true" />
                     <h3 className={`text-lg font-semibold mb-1 ${i === 2 ? "text-white" : "text-foreground"}`}>
                       {t(title)}
@@ -269,7 +269,7 @@ export function VoiceTecxEnterprise() {
       <Section title="vte_how_t" lead="vte_how_d">
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {STEPS.map(({ title, body }, i) => (
-            <li key={title} className="bg-card border border-border p-6">
+            <li key={title} className="rounded-3xl bg-card border border-border p-6">
               <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white font-semibold tabular-nums">{i + 1}</span>
               <h3 className="text-lg font-semibold text-foreground mb-1.5">{t(title)}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
@@ -292,12 +292,12 @@ export function VoiceTecxEnterprise() {
               ["5", "vte_pilot_seats"],
               ["30", "vte_pilot_days"],
             ] as const).map(([n, label]) => (
-              <div key={label} className="bg-[#2a2833] p-6">
+              <div key={label} className="rounded-3xl bg-[#2a2833] p-6">
                 <p className="text-5xl md:text-6xl font-semibold text-white tabular-nums">{n}</p>
                 <p className="mt-1 text-white/70">{t(label)}</p>
               </div>
             ))}
-            <div className="col-span-2 flex items-center gap-3 bg-[#2a2833] p-5 text-white/80">
+            <div className="col-span-2 flex items-center gap-3 rounded-3xl bg-[#2a2833] p-5 text-white/80">
               <ServerCog className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
               <span className="text-sm">{t("vte_pilot_hw")}</span>
             </div>

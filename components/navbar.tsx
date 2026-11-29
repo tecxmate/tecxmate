@@ -59,6 +59,10 @@ export function Navbar() {
     en: "English",
     zh: "中文",
   }
+  const shortLabels: Record<Language, string> = {
+    en: "EN",
+    zh: "中",
+  }
 
   const isActive = useCallback((path: string) => {
     if (!mounted) return false
@@ -165,15 +169,17 @@ export function Navbar() {
             {t("nav_careers")}
           </a>
         </nav>
-        <div className="flex items-center gap-2">
-          <div className="hidden md:flex">
+        {/* Theme and language sit in the bar on phones too, beside the menu button (Niko, 2026-11-29) */}
+        <div className="flex items-center gap-1 md:gap-2">
+          <div className="flex">
             <ThemeToggle />
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="hidden md:flex items-center gap-2">
-                <Globe className="h-4 w-4" />
-                <span>{mounted ? languageLabels[language] : languageLabels.en}</span>
+              <Button variant="ghost" className="flex items-center gap-1.5 h-8 rounded-full border border-border px-3 text-sm md:h-10 md:gap-2 md:rounded-md md:border-0 md:px-4" aria-label="Language">
+                <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
+                <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
+                <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -261,31 +267,6 @@ export function Navbar() {
             <a href={CAREERS_URL} className="text-sm font-medium transition-colors hover:text-primary" onClick={closeMenu}>
               {t("nav_careers")}
             </a>
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-              <span className="text-sm text-muted-foreground">Toggle theme</span>
-            </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="w-full flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Globe className="h-4 w-4" />
-                    <span>{mounted ? languageLabels[language] : languageLabels.en}</span>
-                  </div>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-full">
-                {AVAILABLE_LANGUAGES.map((code) => (
-                  <DropdownMenuItem
-                    key={code}
-                    onClick={() => handleLanguageSelect(code as Language)}
-                    className={mounted && code === language ? "bg-muted/50" : undefined}
-                  >
-                    {languageLabels[code]}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
           </nav>
         </div>
       )}
