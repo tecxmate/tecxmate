@@ -54,6 +54,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "Free public map. Sales teams get lead lists, territories and visit routes through 臺灣商情 TBIS.",
       "公開地圖免費使用。業務團隊可透過臺灣商情 TBIS 取得名單、業務轄區與拜訪路線。",
     ),
+    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
       {
         title: b("General specifications", "基本規格"),
@@ -132,6 +133,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("Contact us", "聯絡我們"), href: "/quote?product=datatecx" },
     ],
     summary: b("Seeking a first government pilot.", "正在尋找第一個政府試行單位。"),
+    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
       {
         title: b("General specifications", "基本規格"),
@@ -166,6 +168,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl },
     ],
     summary: b("Fund flows, supply chain and risk alerts, from open data.", "資金流向、供應鏈與風險提醒，全部來自開放資料。"),
+    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
       {
         title: b("General specifications", "基本規格"),
@@ -210,6 +213,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("See the research", "看研究"), href: "/research" },
     ],
     summary: b("Built-in AI design help, on the desktop and in the browser.", "內建 AI 設計協助，桌面版與網頁版都有。"),
+    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
       {
         title: b("General specifications", "基本規格"),
@@ -259,6 +263,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded.",
       "為臺灣打造的語音輸入：繁體中文標點一次到位、英文名稱拼得正確，什麼都不上傳。",
     ),
+    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
       {
         title: b("General specifications", "基本規格"),
@@ -268,38 +273,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           [b("Memory", "記憶體"), b("16 GB minimum · 24 GB good · 32 GB best", "最低 16 GB・24 GB 佳・32 GB 最佳")],
           [b("Languages", "語言"), b("Taiwan Mandarin, English, or both in one sentence", "臺灣華語、英文，或一句話裡中英夾雜")],
           [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB")],
-          // put away for now (Niko, 2026-11-29): [b("Price", "價格"), b("NT$1,490 incl. VAT, pay once (personal); NT$2,990 a seat (business)", "個人版 NT$1,490（含稅），一次買斷；企業版每席 NT$2,990")],
           // put away for now (Niko, 2026-11-29): [b("Free use", "免費使用"), b("Unlimited for 7 days, then 30 minutes of speech a month", "前 7 天不限時，之後每月 30 分鐘")],
-        ],
-      },
-      {
-        title: b("Features", "功能"),
-        rows: [
-          [b("Dictation", "語音輸入"), b("Speak into any app or web page; tap to start, or hold to talk", "任何 App 或網頁都能用說的輸入；點一下開始，或按住說話")],
-          [b("File transcription", "錄音檔轉寫"), b("Turn recordings (mp3, wav, m4a…) into text or subtitles (.srt)", "把錄音（mp3、wav、m4a⋯）變成文字或字幕（.srt）")],
-          [b("Learning", "學習"), b("Learns your names and words; fix a mistake once and it remembers", "記得你的名字與用詞；錯字改一次就會記住")],
-        ],
-      },
-      {
-        title: b("Test results", "測試結果"),
-        rows: [
-          [b("Character accuracy", "字元正確率"), b("About 93 of 100 (Apple macOS Dictation: about 87)", "約 93／100（Apple macOS 內建聽寫：約 87）")],
-          [b("Punctuation", "標點分數"), b("85 of 100 (Apple macOS Dictation: 34)", "85／100（Apple macOS 內建聽寫：34）")],
-          [b("Speed", "速度"), b("Standard: 1.31 s after you stop, plugged in; 1.92 s on battery in Low Power Mode (Apple macOS Dictation: 0.08 s)", "標準模式：說完後 1.31 秒（插電）；用電池、省電模式 1.92 秒（Apple macOS 內建聽寫：0.08 秒）")],
-        ],
-        note: b(
-          "25 Taiwan Mandarin sentences read by one speaker, M5 MacBook Pro (16 GB unified memory), November 2026; Apple macOS Dictation on the same recordings.",
-          "25 句臺灣華語由一位說話者朗讀，M5 MacBook Pro（16 GB 統一記憶體），2026 年 11 月；Apple macOS 內建聽寫使用同一批錄音。",
-        ),
-      },
-      {
-        title: b("Privacy", "隱私"),
-        rows: [
-          [b("Where it runs", "在哪裡執行"), b("Entirely on your Mac; works offline", "完全在你的 Mac 上，離線也能用")],
-          [b("Your voice and text", "你的聲音與文字"), b("Never leave your Mac", "不會離開你的 Mac")],
-          [b("Recordings", "錄音"), b("Not kept", "不保留")],
-          [b("Account", "帳號"), b("None needed", "不需要")],
-          [b("Internet", "網路"), b("Only to download languages and check for updates", "只用於下載語言檔與檢查更新")],
         ],
       },
     ],

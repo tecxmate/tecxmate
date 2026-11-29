@@ -18,6 +18,8 @@ export function ProductSpecPage({
   const ext = (href: string) => (href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })
   const [open, setOpen] = useState<boolean[]>(() => spec.groups.map((_, i) => i === 0))
   const allOpen = open.every(Boolean)
+  // A single group is shown open, with no toggle (VoiceTecx); products with several groups keep the drop-downs.
+  const single = spec.groups.length === 1 // no group heading and no summary line either (Niko, 2026-11-29)
   const L = lang === "zh"
     ? { products: "產品", specs: "規格", expand: "全部展開", collapse: "全部收合" }
     : { products: "Products", specs: "Specifications", expand: "Expand all", collapse: "Collapse all" }
@@ -101,20 +103,20 @@ export function ProductSpecPage({
       <section id="specs" className={`grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14 scroll-mt-28 ${customHero ? "pt-20 md:pt-28" : ""}`}>
         <aside>
           <h2 className="text-2xl font-semibold text-foreground mb-2">{L.specs}</h2>
-          <p className="text-sm text-muted-foreground">{tx(spec.summary)}</p>
+          {!single && <p className="text-sm text-muted-foreground">{tx(spec.summary)}</p>}
         </aside>
         <div className="min-w-0">
-          <button
+          {!single && <button
             type="button"
             onClick={() => setOpen(spec.groups.map(() => !allOpen))}
             className={`mb-4 px-3 py-2 text-sm font-semibold border border-foreground text-foreground ${customHero ? "rounded-full px-4" : ""}`}
           >
             {allOpen ? L.collapse : L.expand}
-          </button>
+          </button>}
           <div className="border-b border-border">
             {spec.groups.map((g, i) => (
               <div key={g.title.en} className="border-t border-border">
-                <button
+                {single ? null : <button
                   type="button"
                   aria-expanded={open[i]}
                   onClick={() => setOpen(open.map((v, j) => (j === i ? !v : v)))}
@@ -122,8 +124,8 @@ export function ProductSpecPage({
                 >
                   {tx(g.title)}
                   <ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${open[i] ? "rotate-180" : ""}`} aria-hidden="true" />
-                </button>
-                {open[i] && (
+                </button>}
+                {(single || open[i]) && (
                   <div className="pb-5">
                     <dl className="grid grid-cols-1 sm:grid-cols-[2fr_3fr] sm:gap-x-6">
                       {g.rows.map(([k, v], r) => (
