@@ -565,24 +565,37 @@ html[data-idle] *::after {
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
-/* Home hero backgrounds (components/hero-bg): one series look. Dark navy, thin white/grey lines, purple the only
+/* The home hero follows the site theme: --hero-bg is its ground, --hero-fg its ink (text and scene lines), both as
+   RGB triples so any alpha can be taken. */
+:root { --hero-bg: 250 249 253; --hero-fg: 14 12 30; }
+.dark { --hero-bg: 7 7 12; --hero-fg: 255 255 255; }
+.hero-scrim { background: radial-gradient(ellipse 120% 60% at 0% 100%, rgb(var(--hero-bg) / 0.9) 0%, rgb(var(--hero-bg) / 0.65) 40%, rgb(var(--hero-bg) / 0.1) 75%, transparent 100%); }
+@media (min-width: 768px) { .hero-scrim { background: radial-gradient(ellipse 65% 75% at 0% 100%, rgb(var(--hero-bg) / 0.95) 0%, rgb(var(--hero-bg) / 0.7) 45%, transparent 80%); } }
+.hero-text { text-shadow: 0 1px 12px rgb(var(--hero-bg) / 0.6); }
+/* TecxMap columns, shortest to tallest; in light mode the tall ones go dark so they still stand out on white */
+.hbg-sh0 { stroke: #d6c8ff; } .hbg-sh1 { stroke: #b394ff; } .hbg-sh2 { stroke: #8c52ff; } .hbg-sh3 { stroke: #6a35e0; } .hbg-sh4 { stroke: #3d1a9e; }
+.hbg-land { stroke: #ece7fa; }
+.dark .hbg-sh0 { stroke: #3b2a7a; } .dark .hbg-sh1 { stroke: #5a3cc0; } .dark .hbg-sh2 { stroke: #8c52ff; } .dark .hbg-sh3 { stroke: #b394ff; } .dark .hbg-sh4 { stroke: #e4d9ff; }
+.dark .hbg-land { stroke: #1c1538; }
+
+/* Home hero backgrounds (components/hero-bg): one series look. Plain ground, thin lines in the hero's ink, purple the only
    accent. Animations run only when the visitor has not asked for reduced motion. */
 .hbg-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hbg-grid line { stroke: rgba(255,255,255,0.06); stroke-width: 1; }
-.hbg-line { stroke: rgba(255,255,255,0.26); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.hbg-line-strong { stroke: rgba(255,255,255,0.5); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-grid line { stroke: rgb(var(--hero-fg) / 0.06); stroke-width: 1; }
+.hbg-line { stroke: rgb(var(--hero-fg) / 0.26); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-line-strong { stroke: rgb(var(--hero-fg) / 0.5); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hbg-accent-line { stroke: #8c52ff; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.hbg-shape { stroke: rgba(255,255,255,0.4); stroke-width: 3.5; fill: rgba(255,255,255,0.03); stroke-linejoin: round; }
+.hbg-shape { stroke: rgb(var(--hero-fg) / 0.4); stroke-width: 3.5; fill: rgb(var(--hero-fg) / 0.03); stroke-linejoin: round; }
 .hbg-accent-stroke { stroke: #8c52ff; }
 .hbg-dim { opacity: 0.6; }
-.hbg-frame { stroke: rgba(255,255,255,0.18); stroke-width: 2.5; stroke-dasharray: 10 10; fill: none; }
+.hbg-frame { stroke: rgb(var(--hero-fg) / 0.18); stroke-width: 2.5; stroke-dasharray: 10 10; fill: none; }
 .hbg-cross { stroke: #8c52ff; stroke-width: 5; }
 .hbg-led { fill: #8c52ff; }
 .hbg-dot { fill: #8c52ff; opacity: 0.55; }
 .hbg-pulse { stroke: #8c52ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.04 1; stroke-dashoffset: 0; opacity: 0; }
-.hbg-schematic line, .hbg-schematic path { stroke: rgba(255,255,255,0.42); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-schematic line, .hbg-schematic path { stroke: rgb(var(--hero-fg) / 0.42); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hbg-candle-up { fill: #8c52ff; opacity: 0.7; }
-.hbg-candle-down { fill: rgba(255,255,255,0.35); }
+.hbg-candle-down { fill: rgb(var(--hero-fg) / 0.35); }
 .hbg-bar { height: 5px; }
 
 @media (prefers-reduced-motion: no-preference) {

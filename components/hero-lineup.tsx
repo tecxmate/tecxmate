@@ -134,12 +134,13 @@ export function HeroLineup() {
           swiped.current = false
         }
       }}
-      className={`${userPaused ? "hero-paused " : ""}[touch-action:pan-y] relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
+      className={`${userPaused ? "hero-paused " : ""}[touch-action:pan-y] relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
       {/* The scenes stay clear of the text: the top half on phones (fading out before the text), the right side
-          on desktop. Busy art never sits behind words. */}
+          on desktop. Busy art never sits behind words. The TecxMap island is the exception (Niko, 2026-11-29): it fills
+          the frame, and its south may run under the text, behind the scrim. */}
       <div
-        className="absolute inset-x-0 top-0 h-[54%] md:h-auto md:inset-y-0 md:left-[46%] md:right-0 -z-10 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_right,transparent,black_14%)]"
+        className="absolute inset-0 md:left-[46%] -z-10 md:[mask-image:linear-gradient(to_right,transparent,black_14%)]"
         aria-hidden="true"
       >
         {products.map((p, i) => {
@@ -148,7 +149,7 @@ export function HeroLineup() {
           return (
             <div
               key={p.id}
-              className="absolute inset-0 transition-opacity duration-[600ms] ease-out"
+              className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%] md:h-[108%]" : "h-[54%] md:h-full"} [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
               style={{ opacity: i === active ? 1 : 0 }}
             >
               {/* remount when featured again, so its drawing animation replays */}
@@ -157,9 +158,9 @@ export function HeroLineup() {
           )
         })}
       </div>
-      {/* keep white text readable: a soft shadow only behind the text in the lower left */}
+      {/* keep the text readable: a soft shadow only behind the text in the lower left */}
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_120%_60%_at_0%_100%,rgba(7,7,12,0.9)_0%,rgba(7,7,12,0.65)_40%,rgba(7,7,12,0.1)_75%,transparent_100%)] md:bg-[radial-gradient(ellipse_65%_75%_at_0%_100%,rgba(7,7,12,0.95)_0%,rgba(7,7,12,0.7)_45%,transparent_80%)]"
+        className="hero-scrim absolute inset-0 -z-10"
         aria-hidden="true"
       />
 
@@ -167,9 +168,9 @@ export function HeroLineup() {
         <div
           // follows the finger at half speed during a swipe (transform and opacity only), then eases back
           style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
-          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}relative isolate [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[#07070c]/75 before:blur-2xl before:content-['']`}
+          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[rgb(var(--hero-bg)/0.75)] before:blur-2xl before:content-['']`}
         >
-        <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-4 md:mb-6" suppressHydrationWarning>
+        <h1 className="text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-4 md:mb-6" suppressHydrationWarning>
           {t("ph_hero_title")}
         </h1>
 
@@ -197,11 +198,11 @@ export function HeroLineup() {
                 <span className="flex items-center gap-3">
                   <ProductWordmark
                     name={p.name as ProductName}
-                    className="block w-auto h-10 md:h-14 text-white"
+                    className="block w-auto h-10 md:h-14"
                     markClassName="text-[#8c52ff] [filter:drop-shadow(0_0_8px_rgba(140,82,255,0.9))]"
                   />
                 </span>
-                <span className="mt-2 block text-sm md:text-base text-white/75">{t(p.sub)}</span>
+                <span className="mt-2 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)]">{t(p.sub)}</span>
               </a>
             )
           })()}
@@ -222,7 +223,7 @@ export function HeroLineup() {
                   }}
                   onPointerEnter={(e) => e.pointerType === "mouse" && feature(i)}
                   className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] ${
-                    on ? "w-10 bg-white/20" : "w-1.5 bg-white/35 hover:bg-white/60"
+                    on ? "w-10 bg-[rgb(var(--hero-fg)/0.2)]" : "w-1.5 bg-[rgb(var(--hero-fg)/0.35)] hover:bg-[rgb(var(--hero-fg)/0.6)]"
                   }`}
                 >
                   {on && (
@@ -242,7 +243,7 @@ export function HeroLineup() {
                 type="button"
                 onClick={() => setUserPaused((v) => !v)}
                 aria-label={userPaused ? t("hero_play") : t("hero_pause")}
-                className="ml-2 grid h-7 w-7 place-items-center rounded-full border border-white/25 text-white/80 hover:border-white/60 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] [text-shadow:none]"
+                className="ml-2 grid h-7 w-7 place-items-center rounded-full border border-[rgb(var(--hero-fg)/0.25)] text-[rgb(var(--hero-fg)/0.8)] hover:border-[rgb(var(--hero-fg)/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] [text-shadow:none]"
               >
                 {userPaused ? (
                   <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
