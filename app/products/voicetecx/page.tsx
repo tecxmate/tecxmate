@@ -13,6 +13,15 @@ const description =
 // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0).
 const title = "VoiceTecx – Private Voice Typing and Transcription"
 
+// The link-preview picture (LINE, Facebook, X, Slack): app icon, wordmark, tagline in both languages.
+// The main parts sit in the middle, so apps that crop it to a square still show them.
+const voiceTecxShareImage = {
+  url: `${baseUrl}/products/voicetecx-og.png`,
+  width: 1200,
+  height: 630,
+  alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
+}
+
 export const metadata: Metadata = {
   title,
   description,
@@ -23,8 +32,9 @@ export const metadata: Metadata = {
     url: `${baseUrl}/products/voicetecx`,
     siteName: "Tecxmate",
     type: "website",
-    images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],
+    images: [voiceTecxShareImage],
   },
+  twitter: { card: "summary_large_image", title, description, images: [voiceTecxShareImage.url] },
 }
 
 export default function VoiceTecxPage() {
