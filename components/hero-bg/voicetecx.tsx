@@ -52,18 +52,25 @@ const PASSES: Record<"en" | "zh", string[]> = {
 function Wave({ className }: { className: string }) {
   return (
     <svg className={className} viewBox="0 0 640 100" preserveAspectRatio="none" aria-hidden="true">
-      {WAVE.map((h, i) => (
-        <rect
-          key={i}
-          x={i * 10 + 2}
-          y={50 - h / 2}
-          width={5}
-          height={h}
-          rx={2.5}
-          className={i % 7 === 3 ? "hbg-vt-bar hbg-wbar-accent" : "hbg-vt-bar"}
-          // the sound arrives left to right, then keeps moving
-          style={{ animationDelay: `${(i * 0.012).toFixed(3)}s, ${(0.8 + ((i * 37) % 23) * 0.05).toFixed(2)}s` }}
-        />
+      {/* four interleaved groups of bars swell and fall as groups, so only four things animate continuously */}
+      {[0, 1, 2, 3].map((g) => (
+        <g key={g} className="hbg-vt-group" style={{ animationDelay: `${0.8 + g * 0.27}s` }}>
+          {WAVE.map((h, i) =>
+            i % 4 === g ? (
+              <rect
+                key={i}
+                x={i * 10 + 2}
+                y={50 - h / 2}
+                width={5}
+                height={h}
+                rx={2.5}
+                className={i % 7 === 3 ? "hbg-vt-bar hbg-wbar-accent" : "hbg-vt-bar"}
+                // the sound arrives left to right
+                style={{ animationDelay: `${(i * 0.012).toFixed(3)}s` }}
+              />
+            ) : null,
+          )}
+        </g>
       ))}
     </svg>
   )

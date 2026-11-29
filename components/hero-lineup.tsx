@@ -60,7 +60,15 @@ export function HeroLineup() {
   const [userPaused, setUserPaused] = useState(false) // the pause button (WCAG 2.2.2)
   const [held, setHeld] = useState(false) // pointer or focus inside the list
   const [hidden, setHidden] = useState(false)
-  const [loaded, setLoaded] = useState<Set<string>>(() => new Set([products[0]?.id]))
+  // AnimationPauser marks the page idle after a minute with no input and pauses every CSS animation; the carousel
+  // must stop with it, or it goes on switching to slides whose fade-ins are frozen at their first, invisible frame
+  // (Niko's phone, 2026-11-29: blank slides advancing). Any touch, scroll or key resumes both.
+  const [idle, setIdle] = useState(false)
+  // Only the featured scene is mounted, plus the one fading out for 0.6 s. Every scene animates, and keeping the
+  // others mounted at opacity 0 left an iPhone running hundreds of SVG animations at once after one loop, until
+  // Safari stopped painting (Niko's phone, 2026-11-29: text and the big x never faded in, the carousel froze).
+  const [leaving, setLeaving] = useState<number | null>(null)
+  const lastActive = useRef(0)
   const listRef = useRef<HTMLDivElement>(null)
   // Horizontal swipe between products. The section is touch-action: pan-y, so vertical scrolling stays the
   // browser's own and never fights the page; only a sideways gesture is ours.
@@ -69,7 +77,13 @@ export function HeroLineup() {
   const swiped = useRef(false)
 
   const slideMs = SLIDE_MS[products[active - 1]?.id ?? ""] ?? STEP_MS
-  const paused = reduced || stopped || held || hidden || userPaused
+  const paused = reduced || stopped || held || hidden || userPaused || idle
+
+  useEffect(() => {
+    const onIdle = (e: Event) => setIdle(Boolean((e as CustomEvent<{ idle: boolean }>).detail?.idle))
+    window.addEventListener("app:idle", onIdle)
+    return () => window.removeEventListener("app:idle", onIdle)
+  }, [])
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden)
@@ -85,9 +99,13 @@ export function HeroLineup() {
   }, [active, paused, slides, slideMs])
 
   useEffect(() => {
-    const id = products[active - 1]?.id
-    if (id && !loaded.has(id)) setLoaded((s) => new Set(s).add(id))
-  }, [active, products, loaded])
+    if (lastActive.current === active) return
+    const from = lastActive.current
+    lastActive.current = active
+    setLeaving(from)
+    const id = window.setTimeout(() => setLeaving((l) => (l === from ? null : l)), 650)
+    return () => window.clearTimeout(id)
+  }, [active])
 
   const feature = useCallback((i: number) => setActive(i), [])
   const step = useCallback(
@@ -159,15 +177,14 @@ export function HeroLineup() {
       >
         {products.map((p, i) => {
           const Bg = BACKGROUNDS[p.id]
-          if (!Bg || !loaded.has(p.id)) return null
+          const on = i + 1 === active
+          if (!Bg || (!on && i + 1 !== leaving)) return null
           return (
             <div
               key={p.id}
-              className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
-              style={{ opacity: i + 1 === active ? 1 : 0 }}
+              className={`${on ? "hero-scene-in" : "hero-scene-out"} absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]`}
             >
-              {/* remount when featured again, so its drawing animation replays */}
-              <Bg key={i + 1 === active ? `on-${active}` : "off"} />
+              <Bg />
             </div>
           )
         })}
@@ -179,7 +196,11 @@ export function HeroLineup() {
         aria-hidden="true"
       >
         <div className="absolute inset-x-0 top-0 h-[66%] md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]">
-          {active === 0 && <IntroBg />}
+          {(active === 0 || leaving === 0) && (
+            <div className={`${active === 0 ? "hero-scene-in" : "hero-scene-out"} absolute inset-0`}>
+              <IntroBg />
+            </div>
+          )}
         </div>
       </div>
       {/* keep the text readable: a soft shadow only behind the text in the lower left */}

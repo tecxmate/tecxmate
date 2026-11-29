@@ -10,14 +10,18 @@ const MH = 565
 
 function Field({ w, h, cx, cy, size, step, hole, id }: { w: number; h: number; cx: number; cy: number; size: number; step: number; hole: number; id: string }) {
   const s = 24 / MW // a small mark is 24 units wide
-  const marks: { x: number; y: number; d: number; accent: boolean }[] = []
+  // Marks are grouped into rings around the big x, and each ring fades as one: about a dozen animated groups
+  // instead of hundreds of animated marks, which an iPhone could not keep up with (2026-11-29).
+  const RING = 90
+  const rings: { x: number; y: number; accent: boolean }[][] = []
   for (let y = step / 2; y < h; y += step) {
     for (let x = step / 2; x < w; x += step) {
       const dist = Math.hypot(x - cx, y - cy)
       if (dist < hole) continue
       // a fixed, even scatter of purple marks (no randomness, so server and client agree)
       const accent = (Math.round(x / step) * 7 + Math.round(y / step) * 13) % 11 === 0
-      marks.push({ x, y, d: dist / 420, accent })
+      const r = Math.floor((dist - hole) / RING)
+      ;(rings[r] ??= []).push({ x, y, accent })
     }
   }
   const big = size / MH
@@ -29,9 +33,16 @@ function Field({ w, h, cx, cy, size, step, hole, id }: { w: number; h: number; c
           <path d={MARK_R} />
         </g>
       </defs>
-      {marks.map((m, i) => (
-        <g key={i} transform={`translate(${m.x - 12} ${m.y - (MH * s) / 2}) scale(${s})`}>
-          <use href={`#${id}`} className={m.accent ? "hbg-xw hbg-xw-accent" : "hbg-xw"} style={{ animationDelay: `${m.d.toFixed(2)}s` }} />
+      {rings.map((ring, r) => (
+        <g key={r} className="hbg-xring" style={{ animationDelay: `${(r * 0.2).toFixed(2)}s` }}>
+          {ring.map((m, i) => (
+            <use
+              key={i}
+              href={`#${id}`}
+              transform={`translate(${m.x - 12} ${m.y - (MH * s) / 2}) scale(${s})`}
+              className={m.accent ? "hbg-xw hbg-xw-accent" : "hbg-xw"}
+            />
+          ))}
         </g>
       ))}
       <g transform={`translate(${cx - (MW * big) / 2} ${cy - size / 2}) scale(${big})`}>
