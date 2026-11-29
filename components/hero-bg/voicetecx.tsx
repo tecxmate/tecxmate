@@ -9,8 +9,8 @@ import { useLanguage } from "@/components/language-provider"
 export default function VoiceTecxBg() {
   const { t } = useLanguage()
   return (
-    <div className="hbg-svg flex items-end justify-center pb-[5%] md:items-center md:pb-0" aria-hidden="true">
-      <div className="relative w-[88%] md:w-[78%] max-w-[720px] opacity-70 md:opacity-100 aspect-[16/10] rounded-[18px] border border-white/15 bg-white/[0.03]">
+    <div className="hbg-svg flex items-start justify-center pt-[24%] md:items-center md:pt-0" aria-hidden="true">
+      <div className="relative w-[88%] md:w-[78%] max-w-[720px] opacity-80 md:opacity-100 aspect-[16/10] rounded-[18px] border border-white/15 bg-white/[0.03]">
         <div className="absolute left-1/2 top-[7%] -translate-x-1/2 flex items-center gap-2 rounded-full bg-black/80 px-3 py-1.5 ring-1 ring-white/10">
           <span className="h-2 w-2 rounded-full bg-[#8c52ff] hbg-blink" />
           <span className="text-[11px] text-white/80 whitespace-nowrap">{t("hero_bg_vt_listening")}</span>

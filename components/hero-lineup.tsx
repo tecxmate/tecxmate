@@ -78,9 +78,9 @@ export function HeroLineup() {
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#07070c] text-white min-h-[100svh] md:min-h-[640px] md:h-[100svh] md:max-h-[880px]">
+    <section className="relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]">
       {/* backgrounds, cross-fading; on desktop the picture sits on the right */}
-      <div className="absolute inset-0 md:left-[38%] -z-10" aria-hidden="true">
+      <div className="absolute inset-0 md:right-[32%] -z-10" aria-hidden="true">
         {products.map((p, i) => {
           const Bg = BACKGROUNDS[p.id]
           if (!Bg || !loaded.has(p.id)) return null
@@ -98,18 +98,18 @@ export function HeroLineup() {
       </div>
       {/* keep white text readable: stronger behind the text */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-[#07070c]/45 via-[#07070c]/70 to-[#07070c]/90 md:bg-gradient-to-r md:from-[#07070c] md:via-[#07070c]/85 md:to-[#07070c]/10"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_120%_75%_at_100%_100%,rgba(7,7,12,0.92)_0%,rgba(7,7,12,0.7)_40%,rgba(7,7,12,0.15)_75%,transparent_100%)] md:bg-[radial-gradient(ellipse_70%_80%_at_100%_100%,rgba(7,7,12,0.95)_0%,rgba(7,7,12,0.75)_45%,transparent_80%)]"
         aria-hidden="true"
       />
 
-      <div className="container px-5 md:px-8 max-w-7xl pt-24 pb-10 md:pt-32 md:pb-16 md:h-full md:flex md:flex-col md:justify-center">
+      <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-6 md:pt-10 md:pb-12 flex flex-col justify-end items-end text-right [text-shadow:0_1px_14px_rgba(0,0,0,0.75)]">
         <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-6 md:mb-10" suppressHydrationWarning>
           {t("ph_hero_title")}
         </h1>
 
         <ul
           ref={listRef}
-          className="flex flex-col gap-1 md:gap-2 max-w-md"
+          className="flex flex-col items-end gap-1 md:gap-2 max-w-md"
           onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
           onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
           onFocus={(e) => (e.target as HTMLElement).matches(":focus-visible") && setHeld(true)}
@@ -142,7 +142,7 @@ export function HeroLineup() {
                     }
                   }}
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center justify-end gap-3">
                     <ProductWordmark
                       name={p.name as ProductName}
                       className={`block w-auto text-white transition-[height] duration-300 ${on ? "h-7 md:h-9" : "h-5 md:h-7"}`}
@@ -158,7 +158,7 @@ export function HeroLineup() {
                     <>
                       <span className="mt-1 block text-sm text-white/65">{t(p.sub)}</span>
                       {!paused && (
-                        <span className="mt-2 block h-px w-full max-w-[16rem] bg-white/15 overflow-hidden" aria-hidden="true">
+                        <span className="mt-2 ml-auto block h-px w-full max-w-[16rem] bg-white/15 overflow-hidden" aria-hidden="true">
                           <span
                             key={active}
                             className="hero-progress block h-full w-full origin-left bg-[#8c52ff]"
