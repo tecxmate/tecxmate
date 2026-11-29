@@ -430,10 +430,5 @@
   "vt_hl_note": "VoiceTecx 標準模式。一位說話者、25 句，我們的測試。",
   "vt_hl_more": "查看所有模式與測試方式",
   "vt_cta_t": "開始使用 VoiceTecx",
-  "vt_cta_d": "免費公開測試版，適用搭載 Apple 晶片的 Mac。",
-  "vt_ln_overview": "概覽",
-  "vt_ln_results": "測試結果",
-  "vt_ln_specs": "規格",
-  "vt_ln_enterprise": "企業版",
-  "vt_ln_download": "下載"
+  "vt_cta_d": "免費公開測試版，適用搭載 Apple 晶片的 Mac。"
 }
