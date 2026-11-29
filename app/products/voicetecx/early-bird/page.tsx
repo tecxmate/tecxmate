@@ -5,7 +5,7 @@ import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
 const title = "VoiceTecx early-bird list"
-const description = "Join the VoiceTecx early-bird list: NT$499 instead of NT$1,490, and an email when version 1.0 is out."
+const description = "Join the VoiceTecx early-bird list: an early-bird price and an email when version 1.0 is out."
 
 export const metadata: Metadata = {
   title,

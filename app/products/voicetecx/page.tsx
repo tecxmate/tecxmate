@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { VoiceTecxContent, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxContent, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
 import { ProductSpecPage } from "@/components/product-spec-page"
 import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
@@ -32,7 +32,16 @@ export default function VoiceTecxPage() {
       <Navbar />
       <main>
         {/* Niko, 2026-11-26: the spec sheet on top, like every product page, with the test results right after its hero (Niko); the selling sections below. */}
-        <ProductSpecPage spec={productSpec("voicetecx")!} afterHero={<VoiceTecxResults />} />
+        {/* Niko, 2026-11-29: what it is (hero), what it can do for you, the benchmarks, the specifications, then questions. */}
+        <ProductSpecPage
+          spec={productSpec("voicetecx")!}
+          afterHero={
+            <>
+              <VoiceTecxIntro />
+              <VoiceTecxResults />
+            </>
+          }
+        />
         <VoiceTecxContent />
       </main>
       <Footer />
