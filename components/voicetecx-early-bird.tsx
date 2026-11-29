@@ -3,18 +3,11 @@
 import { useState, type FormEvent } from "react"
 import { Check, Download, Loader2, Mail, Tag } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { OTHER_INDUSTRIES, TOP_INDUSTRIES } from "@/lib/voicetecx-industries"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
-const USES: { id: string; label: Key }[] = [
-  { id: "legal", label: "vt_eb_use_legal" },
-  { id: "clinic", label: "vt_eb_use_clinic" },
-  { id: "business", label: "vt_eb_use_business" },
-  { id: "writing", label: "vt_eb_use_writing" },
-  { id: "study", label: "vt_eb_use_study" },
-  { id: "other", label: "vt_eb_use_other" },
-]
 const MACS: { id: string; label: Key }[] = [
   { id: "apple-silicon", label: "vt_eb_mac_as" },
   { id: "intel", label: "vt_eb_mac_intel" },
@@ -34,10 +27,16 @@ const chip = (on: boolean) =>
 /** The VoiceTecx early-bird sign-up: email first, two optional one-tap questions, consent. */
 export function VoiceTecxEarlyBird() {
   const { t, language } = useLanguage()
-  const [use, setUse] = useState<string>()
+  const [industry, setIndustry] = useState("")
   const [mac, setMac] = useState<string>()
   const [state, setState] = useState<"idle" | "sending" | "done">("idle")
   const [error, setError] = useState<string>()
+  // The rest A–Z in the visitor's language (by stroke count in Chinese); "personal" and "other" stay last.
+  const collator = new Intl.Collator(language === "zh" ? "zh-Hant-TW-u-co-stroke" : "en")
+  const otherIndustries = OTHER_INDUSTRIES.map((id) => ({ id, label: t(`vt_ind_${id}` as Key) })).sort((a, b) => {
+    const last = (id: string) => (id === "personal" ? 1 : id === "other" ? 2 : 0)
+    return last(a.id) - last(b.id) || collator.compare(a.label, b.label)
+  })
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -51,7 +50,7 @@ export function VoiceTecxEarlyBird() {
         body: JSON.stringify({
           email: form.get("email"),
           name: form.get("name"),
-          use,
+          industry: industry || undefined,
           mac,
           language: language === "zh" ? "zh" : "en",
           consent: form.get("consent") === "on",
@@ -115,18 +114,24 @@ export function VoiceTecxEarlyBird() {
                 </span>
                 <input name="name" maxLength={120} autoComplete="name" className={field} />
               </label>
-              <fieldset>
-                <legend className={labelCls}>
-                  {t("vt_eb_use")} <span className="ml-1 text-xs font-normal text-muted-foreground">({t("vt_eb_optional")})</span>
-                </legend>
-                <div className="flex flex-wrap gap-2">
-                  {USES.map((u) => (
-                    <button key={u.id} type="button" aria-pressed={use === u.id} className={chip(use === u.id)} onClick={() => setUse(use === u.id ? undefined : u.id)}>
-                      {t(u.label)}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
+              <label className="block">
+                <span className={labelCls}>
+                  {t("vt_eb_industry")} <span className="ml-1 text-xs font-normal text-muted-foreground">({t("vt_eb_optional")})</span>
+                </span>
+                <select name="industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className={`${field} ${industry ? "" : "text-muted-foreground"}`}>
+                  <option value="">{t("vt_eb_industry_pick")}</option>
+                  <optgroup label={t("vt_eb_industry_top")}>
+                    {TOP_INDUSTRIES.map((id) => (
+                      <option key={id} value={id} className="text-foreground">{t(`vt_ind_${id}` as Key)}</option>
+                    ))}
+                  </optgroup>
+                  <optgroup label={t("vt_eb_industry_all")}>
+                    {otherIndustries.map(({ id, label }) => (
+                      <option key={id} value={id} className="text-foreground">{label}</option>
+                    ))}
+                  </optgroup>
+                </select>
+              </label>
               <fieldset>
                 <legend className={labelCls}>
                   {t("vt_eb_mac")} <span className="ml-1 text-xs font-normal text-muted-foreground">({t("vt_eb_optional")})</span>
