@@ -14,10 +14,10 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
   const ctas = spec.ctas.slice(0, 2)
   return (
-    <section id="top" className="scroll-mt-28 pt-10 md:pt-16 pb-16 md:pb-24 overflow-hidden">
+    <section id="top" className="scroll-mt-28 pt-4 md:pt-16 pb-16 md:pb-24 overflow-hidden">
       {/* Side by side on wider screens, the scene on the left so it is seen without scrolling (Niko, 2026-11-29);
           on phones the scene comes first too, so it is seen at once (Niko, 2026-11-29). */}
-      <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[7fr_5fr] gap-10 md:gap-12 items-center">
+      <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[7fr_5fr] gap-6 md:gap-12 items-center">
         <div className="min-w-0">
           <VoiceTecxHeroArt />
         </div>
