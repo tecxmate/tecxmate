@@ -598,6 +598,9 @@ html[data-idle] *::after {
 .hbg-candle-up { fill: #8c52ff; opacity: 0.7; }
 .hbg-candle-down { fill: rgb(var(--hero-fg) / 0.35); }
 .hbg-bar { height: 5px; }
+.hbg-volume { fill: rgb(var(--hero-fg) / 0.1); }
+/* the eTecx schematic is drawn at 1.3x: thinner strokes in its own units keep the series' line weight */
+.hbg-schematic.hbg-scaled line, .hbg-schematic.hbg-scaled path { stroke-width: 3.1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hbg-dot { animation: hbg-dot 4s ease-in-out infinite; opacity: 0.15; }
@@ -610,7 +613,10 @@ html[data-idle] *::after {
   .hbg-land { opacity: 0; animation: hbg-fade 0.6s ease-out forwards; }
   .hbg-char { opacity: 0; animation: hbg-fade 0.12s ease-out forwards; }
   .hero-progress { animation: hero-progress var(--hero-ms, 4500ms) linear forwards; }
+  /* a chart or a trace that keeps running: one period to the left, then again, seamlessly */
+  .hbg-scroll { animation: hbg-scroll var(--hbg-dur, 20s) linear infinite; }
 }
+@keyframes hbg-scroll { to { transform: translateX(var(--hbg-period, -1200px)); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-progress { display: none; }
 }

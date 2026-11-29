@@ -1,35 +1,58 @@
 /**
- * Home hero background for AlphaTecx: two price lines over a faint grid, with candles in their own band below
- * (the bands never overlap). Random walks, not market data: no tickers, prices or company names.
+ * Home hero background for AlphaTecx: a live-looking chart that keeps moving. Two price lines in the upper band,
+ * candles and volume in the lower band (the bands never overlap), all scrolling left in a seamless loop: the series
+ * are periodic (sums of harmonics, made by a script), so the copy one period on lines up with the first. Not market
+ * data: no tickers, prices or company names. Motion is transform only.
  */
-const LINE_A = "M60,201 L90,218 L120,203 L150,189 L180,194 L210,218 L240,220 L270,200 L300,188 L330,188 L360,202 L390,200 L420,194 L450,191 L480,193 L510,183 L540,185 L570,190 L600,213 L630,209 L660,220 L690,202 L720,212 L750,211 L780,201 L810,200 L840,211 L870,204 L900,216 L930,234 L960,250 L990,264 L1020,236 L1050,234 L1080,218 L1110,228 L1140,223 L1170,222 L1200,224 L1230,211"
-const LINE_B = "M60,277 L90,288 L120,293 L150,271 L180,275 L210,282 L240,274 L270,252 L300,253 L330,263 L360,279 L390,272 L420,283 L450,268 L480,263 L510,258 L540,251 L570,261 L600,294 L630,288 L660,302 L690,283 L720,286 L750,258 L780,244 L810,251 L840,254 L870,250 L900,272 L930,306 L960,311 L990,324 L1020,302 L1050,307 L1080,280 L1110,310 L1140,297 L1170,306 L1200,304 L1230,294"
-const CANDLES: [number, number, number, number, number][] = [[90, 560, 604, 610, 552], [144, 604, 614, 619, 591], [198, 614, 626, 633, 606], [252, 626, 573, 641, 552], [306, 573, 555, 593, 548], [360, 555, 520, 566, 514], [414, 520, 581, 596, 512], [468, 581, 538, 586, 531], [522, 538, 477, 547, 455], [576, 477, 537, 547, 454], [630, 537, 575, 588, 526], [684, 575, 564, 595, 550], [738, 564, 585, 594, 548], [792, 585, 560, 593, 540], [846, 560, 546, 579, 540], [900, 546, 563, 570, 541], [954, 563, 573, 589, 551], [1008, 573, 560, 585, 545], [1062, 560, 602, 608, 546], [1116, 602, 614, 638, 592], [1170, 614, 626, 634, 607], [1224, 626, 568, 640, 562]]
+const LINE_A = "M40,236 L60,233 L80,217 L100,210 L120,208 L140,213 L160,215 L180,205 L200,203 L220,200 L240,182 L260,181 L280,173 L300,142 L320,137 L340,136 L360,127 L380,137 L400,134 L420,125 L440,128 L460,122 L480,114 L500,105 L520,98 L540,92 L560,108 L580,149 L600,159 L620,161 L640,173 L660,167 L680,170 L700,179 L720,186 L740,195 L760,186 L780,174 L800,154 L820,140 L840,159 L860,171 L880,155 L900,150 L920,173 L940,188 L960,178 L980,182 L1000,190 L1020,198 L1040,202 L1060,195 L1080,203 L1100,207 L1120,203 L1140,217 L1160,220 L1180,218 L1200,224 L1220,227 L1240,236 L1260,233 L1280,217 L1300,210 L1320,208 L1340,213 L1360,215 L1380,205 L1400,203 L1420,200 L1440,182 L1460,181 L1480,173 L1500,142 L1520,137 L1540,136 L1560,127 L1580,137 L1600,134 L1620,125 L1640,128 L1660,122 L1680,114 L1700,105 L1720,98 L1740,92 L1760,108 L1780,149 L1800,159 L1820,161 L1840,173 L1860,167 L1880,170 L1900,179 L1920,186 L1940,195 L1960,186 L1980,174 L2000,154 L2020,140 L2040,159 L2060,171 L2080,155 L2100,150 L2120,173 L2140,188 L2160,178 L2180,182 L2200,190 L2220,198 L2240,202 L2260,195 L2280,203 L2300,207 L2320,203 L2340,217 L2360,220 L2380,218 L2400,224 L2420,227 L2440,236"
+const LINE_B = "M40,372 L60,366 L80,366 L100,372 L120,372 L140,367 L160,354 L180,349 L200,352 L220,350 L240,345 L260,334 L280,322 L300,329 L320,339 L340,336 L360,339 L380,339 L400,333 L420,334 L440,323 L460,321 L480,330 L500,324 L520,323 L540,320 L560,317 L580,320 L600,310 L620,307 L640,307 L660,306 L680,316 L700,312 L720,306 L740,307 L760,307 L780,312 L800,313 L820,306 L840,295 L860,285 L880,274 L900,262 L920,268 L940,271 L960,269 L980,283 L1000,300 L1020,321 L1040,331 L1060,312 L1080,308 L1100,328 L1120,337 L1140,340 L1160,356 L1180,366 L1200,355 L1220,359 L1240,372 L1260,366 L1280,366 L1300,372 L1320,372 L1340,367 L1360,354 L1380,349 L1400,352 L1420,350 L1440,345 L1460,334 L1480,322 L1500,329 L1520,339 L1540,336 L1560,339 L1580,339 L1600,333 L1620,334 L1640,323 L1660,321 L1680,330 L1700,324 L1720,323 L1740,320 L1760,317 L1780,320 L1800,310 L1820,307 L1840,307 L1860,306 L1880,316 L1900,312 L1920,306 L1940,307 L1960,307 L1980,312 L2000,313 L2020,306 L2040,295 L2060,285 L2080,274 L2100,262 L2120,268 L2140,271 L2160,269 L2180,283 L2200,300 L2220,321 L2240,331 L2260,312 L2280,308 L2300,328 L2320,337 L2340,340 L2360,356 L2380,366 L2400,355 L2420,359 L2440,372"
+const CANDLES: [number, number, number, number, number][] = [[40, 594, 640, 652, 579], [90, 640, 640, 648, 634], [140, 640, 572, 662, 556], [190, 572, 529, 586, 509], [240, 529, 511, 542, 491], [290, 511, 484, 531, 475], [340, 484, 475, 494, 464], [390, 475, 473, 484, 457], [440, 473, 470, 483, 457], [490, 470, 495, 503, 449], [540, 495, 526, 538, 482], [590, 526, 540, 555, 506], [640, 540, 547, 560, 519], [690, 547, 540, 561, 526], [740, 540, 521, 554, 515], [790, 521, 518, 534, 509], [840, 518, 527, 533, 499], [890, 527, 549, 557, 514], [940, 549, 579, 597, 534], [990, 579, 595, 606, 565], [1040, 595, 612, 627, 576], [1090, 612, 627, 635, 597], [1140, 627, 603, 637, 592], [1190, 603, 594, 621, 580], [1240, 594, 640, 652, 579], [1290, 640, 640, 648, 634], [1340, 640, 572, 662, 556], [1390, 572, 529, 586, 509], [1440, 529, 511, 542, 491], [1490, 511, 484, 531, 475], [1540, 484, 475, 494, 464], [1590, 475, 473, 484, 457], [1640, 473, 470, 483, 457], [1690, 470, 495, 503, 449], [1740, 495, 526, 538, 482], [1790, 526, 540, 555, 506], [1840, 540, 547, 560, 519], [1890, 547, 540, 561, 526], [1940, 540, 521, 554, 515], [1990, 521, 518, 534, 509], [2040, 518, 527, 533, 499], [2090, 527, 549, 557, 514], [2140, 549, 579, 597, 534], [2190, 579, 595, 606, 565], [2240, 595, 612, 627, 576], [2290, 612, 627, 635, 597], [2340, 627, 603, 637, 592], [2390, 603, 594, 621, 580], [2440, 594, 640, 652, 579]]
+const VOLUME = [35, 43, 49, 31, 37, 33, 33, 40, 31, 34, 32, 50, 41, 47, 50, 24, 35, 50, 46, 19, 19, 31, 17, 23]
 
+// Phones get a closer crop (slice) so the chart fills the frame; wider screens see the whole chart (meet).
 export default function AlphaTecxBg() {
   return (
-    <svg className="hbg-svg" viewBox="20 40 1240 680" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <>
+      <Chart id="hbg-at-p" fit="slice" className="hbg-svg md:hidden" />
+      <Chart id="hbg-at-d" fit="meet" className="hbg-svg hidden md:block" />
+    </>
+  )
+}
+
+function Chart({ id, fit, className }: { id: string; fit: "slice" | "meet"; className: string }) {
+  return (
+    <svg className={className} viewBox="20 60 1240 660" preserveAspectRatio={`xMidYMid ${fit}`} aria-hidden="true">
+      <defs>
+        <clipPath id={id}>
+          <rect x={20} y={60} width={1240} height={660} />
+        </clipPath>
+      </defs>
       <g className="hbg-grid">
-        {[100, 200, 300, 460, 560, 660].map((y) => (
-          <line key={y} x1={40} y1={y} x2={1240} y2={y} />
+        {[100, 180, 260, 340, 460, 540, 620, 700].map((y) => (
+          <line key={y} x1={20} y1={y} x2={1260} y2={y} />
         ))}
       </g>
-      <line x1={40} y1={380} x2={1240} y2={380} className="hbg-line" />
-      <path d={LINE_B} className="hbg-draw hbg-line-strong" pathLength={1} />
-      <path d={LINE_A} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.3s" }} />
-      {CANDLES.map(([x, o, c, h, l], i) => (
-        <g key={i} className="hbg-candle" style={{ animationDelay: `${(0.6 + i * 0.08).toFixed(2)}s` }}>
-          <line x1={x} y1={h} x2={x} y2={l} className="hbg-line" />
-          <rect
-            x={x - 10}
-            y={Math.min(o, c)}
-            width={20}
-            height={Math.max(4, Math.abs(c - o))}
-            rx={2}
-            className={c < o ? "hbg-candle-up" : "hbg-candle-down"}
-          />
+      <line x1={20} y1={405} x2={1260} y2={405} className="hbg-line" />
+      <g clipPath={`url(#${id})`}>
+        <g className="hbg-scroll" style={{ ["--hbg-period" as string]: "-1200px", ["--hbg-dur" as string]: "28s" }}>
+          <path d={LINE_B} className="hbg-draw hbg-line-strong" pathLength={1} />
+          <path d={LINE_A} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.3s" }} />
+          {CANDLES.map(([x, o, c, h, l], i) => (
+            <g key={i} className="hbg-candle" style={{ animationDelay: `${(0.4 + (i % 24) * 0.05).toFixed(2)}s` }}>
+              <line x1={x} y1={h} x2={x} y2={l} className="hbg-line" />
+              <rect
+                x={x - 11}
+                y={Math.min(o, c)}
+                width={22}
+                height={Math.max(5, Math.abs(c - o))}
+                rx={2}
+                className={c < o ? "hbg-candle-up" : "hbg-candle-down"}
+              />
+              <rect x={x - 11} y={712 - VOLUME[i % 24]} width={22} height={VOLUME[i % 24]} rx={2} className="hbg-volume" />
+            </g>
+          ))}
         </g>
-      ))}
+      </g>
     </svg>
   )
 }
