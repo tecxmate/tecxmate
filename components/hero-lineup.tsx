@@ -153,7 +153,7 @@ export function HeroLineup() {
           return (
             <div
               key={p.id}
-              className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : p.id === "voicetecx" ? "h-[54%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
+              className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
               style={{ opacity: i + 1 === active ? 1 : 0 }}
             >
               {/* remount when featured again, so its drawing animation replays */}
