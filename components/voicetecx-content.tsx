@@ -335,29 +335,6 @@ function FilesArt() {
   )
 }
 
-/** One function, one section: a number, a short title, one plain sentence, and a picture (Niko, 2026-11-29). */
-/**
- * One function, one section: a number, a short big headline, one plain sentence, and a picture (Niko, 2026-11-29).
- * Light, grey and dark sections alternate, with purple as the only accent (after the store graphics Niko shared).
- */
-/** What you said, as a dark VoiceTecx pill with a moving voice. */
-function SpokenPill({ text }: { text: string }) {
-  return (
-    <div className="flex items-center gap-3 rounded-full bg-[#141414] px-4 py-3 text-white shadow-xl">
-      <span className="flex shrink-0 items-center gap-[3px]" aria-hidden="true">
-        {[8, 14, 20, 12, 18, 10, 16].map((h, i) => (
-          <span
-            key={i}
-            className="w-[3px] rounded-full bg-primary motion-safe:animate-[vt-bar_0.9s_ease-in-out_infinite]"
-            style={{ height: h, animationDelay: `${i * 90}ms` }}
-          />
-        ))}
-      </span>
-      <span className="min-w-0 text-sm sm:text-base text-white/75">{text}</span>
-    </div>
-  )
-}
-
 /** 01: one voice, every app: real messages in the apps people use, as overlapping cards. */
 function AnyAppArt() {
   const { t } = useLanguage()
@@ -387,17 +364,13 @@ function AnyAppArt() {
   )
 }
 
-/** 02: what you say, and what VoiceTecx writes: Chinese and English in one sentence, written properly. */
+/** 02: what VoiceTecx writes: Chinese and English in one sentence, written properly. */
 function MixedArt() {
-  const { t } = useLanguage()
   const parts: [string, boolean][] = [
     ["這個 ", false], ["project", true], [" 的 ", false], ["budget", true], ["，我下午再 ", false], ["check", true], [" 一下。", false],
   ]
   return (
-    <div className="space-y-3">
-      <p className="text-xs font-semibold text-muted-foreground">{t("vt_fn_you_say")}</p>
-      <SpokenPill text="這個 project 的 budget 我下午再 check 一下" />
-      <p className="pt-3 text-xs font-semibold text-muted-foreground">{t("vt_s_wrote")}</p>
+    <div>
       <div className="rounded-3xl bg-primary px-6 py-5 text-xl md:text-2xl leading-relaxed text-white shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.55)]">
         {parts.map(([w, en], i) =>
           en ? (
@@ -521,7 +494,8 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      <Chapter title="vt_fn_mixed_t" lead="vt_fn_mixed_d">
+      {/* Just the headline and the result (Niko, 2026-11-29: no lead, no "you say" line) */}
+      <Chapter title="vt_fn_mixed_t">
         <div className="mx-auto max-w-2xl">
           <MixedArt />
         </div>
