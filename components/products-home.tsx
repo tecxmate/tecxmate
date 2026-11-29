@@ -186,9 +186,8 @@ export function FinalCta() {
             className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg whitespace-nowrap"
             asChild
           >
-            <a href="https://map.tecxmate.com" target="_blank" rel="noopener noreferrer">
-              {t("ph_final_map")}
-            </a>
+            {/* About tecxmate as a whole, not one product (Niko, 2026-11-29) */}
+            <a href="/#products">{t("ph_cta_products")}</a>
           </Button>
           <Button
             size="lg"
