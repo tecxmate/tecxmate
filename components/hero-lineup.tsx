@@ -1,7 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useRef, useState, type ComponentType } from "react"
+import { useCallback, useEffect, useRef, useState, type ComponentType, type TouchEvent as RTouchEvent } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
@@ -49,6 +49,11 @@ export function HeroLineup() {
   const [hidden, setHidden] = useState(false)
   const [loaded, setLoaded] = useState<Set<string>>(() => new Set([products[0]?.id]))
   const listRef = useRef<HTMLDivElement>(null)
+  // Horizontal swipe between products. The section is touch-action: pan-y, so vertical scrolling stays the
+  // browser's own and never fights the page; only a sideways gesture is ours.
+  const [dragX, setDragX] = useState(0)
+  const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null)
+  const swiped = useRef(false)
 
   const paused = reduced || stopped || held || hidden || userPaused
 
@@ -71,6 +76,39 @@ export function HeroLineup() {
   }, [active, products, loaded])
 
   const feature = useCallback((i: number) => setActive(i), [])
+  const step = useCallback(
+    (dir: 1 | -1) => setActive((i) => (i + dir + products.length) % products.length),
+    [products.length],
+  )
+  const onTouchStart = (e: RTouchEvent) => {
+    const t0 = e.touches[0]
+    swipe.current = { x: t0.clientX, y: t0.clientY, moved: false }
+    swiped.current = false
+  }
+  const onTouchMove = (e: RTouchEvent) => {
+    const s0 = swipe.current
+    if (!s0) return
+    const dx = e.touches[0].clientX - s0.x
+    const dy = e.touches[0].clientY - s0.y
+    if (!s0.moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+      swipe.current = null // a vertical scroll: leave it to the browser
+      return
+    }
+    if (Math.abs(dx) > 8) s0.moved = true
+    if (s0.moved && !reduced) setDragX(dx)
+  }
+  const onTouchEnd = (e: RTouchEvent) => {
+    const s0 = swipe.current
+    swipe.current = null
+    setDragX(0)
+    if (!s0?.moved) return
+    const dx = e.changedTouches[0].clientX - s0.x
+    swiped.current = true
+    if (Math.abs(dx) > 48) {
+      step(dx < 0 ? 1 : -1)
+      setStopped(true)
+    }
+  }
 
   // The button is the product's own main action from its page (lib/product-specs.ts), so it also says where the
   // product stands: Open the map (live), Download the beta, Talk about a pilot, Contact us.
@@ -80,7 +118,23 @@ export function HeroLineup() {
   }
 
   return (
-    <section className={`${userPaused ? "hero-paused " : ""}relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
+    <section
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => {
+        swipe.current = null
+        setDragX(0)
+      }}
+      // after a swipe, the lifted finger must not count as a tap on a link
+      onClickCapture={(e) => {
+        if (swiped.current) {
+          e.preventDefault()
+          e.stopPropagation()
+          swiped.current = false
+        }
+      }}
+      className={`${userPaused ? "hero-paused " : ""}[touch-action:pan-y] relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
       {/* The scenes stay clear of the text: the top half on phones (fading out before the text), the right side
           on desktop. Busy art never sits behind words. */}
@@ -110,7 +164,11 @@ export function HeroLineup() {
       />
 
       <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-8 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
-        <div className="relative isolate [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[#07070c]/75 before:blur-2xl before:content-['']">
+        <div
+          // follows the finger at half speed during a swipe (transform and opacity only), then eases back
+          style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
+          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}relative isolate [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[#07070c]/75 before:blur-2xl before:content-['']`}
+        >
         <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-4 md:mb-6" suppressHydrationWarning>
           {t("ph_hero_title")}
         </h1>
