@@ -1,6 +1,6 @@
 # VoiceTecx 退款政策
 
-生效日期：［待填］・［待填：公司登記中文名稱］
+生效日期：［待填］・TECXMATE COMPANY LIMITED
 
 **14 天內，無需理由，全額退款。**如果 VoiceTecx 不適合您，請在購買後 14 天內來信 **support@tecxmate.com**，
 附上訂單編號或購買時的電子郵件，我們會全額退款。

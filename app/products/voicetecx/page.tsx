@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxContent, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
 import { ProductSpecPage } from "@/components/product-spec-page"
 import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
@@ -59,6 +60,7 @@ export default function VoiceTecxPage() {
         />
         <VoiceTecxContent />
       </main>
+      <VoiceTecxFooterLinks />
       <Footer />
     </div>
   )

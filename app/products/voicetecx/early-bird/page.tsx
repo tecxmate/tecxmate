@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxEarlyBird } from "@/components/voicetecx-early-bird"
 import type { Metadata } from "next"
 
@@ -37,6 +38,7 @@ export default function VoiceTecxEarlyBirdPage() {
       <main>
         <VoiceTecxEarlyBird />
       </main>
+      <VoiceTecxFooterLinks />
       <Footer />
     </div>
   )

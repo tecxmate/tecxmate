@@ -1,6 +1,6 @@
 # VoiceTecx 授權條款
 
-生效日期：［待填］・您與［待填：公司登記中文名稱］（TECXMATE COMPANY LIMITED，統一編號［待填］，地址［待填］，
+生效日期：［待填］・您與 TECXMATE COMPANY LIMITED（越南公司，稅號 0319431089，地址：Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam，
 以下稱「本公司」）之間的約定。安裝或使用 VoiceTecx，即表示您同意本條款。
 
 ## 一、免費使用

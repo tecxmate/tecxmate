@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxEnterprise } from "@/components/voicetecx-enterprise"
 import type { Metadata } from "next"
 
@@ -37,6 +38,7 @@ export default function VoiceTecxEnterprisePage() {
       <main>
         <VoiceTecxEnterprise />
       </main>
+      <VoiceTecxFooterLinks />
       <Footer />
     </div>
   )

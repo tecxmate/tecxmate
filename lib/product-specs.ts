@@ -33,7 +33,7 @@ export type ProductSpec = {
 
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
+export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
 
 export const PRODUCT_SPECS: ProductSpec[] = [
   {
@@ -251,6 +251,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     ctas: [
       { label: b("Download the beta", "下載測試版"), href: VOICETECX_DMG, primary: true },
       { label: b("Join the early-bird list", "加入早鳥名單"), href: "/products/voicetecx/early-bird" },
+      { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
