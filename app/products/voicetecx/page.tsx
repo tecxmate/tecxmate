@@ -1,10 +1,10 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
-import { VoiceTecxContent, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxHero, VoiceTecxLocalNav } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
-import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
-import { productSpec } from "@/lib/product-specs"
+import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
@@ -42,23 +42,27 @@ export const metadata: Metadata = {
 }
 
 export default function VoiceTecxPage() {
+  const spec = productSpec("voicetecx")!
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <VoiceTecxLocalNav download={VOICETECX_DMG} />
       <main>
-        {/* Niko, 2026-11-26: the spec sheet on top, like every product page, with the test results right after its hero (Niko); the selling sections below. */}
-        {/* Niko, 2026-11-29: what it is (hero), what it can do for you, the benchmarks, the specifications, then questions. */}
+        {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
+            features as tiles, the benchmarks with the details folded away, then who it is for, the specs and questions. */}
         <ProductSpecPage
-          spec={productSpec("voicetecx")!}
-          heroArt={<VoiceTecxHeroArt />}
+          spec={spec}
+          customHero={<VoiceTecxHero spec={spec} />}
           afterHero={
             <>
               <VoiceTecxIntro />
               <VoiceTecxResults />
+              <VoiceTecxAudience />
             </>
           }
         />
         <VoiceTecxContent />
+        <VoiceTecxCta ctas={spec.ctas} />
       </main>
       <VoiceTecxFooterLinks />
       <Footer />
