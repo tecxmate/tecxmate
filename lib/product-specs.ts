@@ -18,6 +18,8 @@ export type ProductSpec = {
   name: ProductName
   /** The product's own app icon mark (an SVG in /public), shown in the tile instead of the wordmark. */
   icon?: string
+  /** A product's tagline, shown under its name in the hero. */
+  tagline?: Bi
   sub: Bi
   line: Bi
   /** Shown under the line: "<status> at <link>" or "<status> · <link>", or the status alone. */
@@ -31,7 +33,7 @@ export type ProductSpec = {
 
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
+export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
 
 export const PRODUCT_SPECS: ProductSpec[] = [
   {
@@ -232,7 +234,11 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     // Every row traces to tecxmate/voicetecx (WEBSITE-FACTCHECK.md, eval/results-apple-niko.md); owned by the VoiceTecx session.
     id: "voicetecx",
     name: "VoiceTecx",
+    // The white mark on the app's dark tile (Niko, 2026-11-29: the Liquid Glass PNG showed a box in Safari).
     icon: "/products/voicetecx-mark.svg",
+    // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
+    // "Meeting" comes back only when the app records and transcribes meetings itself.
+    tagline: b("Private Voice Typing and Transcription", "私密語音輸入・逐字稿"),
     sub: b("On-device dictation for the Mac", "Mac 裝置端語音輸入"),
     line: b(
       "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Fully offline, private and secure.",
@@ -242,7 +248,9 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     status: b("Free public beta · Mac with Apple silicon", "免費公開測試中 · 搭載 Apple 晶片的 Mac"),
     ctas: [
       { label: b("Download the beta", "下載測試版"), href: VOICETECX_DMG, primary: true },
-      { label: b("Join the early-bird list", "加入早鳥名單"), href: "/quote?product=voicetecx" },
+      { label: b("Join the early-bird list", "加入早鳥名單"), href: "/products/voicetecx/early-bird" },
+      { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
+      { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
       "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded. No account, no subscription.",
@@ -257,8 +265,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           [b("Memory", "記憶體"), b("16 GB minimum · 24 GB good · 32 GB best", "最低 16 GB・24 GB 佳・32 GB 最佳")],
           [b("Languages", "語言"), b("Taiwan Mandarin, English, or both in one sentence", "臺灣華語、英文，或一句話裡中英夾雜")],
           [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB")],
-          [b("Price", "價格"), b("NT$1,490 incl. VAT, pay once (personal); NT$2,990 a seat (business)", "個人版 NT$1,490（含稅），一次買斷；企業版每席 NT$2,990")],
-          [b("Free use", "免費使用"), b("Unlimited for 7 days, then 30 minutes of speech a month", "前 7 天不限時，之後每月 30 分鐘")],
+          // put away for now (Niko, 2026-11-29): [b("Price", "價格"), b("NT$1,490 incl. VAT, pay once (personal); NT$2,990 a seat (business)", "個人版 NT$1,490（含稅），一次買斷；企業版每席 NT$2,990")],
+          // put away for now (Niko, 2026-11-29): [b("Free use", "免費使用"), b("Unlimited for 7 days, then 30 minutes of speech a month", "前 7 天不限時，之後每月 30 分鐘")],
         ],
       },
       {
@@ -272,13 +280,13 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       {
         title: b("Test results", "測試結果"),
         rows: [
-          [b("Character accuracy", "字元正確率"), b("About 93 of 100 (macOS dictation: about 87)", "約 93／100（macOS 內建聽寫：約 87）")],
-          [b("Punctuation", "標點分數"), b("84 of 100 (macOS dictation: 32)", "84／100（macOS 內建聽寫：32）")],
-          [b("Speed", "速度"), b("About 0.75 s per sentence (engine time, M5 MacBook Pro, 16 GB unified memory)", "每句約 0.75 秒（引擎處理時間，M5 MacBook Pro，16 GB 統一記憶體）")],
+          [b("Character accuracy", "字元正確率"), b("About 93 of 100 (Apple macOS Dictation: about 87)", "約 93／100（Apple macOS 內建聽寫：約 87）")],
+          [b("Punctuation", "標點分數"), b("85 of 100 (Apple macOS Dictation: 34)", "85／100（Apple macOS 內建聽寫：34）")],
+          [b("Speed", "速度"), b("Standard: 1.31 s after you stop, plugged in; 1.92 s on battery in Low Power Mode (Apple macOS Dictation: 0.08 s)", "標準模式：說完後 1.31 秒（插電）；用電池、省電模式 1.92 秒（Apple macOS 內建聽寫：0.08 秒）")],
         ],
         note: b(
-          "25 Taiwan Mandarin sentences read by one speaker, M5 MacBook Pro (16 GB unified memory), November 2026; macOS dictation on the same recordings.",
-          "25 句臺灣華語由一位說話者朗讀，M5 MacBook Pro（16 GB 統一記憶體），2026 年 11 月；macOS 內建聽寫使用同一批錄音。",
+          "25 Taiwan Mandarin sentences read by one speaker, M5 MacBook Pro (16 GB unified memory), November 2026; Apple macOS Dictation on the same recordings.",
+          "25 句臺灣華語由一位說話者朗讀，M5 MacBook Pro（16 GB 統一記憶體），2026 年 11 月；Apple macOS 內建聽寫使用同一批錄音。",
         ),
       },
       {

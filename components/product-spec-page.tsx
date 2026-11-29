@@ -8,7 +8,10 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
 
 /** A product page in the spec-sheet layout. Chinese for zh readers, English for everyone else. */
 /** `afterHero`: a product's own section between the hero and the specifications (VoiceTecx: its test results). */
-export function ProductSpecPage({ spec, afterHero }: { spec: ProductSpec; afterHero?: ReactNode }) {
+/** `heroArt`: an animated picture in place of the icon. `customHero`: a product's own hero in place of this one (VoiceTecx). */
+export function ProductSpecPage({
+  spec, afterHero, heroArt, customHero,
+}: { spec: ProductSpec; afterHero?: ReactNode; heroArt?: ReactNode; customHero?: ReactNode }) {
   const { language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
   const tx = (v: Bi) => v[lang]
@@ -21,13 +24,16 @@ export function ProductSpecPage({ spec, afterHero }: { spec: ProductSpec; afterH
 
   return (
     <>
+    {customHero ?? (
     <div className="container px-4 md:px-6 max-w-6xl pt-6 md:pt-10">
       <p className="text-sm text-muted-foreground mb-6">
         <a href="/#products" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
       </p>
 
-      <section className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-14 items-center pb-12">
-        {spec.icon ? (
+      <section className={`grid grid-cols-1 ${heroArt ? "md:grid-cols-2" : "md:grid-cols-[5fr_7fr]"} gap-8 md:gap-14 items-center pb-12`}>
+        {heroArt ? (
+          <div className="w-full max-w-[460px] md:max-w-none mx-auto">{heroArt}</div>
+        ) : spec.icon ? (
           // the app's own icon, as in the Mac's Dock: its mark on the app's dark rounded square (VoiceTecx:
           // Resources/AppIcon.icon); nothing around it
           <div className="w-[42%] max-w-[180px] md:w-[78%] md:max-w-[400px] md:mx-auto">
@@ -55,8 +61,9 @@ export function ProductSpecPage({ spec, afterHero }: { spec: ProductSpec; afterH
         <div className="min-w-0">
           <h1 className="mb-4 text-4xl md:text-5xl">
             <ProductWordmark name={spec.name} className="block h-[0.78em] w-auto max-w-full text-foreground" />
-            <span className="sr-only">{spec.name}</span>
+            <span className="sr-only">{spec.name}{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
           </h1>
+          {spec.tagline && <p className="-mt-1 mb-4 text-xl md:text-2xl font-semibold text-foreground">{tx(spec.tagline)}</p>}
           <p className="text-lg md:text-xl text-foreground max-w-[34em] mb-5">{tx(spec.line)}</p>
           {spec.statusLink ? (
             <a href={spec.statusLink.href} {...ext(spec.statusLink.href)} className="text-base md:text-lg font-semibold text-primary hover:underline">
@@ -86,11 +93,12 @@ export function ProductSpecPage({ spec, afterHero }: { spec: ProductSpec; afterH
         </div>
       </section>
       </div>
+    )}
 
       {afterHero}
 
       <div className="container px-4 md:px-6 max-w-6xl pb-20 md:pb-24">
-      <section className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14">
+      <section id="specs" className={`grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14 scroll-mt-28 ${customHero ? "pt-20 md:pt-28" : ""}`}>
         <aside>
           <h2 className="text-2xl font-semibold text-foreground mb-2">{L.specs}</h2>
           <p className="text-sm text-muted-foreground">{tx(spec.summary)}</p>

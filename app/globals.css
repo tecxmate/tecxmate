@@ -7,7 +7,7 @@
   :root {
     /* Apple-inspired color palette */
     /* Primary colors - Purple */
-    --primary: 271 76% 53% !important; /* #8c52ff - Force purple to override cache */
+    --primary: 260 100% 66% !important; /* #8c52ff, the brand purple (same as theme-color) */
     --primary-light: 271 85% 65%; /* #a978ff */
     --primary-dark: 271 70% 40%; /* #6b3fcc */
     --primary-foreground: 0 0% 100%;
@@ -75,7 +75,7 @@
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
     
-    --primary: 271 76% 53%;
+    --primary: 260 100% 66%; /* #8c52ff */
     --primary-foreground: 0 0% 100%;
     
     --secondary: 0 0% 15%;
@@ -540,4 +540,27 @@ html[data-idle] *::after {
 
 @media (prefers-reduced-motion: reduce) {
   .revenue-flow { display: none; }
+}
+
+/* VoiceTecx animations (components/voicetecx-hero-art.tsx, voicetecx-content.tsx) */
+@keyframes vt-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes vt-wave {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes vt-line {
+  0%, 8% { width: 0; opacity: 1; }
+  35%, 85% { width: var(--w, 100%); opacity: 1; }
+  100% { width: var(--w, 100%); opacity: 0; }
+}
+/* VoiceTecx Enterprise diagram: speech flowing along the office network (components/voicetecx-enterprise.tsx) */
+@keyframes vte-flow {
+  to { stroke-dashoffset: -22; }
+}
+@keyframes vt-glow {
+  0%, 100% { background-color: transparent; }
+  40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
