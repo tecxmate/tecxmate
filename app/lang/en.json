@@ -319,7 +319,7 @@
   "vt_fn_mixed_en": "English",
   "vt_fn_format_t": "Written the way Taiwan writes",
   "vt_fn_format_d": "Phone numbers, addresses and place names come out the way people in Taiwan write them.",
-  "vt_fn_names_t": "Knows Taiwan’s places and offices",
+  "vt_fn_names_t": "VoiceTecx knows Taiwan’s places and offices",
   "vt_fn_names_d": "Built-in lists of districts, roads, stations and government offices fix names that were misheard, and left correct text alone in our tests.",
   "vt_fn_words_list": "Your words",
   "vt_fn_words_hist": "Fix it once in History",
