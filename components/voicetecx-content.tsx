@@ -70,13 +70,6 @@ const BEFORE_AFTER: { kind: Key; why: Key; heard: string; wrote: string; mark: s
   // Spoken amounts (3 萬 5 千), law articles (第一百八十四條) and spoken times (11 點 45 分) are written as heard by
   // default now; turning them into digits waits for the team's review (Niko, 2026-11-29). Keep them off the page.
 ]
-// eval/results-vocab-gate.md: list sizes, and false changes on correct text at each version ("How it got to zero").
-const SCALE: { n: string; label: Key }[] = [
-  { n: "368", label: "vt_s_n_districts" },
-  { n: "35,798", label: "vt_s_n_roads" },
-  { n: "367", label: "vt_s_n_stations" },
-  { n: "117", label: "vt_s_n_agencies" },
-]
 const MODES: Chart[] = [
   // tecxmate/voicetecx eval/results-modes-niko.md, "without the fitted fixes" table: every mode in one run on Niko's 25
   // recordings (accuracy = 100 − CER). With your Vocabulary is not in that run, so it waits for the next one.
@@ -509,32 +502,16 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
+      {/* No Taiwan places tile here: "In the Taiwanese way" above already shows it (Niko, 2026-11-29) */}
       <Chapter title="vt_more_t">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <Tile title="vt_fn_names_t" className="lg:col-span-2">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {SCALE.map(({ n, label }) => (
-                <div key={label}>
-                  <p className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground tabular-nums">{n}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{t(label)}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex items-baseline gap-3 border-t border-border pt-5">
-              <p className="text-4xl font-semibold tracking-tight text-primary tabular-nums whitespace-nowrap">99 %</p>
-              <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">{t("vt_s_fix_t")}. </span>
-                {t("vt_s_fix_d")}
-              </p>
-            </div>
-          </Tile>
           <Tile title="vt_f4_t">
             <WordsArt />
           </Tile>
           <Tile title="vt_s_file_title" className="lg:col-span-2">
             <FilesArt />
           </Tile>
-          <Tile title="vt_s_live_title">
+          <Tile title="vt_s_live_title" className="lg:col-span-3">
             <LiveTakeTimeline />
             <p className="mt-5 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
           </Tile>
