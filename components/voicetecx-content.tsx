@@ -69,12 +69,14 @@ const LIVETAKE: Chart = {
 // 建保署 → 健保署, in 「{誤}寄來一封信」) and Tests/DictationCoreTests/NumberStyleTests.swift (the rest, verbatim).
 // Money (3 萬 5 千 → 35,000) and time (11 點 45 分 → 11:45) are off the page until the team decides on the style:
 // Niko, 2026-11-29: Taiwan often writes 3 萬 5 千 and 11 點 45 分, and the app should accept both.
-const BEFORE_AFTER: { kind: Key; heard: string; wrote: string; mark: string }[] = [
-  { kind: "vt_s_k_district", heard: "高雄市林雅區", wrote: "高雄市苓雅區", mark: "苓雅區" },
-  { kind: "vt_s_k_agency", heard: "建保署寄來一封信", wrote: "健保署寄來一封信", mark: "健保署" },
-  { kind: "vt_s_k_mobile", heard: "我的電話是 0 9 1 2 3 4 5 6 7 8", wrote: "我的電話是 0912-345-678", mark: "0912-345-678" },
-  { kind: "vt_s_k_landline", heard: "公司的市話是 02 23456789", wrote: "公司的市話是 (02) 2345-6789", mark: "(02) 2345-6789" },
-  { kind: "vt_s_k_address", heard: "地址是中山路十六號十一樓", wrote: "地址是中山路 16 號 11 樓", mark: "中山路 16 號 11 樓" },
+// `mark` is highlighted in what VoiceTecx writes; `wrong`, when set, is the character it replaces in what was heard.
+// Same-sound fixes highlight only the one character that changes (Niko, 2026-11-29: "only highlight the 建 健").
+const BEFORE_AFTER: { kind: Key; why: Key; heard: string; wrote: string; mark: string; wrong?: string }[] = [
+  { kind: "vt_s_k_district", why: "vt_s_why_district", heard: "高雄市林雅區", wrote: "高雄市苓雅區", mark: "苓", wrong: "林" },
+  { kind: "vt_s_k_agency", why: "vt_s_why_agency", heard: "建保署寄來一封信", wrote: "健保署寄來一封信", mark: "健", wrong: "建" },
+  { kind: "vt_s_k_mobile", why: "vt_s_why_mobile", heard: "我的電話是 0 9 1 2 3 4 5 6 7 8", wrote: "我的電話是 0912-345-678", mark: "0912-345-678" },
+  { kind: "vt_s_k_landline", why: "vt_s_why_landline", heard: "公司的市話是 02 23456789", wrote: "公司的市話是 (02) 2345-6789", mark: "(02) 2345-6789" },
+  { kind: "vt_s_k_address", why: "vt_s_why_address", heard: "地址是中山路十六號十一樓", wrote: "地址是中山路 16 號 11 樓", mark: "中山路 16 號 11 樓" },
   // Spoken amounts (3 萬 5 千), law articles (第一百八十四條) and spoken times (11 點 45 分) are written as heard by
   // default now; turning them into digits waits for the team's review (Niko, 2026-11-29). Keep them off the page.
 ]
@@ -204,14 +206,26 @@ export function VoiceTecxResults() {
 }
 
 /** One before/after card: what the engines heard, struck through, and what VoiceTecx writes, the change in colour. */
-function BeforeAfter({ kind, heard, wrote, mark }: (typeof BEFORE_AFTER)[number]) {
+/** Splits `text` around the first `part`, so the part can be highlighted. */
+function around(text: string, part: string): [string, string, string] {
+  const i = text.indexOf(part)
+  return i < 0 ? [text, "", ""] : [text.slice(0, i), part, text.slice(i + part.length)]
+}
+
+function BeforeAfter({ kind, why, heard, wrote, mark, wrong }: (typeof BEFORE_AFTER)[number]) {
   const { t } = useLanguage()
-  const [pre, post] = wrote.split(mark)
+  const [pre, , post] = around(wrote, mark)
+  const [hPre, hWrong, hPost] = wrong ? around(heard, wrong) : [heard, "", ""]
   return (
     <article className="w-full bg-card border border-border shadow-sm p-5 flex flex-col">
-      <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">{t(kind)}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">{t(kind)}</p>
+      <p className="text-xs text-muted-foreground mb-3">{t(why)}</p>
       <p className="text-xs text-muted-foreground mb-1">{t("vt_s_heard")}</p>
-      <p className="text-base text-muted-foreground line-through decoration-[#AEAEB2] break-words">{heard}</p>
+      <p className="text-base text-muted-foreground line-through decoration-[#AEAEB2] break-words">
+        {hPre}
+        {hWrong && <span className="font-semibold text-foreground">{hWrong}</span>}
+        {hPost}
+      </p>
       <ArrowDown className="h-4 w-4 text-muted-foreground my-2" aria-hidden="true" />
       <p className="text-xs text-muted-foreground mb-1">{t("vt_s_wrote")}</p>
       <p className="text-lg font-semibold text-foreground break-words">
