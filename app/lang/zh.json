@@ -474,5 +474,10 @@
   "vtf_enterprise": "企業版",
   "vtf_support": "客服",
   "vtp_month": "／月",
-  "vtp_personal_year": "或年繳 NT$1,490（送 2 個月）"
+  "vtp_personal_year": "或年繳 NT$1,490（送 2 個月）",
+  "vtp_founder": "創始會員優惠",
+  "vtp_founder_d": "只要持續訂閱，就一直是這個價格。",
+  "vtp_founder_limit": "限前 200 位，上市後前 3 個月。",
+  "vtp_f_macs": "最多 2 台 Mac 使用",
+  "vtp_f_cancel": "隨時可取消"
 }

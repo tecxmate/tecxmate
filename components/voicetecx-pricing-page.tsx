@@ -11,7 +11,8 @@ type Key = Parameters<T>[0]
 /**
  * VoiceTecx pricing (draft for Paddle's domain review, Niko 2026-11-29: tecxmate/voicetecx business/PADDLE-FIRST.md).
  * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
- * on request. Prices are not final. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
+ * on request. Founder offer (Niko, 2026-11-29, decided; voicetecx NOTES-FOR-CLOUD "prices are final"): NT$99 a month
+ * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
  */
 type Plan = {
   name: Key
@@ -32,7 +33,7 @@ const PLANS: Plan[] = [
   },
   {
     name: "vtp_personal", price: "NT$149", per: "vtp_month", sub: "vtp_personal_year", lead: "vtp_personal_d",
-    features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_updates"],
+    features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_macs", "vtp_f_updates", "vtp_f_cancel"],
     cta: { label: "vtp_cta_soon" }, best: true,
   },
   {
@@ -57,6 +58,22 @@ export function VoiceTecxPricingPage() {
         </p>
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">{t("vtp_title")}</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mb-10">{t("vtp_lead")}</p>
+
+        {/* The founder offer, first: the smallest number on the page */}
+        <div className="mb-8 flex flex-col gap-5 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("vtp_founder")}</p>
+            <p className="mt-2">
+              <span className="text-5xl font-semibold tracking-tight tabular-nums text-white">NT$99</span>
+              <span className="ml-1 text-white/70">{t("vtp_month")}</span>
+            </p>
+            <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
+            <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
+          </div>
+          <button type="button" disabled className="shrink-0 cursor-not-allowed rounded-full bg-primary/60 px-6 py-3 text-sm font-semibold text-white">
+            {t("vtp_cta_soon")}
+          </button>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {PLANS.map((p) => (

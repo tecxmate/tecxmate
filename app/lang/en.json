@@ -474,5 +474,10 @@
   "vtf_enterprise": "Enterprise",
   "vtf_support": "Support",
   "vtp_month": "a month",
-  "vtp_personal_year": "or NT$1,490 a year (2 months free)"
+  "vtp_personal_year": "or NT$1,490 a year (2 months free)",
+  "vtp_founder": "Founder offer",
+  "vtp_founder_d": "For as long as you stay subscribed.",
+  "vtp_founder_limit": "For the first 200 people, in the first 3 months after launch.",
+  "vtp_f_macs": "Use it on up to 2 Macs",
+  "vtp_f_cancel": "Cancel anytime"
 }
