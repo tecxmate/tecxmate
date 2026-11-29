@@ -282,7 +282,7 @@
   "vt_eb_err": "Something went wrong. Please try again, or email us.",
   "vt_fn_any_t": "Speak into any app",
   "vt_fn_any_d": "Press ⌥ Space, talk, and your words appear where you are typing: LINE, Mail, Word, your browser.",
-  "vt_fn_mixed_t": "Chinese and English in one sentence",
+  "vt_fn_mixed_t": "Chinese and English, one sentence",
   "vt_fn_mixed_d": "Switch languages mid-sentence. Chinese comes out in Traditional characters, English stays English.",
   "vt_fn_mixed_zh": "Traditional Chinese",
   "vt_fn_mixed_en": "English",
@@ -299,5 +299,12 @@
   "vt_fn_priv_d": "No account and no upload. Your voice and text never leave your Mac, and it uses no memory when you are not dictating.",
   "vt_fn_priv_mac": "Your Mac",
   "vt_fn_priv_idle": "of memory when idle",
-  "vt_fn_priv_cloud": "No cloud"
+  "vt_fn_priv_cloud": "No cloud",
+  "vt_fn_you_say": "You say",
+  "vt_fn_app1_to": "Mom",
+  "vt_fn_app1_text": "Mom, I will be home for lunch on Saturday. Need anything?",
+  "vt_fn_app2_to": "Mr. Wang",
+  "vt_fn_app2_text": "Hi Mr. Wang, the quote is updated. Please see the attachment.",
+  "vt_fn_app3_to": "#marketing",
+  "vt_fn_app3_text": "Hi all, Monday’s meeting moves to 2:30 p.m."
 }

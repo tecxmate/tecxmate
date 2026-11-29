@@ -1,10 +1,11 @@
 "use client"
 
 import {
-  ArrowDown, ArrowRight, Briefcase, Check, CloudOff, Feather, FileAudio, FileText, Mic, Scale, Stethoscope, Subtitles, X,
+  ArrowDown, ArrowRight, Briefcase, Check, CloudOff, Feather, FileAudio, FileText, Hash, Mail, MessageCircle, Mic, Scale,
+  Stethoscope, Subtitles, X,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 
@@ -341,19 +342,23 @@ function FilesArt() {
 }
 
 /** One function, one section: a number, a short title, one plain sentence, and a picture (Niko, 2026-11-29). */
+/**
+ * One function, one section: a number, a short big headline, one plain sentence, and a picture (Niko, 2026-11-29).
+ * Light, grey and dark sections alternate, with purple as the only accent (after the store graphics Niko shared).
+ */
 function Feature({
-  n, id, title, lead, muted, wide, children,
-}: { n: number; id?: string; title: Key; lead: Key; muted?: boolean; wide?: boolean; children: ReactNode }) {
+  n, id, title, lead, muted, dark, wide, children,
+}: { n: number; id?: string; title: Key; lead: Key; muted?: boolean; dark?: boolean; wide?: boolean; children: ReactNode }) {
   const { t } = useLanguage()
   const head = (
     <div className={wide ? "mb-8 max-w-3xl" : ""}>
       <p className="text-sm font-semibold text-primary mb-2 tabular-nums">{String(n).padStart(2, "0")}</p>
-      <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">{t(title)}</h2>
-      <p className="text-lg text-muted-foreground leading-relaxed">{t(lead)}</p>
+      <h2 className={`text-4xl md:text-5xl font-semibold tracking-tight mb-4 [text-wrap:balance] ${dark ? "text-white" : "text-foreground"}`}>{t(title)}</h2>
+      <p className={`text-lg leading-relaxed ${dark ? "text-white/70" : "text-muted-foreground"}`}>{t(lead)}</p>
     </div>
   )
   return (
-    <section id={id} className={`py-14 md:py-20 scroll-mt-20 ${muted ? "bg-muted" : ""}`}>
+    <section id={id} className={`py-16 md:py-24 scroll-mt-20 overflow-hidden ${dark ? "bg-[#16151c]" : muted ? "bg-muted" : ""}`}>
       <div className="container px-4 md:px-6 max-w-6xl">
         {wide ? (
           <>
@@ -361,7 +366,7 @@ function Feature({
             {children}
           </>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-8 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10 lg:gap-14 items-center">
             {head}
             <div className="min-w-0">{children}</div>
           </div>
@@ -371,56 +376,74 @@ function Feature({
   )
 }
 
-/** 01: the same dictation lands in whatever app has the cursor; each window fills in turn. */
-function AnyAppArt() {
-  const apps = ["LINE", "Mail", "Word", "Notes", "Slack", "Safari"]
+/** What you said, as a dark VoiceTecx pill with a moving voice. */
+function SpokenPill({ text }: { text: string }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-hidden="true">
-      {apps.map((a, i) => (
-        <div key={a} className="bg-card border border-border p-3">
-          <p className="text-xs font-semibold text-muted-foreground mb-2">{a}</p>
-          <div className="space-y-1.5">
-            <span className="block h-1.5 w-[70%] rounded-full bg-zinc-200 dark:bg-zinc-700" />
-            <span
-              className="block h-1.5 rounded-full bg-primary motion-safe:animate-[vt-line_6s_ease-in-out_infinite] motion-reduce:w-[85%]"
-              style={{ "--w": "85%", animationDelay: `${i * 0.8}s`, width: 0 } as CSSProperties}
-            />
+    <div className="flex items-center gap-3 rounded-full bg-[#141414] px-4 py-3 text-white shadow-xl">
+      <span className="flex shrink-0 items-center gap-[3px]" aria-hidden="true">
+        {[8, 14, 20, 12, 18, 10, 16].map((h, i) => (
+          <span
+            key={i}
+            className="w-[3px] rounded-full bg-primary motion-safe:animate-[vt-bar_0.9s_ease-in-out_infinite]"
+            style={{ height: h, animationDelay: `${i * 90}ms` }}
+          />
+        ))}
+      </span>
+      <span className="min-w-0 text-sm sm:text-base text-white/75">{text}</span>
+    </div>
+  )
+}
+
+/** 01: one voice, every app: real messages in the apps people use, as overlapping cards. */
+function AnyAppArt() {
+  const { t } = useLanguage()
+  const cards: { icon: LucideIcon; app: string; to: Key; text: Key; tilt: string }[] = [
+    { icon: MessageCircle, app: "LINE", to: "vt_fn_app1_to", text: "vt_fn_app1_text", tilt: "md:-rotate-3 md:translate-y-6" },
+    { icon: Mail, app: "Mail", to: "vt_fn_app2_to", text: "vt_fn_app2_text", tilt: "md:rotate-1 md:-translate-y-2 md:z-10" },
+    { icon: Hash, app: "Slack", to: "vt_fn_app3_to", text: "vt_fn_app3_text", tilt: "md:rotate-3 md:translate-y-8" },
+  ]
+  return (
+    <div className="flex flex-col gap-4 md:flex-row md:gap-0" aria-hidden="true">
+      {cards.map(({ icon: Icon, app, to, text, tilt }, i) => (
+        <div
+          key={app}
+          className={`rounded-2xl border border-white/10 bg-[#2a2833] p-4 text-white shadow-2xl md:w-1/3 ${i > 0 ? "md:-ml-6" : ""} ${tilt}`}
+        >
+          <div className="mb-3 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20">
+              <Icon className="h-4 w-4 text-primary" />
+            </span>
+            <span className="text-xs text-white/50">{app}</span>
+            <span className="text-sm font-semibold">{t(to)}</span>
           </div>
+          <p className="text-sm leading-relaxed text-white/85">{t(text)}</p>
         </div>
       ))}
     </div>
   )
 }
 
-/** 02: one sentence, two languages; the English words light up one after another. */
+/** 02: what you say, and what VoiceTecx writes: Chinese and English in one sentence, written properly. */
 function MixedArt() {
   const { t } = useLanguage()
   const parts: [string, boolean][] = [
     ["下週的 ", false], ["deadline", true], [" 改到 ", false], ["Friday", true], ["，", false], ["PowerPoint", true], [" 我再寄給你。", false],
   ]
-  let k = 0
   return (
-    <figure className="bg-card border border-border p-6 m-0">
-      <p className="text-xl md:text-2xl leading-relaxed text-foreground">
+    <div className="space-y-3">
+      <p className="text-xs font-semibold text-muted-foreground">{t("vt_fn_you_say")}</p>
+      <SpokenPill text="下週的 deadline 改到 friday powerpoint 我再寄給你" />
+      <p className="pt-3 text-xs font-semibold text-muted-foreground">{t("vt_s_wrote")}</p>
+      <div className="rounded-[28px] bg-primary px-6 py-5 text-xl md:text-2xl leading-relaxed text-white shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.55)]">
         {parts.map(([w, en], i) =>
           en ? (
-            <span
-              key={i}
-              className="rounded px-1 text-primary font-semibold motion-safe:animate-[vt-glow_4s_ease-in-out_infinite]"
-              style={{ animationDelay: `${k++ * 0.6}s` }}
-            >
-              {w}
-            </span>
+            <span key={i} className="rounded-md bg-white/20 px-1 font-semibold">{w}</span>
           ) : (
             <span key={i}>{w}</span>
           ),
         )}
-      </p>
-      <figcaption className="mt-4 flex gap-4 text-xs text-muted-foreground">
-        <span><span className="inline-block h-2 w-2 rounded-full bg-zinc-400 mr-1.5" />{t("vt_fn_mixed_zh")}</span>
-        <span><span className="inline-block h-2 w-2 rounded-full bg-primary mr-1.5" />{t("vt_fn_mixed_en")}</span>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   )
 }
 
@@ -451,28 +474,28 @@ function WordsArt() {
   )
 }
 
-/** 08: everything happens inside the Mac; nothing goes to a cloud. */
+/** 08: everything happens inside the Mac; nothing goes to a cloud (shown on a dark section). */
 function PrivateArt() {
   const { t } = useLanguage()
   return (
     <div className="flex items-center gap-4 sm:gap-6" aria-hidden="true">
-      <div className="flex-1 border-2 border-foreground/80 rounded-xl p-4 sm:p-6">
-        <p className="text-xs font-semibold text-muted-foreground mb-4">{t("vt_fn_priv_mac")}</p>
+      <div className="flex-1 rounded-2xl border border-white/15 bg-[#2a2833] p-5 sm:p-7 shadow-2xl">
+        <p className="text-xs font-semibold text-white/50 mb-5">{t("vt_fn_priv_mac")}</p>
         <div className="flex items-center justify-around gap-2">
-          <Mic className="h-7 w-7 text-foreground" strokeWidth={1.75} />
+          <Mic className="h-7 w-7 text-white" strokeWidth={1.75} />
           <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
-          <Mark className="h-10 w-10" />
+          <Mark className="h-11 w-11 ring-1 ring-white/20" />
           <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
-          <FileText className="h-7 w-7 text-foreground" strokeWidth={1.75} />
+          <FileText className="h-7 w-7 text-white" strokeWidth={1.75} />
         </div>
-        <p className="mt-5 text-center text-sm">
-          <span className="font-semibold text-foreground tabular-nums">0 GB</span>{" "}
-          <span className="text-muted-foreground">{t("vt_fn_priv_idle")}</span>
+        <p className="mt-6 text-center">
+          <span className="text-3xl font-semibold text-white tabular-nums">0 GB</span>{" "}
+          <span className="text-sm text-white/60">{t("vt_fn_priv_idle")}</span>
         </p>
       </div>
       <div className="text-center shrink-0">
-        <CloudOff className="h-10 w-10 text-muted-foreground mx-auto" strokeWidth={1.5} />
-        <p className="mt-2 text-xs text-muted-foreground">{t("vt_fn_priv_cloud")}</p>
+        <CloudOff className="h-10 w-10 text-white/40 mx-auto" strokeWidth={1.5} />
+        <p className="mt-2 text-xs text-white/50">{t("vt_fn_priv_cloud")}</p>
       </div>
     </div>
   )
@@ -495,7 +518,7 @@ export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
     <>
-      <Feature n={1} title="vt_fn_any_t" lead="vt_fn_any_d" muted>
+      <Feature n={1} title="vt_fn_any_t" lead="vt_fn_any_d" dark>
         <AnyAppArt />
       </Feature>
 
@@ -564,7 +587,7 @@ export function VoiceTecxIntro() {
         <FilesArt />
       </Feature>
 
-      <Feature n={8} title="vt_fn_priv_t" lead="vt_fn_priv_d">
+      <Feature n={8} title="vt_fn_priv_t" lead="vt_fn_priv_d" dark>
         <PrivateArt />
       </Feature>
 
