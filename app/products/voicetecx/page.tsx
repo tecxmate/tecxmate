@@ -1,9 +1,9 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
-import { VoiceTecxHero, VoiceTecxLocalNav } from "@/components/voicetecx-hero"
+import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
-import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
+import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
@@ -45,7 +45,6 @@ export default function VoiceTecxPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <VoiceTecxLocalNav download={VOICETECX_DMG} />
       <main>
         {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
             features as tiles, the benchmarks with the details folded away, then who it is for, the specs and questions. */}

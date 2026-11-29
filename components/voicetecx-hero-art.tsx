@@ -171,10 +171,10 @@ export function VoiceTecxHeroArt() {
           </div>
         </div>
 
-        {/* The person, speaking */}
-        <div className="relative hidden w-[24%] shrink-0 sm:block">
+        {/* The person, speaking: on the left, facing the screen, the sound going right towards it (Niko, 2026-11-29) */}
+        <div className="relative hidden w-[24%] shrink-0 sm:block order-first">
           <div
-            className={`absolute bottom-[calc(100%+10px)] right-0 w-[230%] rounded-2xl rounded-br-sm border border-border bg-card px-3 py-2 text-xs sm:text-sm text-foreground shadow-md transition-all duration-300 ${
+            className={`absolute bottom-[calc(100%+10px)] left-0 w-[230%] rounded-2xl rounded-bl-sm border border-border bg-card px-3 py-2 text-xs sm:text-sm text-foreground shadow-md transition-all duration-300 ${
               speaking ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
             }`}
           >
