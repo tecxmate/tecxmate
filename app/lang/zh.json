@@ -438,8 +438,6 @@
   "vtp_free_per": "永久",
   "vtp_free_d": "前 7 天不限時間，之後每月 30 分鐘語音。",
   "vtp_personal": "個人",
-  "vtp_year": "／年",
-  "vtp_personal_month": "或每月 NT$149",
   "vtp_personal_d": "給一個人，用在自己的 Mac 上。",
   "vtp_team": "團隊",
   "vtp_seat_month": "／每席・每月",
@@ -474,5 +472,7 @@
   "vtf_refund": "退款政策",
   "vtf_privacy": "隱私權政策",
   "vtf_enterprise": "企業版",
-  "vtf_support": "客服"
+  "vtf_support": "客服",
+  "vtp_month": "／月",
+  "vtp_personal_year": "或年繳 NT$1,490（送 2 個月）"
 }

@@ -10,7 +10,7 @@ type Key = Parameters<T>[0]
 
 /**
  * VoiceTecx pricing (draft for Paddle's domain review, Niko 2026-11-29: tecxmate/voicetecx business/PADDLE-FIRST.md).
- * Personal NT$1,490 a year or NT$149 a month (yearly first); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
+ * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
  * on request. Prices are not final. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
  */
 type Plan = {
@@ -31,7 +31,7 @@ const PLANS: Plan[] = [
     cta: { label: "vtp_cta_download", href: VOICETECX_DMG },
   },
   {
-    name: "vtp_personal", price: "NT$1,490", per: "vtp_year", sub: "vtp_personal_month", lead: "vtp_personal_d",
+    name: "vtp_personal", price: "NT$149", per: "vtp_month", sub: "vtp_personal_year", lead: "vtp_personal_d",
     features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_updates"],
     cta: { label: "vtp_cta_soon" }, best: true,
   },

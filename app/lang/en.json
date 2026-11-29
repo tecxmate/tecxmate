@@ -438,8 +438,6 @@
   "vtp_free_per": "forever",
   "vtp_free_d": "Unlimited for the first 7 days, then 30 minutes of speech a month.",
   "vtp_personal": "Personal",
-  "vtp_year": "a year",
-  "vtp_personal_month": "or NT$149 a month",
   "vtp_personal_d": "For one person, on the Macs they use.",
   "vtp_team": "Team",
   "vtp_seat_month": "a seat a month",
@@ -474,5 +472,7 @@
   "vtf_refund": "Refund policy",
   "vtf_privacy": "Privacy policy",
   "vtf_enterprise": "Enterprise",
-  "vtf_support": "Support"
+  "vtf_support": "Support",
+  "vtp_month": "a month",
+  "vtp_personal_year": "or NT$1,490 a year (2 months free)"
 }
