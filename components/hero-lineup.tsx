@@ -14,6 +14,9 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
  */
 
 const STEP_MS = 4500
+// VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
+// the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29).
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000 }
 
 // Each background loads the first time its product is featured.
 const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })
@@ -59,6 +62,7 @@ export function HeroLineup() {
   const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null)
   const swiped = useRef(false)
 
+  const slideMs = SLIDE_MS[products[active - 1]?.id ?? ""] ?? STEP_MS
   const paused = reduced || stopped || held || hidden || userPaused
 
   useEffect(() => {
@@ -70,9 +74,9 @@ export function HeroLineup() {
 
   useEffect(() => {
     if (paused) return
-    const id = window.setTimeout(() => setActive((i) => (i + 1) % slides), STEP_MS)
+    const id = window.setTimeout(() => setActive((i) => (i + 1) % slides), slideMs)
     return () => window.clearTimeout(id)
-  }, [active, paused, slides])
+  }, [active, paused, slides, slideMs])
 
   useEffect(() => {
     const id = products[active - 1]?.id
@@ -254,7 +258,7 @@ export function HeroLineup() {
                     <span
                       key={active}
                       className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
-                      style={{ ["--hero-ms" as string]: `${STEP_MS}ms` }}
+                      style={{ ["--hero-ms" as string]: `${slideMs}ms` }}
                     />
                   )}
                   {/* a bigger, invisible tap target */}
