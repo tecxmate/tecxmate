@@ -14,7 +14,7 @@ const SERVER: [number, number] = [640, 420]
 
 export default function DataTecxBg() {
   return (
-    <svg className="hbg-svg" viewBox="-300 0 1500 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className="hbg-svg" viewBox="0 40 1140 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <rect x={20} y={60} width={820} height={720} rx={18} className="hbg-frame" />
       {DEVICES.map(([x, y], i) => (
         <g key={i}>
@@ -41,7 +41,7 @@ export default function DataTecxBg() {
           d="M-70 20 a40 40 0 0 1 20 -66 a55 55 0 0 1 100 -6 a42 42 0 0 1 22 72 z"
           className="hbg-shape hbg-dim"
         />
-        <line x1={-90} y1={50} x2={90} y2={-80} className="hbg-cross" />
+        <line x1={-56} y1={16} x2={64} y2={-62} className="hbg-cross" strokeLinecap="round" />
       </g>
     </svg>
   )

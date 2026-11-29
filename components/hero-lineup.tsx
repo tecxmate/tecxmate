@@ -45,12 +45,13 @@ export function HeroLineup() {
 
   const [active, setActive] = useState(0)
   const [stopped, setStopped] = useState(false) // a tap or click took over
+  const [userPaused, setUserPaused] = useState(false) // the pause button (WCAG 2.2.2)
   const [held, setHeld] = useState(false) // pointer or focus inside the list
   const [hidden, setHidden] = useState(false)
   const [loaded, setLoaded] = useState<Set<string>>(() => new Set([products[0]?.id]))
   const listRef = useRef<HTMLDivElement>(null)
 
-  const paused = reduced || stopped || held || hidden
+  const paused = reduced || stopped || held || hidden || userPaused
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden)
@@ -78,9 +79,14 @@ export function HeroLineup() {
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]">
+    <section className={`${userPaused ? "hero-paused " : ""}relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
-      <div className="absolute inset-0 md:left-[32%] -z-10" aria-hidden="true">
+      {/* The scenes stay clear of the text: the top half on phones (fading out before the text), the right side
+          on desktop. Busy art never sits behind words. */}
+      <div
+        className="absolute inset-x-0 top-0 h-[54%] md:h-auto md:inset-y-0 md:left-[46%] md:right-0 -z-10 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_right,transparent,black_14%)]"
+        aria-hidden="true"
+      >
         {products.map((p, i) => {
           const Bg = BACKGROUNDS[p.id]
           if (!Bg || !loaded.has(p.id)) return null
@@ -177,6 +183,20 @@ export function HeroLineup() {
                 </button>
               )
             })}
+            {!reduced && (
+              <button
+                type="button"
+                onClick={() => setUserPaused((v) => !v)}
+                aria-label={userPaused ? t("hero_play") : t("hero_pause")}
+                className="ml-2 grid h-7 w-7 place-items-center rounded-full border border-white/25 text-white/80 hover:border-white/60 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] [text-shadow:none]"
+              >
+                {userPaused ? (
+                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
+                ) : (
+                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" /></svg>
+                )}
+              </button>
+            )}
           </div>
         </div>
 

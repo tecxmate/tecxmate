@@ -1,6 +1,6 @@
 /**
  * Home hero background for eTecx: a buck converter schematic (switch, diode, inductor, capacitor, load) with its
- * switching square wave and the smoothed output tracing across.
+ * switching square wave and the smoothed output tracing across, each in its own band below the circuit.
  */
 function square(x0: number, y0: number, w: number, h: number, n: number) {
   let d = `M${x0},${y0}`
@@ -21,7 +21,7 @@ function ripple(x0: number, y0: number, w: number, a: number, n: number) {
 
 export default function ETecxBg() {
   return (
-    <svg className="hbg-svg" viewBox="0 0 1300 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className="hbg-svg" viewBox="80 160 1180 580" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g className="hbg-schematic">
         {/* source */}
         <line x1={160} y1={220} x2={160} y2={300} />
@@ -53,10 +53,6 @@ export default function ETecxBg() {
         <line x1={160} y1={420} x2={900} y2={420} />
       </g>
       <circle cx={470} cy={220} r={6} className="hbg-led" />
-      <g className="hbg-grid">
-        <line x1={120} y1={600} x2={1220} y2={600} />
-        <line x1={120} y1={700} x2={1220} y2={700} />
-      </g>
       <path d={square(120, 700, 60, 90, 18)} className="hbg-draw hbg-line-strong" pathLength={1} />
       <path d={ripple(120, 560, 60, 10, 18)} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.6s" }} />
     </svg>

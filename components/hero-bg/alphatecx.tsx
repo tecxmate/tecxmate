@@ -1,36 +1,35 @@
 /**
- * Home hero background for AlphaTecx: price lines and candles drawn left to right over a faint grid. Random walks,
- * not market data: no tickers, prices or company names.
+ * Home hero background for AlphaTecx: two price lines over a faint grid, with candles in their own band below
+ * (the bands never overlap). Random walks, not market data: no tickers, prices or company names.
  */
-const LINE_A = "M60,393 L85,401 L110,423 L135,412 L160,383 L185,381 L210,392 L235,416 L260,389 L285,361 L310,376 L335,387 L360,420 L385,442 L410,440 L435,434 L460,490 L485,484 L510,467 L535,442 L560,444 L585,447 L610,439 L635,438 L660,444 L685,459 L710,483 L735,488 L760,449 L785,464 L810,433 L835,429 L860,397 L885,397 L910,380 L935,384 L960,457 L985,456 L1010,474 L1035,445 L1060,439 L1085,453 L1110,451 L1135,460 L1160,462 L1185,440 L1210,452 L1235,434"
-const LINE_B = "M60,550 L85,542 L110,553 L135,553 L160,568 L185,558 L210,574 L235,572 L260,593 L285,603 L310,605 L335,592 L360,605 L385,612 L410,620 L435,614 L460,620 L485,620 L510,620 L535,620 L560,620 L585,610 L610,594 L635,588 L660,597 L685,620 L710,620 L735,620 L760,620 L785,620 L810,620 L835,620 L860,620 L885,615 L910,604 L935,620 L960,620 L985,620 L1010,620 L1035,602 L1060,620 L1085,620 L1110,620 L1135,620 L1160,620 L1185,606 L1210,604 L1235,610"
-const CANDLES: [number, number, number, number, number][] = [[80, 380, 409, 418, 379], [130, 409, 444, 453, 399], [180, 444, 473, 477, 423], [230, 473, 450, 476, 443], [280, 450, 490, 502, 450], [330, 490, 507, 509, 461], [380, 507, 528, 555, 495], [430, 528, 504, 533, 501], [480, 504, 569, 576, 502], [530, 569, 609, 610, 546], [580, 609, 591, 615, 583], [630, 591, 628, 636, 588], [680, 628, 581, 637, 574], [730, 581, 567, 588, 563], [780, 567, 588, 588, 563], [830, 588, 591, 596, 577], [880, 591, 578, 593, 562], [930, 578, 620, 637, 576], [980, 620, 607, 635, 605], [1030, 607, 613, 639, 604], [1080, 613, 593, 642, 576], [1130, 593, 597, 617, 590], [1180, 597, 556, 639, 542], [1230, 556, 571, 573, 530]]
+const LINE_A = "M60,201 L90,218 L120,203 L150,189 L180,194 L210,218 L240,220 L270,200 L300,188 L330,188 L360,202 L390,200 L420,194 L450,191 L480,193 L510,183 L540,185 L570,190 L600,213 L630,209 L660,220 L690,202 L720,212 L750,211 L780,201 L810,200 L840,211 L870,204 L900,216 L930,234 L960,250 L990,264 L1020,236 L1050,234 L1080,218 L1110,228 L1140,223 L1170,222 L1200,224 L1230,211"
+const LINE_B = "M60,277 L90,288 L120,293 L150,271 L180,275 L210,282 L240,274 L270,252 L300,253 L330,263 L360,279 L390,272 L420,283 L450,268 L480,263 L510,258 L540,251 L570,261 L600,294 L630,288 L660,302 L690,283 L720,286 L750,258 L780,244 L810,251 L840,254 L870,250 L900,272 L930,306 L960,311 L990,324 L1020,302 L1050,307 L1080,280 L1110,310 L1140,297 L1170,306 L1200,304 L1230,294"
+const CANDLES: [number, number, number, number, number][] = [[90, 560, 604, 610, 552], [144, 604, 614, 619, 591], [198, 614, 626, 633, 606], [252, 626, 573, 641, 552], [306, 573, 555, 593, 548], [360, 555, 520, 566, 514], [414, 520, 581, 596, 512], [468, 581, 538, 586, 531], [522, 538, 477, 547, 455], [576, 477, 537, 547, 454], [630, 537, 575, 588, 526], [684, 575, 564, 595, 550], [738, 564, 585, 594, 548], [792, 585, 560, 593, 540], [846, 560, 546, 579, 540], [900, 546, 563, 570, 541], [954, 563, 573, 589, 551], [1008, 573, 560, 585, 545], [1062, 560, 602, 608, 546], [1116, 602, 614, 638, 592], [1170, 614, 626, 634, 607], [1224, 626, 568, 640, 562]]
 
 export default function AlphaTecxBg() {
   return (
-    <svg className="hbg-svg" viewBox="0 0 1300 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className="hbg-svg" viewBox="20 40 1240 680" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g className="hbg-grid">
-        {Array.from({ length: 14 }, (_, i) => (
-          <line key={`v${i}`} x1={i * 100} y1={0} x2={i * 100} y2={760} />
-        ))}
-        {Array.from({ length: 8 }, (_, i) => (
-          <line key={`h${i}`} x1={0} y1={i * 100} x2={1300} y2={i * 100} />
+        {[100, 200, 300, 460, 560, 660].map((y) => (
+          <line key={y} x1={40} y1={y} x2={1240} y2={y} />
         ))}
       </g>
+      <line x1={40} y1={380} x2={1240} y2={380} className="hbg-line" />
+      <path d={LINE_B} className="hbg-draw hbg-line-strong" pathLength={1} />
+      <path d={LINE_A} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.3s" }} />
       {CANDLES.map(([x, o, c, h, l], i) => (
-        <g key={i} className="hbg-candle" style={{ animationDelay: `${(i * 0.12).toFixed(2)}s` }}>
+        <g key={i} className="hbg-candle" style={{ animationDelay: `${(0.6 + i * 0.08).toFixed(2)}s` }}>
           <line x1={x} y1={h} x2={x} y2={l} className="hbg-line" />
           <rect
-            x={x - 9}
+            x={x - 10}
             y={Math.min(o, c)}
-            width={18}
+            width={20}
             height={Math.max(4, Math.abs(c - o))}
+            rx={2}
             className={c < o ? "hbg-candle-up" : "hbg-candle-down"}
           />
         </g>
       ))}
-      <path d={LINE_B} className="hbg-draw hbg-line-strong" pathLength={1} />
-      <path d={LINE_A} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.4s" }} />
     </svg>
   )
 }
