@@ -46,7 +46,7 @@ export default function IntroBg() {
   return (
     <>
       <div className="hbg-svg md:hidden">
-        <Field id="hbg-x-p" w={800} h={900} cx={420} cy={330} size={230} step={66} hole={210} />
+        <Field id="hbg-x-p" w={800} h={900} cx={400} cy={330} size={230} step={66} hole={210} />
       </div>
       <div className="hbg-svg hidden md:block">
         <Field id="hbg-x-d" w={1600} h={880} cx={1160} cy={400} size={300} step={64} hole={260} />

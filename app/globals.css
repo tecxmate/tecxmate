@@ -571,7 +571,9 @@ html[data-idle] *::after {
 .dark { --hero-bg: 7 7 12; --hero-fg: 255 255 255; }
 .hero-scrim { background: radial-gradient(ellipse 120% 60% at 0% 100%, rgb(var(--hero-bg) / 0.9) 0%, rgb(var(--hero-bg) / 0.65) 40%, rgb(var(--hero-bg) / 0.1) 75%, transparent 100%); }
 @media (min-width: 768px) { .hero-scrim { background: radial-gradient(ellipse 65% 75% at 0% 100%, rgb(var(--hero-bg) / 0.95) 0%, rgb(var(--hero-bg) / 0.7) 45%, transparent 80%); } }
-.hero-intro-glow { background: radial-gradient(ellipse 70% 55% at 75% 30%, rgb(140 82 255 / 0.22), transparent 70%); }
+/* the glow sits behind the big x: centred above the text on phones, on the right on wider screens */
+.hero-intro-glow { background: radial-gradient(ellipse 75% 35% at 50% 24%, rgb(140 82 255 / 0.22), transparent 70%); }
+@media (min-width: 768px) { .hero-intro-glow { background: radial-gradient(ellipse 45% 60% at 73% 45%, rgb(140 82 255 / 0.22), transparent 70%); } }
 .hero-text { text-shadow: 0 1px 12px rgb(var(--hero-bg) / 0.6); }
 /* TecxMap columns, shortest to tallest; in light mode the tall ones go dark so they still stand out on white */
 .hbg-sh0 { stroke: #d6c8ff; } .hbg-sh1 { stroke: #b394ff; } .hbg-sh2 { stroke: #8c52ff; } .hbg-sh3 { stroke: #6a35e0; } .hbg-sh4 { stroke: #3d1a9e; }
