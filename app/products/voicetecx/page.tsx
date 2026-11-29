@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxContent, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
 import { ProductSpecPage } from "@/components/product-spec-page"
+import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
 import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
@@ -35,6 +36,7 @@ export default function VoiceTecxPage() {
         {/* Niko, 2026-11-29: what it is (hero), what it can do for you, the benchmarks, the specifications, then questions. */}
         <ProductSpecPage
           spec={productSpec("voicetecx")!}
+          heroArt={<VoiceTecxHeroArt />}
           afterHero={
             <>
               <VoiceTecxIntro />

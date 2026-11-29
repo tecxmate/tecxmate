@@ -8,7 +8,8 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
 
 /** A product page in the spec-sheet layout. Chinese for zh readers, English for everyone else. */
 /** `afterHero`: a product's own section between the hero and the specifications (VoiceTecx: its test results). */
-export function ProductSpecPage({ spec, afterHero }: { spec: ProductSpec; afterHero?: ReactNode }) {
+/** `heroArt`: an animated picture in place of the icon (VoiceTecx: the dictation scene). */
+export function ProductSpecPage({ spec, afterHero, heroArt }: { spec: ProductSpec; afterHero?: ReactNode; heroArt?: ReactNode }) {
   const { language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
   const tx = (v: Bi) => v[lang]
@@ -26,8 +27,10 @@ export function ProductSpecPage({ spec, afterHero }: { spec: ProductSpec; afterH
         <a href="/#products" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
       </p>
 
-      <section className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-14 items-center pb-12">
-        {spec.icon ? (
+      <section className={`grid grid-cols-1 ${heroArt ? "md:grid-cols-2" : "md:grid-cols-[5fr_7fr]"} gap-8 md:gap-14 items-center pb-12`}>
+        {heroArt ? (
+          <div className="w-full max-w-[460px] md:max-w-none mx-auto">{heroArt}</div>
+        ) : spec.icon ? (
           // the app's own icon, as in the Mac's Dock: its mark on the app's dark rounded square (VoiceTecx:
           // Resources/AppIcon.icon); nothing around it
           <div className="w-[42%] max-w-[180px] md:w-[78%] md:max-w-[400px] md:mx-auto">

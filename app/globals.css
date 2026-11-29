@@ -541,3 +541,22 @@ html[data-idle] *::after {
 @media (prefers-reduced-motion: reduce) {
   .revenue-flow { display: none; }
 }
+
+/* VoiceTecx animations (components/voicetecx-hero-art.tsx, voicetecx-content.tsx) */
+@keyframes vt-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes vt-wave {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes vt-line {
+  0%, 8% { width: 0; opacity: 1; }
+  35%, 85% { width: var(--w, 100%); opacity: 1; }
+  100% { width: var(--w, 100%); opacity: 0; }
+}
+@keyframes vt-glow {
+  0%, 100% { background-color: transparent; }
+  40%, 70% { background-color: hsl(var(--primary) / 0.15); }
+}
