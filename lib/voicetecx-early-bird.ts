@@ -6,6 +6,7 @@ import { Resend } from "resend"
 import { z } from "zod"
 import { company } from "./company"
 import { putStored, readStoredJSON, storageConfigured } from "./storage"
+import { INDUSTRY_OPTIONS } from "./voicetecx-industries"
 
 /**
  * The VoiceTecx early-bird list (Niko, 2026-11-29: a real sign-up list, not the general quote form).
@@ -17,13 +18,12 @@ import { putStored, readStoredJSON, storageConfigured } from "./storage"
  * A sign-up counts as received when at least one of these works.
  */
 
-export const USE_OPTIONS = ["legal", "clinic", "business", "writing", "study", "other"] as const
 export const MAC_OPTIONS = ["apple-silicon", "intel", "no-mac", "not-sure"] as const
 
 export const earlyBirdSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   name: z.string().trim().max(120).optional().or(z.literal("")),
-  use: z.enum(USE_OPTIONS).optional(),
+  industry: z.enum(INDUSTRY_OPTIONS).optional(),
   mac: z.enum(MAC_OPTIONS).optional(),
   language: z.enum(["en", "zh"]).default("zh"),
   /** Required: the person agrees to receive the early-bird offer and release news by email. */
@@ -63,13 +63,15 @@ export async function saveEarlyBird(entry: EarlyBird): Promise<{ stored: boolean
   const id = createHash("sha256").update(entry.email).digest("hex").slice(0, 32)
   const path = `signups/voicetecx-early-bird/${id}.json`
   // Signing up again keeps earlier answers that this time were left blank, and the first sign-up date.
-  type Rec = { name: string; use: string; mac: string; signedUpAt: string }
+  type Rec = { name: string; industry?: string; use?: string; mac: string; signedUpAt: string }
   const before = await readStoredJSON<Rec>(path)
   const now = new Date().toISOString()
   const record = {
     email: entry.email,
     name: entry.name || before?.name || "",
-    use: entry.use ?? before?.use ?? "",
+    industry: entry.industry ?? before?.industry ?? "",
+    // The answer from the earlier "what will you use it for" question, kept for people who signed up then.
+    ...(before?.use ? { use: before.use } : {}),
     mac: entry.mac ?? before?.mac ?? "",
     language: entry.language,
     consent: true,
