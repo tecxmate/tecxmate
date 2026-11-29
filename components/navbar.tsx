@@ -176,8 +176,8 @@ export function Navbar() {
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center gap-1.5 px-2 md:gap-2 md:px-4" aria-label="Language">
-                <Globe className="h-4 w-4" />
+              <Button variant="ghost" className="flex items-center gap-1.5 h-8 rounded-full border border-border px-3 text-sm md:h-10 md:gap-2 md:rounded-md md:border-0 md:px-4" aria-label="Language">
+                <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
                 <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
               </Button>
