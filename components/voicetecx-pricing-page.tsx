@@ -70,9 +70,9 @@ export function VoiceTecxPricingPage() {
             <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
             <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
           </div>
-          <button type="button" disabled className="shrink-0 cursor-not-allowed rounded-full bg-primary/60 px-6 py-3 text-sm font-semibold text-white">
-            {t("vtp_cta_soon")}
-          </button>
+          <Link href="/products/voicetecx/early-bird" className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
+            {t("vt_eb_cta")}
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

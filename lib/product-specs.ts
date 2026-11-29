@@ -250,7 +250,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     status: b("Public beta · Mac with Apple silicon", "公開測試中 · 搭載 Apple 晶片的 Mac"),
     ctas: [
       { label: b("Download beta for Mac", "下載 Mac 測試版"), href: VOICETECX_DMG, primary: true },
-      { label: b("Join the early-bird list", "加入早鳥名單"), href: "/products/voicetecx/early-bird" },
+      // The sign-up for the founder offer (Niko, 2026-11-29: the early-bird list and the founder offer are one thing now).
+      { label: b("Get the founder offer", "登記創始會員優惠"), href: "/products/voicetecx/early-bird" },
       { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],

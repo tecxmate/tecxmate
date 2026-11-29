@@ -16,12 +16,12 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   return (
     <section id="top" className="scroll-mt-28 pt-10 md:pt-16 pb-16 md:pb-24 overflow-hidden">
       {/* Side by side on wider screens, the scene on the left so it is seen without scrolling (Niko, 2026-11-29);
-          on phones the words come first, the scene below. */}
+          on phones the scene comes first too, so it is seen at once (Niko, 2026-11-29). */}
       <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[7fr_5fr] gap-10 md:gap-12 items-center">
-        <div className="order-2 md:order-1 min-w-0">
+        <div className="min-w-0">
           <VoiceTecxHeroArt />
         </div>
-        <div className="order-1 md:order-2 text-center md:text-left">
+        <div className="text-center md:text-left">
           <h1 className="text-6xl lg:text-7xl">
             <ProductWordmark name="VoiceTecx" className="mx-auto md:mx-0 block h-[0.78em] w-auto max-w-full text-foreground" />
             <span className="sr-only">VoiceTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>

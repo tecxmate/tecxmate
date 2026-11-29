@@ -114,7 +114,7 @@ export function VoiceTecxHeroArt() {
                 )}
               </div>
               {/* the note window */}
-              <div className="absolute left-[8%] right-[8%] top-[18%] bottom-[8%] rounded-md bg-white shadow-sm dark:bg-[#1c1c1e]">
+              <div className="absolute left-[8%] right-[8%] top-[18%] bottom-[22%] rounded-md bg-white shadow-sm dark:bg-[#1c1c1e]">
                 <div className="flex items-center gap-1 border-b border-zinc-200 px-[4%] py-[2.5%] dark:border-zinc-700">
                   {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
                     <span key={c} className="h-[7px] w-[7px] rounded-full" style={{ background: c }} />
@@ -125,6 +125,18 @@ export function VoiceTecxHeroArt() {
                   {shown}
                   <span className="ml-px inline-block h-[1.05em] w-[1.5px] translate-y-[2px] bg-primary motion-safe:animate-pulse" />
                 </p>
+              </div>
+              {/* The shortcut, pressed by the animation: inside the screen frame (Niko, 2026-11-29) */}
+              <div className="absolute inset-x-0 bottom-[5%] flex justify-center" aria-hidden="true">
+                <span
+                  className={`w-28 sm:w-36 h-7 sm:h-9 rounded-md border text-xs sm:text-sm font-medium flex items-center justify-center transition-all duration-150 ${
+                    pressed
+                      ? "translate-y-[2px] border-primary bg-primary text-white shadow-none"
+                      : "border-zinc-300 bg-white text-zinc-700 shadow-[0_2px_0_#d4d4d8] dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-[0_2px_0_#3f3f46]"
+                  }`}
+                >
+                  {L.key}
+                </span>
               </div>
             </div>
           </div>
@@ -156,22 +168,6 @@ export function VoiceTecxHeroArt() {
               ))}
           </svg>
         </div>
-      </div>
-
-      {/* The shortcut, pressed by the animation */}
-      <div className="mx-auto mt-5 flex items-center justify-center gap-2" aria-hidden="true">
-        {[{ k: L.key, w: "w-40" }].map(({ k, w }) => (
-          <span
-            key={k}
-            className={`${w} h-10 rounded-md border text-sm font-medium flex items-center justify-center transition-all duration-150 ${
-              pressed
-                ? "translate-y-[2px] border-primary bg-primary text-white shadow-none"
-                : "border-zinc-300 bg-white text-zinc-700 shadow-[0_2px_0_#d4d4d8] dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-[0_2px_0_#3f3f46]"
-            }`}
-          >
-            {k}
-          </span>
-        ))}
       </div>
 
       {/* On phones the person is hidden: the spoken sentence shows under the keys instead */}
