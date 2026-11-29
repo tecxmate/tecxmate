@@ -6,8 +6,9 @@ import { useLanguage } from "@/components/language-provider"
 
 /**
  * The VoiceTecx hero (Niko, 2026-11-29): a MacBook Pro 16-inch screen (thin bezel, no notch), the VoiceTecx pill at
- * the top as in the app, the ⌥ Space shortcut, a person speaking, and the text appearing at the cursor.
- * It loops silently, as a picture only: no sound and no "try it" (Niko: pressing ⌥ Space can't really dictate on a
+ * the top as in the app, a shortcut key, a person speaking, and the text appearing at the cursor. The key says
+ * "Shortcut", not ⌥ Space: people set their own (Niko, 2026-11-29).
+ * It loops silently, as a picture only: no sound and no "try it" (Niko: pressing a shortcut can't really dictate on a
  * web page). With reduced motion it shows the finished text.
  */
 const LINES = {
@@ -17,7 +18,7 @@ const LINES = {
     typed: "明天跟 David 開 meeting，記得帶報告。",
     listening: "聆聽中",
     done: "完成",
-    space: "空白鍵",
+    key: "快捷鍵",
   },
   en: {
     app: "Notes",
@@ -25,7 +26,7 @@ const LINES = {
     typed: "Send the deck to Amy by Friday, thanks.",
     listening: "Listening",
     done: "Done",
-    space: "Space",
+    key: "Shortcut",
   },
 }
 
@@ -159,10 +160,7 @@ export function VoiceTecxHeroArt() {
 
       {/* The shortcut, pressed by the animation */}
       <div className="mx-auto mt-5 flex items-center justify-center gap-2" aria-hidden="true">
-        {[
-          { k: "⌥", w: "w-11" },
-          { k: L.space, w: "w-32" },
-        ].map(({ k, w }) => (
+        {[{ k: L.key, w: "w-40" }].map(({ k, w }) => (
           <span
             key={k}
             className={`${w} h-10 rounded-md border text-sm font-medium flex items-center justify-center transition-all duration-150 ${
