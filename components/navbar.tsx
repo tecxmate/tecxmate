@@ -59,11 +59,11 @@ export function Navbar() {
 
   const languageLabels: Record<Language, string> = {
     en: "English",
-    zh: "中文",
+    zh: "繁體中文",
   }
   const shortLabels: Record<Language, string> = {
     en: "EN",
-    zh: "中",
+    zh: "繁體",
   }
 
   const isActive = useCallback((path: string) => {
@@ -188,7 +188,7 @@ export function Navbar() {
             variant="ghost"
             className="flex items-center gap-1.5 h-8 rounded-full border border-border px-3 text-sm md:h-10 md:gap-2 md:rounded-md md:border-0 md:px-4"
             onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
-            aria-label={mounted && language === "zh" ? "Switch to English" : "切換為中文"}
+            aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
           >
             <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
             <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
