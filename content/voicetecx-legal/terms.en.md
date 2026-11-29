@@ -57,4 +57,4 @@ you break these terms, your licence may end, and you must stop using the app.
 These terms are governed by the laws of the Republic of China (Taiwan). The Taiwan Taipei District Court is the
 court of first instance, unless the law gives you, as a consumer, the right to another court.
 
-Contact: support@tecxmate.com
+Contact: official@tecxmate.com

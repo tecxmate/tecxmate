@@ -2,7 +2,7 @@
 
 Effective [TO FILL: date] · TECXMATE COMPANY LIMITED
 
-**14 days, no questions asked.** If VoiceTecx is not right for you, write to **support@tecxmate.com** within 14 days
+**14 days, no questions asked.** If VoiceTecx is not right for you, write to **official@tecxmate.com** within 14 days
 of buying, with your order number or the email you bought with. You get a full refund.
 
 - **Paid in Taiwan (ECPay):** refunded to the same card or account; the electronic invoice is voided or a credit

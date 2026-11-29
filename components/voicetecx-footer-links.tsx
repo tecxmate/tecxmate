@@ -5,8 +5,8 @@ import { Mail, Phone } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { company } from "@/lib/company"
 
-/** VoiceTecx support address, as written in the VoiceTecx legal pages (content/voicetecx-legal). */
-export const VOICETECX_SUPPORT_EMAIL = "support@tecxmate.com"
+/** VoiceTecx support contacts (Niko, 2026-11-29): the company address and the Taiwan and Vietnam phone numbers. */
+export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
 
 /**
  * The VoiceTecx links and support contact, shown on every VoiceTecx page above the site footer (Paddle's domain review
@@ -36,10 +36,12 @@ export function VoiceTecxFooterLinks() {
             <Mail className="h-4 w-4" aria-hidden="true" />
             {VOICETECX_SUPPORT_EMAIL}
           </a>
-          <a href={`tel:${company.phone.vn.tel}`} className="inline-flex items-center gap-1.5 hover:text-primary whitespace-nowrap">
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            {company.phone.vn.display}
-          </a>
+          {[company.phone.tw, company.phone.vn].map((ph) => (
+            <a key={ph.tel} href={`tel:${ph.tel}`} className="inline-flex items-center gap-1.5 hover:text-primary whitespace-nowrap">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {ph.display}
+            </a>
+          ))}
         </div>
       </div>
     </nav>

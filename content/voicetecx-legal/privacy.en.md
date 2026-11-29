@@ -51,11 +51,11 @@ version it covers. It is checked on your Mac with no connection to us and is sto
 
 Under Taiwan's Personal Data Protection Act (個人資料保護法) you may ask to see, copy, correct, or delete your data, or
 ask us to stop using it, except where the law requires us to keep it. If you do not give a name and email, we cannot
-issue a licence. Write to **support@tecxmate.com**.
+issue a licence. Write to **official@tecxmate.com**.
 
 ## 6. Changes
 
 If the app's handling of data changes, we will update this page before that version is released, and note the
 change in the release notes.
 
-Contact: support@tecxmate.com
+Contact: official@tecxmate.com

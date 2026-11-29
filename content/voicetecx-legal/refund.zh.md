@@ -2,7 +2,7 @@
 
 生效日期：［待填］・TECXMATE COMPANY LIMITED
 
-**14 天內，無需理由，全額退款。**如果 VoiceTecx 不適合您，請在購買後 14 天內來信 **support@tecxmate.com**，
+**14 天內，無需理由，全額退款。**如果 VoiceTecx 不適合您，請在購買後 14 天內來信 **official@tecxmate.com**，
 附上訂單編號或購買時的電子郵件，我們會全額退款。
 
 - **在台灣付款（綠界 ECPay）：**退回原付款的卡片或帳戶，並作廢電子發票或開立折讓單；銀行入帳通常需 7–14 個
