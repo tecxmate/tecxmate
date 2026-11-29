@@ -16,7 +16,9 @@ const title = "VoiceTecx – Private Voice Typing and Transcription"
 // The link-preview picture (LINE, Facebook, X, Slack): app icon, wordmark, tagline in both languages.
 // The main parts sit in the middle, so apps that crop it to a square still show them.
 const voiceTecxShareImage = {
-  url: `${baseUrl}/products/voicetecx-og.png`,
+  // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
+  // and some link-preview apps do not follow redirects for images.
+  url: "https://www.tecxmate.com/products/voicetecx-og.png",
   width: 1200,
   height: 630,
   alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
