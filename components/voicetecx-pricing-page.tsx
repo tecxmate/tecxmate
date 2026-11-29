@@ -9,7 +9,7 @@ type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
 /**
- * VoiceTecx pricing (draft for Paddle's domain review, Niko 2026-11-29: tecxmate/voicetecx business/PADDLE-FIRST.md).
+ * VoiceTecx pricing. The one price list is tecxmate/voicetecx business/PRICES.md (Niko, 2026-11-29); it wins over this file.
  * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
  * on request. Founder offer (Niko, 2026-11-29, decided; voicetecx NOTES-FOR-CLOUD "prices are final"): NT$99 a month
  * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
@@ -37,7 +37,7 @@ const PLANS: Plan[] = [
     cta: { label: "vtp_cta_soon" }, best: true,
   },
   {
-    name: "vtp_team", price: "NT$90", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
+    name: "vtp_team", price: "NT$149", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
     features: ["vtp_f_all_personal", "vtp_f_shared", "vtp_f_admin", "vtp_f_onebill"],
     cta: { label: "vtp_cta_soon" },
   },
@@ -68,6 +68,7 @@ export function VoiceTecxPricingPage() {
               <span className="ml-1 text-white/70">{t("vtp_month")}</span>
             </p>
             <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
+            <p className="mt-1 text-sm font-medium text-white">{t("vtp_founder_rule")}</p>
             <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
           </div>
           <Link href="/products/voicetecx/early-bird" className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">

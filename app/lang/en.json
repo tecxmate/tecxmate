@@ -161,7 +161,7 @@
   "vt_q4": "How is it better than the dictation built into macOS?",
   "vt_q4_a": "On our test it made about 44% fewer character mistakes in Taiwan Mandarin, writes punctuation as you speak, spells English names and your own words correctly, and learns from the fixes you make.",
   "vt_q6": "Can my company get an invoice?",
-  "vt_q6_a": "Yes. Business licences come with a Taiwan e-invoice (電子發票). Ask us about licences for a team.",
+  "vt_q6_a": "Not yet for a Taiwan 統一發票 with your 統一編號: our reseller Paddle sends a receipt for every payment, but it can't issue one. If your company needs it, email us.",
   "vt_q7": "What is it built on?",
   "vt_q7_a": "VoiceTecx builds on open models — Breeze-ASR-25 by MediaTek Research (Apache 2.0) and Whisper large-v3-turbo by OpenAI (MIT), run with whisper.cpp (MIT) — combined and tuned by TECXMATE for the way Taiwan writes.",
   "vt_download": "Download beta for Mac",
@@ -239,7 +239,7 @@
   "vt_eb_title": "Get the VoiceTecx founder offer",
   "vt_eb_lead": "Leave your email. When buying opens, we will email you the founder price: NT$99 a month, for as long as you stay subscribed.",
   "vt_eb_b1_t": "NT$99 a month, kept",
-  "vt_eb_b1_d": "Personal is NT$149 a month. The founder price stays NT$99 for as long as you stay subscribed. For the first 200 people to subscribe, in the first 3 months after launch.",
+  "vt_eb_b1_d": "Personal is NT$149 a month. The founder price stays NT$99 for as long as you stay subscribed. Personal monthly only, one per person; for the first 200 people, in the first 3 months after launch.",
   "vt_eb_b2_t": "A few emails, no spam",
   "vt_eb_b2_d": "The founder offer and big releases only. Leave the list any time.",
   "vt_eb_b3_t": "Try it now",
@@ -429,7 +429,7 @@
   "vtp_personal_d": "For one person, on the Macs they use.",
   "vtp_team": "Team",
   "vtp_seat_month": "a seat a month",
-  "vtp_team_min": "Billed yearly, from 5 seats",
+  "vtp_team_min": "NT$1,788 a seat a year, billed yearly, from 5 seats",
   "vtp_team_d": "For offices and teams, with one bill for everyone.",
   "vtp_enterprise": "Enterprise",
   "vtp_contact": "Contact us",
@@ -480,5 +480,6 @@
   "vt_u5_d": "Turn a recording into text, or into subtitles (.srt).",
   "vte_who_meet": "Meetings, in any industry",
   "vte_who_meet_d": "Turn meeting recordings up to 3 hours long into text on your own server.",
-  "vt_eb_cta": "Get the founder offer"
+  "vt_eb_cta": "Get the founder offer",
+  "vtp_founder_rule": "Personal monthly only, one per person."
 }

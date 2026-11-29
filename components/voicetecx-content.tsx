@@ -630,39 +630,6 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
   )
 }
 
-/** Prices are put away for now (Niko, 2026-11-29); kept here, unused, to bring back as they are. */
-export function VoiceTecxPricing() {
-  const { t } = useLanguage()
-  return (
-    <section className="bg-muted py-14 md:py-24" id="pricing">
-        <div className="container px-4 md:px-6 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">{t("vt_price_title")}</h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-3xl">{t("vt_price_lead")}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
-            <article className="bg-card border-2 border-primary shadow-sm p-8">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-2">{t("vt_p1_name")}</p>
-              <p className="text-4xl font-semibold tracking-tight text-foreground mb-1">
-                NT$1,490<span className="text-base font-medium text-muted-foreground"> {t("vt_p_once")}</span>
-              </p>
-              <a href="/products/voicetecx/early-bird" className="block text-sm font-medium text-primary mb-5 hover:underline">{t("vt_p1_early")} ›</a>
-              <p className="text-sm text-muted-foreground leading-relaxed">{t("vt_p1_d")}</p>
-            </article>
-            <article className="bg-card border border-border shadow-sm p-8">
-              <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-2">{t("vt_p2_name")}</p>
-              <p className="text-4xl font-semibold tracking-tight text-foreground mb-1">
-                NT$2,990<span className="text-base font-medium text-muted-foreground"> {t("vt_p_seat")}</span>
-              </p>
-              <p className="text-sm font-medium text-muted-foreground mb-5">{t("vt_p2_inv")}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{t("vt_p2_d")}</p>
-            </article>
-          </div>
-          <p className="mt-6 text-sm font-medium text-foreground max-w-3xl">{t("vt_req")}</p>
-          <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{t("vt_price_cmp")}</p>
-        </div>
-      </section>
-  )
-}
-
 /** The questions, after the specifications. */
 export function VoiceTecxContent() {
   const { t } = useLanguage()
