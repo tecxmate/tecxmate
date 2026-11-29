@@ -122,10 +122,11 @@ export function Footer() {
               <div className="space-y-2">
                 <p className="font-medium text-white text-sm sm:text-base">{co.legalName.en}</p>
                 <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">ADD: {displayAddress}</p>
-                {/* Vietnam's e-commerce rules (Decree 52/2013, art. 29, as amended by Decree 85/2021) ask a selling
-                    website to show its owner's name, head-office address, business registration number and a phone
-                    number or another online contact; the email is that contact, so no phone number is shown. The
-                    enterprise code is also the tax code. */}
+                {/* Owner details a selling website in Vietnam shows: name, head-office address, business registration
+                    number (the enterprise code, which is also the tax code) and a phone number or another online
+                    contact (here the email). That list is Decree 52/2013 art. 29 as amended by Decree 85/2021; since
+                    1 July 2026 the Law on E-commerce 2025 (122/2025/QH15) and Decree 248/2026 govern, and their
+                    disclosure list still needs checking against the official text. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_enterprise_code")}: {co.taxNumber}
                 </p>
