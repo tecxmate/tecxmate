@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import {
-  ArrowDown, ArrowRight, Building2, Calculator, ChevronDown, DatabaseZap, FileAudio, FileText, Landmark, Laptop, Mic,
+  ArrowDown, ArrowRight, Building2, ChevronDown, DatabaseZap, FileAudio, FileText, Landmark, Laptop, Mic,
   Monitor, Scale, ServerCog, ShieldCheck, Stethoscope, Trash2, Type, Users, type LucideIcon,
 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -23,9 +23,10 @@ type Key = Parameters<T>[0]
 const PILOT = "/quote?product=voicetecx-enterprise"
 
 const WHO: { icon: LucideIcon; title: Key; body: Key }[] = [
+  // Meetings first: every company holds them, in any industry (Niko, 2026-11-29: list the activity, not the identity).
+  { icon: Users, title: "vte_who_meet", body: "vte_who_meet_d" },
   { icon: Stethoscope, title: "vte_who_clinic", body: "vte_who_clinic_d" },
   { icon: Scale, title: "vte_who_law", body: "vte_who_law_d" },
-  { icon: Calculator, title: "vte_who_fin", body: "vte_who_fin_d" },
   { icon: Landmark, title: "vte_who_gov", body: "vte_who_gov_d" },
 ]
 

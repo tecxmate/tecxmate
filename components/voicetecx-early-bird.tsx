@@ -24,7 +24,7 @@ const chip = (on: boolean) =>
     on ? "border-primary bg-primary text-white" : "border-border bg-card text-foreground hover:border-primary"
   }`
 
-/** The VoiceTecx early-bird sign-up: email first, two optional one-tap questions, consent. */
+/** The VoiceTecx founder-offer sign-up (the list kept its early-bird name in code and storage): email first, two optional one-tap questions, consent. */
 export function VoiceTecxEarlyBird() {
   const { t, language } = useLanguage()
   const [industry, setIndustry] = useState("")

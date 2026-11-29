@@ -5,7 +5,7 @@ import { VoiceTecxEarlyBird } from "@/components/voicetecx-early-bird"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const title = "VoiceTecx early-bird list"
+const title = "VoiceTecx founder offer"
 const shareImage = {
   // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
   // and some link-preview apps do not follow redirects for images.
@@ -14,7 +14,7 @@ const shareImage = {
   height: 630,
   alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
 }
-const description = "Join the VoiceTecx early-bird list: an early-bird price and an email when version 1.0 is out."
+const description = "Get the VoiceTecx founder price, NT$99 a month for as long as you stay subscribed: leave your email and we will send it when buying opens."
 
 export const metadata: Metadata = {
   title,

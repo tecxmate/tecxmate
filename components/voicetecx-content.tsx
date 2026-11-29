@@ -1,8 +1,7 @@
 "use client"
 
 import {
-  ArrowDown, ArrowRight, Briefcase, Check, CloudOff, Feather, FileAudio, FileText, Hash, Mail, MessageCircle, Mic, Scale,
-  Stethoscope, Subtitles, X,
+  ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Hash, Lock, Mail, MessageCircle, Mic, Subtitles, Users, X,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
@@ -15,11 +14,14 @@ type Key = Parameters<T>[0]
 // Every claim here comes from the voicetecx repo (README.md, FINDINGS.md, eval/) as of 2026-11-26.
 // The page sells the result, not the parts: model names appear only in the FAQ's credits (Niko: users see the
 // language, not the model; the licences require the credit somewhere).
+// What people do with it, not who they are (Niko, 2026-11-29): many jobs share the same work, and meetings come first.
+// Meetings are transcribed from the recording (audio files), not live.
 const AUDIENCE: { icon: LucideIcon; title: Key; body: Key }[] = [
-  { icon: Scale, title: "vt_a1_t", body: "vt_a1_d" },
-  { icon: Stethoscope, title: "vt_a2_t", body: "vt_a2_d" },
-  { icon: Briefcase, title: "vt_a3_t", body: "vt_a3_d" },
-  { icon: Feather, title: "vt_a4_t", body: "vt_a4_d" },
+  { icon: Users, title: "vt_u1_t", body: "vt_u1_d" },
+  { icon: MessageCircle, title: "vt_u2_t", body: "vt_u2_d" },
+  { icon: FileText, title: "vt_u3_t", body: "vt_u3_d" },
+  { icon: Lock, title: "vt_u4_t", body: "vt_u4_d" },
+  { icon: Subtitles, title: "vt_u5_t", body: "vt_u5_d" },
 ]
 // tecxmate/voicetecx eval/results-latency-apple.md and eval/results-apple-niko.md: the same 25 Taiwan Mandarin
 // recordings (one speaker) through every system on one M5 MacBook Pro. MediaTek and OpenAI are the original models
@@ -584,14 +586,14 @@ export function VoiceTecxIntro() {
   )
 }
 
-/** Who it is for, as four tiles. */
+/** What it is for, as five tiles; meetings first and wider. */
 export function VoiceTecxAudience() {
   const { t } = useLanguage()
   return (
     <Chapter title="vt_aud_title">
-      <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-4 md:gap-4`}>
-        {AUDIENCE.map(({ icon: Icon, title, body }) => (
-          <article key={title} className={`${ITEM} rounded-3xl bg-muted p-6`}>
+      <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-3 md:gap-4`}>
+        {AUDIENCE.map(({ icon: Icon, title, body }, i) => (
+          <article key={title} className={`${ITEM} rounded-3xl bg-muted p-6 ${i === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
             <Icon className="h-7 w-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
             <h3 className="text-lg font-semibold text-foreground mb-2">{t(title)}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">{t(body)}</p>
