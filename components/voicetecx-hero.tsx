@@ -6,39 +6,9 @@ import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
 import type { Bi, ProductSpec } from "@/lib/product-specs"
 
 /**
- * The VoiceTecx page in the Apple style (Niko, 2026-11-29): a sticky product bar, then the hero: the dictation scene
- * beside the name, one line and two buttons.
+ * The VoiceTecx page in the Apple style (Niko, 2026-11-29): one menu bar only (the site's), then the hero: the
+ * dictation scene beside the name, one line and two buttons.
  */
-export function VoiceTecxLocalNav({ download }: { download: string }) {
-  const { t } = useLanguage()
-  const links: [string, Parameters<typeof t>[0]][] = [
-    ["#overview", "vt_ln_overview"],
-    ["#results", "vt_ln_results"],
-    ["#specs", "vt_ln_specs"],
-    ["/products/voicetecx/pricing", "vtf_pricing"],
-    ["/products/voicetecx/enterprise", "vt_ln_enterprise"],
-  ]
-  return (
-    <div className="sticky top-16 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="container px-4 md:px-6 max-w-6xl flex h-12 items-center justify-between gap-4">
-        <a href="#top" className="text-foreground" aria-label="VoiceTecx">
-          <ProductWordmark name="VoiceTecx" className="block h-[1.05rem] w-auto" />
-        </a>
-        <nav className="flex items-center gap-5 text-xs">
-          {links.map(([href, key]) => (
-            <a key={href} href={href} className="hidden sm:inline text-muted-foreground hover:text-foreground">
-              {t(key)}
-            </a>
-          ))}
-          <a href={download} className="rounded-full bg-primary px-3.5 py-1.5 font-semibold text-white hover:bg-[#6b3fcc]">
-            {t("vt_ln_download")}
-          </a>
-        </nav>
-      </div>
-    </div>
-  )
-}
-
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
