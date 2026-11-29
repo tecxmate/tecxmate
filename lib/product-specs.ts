@@ -278,7 +278,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       },
     ],
     metaDescription:
-      "VoiceTecx: on-device dictation for the Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac.",
+      "VoiceTecx: on-device dictation for Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac.",
   },
 ]
 
