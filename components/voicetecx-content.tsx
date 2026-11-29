@@ -49,10 +49,7 @@ const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[
 const CHARTS: Chart[] = [
   { title: "vt_c1_title", scale: "vt_c_scale", max: 100, rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1) })) },
   { title: "vt_c2_title", scale: "vt_c_scale", max: 100, rows: COMPARE.map((c) => ({ label: c.label, value: c.punct, display: String(c.punct) })) },
-  {
-    title: "vt_c3_title", scale: "vt_c_scale_s_acc", max: 2, unit: " s", lower: true,
-    rows: COMPARE.map((c) => ({ label: c.label, value: c.sec, display: c.sec.toFixed(2), acc: c.acc })),
-  },
+  // The time-to-text chart was removed (Niko, 2026-11-29); the seconds stay in COMPARE and in the specs.
 ]
 const MODE_ROWS = (vals: (number | undefined)[], d: (v: number) => string = (v) => v.toFixed(1)): Row[] =>
   (["vt_m_std", "vt_m_words", "vt_m_speed", "vt_m_light", "vt_m_compact", "vt_m_fast"] as const).map((label, i) => ({
