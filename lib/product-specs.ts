@@ -33,7 +33,7 @@ export type ProductSpec = {
 
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
+export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
 
 export const PRODUCT_SPECS: ProductSpec[] = [
   {

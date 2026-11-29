@@ -421,5 +421,19 @@
   "vt_s_why_agency": "健保署＝中央健康保險署。",
   "vt_s_why_mobile": "臺灣手機號碼寫成 4-3-3。",
   "vt_s_why_landline": "區碼加上括號。",
-  "vt_s_why_address": "門牌號碼和樓層寫成數字。"
+  "vt_s_why_address": "門牌號碼和樓層寫成數字。",
+  "vt_more_t": "還有更多",
+  "vt_more_d": "每天都幫你省時間的小地方。",
+  "vt_hl_acc": "字的正確率（滿分 100）",
+  "vt_hl_punct": "標點分數（滿分 100）",
+  "vt_hl_vs": "Apple macOS 內建聽寫：",
+  "vt_hl_note": "VoiceTecx 標準模式。一位說話者、25 句，我們的測試。",
+  "vt_hl_more": "查看所有模式與測試方式",
+  "vt_cta_t": "免費試用 VoiceTecx",
+  "vt_cta_d": "免費公開測試版，適用搭載 Apple 晶片的 Mac。",
+  "vt_ln_overview": "概覽",
+  "vt_ln_results": "測試結果",
+  "vt_ln_specs": "規格",
+  "vt_ln_enterprise": "企業版",
+  "vt_ln_download": "下載"
 }
