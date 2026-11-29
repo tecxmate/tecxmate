@@ -40,6 +40,9 @@ export function HeroLineup() {
   const { t, language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
   const products = NAV_PRODUCTS
+  // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
+  // its name, so the headline never repeats (Niko, 2026-11-29).
+  const slides = products.length + 1
   const reduced = usePrefersReducedMotion()
 
   const [active, setActive] = useState(0)
@@ -66,19 +69,19 @@ export function HeroLineup() {
 
   useEffect(() => {
     if (paused) return
-    const id = window.setTimeout(() => setActive((i) => (i + 1) % products.length), STEP_MS)
+    const id = window.setTimeout(() => setActive((i) => (i + 1) % slides), STEP_MS)
     return () => window.clearTimeout(id)
-  }, [active, paused, products.length])
+  }, [active, paused, slides])
 
   useEffect(() => {
-    const id = products[active]?.id
+    const id = products[active - 1]?.id
     if (id && !loaded.has(id)) setLoaded((s) => new Set(s).add(id))
   }, [active, products, loaded])
 
   const feature = useCallback((i: number) => setActive(i), [])
   const step = useCallback(
-    (dir: 1 | -1) => setActive((i) => (i + dir + products.length) % products.length),
-    [products.length],
+    (dir: 1 | -1) => setActive((i) => (i + dir + slides) % slides),
+    [slides],
   )
   const onTouchStart = (e: RTouchEvent) => {
     const t0 = e.touches[0]
@@ -150,14 +153,20 @@ export function HeroLineup() {
             <div
               key={p.id}
               className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%] md:h-[108%]" : "h-[54%] md:h-full"} [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
-              style={{ opacity: i === active ? 1 : 0 }}
+              style={{ opacity: i + 1 === active ? 1 : 0 }}
             >
               {/* remount when featured again, so its drawing animation replays */}
-              <Bg key={i === active ? `on-${active}` : "off"} />
+              <Bg key={i + 1 === active ? `on-${active}` : "off"} />
             </div>
           )
         })}
       </div>
+      {/* the intro slide's picture: a soft purple glow, nothing to read behind the headline */}
+      <div
+        className="hero-intro-glow absolute inset-0 -z-10 transition-opacity duration-[600ms] ease-out"
+        style={{ opacity: active === 0 ? 1 : 0 }}
+        aria-hidden="true"
+      />
       {/* keep the text readable: a soft shadow only behind the text in the lower left */}
       <div
         className="hero-scrim absolute inset-0 -z-10"
@@ -170,9 +179,19 @@ export function HeroLineup() {
           style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
           className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[rgb(var(--hero-bg)/0.75)] before:blur-2xl before:content-['']`}
         >
-        <h1 className="text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-4 md:mb-6" suppressHydrationWarning>
+        {/* The one h1 stays in the page on every slide; on product slides it is for screen readers and search only. */}
+        <h1
+          key={active === 0 ? "intro" : "sr"}
+          className={active === 0 ? "hero-feature text-4xl md:text-7xl font-semibold tracking-tight leading-[1.05] max-w-[12ch]" : "sr-only"}
+          suppressHydrationWarning
+        >
           {t("ph_hero_title")}
         </h1>
+        {active === 0 && (
+          <p className="hero-feature mt-3 md:mt-4 text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)]">
+            {products.map((p) => p.name).join(" · ")}
+          </p>
+        )}
 
         <div
           ref={listRef}
@@ -186,7 +205,7 @@ export function HeroLineup() {
         >
           {/* Only the featured product shows; tapping it opens its page. */}
           {(() => {
-            const p = products[active]
+            const p = products[active - 1]
             if (!p) return null
             return (
               <a
@@ -207,9 +226,9 @@ export function HeroLineup() {
             )
           })()}
 
-          {/* One dot per product: shows where the carousel is, and picks a product. */}
+          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. */}
           <div className="mt-5 md:mt-6 flex items-center gap-2" role="group" aria-label={t("products")}>
-            {products.map((p, i) => {
+            {[{ id: "intro", name: t("ph_hero_title") }, ...products].map((p, i) => {
               const on = i === active
               return (
                 <button
@@ -256,20 +275,19 @@ export function HeroLineup() {
         </div>
 
         {(() => {
-          const p = products[active]
-          if (!p) return null
-          const a = action(p.id, p.href)
-          const external = !a.href.startsWith("/")
+          const p = products[active - 1]
+          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#products" }
+          const external = !/^[/#]/.test(a.href)
           return (
             <div className="mt-6 md:mt-8">
               <a
-                key={p.id}
+                key={p?.id ?? "intro"}
                 href={a.href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {a.label}
-                <span aria-hidden="true">{external ? "↗" : "→"}</span>
+                <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
               </a>
             </div>
           )
