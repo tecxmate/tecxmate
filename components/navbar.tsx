@@ -182,11 +182,12 @@ export function Navbar() {
           </a>
         </nav>
         {/* Language, then theme, in the bar on phones too, beside the menu button (Niko, 2026-11-29). With only two
-            languages the language button switches straight to the other one; no menu. */}
+            languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
+            size in both languages, so nothing beside it moves. */}
         <div className="flex items-center gap-1 md:gap-2">
           <Button
             variant="ghost"
-            className="flex items-center gap-1.5 h-8 rounded-full border border-border px-3 text-sm md:h-10 md:gap-2 md:rounded-md md:border-0 md:px-4"
+            className="flex items-center justify-center gap-1.5 h-8 min-w-[5.25rem] rounded-full border border-border px-3 text-sm md:h-10 md:min-w-[8.5rem] md:gap-2 md:rounded-md md:border-0 md:px-4"
             onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
             aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
           >
