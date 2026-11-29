@@ -187,7 +187,7 @@ export function HeroLineup() {
         {/* The one h1 stays in the page on every slide; on product slides it is for screen readers and search only. */}
         <h1
           key={active === 0 ? "intro" : "sr"}
-          className={active === 0 ? "hero-feature text-4xl md:text-7xl font-semibold tracking-tight leading-[1.05] max-w-[12ch]" : "sr-only"}
+          className={active === 0 ? "hero-feature font-accent font-bold text-[2rem] md:text-7xl tracking-tight leading-[1.1] whitespace-nowrap" : "sr-only"}
           suppressHydrationWarning
         >
           {t("ph_hero_title")}
