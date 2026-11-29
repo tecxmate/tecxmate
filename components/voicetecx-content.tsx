@@ -430,15 +430,15 @@ function VoiceTecxStrengths() {
   )
 }
 
-export function VoiceTecxContent() {
+/**
+ * What VoiceTecx is for, right after the hero (Niko, 2026-11-29: what it is, what it can do for you, then the
+ * benchmark, then the specifications): what it does, who it's for, and where it does better.
+ */
+export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
     <>
-      <VoiceTecxStrengths />
-
       {/* TODO(Niko): a 15-second screen recording here (dictating mixed Mandarin and English into LINE, Notes, Mail). */}
-
-
       <section className="bg-muted py-14 md:py-24">
         <div className="container px-4 md:px-6 max-w-6xl">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-10">{t("vt_feat_title")}</h2>
@@ -461,7 +461,18 @@ export function VoiceTecxContent() {
         </div>
       </section>
 
-      <section className="bg-muted py-14 md:py-24" id="pricing">
+      <div className="bg-muted">
+        <VoiceTecxStrengths />
+      </div>
+    </>
+  )
+}
+
+/** Prices are put away for now (Niko, 2026-11-29); kept here, unused, to bring back as they are. */
+export function VoiceTecxPricing() {
+  const { t } = useLanguage()
+  return (
+    <section className="bg-muted py-14 md:py-24" id="pricing">
         <div className="container px-4 md:px-6 max-w-6xl">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">{t("vt_price_title")}</h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-3xl">{t("vt_price_lead")}</p>
@@ -487,7 +498,14 @@ export function VoiceTecxContent() {
           <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{t("vt_price_cmp")}</p>
         </div>
       </section>
+  )
+}
 
+/** The questions, after the specifications. */
+export function VoiceTecxContent() {
+  const { t } = useLanguage()
+  return (
+    <>
       <section className="py-14 md:py-24">
         <div className="container px-4 md:px-6 max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-8">{t("vt_faq_title")}</h2>
