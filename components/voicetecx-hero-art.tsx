@@ -14,8 +14,8 @@ import { useLanguage } from "@/components/language-provider"
 const LINES = {
   zh: {
     app: "備忘錄",
-    said: "明天下午三點跟 David 開 meeting",
-    typed: "明天下午 3 點跟 David 開 meeting。",
+    said: "明天跟 David 開 meeting 記得帶報告",
+    typed: "明天跟 David 開 meeting，記得帶報告。",
     listening: "聆聽中",
     done: "完成",
     space: "空白鍵",

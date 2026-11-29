@@ -19,7 +19,7 @@ const title = "VoiceTecx – Private Voice Typing and Transcription"
 const voiceTecxShareImage = {
   // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
   // and some link-preview apps do not follow redirects for images.
-  url: "https://www.tecxmate.com/products/voicetecx-share.png",
+  url: "https://www.tecxmate.com/products/voicetecx-share.png?v=2",
   width: 1200,
   height: 630,
   alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
