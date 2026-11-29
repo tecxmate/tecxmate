@@ -6,7 +6,6 @@ import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
 import { PRODUCT_SPECS } from "@/lib/product-specs"
-import { salesDeck } from "@/lib/sales-deck"
 
 /**
  * The home page hero (Niko, 2026-11-29): the product lineup. One product is featured at a time, its own picture
@@ -73,9 +72,11 @@ export function HeroLineup() {
 
   const feature = useCallback((i: number) => setActive(i), [])
 
-  const status = (id: string) => {
-    const s = PRODUCT_SPECS.find((p) => p.id === id)?.status
-    return s ? s[lang].split(" · ")[0] : null
+  // The button is the product's own main action from its page (lib/product-specs.ts), so it also says where the
+  // product stands: Open the map (live), Download the beta, Talk about a pilot, Contact us.
+  const action = (id: string, href: string) => {
+    const c = PRODUCT_SPECS.find((p) => p.id === id)?.ctas.find((x) => x.primary)
+    return c ? { label: c.label[lang], href: c.href } : { label: t("ph_read_more"), href }
   }
 
   return (
@@ -108,8 +109,9 @@ export function HeroLineup() {
         aria-hidden="true"
       />
 
-      <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-6 md:pt-10 md:pb-12 flex flex-col justify-end items-start text-left [text-shadow:0_1px_14px_rgba(0,0,0,0.75)]">
-        <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-5 md:mb-8" suppressHydrationWarning>
+      <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-8 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+        <div className="relative isolate [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[#07070c]/75 before:blur-2xl before:content-['']">
+        <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-4 md:mb-6" suppressHydrationWarning>
           {t("ph_hero_title")}
         </h1>
 
@@ -127,7 +129,6 @@ export function HeroLineup() {
           {(() => {
             const p = products[active]
             if (!p) return null
-            const pill = status(p.id)
             return (
               <a
                 key={p.id}
@@ -141,19 +142,14 @@ export function HeroLineup() {
                     className="block w-auto h-10 md:h-14 text-white"
                     markClassName="text-[#8c52ff] [filter:drop-shadow(0_0_8px_rgba(140,82,255,0.9))]"
                   />
-                  {pill && (
-                    <span className="whitespace-nowrap rounded-full border border-white/25 px-2 py-0.5 text-[11px] font-medium text-white/80 [text-shadow:none]">
-                      {pill}
-                    </span>
-                  )}
                 </span>
-                <span className="mt-1.5 block text-sm md:text-base text-white/70">{t(p.sub)}</span>
+                <span className="mt-2 block text-sm md:text-base text-white/75">{t(p.sub)}</span>
               </a>
             )
           })()}
 
           {/* One dot per product: shows where the carousel is, and picks a product. */}
-          <div className="mt-4 flex items-center gap-2" role="group" aria-label={t("products")}>
+          <div className="mt-5 md:mt-6 flex items-center gap-2" role="group" aria-label={t("products")}>
             {products.map((p, i) => {
               const on = i === active
               return (
@@ -200,15 +196,25 @@ export function HeroLineup() {
           </div>
         </div>
 
-        <div className="mt-6 md:mt-10">
-          <a
-            href={salesDeck.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-7 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            {t("ph_cta_call")}
-          </a>
+        {(() => {
+          const p = products[active]
+          if (!p) return null
+          const a = action(p.id, p.href)
+          const external = !a.href.startsWith("/")
+          return (
+            <div className="mt-6 md:mt-8">
+              <a
+                key={p.id}
+                href={a.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {a.label}
+                <span aria-hidden="true">{external ? "↗" : "→"}</span>
+              </a>
+            </div>
+          )
+        })()}
         </div>
       </div>
     </section>

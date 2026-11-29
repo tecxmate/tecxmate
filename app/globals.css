@@ -569,18 +569,18 @@ html[data-idle] *::after {
    accent. Animations run only when the visitor has not asked for reduced motion. */
 .hbg-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hbg-grid line { stroke: rgba(255,255,255,0.06); stroke-width: 1; }
-.hbg-line { stroke: rgba(255,255,255,0.22); stroke-width: 1.5; fill: none; }
-.hbg-line-strong { stroke: rgba(255,255,255,0.45); stroke-width: 2; fill: none; }
-.hbg-accent-line { stroke: #8c52ff; stroke-width: 2.5; fill: none; }
-.hbg-shape { stroke: rgba(255,255,255,0.32); stroke-width: 1.5; fill: rgba(255,255,255,0.02); }
+.hbg-line { stroke: rgba(255,255,255,0.26); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-line-strong { stroke: rgba(255,255,255,0.5); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-accent-line { stroke: #8c52ff; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-shape { stroke: rgba(255,255,255,0.4); stroke-width: 3.5; fill: rgba(255,255,255,0.03); stroke-linejoin: round; }
 .hbg-accent-stroke { stroke: #8c52ff; }
 .hbg-dim { opacity: 0.6; }
-.hbg-frame { stroke: rgba(255,255,255,0.14); stroke-width: 1.5; stroke-dasharray: 8 8; fill: none; }
-.hbg-cross { stroke: #8c52ff; stroke-width: 3; }
+.hbg-frame { stroke: rgba(255,255,255,0.18); stroke-width: 2.5; stroke-dasharray: 10 10; fill: none; }
+.hbg-cross { stroke: #8c52ff; stroke-width: 5; }
 .hbg-led { fill: #8c52ff; }
 .hbg-dot { fill: #8c52ff; opacity: 0.55; }
-.hbg-pulse { stroke: #8c52ff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.04 1; stroke-dashoffset: 0; opacity: 0; }
-.hbg-schematic line, .hbg-schematic path { stroke: rgba(255,255,255,0.32); stroke-width: 2; fill: none; }
+.hbg-pulse { stroke: #8c52ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.04 1; stroke-dashoffset: 0; opacity: 0; }
+.hbg-schematic line, .hbg-schematic path { stroke: rgba(255,255,255,0.42); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hbg-candle-up { fill: #8c52ff; opacity: 0.7; }
 .hbg-candle-down { fill: rgba(255,255,255,0.35); }
 .hbg-bar { height: 5px; }
@@ -592,6 +592,7 @@ html[data-idle] *::after {
   .hbg-candle { opacity: 0; animation: hbg-fade 0.5s ease-out forwards; }
   .hbg-led, .hbg-blink { animation: hbg-blink 1.6s ease-in-out infinite; }
   .hbg-bar { animation: hbg-bar 0.9s ease-in-out infinite alternate; }
+  .hbg-drift { animation: hbg-drift 24s ease-in-out infinite alternate; }
   .hbg-char { opacity: 0; animation: hbg-fade 0.12s ease-out forwards; }
   .hero-progress { animation: hero-progress var(--hero-ms, 4500ms) linear forwards; }
 }
@@ -612,3 +613,4 @@ html[data-idle] *::after {
 
 /* WCAG 2.2.2: the visitor can pause everything in the hero that moves on its own */
 .hero-paused .hbg-svg, .hero-paused .hbg-svg *, .hero-paused .hero-progress { animation-play-state: paused !important; }
+@keyframes hbg-drift { from { transform: scale(1) translate3d(0,0,0); } to { transform: scale(1.06) translate3d(-1.5%,-1%,0); } }

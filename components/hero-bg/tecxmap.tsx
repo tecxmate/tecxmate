@@ -1,29 +1,21 @@
 /**
- * Home hero background for TecxMap: the main island of Taiwan with registrations lighting up in clusters
- * (Taipei, Taichung, Kaohsiung and others). The outline is simplified from the town boundaries the Atlas uses
- * (government open data); the dots are illustrative, not data, and keep 16 units apart so none overlap.
+ * Home hero background for TecxMap: the 3D Taiwan of the Atlas's own front page (bizmap web/static/hero3d.js),
+ * every 500 m cell of registered businesses standing up as a column (財政部稅籍登記). A still render, recoloured
+ * for the dark hero (dense cells light, sparse cells deep violet) and kept to 96 KB, drifting very slowly with a
+ * transform only. Regenerate from bizmap when its picture changes; see public/hero/README.md.
  */
-const W = 532
-const H = 1000
-const ISLAND = "M0,657 L14,620 L18,588 L28,563 L33,561 L30,555 L34,561 L42,551 L47,553 L44,544 L53,538 L49,529 L41,526 L49,505 L46,497 L36,489 L31,494 L23,489 L37,458 L43,455 L36,449 L38,439 L61,413 L84,371 L90,371 L83,365 L95,356 L104,332 L119,317 L132,290 L159,253 L169,247 L187,203 L202,187 L215,184 L233,158 L238,132 L249,123 L274,76 L319,56 L363,46 L375,39 L370,32 L382,16 L406,0 L428,7 L442,29 L450,24 L446,32 L453,39 L471,42 L483,51 L509,50 L511,76 L532,87 L489,100 L491,110 L475,118 L469,129 L476,139 L482,139 L489,193 L500,206 L496,225 L487,232 L493,241 L475,256 L468,293 L440,325 L440,343 L427,359 L436,380 L425,393 L424,413 L387,579 L368,615 L370,638 L375,639 L360,648 L334,701 L324,716 L312,721 L315,736 L309,745 L289,763 L275,765 L247,836 L243,836 L233,872 L234,959 L219,975 L225,1000 L198,982 L188,994 L184,990 L184,976 L176,963 L185,939 L163,878 L130,847 L70,810 L75,812 L77,805 L61,788 L61,759 L50,734 L44,733 L48,727 L34,683 L0,657Z"
-const DOTS: [number, number][] = [[376,140],[337,132],[363,92],[445,105],[371,123],[415,99],[395,69],[311,92],[375,57],[318,135],[289,126],[385,90],[390,117],[350,81],[335,99],[435,36],[413,77],[430,130],[354,110],[355,153],[366,72],[335,174],[341,66],[398,43],[338,116],[463,102],[444,69],[371,164],[307,108],[404,150],[411,119],[426,66],[307,77],[374,107],[445,177],[357,131],[428,88],[328,149],[323,69],[287,82],[398,100],[385,183],[414,35],[449,50],[459,76],[353,180],[267,211],[210,203],[228,197],[248,280],[290,255],[292,290],[247,208],[241,180],[266,255],[285,190],[189,257],[204,244],[249,159],[195,214],[310,186],[316,206],[224,325],[173,384],[193,406],[152,411],[223,454],[171,454],[280,411],[238,374],[168,505],[189,436],[130,420],[150,431],[116,407],[238,417],[228,434],[261,443],[112,480],[122,447],[147,367],[173,411],[198,450],[227,402],[113,430],[214,381],[153,386],[194,321],[123,387],[279,432],[167,485],[201,350],[218,481],[209,414],[136,462],[187,469],[399,470],[401,441],[388,505],[382,454],[376,483],[355,567],[352,464],[364,450],[138,614],[136,560],[107,664],[169,573],[205,596],[190,603],[84,606],[133,649],[98,588],[170,626],[147,832],[137,792],[124,814],[147,808],[173,815],[98,751],[155,849],[106,797],[91,789],[88,808],[106,818],[120,787],[74,776],[177,863],[163,769],[201,842],[105,781],[126,832],[166,833],[82,733],[165,798],[176,780],[89,769],[130,760],[113,765],[152,784],[212,679],[132,730],[159,641],[139,685],[160,700],[176,739],[64,713],[197,672],[214,652],[196,752]]
-
 export default function TecxMapBg() {
   return (
-    <svg className="hbg-svg" viewBox="-40 -30 1080 1060" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g transform={`translate(${(500 - W / 2).toFixed(0)},0)`}>
-        <path d={ISLAND} className="hbg-shape" />
-        {DOTS.map(([x, y], i) => (
-          <circle
-            key={i}
-            cx={x}
-            cy={y}
-            r={4.5}
-            className="hbg-dot"
-            style={{ animationDelay: `${((i * 137) % 4000) / 1000}s` }}
-          />
-        ))}
-      </g>
-    </svg>
+    <div className="hbg-svg flex items-center justify-center overflow-hidden" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero/tecxmap-3d.webp"
+        alt=""
+        width={680}
+        height={914}
+        decoding="async"
+        className="hbg-drift h-full w-auto max-w-none object-contain"
+      />
+    </div>
   )
 }
