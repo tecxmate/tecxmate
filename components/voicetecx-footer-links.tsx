@@ -23,16 +23,17 @@ export function VoiceTecxFooterLinks() {
   ]
   return (
     <nav aria-label="VoiceTecx" className="border-t border-border bg-muted">
-      <div className="container px-4 md:px-6 max-w-6xl py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-sm">
+      <div className="container px-4 md:px-6 max-w-6xl py-6 flex flex-col gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href="/products/voicetecx" className="font-semibold text-foreground">VoiceTecx</Link>
           {links.map(([href, key]) => (
-            <Link key={href} href={href} className="text-muted-foreground hover:text-primary">{t(key)}</Link>
+            <Link key={href} href={href} className="whitespace-nowrap text-muted-foreground hover:text-primary">{t(key)}</Link>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted-foreground">
+        {/* Two rows, each item kept on one line (Niko, 2026-11-29: "do not let it cut lines") */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-3 text-muted-foreground">
           <span className="font-medium text-foreground">{t("vtf_support")}</span>
-          <a href={`mailto:${VOICETECX_SUPPORT_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-primary">
+          <a href={`mailto:${VOICETECX_SUPPORT_EMAIL}`} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-primary">
             <Mail className="h-4 w-4" aria-hidden="true" />
             {VOICETECX_SUPPORT_EMAIL}
           </a>
