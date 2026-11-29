@@ -107,7 +107,7 @@ export function ProductSpecPage({
           <button
             type="button"
             onClick={() => setOpen(spec.groups.map(() => !allOpen))}
-            className="mb-4 px-3 py-2 text-sm font-semibold border border-foreground text-foreground"
+            className={`mb-4 px-3 py-2 text-sm font-semibold border border-foreground text-foreground ${customHero ? "rounded-full px-4" : ""}`}
           >
             {allOpen ? L.collapse : L.expand}
           </button>

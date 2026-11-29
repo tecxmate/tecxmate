@@ -17,7 +17,7 @@ const MACS: { id: string; label: Key }[] = [
 const DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
 
 const field =
-  "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+  "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 const chip = (on: boolean) =>
   `rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
@@ -92,7 +92,7 @@ export function VoiceTecxEarlyBird() {
           </a>
         </div>
 
-        <div className="bg-card border border-border shadow-sm p-6 md:p-8">
+        <div className="rounded-3xl bg-card border border-border shadow-sm p-6 md:p-8">
           {state === "done" ? (
             <div className="text-center py-8" role="status">
               <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
@@ -152,11 +152,11 @@ export function VoiceTecxEarlyBird() {
                   <a href="/privacy-policy" className="underline hover:text-foreground">{t("vt_eb_privacy")}</a>
                 </span>
               </label>
-              {error && <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
+              {error && <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
               <button
                 type="submit"
                 disabled={state === "sending"}
-                className="inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {t(state === "sending" ? "vt_eb_sending" : "vt_eb_submit")}
