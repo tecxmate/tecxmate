@@ -8,7 +8,7 @@ import { Menu, X, Globe, ChevronDown, ArrowUpRight } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
-import { AVAILABLE_LANGUAGES, useLanguage, type Language } from "@/components/language-provider"
+import { useLanguage, type Language } from "@/components/language-provider"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
 import { SHOW_PRODUCTS } from "@/lib/features"
@@ -59,11 +59,11 @@ export function Navbar() {
 
   const languageLabels: Record<Language, string> = {
     en: "English",
-    zh: "中文",
+    zh: "繁體中文",
   }
   const shortLabels: Record<Language, string> = {
     en: "EN",
-    zh: "中",
+    zh: "繁體",
   }
 
   const isActive = useCallback((path: string) => {
@@ -181,31 +181,23 @@ export function Navbar() {
             {t("nav_careers")}
           </a>
         </nav>
-        {/* Theme and language sit in the bar on phones too, beside the menu button (Niko, 2026-11-29) */}
+        {/* Language, then theme, in the bar on phones too, beside the menu button (Niko, 2026-11-29). With only two
+            languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
+            size in both languages, so nothing beside it moves. */}
         <div className="flex items-center gap-1 md:gap-2">
+          <Button
+            variant="ghost"
+            className="flex items-center justify-center gap-1.5 h-8 min-w-[5.25rem] rounded-full border border-border px-3 text-sm md:h-10 md:min-w-[8.5rem] md:gap-2 md:rounded-md md:border-0 md:px-4"
+            onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
+            aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
+          >
+            <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
+            <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
+          </Button>
           <div className="flex">
             <ThemeToggle />
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center gap-1.5 h-8 rounded-full border border-border px-3 text-sm md:h-10 md:gap-2 md:rounded-md md:border-0 md:px-4" aria-label="Language">
-                <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
-                <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {AVAILABLE_LANGUAGES.map((code) => (
-                <DropdownMenuItem
-                  key={code}
-                  onClick={() => handleLanguageSelect(code as Language)}
-                  className={mounted && code === language ? "bg-muted/50" : undefined}
-                >
-                  {languageLabels[code]}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
           <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleMenu}>
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             <span className="sr-only">Toggle menu</span>
