@@ -3,11 +3,23 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Wordmark } from "@/components/brand/logo"
-import { Facebook, Twitter, Instagram, Linkedin, Video, Phone } from "lucide-react"
+import { CalendarDays } from "lucide-react"
+import { SocialIconSvg } from "@/components/brand/social-icons"
 import { useLanguage } from "@/components/language-provider"
 import { useConsent } from "@/components/consent/consent-provider"
 import { company } from "@/lib/company"
 import type { CompanyInfo } from "@/lib/site-content"
+
+// The contact row, in the order people reach for them: chat apps first, then socials, then booking a call.
+const CONTACT_LINKS = (co: { social: Record<string, string> }, bookLabel: string) => [
+  { label: "LINE", href: "https://lin.ee/PHAOtCo", icon: <SocialIconSvg name="line" /> },
+  { label: "WhatsApp", href: "https://wa.me/886966860602", icon: <SocialIconSvg name="whatsapp" /> },
+  { label: "LinkedIn", href: co.social.linkedin, icon: <SocialIconSvg name="linkedin" /> },
+  { label: "Facebook", href: co.social.facebook, icon: <SocialIconSvg name="facebook" /> },
+  { label: "Instagram", href: co.social.instagram, icon: <SocialIconSvg name="instagram" /> },
+  { label: "X", href: co.social.x, icon: <SocialIconSvg name="x" className="h-[18px] w-[18px]" /> },
+  { label: bookLabel, href: co.social.booking, icon: <CalendarDays className="h-5 w-5" /> },
+]
 
 export function Footer() {
   const { language, t } = useLanguage()
@@ -43,72 +55,24 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-gray-300 leading-relaxed">{t("got_idea")}</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={co.social.booking}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-              >
-                <Video className="h-5 w-5 shrink-0" />
-                <span className="text-sm">{t("book_discovery_call")}</span>
-              </a>
-              <div className="flex gap-3">
-                <a
-                  href={co.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors duration-200"
-                >
-                  <Facebook className="h-5 w-5" />
-                  <span className="sr-only">Facebook</span>
-                </a>
-                <a
-                  href={co.social.x}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors duration-200"
-                >
-                  <Twitter className="h-5 w-5" />
-                  <span className="sr-only">X</span>
-                </a>
-                <a
-                  href={co.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors duration-200"
-                >
-                  <Instagram className="h-5 w-5" />
-                  <span className="sr-only">Instagram</span>
-                </a>
-                <a
-                  href={co.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors duration-200"
-                >
-                  <Linkedin className="h-5 w-5" />
-                  <span className="sr-only">LinkedIn</span>
-                </a>
-              </div>
-              <p className="text-sm text-gray-300">
-                {t("email")}:{" "}
-                <a
-                  href={`mailto:${co.contactEmail}`}
-                  className="text-white hover:text-primary transition-colors duration-200"
-                >
-                  {co.contactEmail}
-                </a>
-              </p>
-              <p className="text-sm text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
-                <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary transition-colors duration-200 whitespace-nowrap">
-                  LINE
-                </a>
-                <a href="https://wa.me/886966860602" target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary transition-colors duration-200 whitespace-nowrap">
-                  WhatsApp
-                </a>
-              </p>
-            </div>
+            {/* Contact as icons (Niko, 2026-11-29): socials, chat apps and booking in one row; the email is spelled out
+                in the company block on the right, where the law asks for a contact method. Each target is 40px. */}
+            <ul className="-ml-2.5 flex flex-wrap items-center">
+              {CONTACT_LINKS(co, t("book_discovery_call")).map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={l.label}
+                    className="grid h-10 w-10 place-items-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {l.icon}
+                    <span className="sr-only">{l.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Quick Links */}
@@ -158,14 +122,18 @@ export function Footer() {
               <div className="space-y-2">
                 <p className="font-medium text-white text-sm sm:text-base">{co.legalName.en}</p>
                 <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">ADD: {displayAddress}</p>
-                <p className="text-gray-300 text-xs sm:text-sm">TAX: {co.taxNumber}</p>
-                <a
-                  href={`tel:${co.phone.vn.tel}`}
-                  className="inline-flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors duration-200 text-xs sm:text-sm"
-                >
-                  <Phone className="h-4 w-4 shrink-0" />
-                  {co.phone.vn.display}
-                </a>
+                {/* Vietnam's e-commerce rules (Decree 52/2013, art. 29, as amended by Decree 85/2021) ask a selling
+                    website to show its owner's name, head-office address, business registration number and a phone
+                    number or another online contact; the email is that contact, so no phone number is shown. The
+                    enterprise code is also the tax code. */}
+                <p className="text-gray-300 text-xs sm:text-sm">
+                  {t("footer_enterprise_code")}: {co.taxNumber}
+                </p>
+                <p className="text-xs sm:text-sm">
+                  <a href={`mailto:${co.contactEmail}`} className="text-white hover:text-primary transition-colors duration-200">
+                    {co.contactEmail}
+                  </a>
+                </p>
               </div>
             </div>
           </div>
