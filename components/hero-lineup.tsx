@@ -14,6 +14,11 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
  */
 
 const STEP_MS = 4500
+// The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
+const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "datatecx", "alphatecx", "etecx"]
+const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
+  (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
+)
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
 // the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29).
 const SLIDE_MS: Record<string, number> = { voicetecx: 8000 }
@@ -26,6 +31,7 @@ const BACKGROUNDS: Record<string, ComponentType> = {
   alphatecx: dynamic(() => import("@/components/hero-bg/alphatecx"), { ssr: false }),
   etecx: dynamic(() => import("@/components/hero-bg/etecx"), { ssr: false }),
   voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
+  tecxwork: dynamic(() => import("@/components/hero-bg/tecxwork"), { ssr: false }),
 }
 
 function usePrefersReducedMotion() {
@@ -43,7 +49,7 @@ function usePrefersReducedMotion() {
 export function HeroLineup() {
   const { t, language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
-  const products = NAV_PRODUCTS
+  const products = HERO_PRODUCTS
   // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
   // its name, so the headline never repeats (Niko, 2026-11-29).
   const slides = products.length + 1

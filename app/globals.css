@@ -614,6 +614,9 @@ html[data-idle] *::after {
 .hbg-flowbar-2 { fill: rgb(var(--hero-fg) / 0.3); }
 .hbg-vt-bar { fill: rgb(var(--hero-fg) / 0.2); transform-box: fill-box; transform-origin: center; }
 .hbg-vt-ring { opacity: 0; }
+.hbg-tw-dot { fill: rgb(var(--hero-fg) / 0.22); }
+.hbg-tw-col { fill: rgb(var(--hero-fg) / 0.04); stroke: rgb(var(--hero-fg) / 0.1); stroke-width: 2; }
+.hbg-tw-cross { opacity: 0; }
 .hbg-volume { fill: rgb(var(--hero-fg) / 0.1); }
 /* the eTecx schematic is drawn at 1.3x: thinner strokes in its own units keep the series' line weight */
 .hbg-schematic.hbg-scaled line, .hbg-schematic.hbg-scaled path { stroke-width: 3.1; }
@@ -642,6 +645,11 @@ html[data-idle] *::after {
   .hbg-vt-ring { animation: hbg-vt-ring 1.8s ease-out 0.4s infinite; }
   .hbg-vt-pass { animation: hbg-vt-pass 0.35s ease-out both; }
   .hbg-vt-done { animation: hbg-vt-done 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.4) both; }
+  /* TecxWork: ticks and crosses take turns at the gate; cards move one column on (components/hero-bg/tecxwork.tsx) */
+  .hbg-tw-tick { animation: hbg-tw-a 2.4s step-end infinite; }
+  .hbg-tw-cross { animation: hbg-tw-b 2.4s step-end infinite; }
+  .hbg-tw-new { animation: hbg-tw-new 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+  .hbg-tw-move { animation: hbg-tw-move 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
   /* a chart or a trace that keeps running: one period to the left, then again, seamlessly */
   .hbg-scroll { animation: hbg-scroll var(--hbg-dur, 20s) linear infinite; }
 }
@@ -656,6 +664,10 @@ html[data-idle] *::after {
 @keyframes hbg-vt-ring { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
 @keyframes hbg-vt-pass { from { opacity: 0.3; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes hbg-vt-done { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes hbg-tw-a { 0% { opacity: 1; } 33% { opacity: 0; } 66% { opacity: 1; } }
+@keyframes hbg-tw-b { 0% { opacity: 0; } 33% { opacity: 1; } 66% { opacity: 0; } }
+@keyframes hbg-tw-new { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes hbg-tw-move { from { transform: none; } to { transform: translateX(var(--tw-dx)); } }
 @keyframes hbg-scroll { to { transform: translateX(var(--hbg-period, -1200px)); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-progress { display: none; }
