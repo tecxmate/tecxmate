@@ -74,7 +74,9 @@ const BEFORE_AFTER: { kind: Key; heard: string; wrote: string; mark: string }[] 
   { kind: "vt_s_k_agency", heard: "建保署寄來一封信", wrote: "健保署寄來一封信", mark: "健保署" },
   { kind: "vt_s_k_mobile", heard: "我的電話是 0 9 1 2 3 4 5 6 7 8", wrote: "我的電話是 0912-345-678", mark: "0912-345-678" },
   { kind: "vt_s_k_landline", heard: "公司的市話是 02 23456789", wrote: "公司的市話是 (02) 2345-6789", mark: "(02) 2345-6789" },
-  { kind: "vt_s_k_law", heard: "依民法第一百八十四條第一項", wrote: "依民法第 184 條第 1 項", mark: "第 184 條第 1 項" },
+  { kind: "vt_s_k_address", heard: "地址是中山路十六號十一樓", wrote: "地址是中山路 16 號 11 樓", mark: "中山路 16 號 11 樓" },
+  // Spoken amounts (3 萬 5 千), law articles (第一百八十四條) and spoken times (11 點 45 分) are written as heard by
+  // default now; turning them into digits waits for the team's review (Niko, 2026-11-29). Keep them off the page.
 ]
 // eval/results-vocab-gate.md: list sizes, and false changes on correct text at each version ("How it got to zero").
 const SCALE: { n: string; label: Key }[] = [
