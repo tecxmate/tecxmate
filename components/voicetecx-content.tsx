@@ -1,11 +1,10 @@
 "use client"
 
 import {
-  ArrowDown, ArrowRight, BookOpen, Briefcase, Check, Feather, FileAudio, FileText, Keyboard, Languages, Lock, Mic, Scale,
-  Stethoscope, Subtitles, X,
+  ArrowDown, ArrowRight, Briefcase, Check, CloudOff, Feather, FileAudio, FileText, Mic, Scale, Stethoscope, Subtitles, X,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 
@@ -15,14 +14,6 @@ type Key = Parameters<T>[0]
 // Every claim here comes from the voicetecx repo (README.md, FINDINGS.md, eval/) as of 2026-11-26.
 // The page sells the result, not the parts: model names appear only in the FAQ's credits (Niko: users see the
 // language, not the model; the licences require the credit somewhere).
-const FEATURES: { icon: LucideIcon; title: Key; body: Key }[] = [
-  { icon: Keyboard, title: "vt_f1_t", body: "vt_f1_d" },
-  { icon: Mic, title: "vt_f2_t", body: "vt_f2_d" },
-  { icon: Languages, title: "vt_f3_t", body: "vt_f3_d" },
-  { icon: BookOpen, title: "vt_f4_t", body: "vt_f4_d" },
-  { icon: Subtitles, title: "vt_f5_t", body: "vt_f5_d" },
-  { icon: Lock, title: "vt_f6_t", body: "vt_f6_d" },
-]
 const AUDIENCE: { icon: LucideIcon; title: Key; body: Key }[] = [
   { icon: Scale, title: "vt_a1_t", body: "vt_a1_d" },
   { icon: Stethoscope, title: "vt_a2_t", body: "vt_a2_d" },
@@ -104,7 +95,7 @@ const MODES: Chart[] = [
 ]
 // On phones, rows of cards and charts scroll sideways instead of stacking, so the page stays short (Niko,
 // 2026-11-28: "mobile is too long"); from md up they are a grid again.
-const SWIPE = "flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid"
+const SWIPE = "flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-4 -mx-4 px-4 pb-3 after:content-[''] after:w-px after:shrink-0 md:scroll-px-0 md:after:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid"
 const ITEM = "shrink-0 w-[85%] snap-start md:w-auto"
 const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q1", a: "vt_q1_a" },
@@ -176,21 +167,6 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: C
       {pending > 0 && <p className="md:hidden mt-4 text-xs text-muted-foreground">{t("vt_c_more").replace("{n}", String(pending))}</p>}
       {children}
     </figure>
-  )
-}
-
-function Cards({ items }: { items: typeof FEATURES }) {
-  const { t } = useLanguage()
-  return (
-    <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-3 md:gap-6`}>
-      {items.map(({ icon: Icon, title, body }) => (
-        <article key={title} className={`${ITEM} bg-card border border-border shadow-sm p-6`}>
-          <Icon className="h-6 w-6 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
-          <h3 className="text-lg font-semibold text-foreground mb-2">{t(title)}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{t(body)}</p>
-        </article>
-      ))}
-    </div>
   )
 }
 
@@ -309,16 +285,225 @@ function LiveTakeTimeline() {
   )
 }
 
-/** Where VoiceTecx is clearly better (Niko, 2026-11-28): shown as cards, numbers and small diagrams. */
-function VoiceTecxStrengths() {
+/** 07: audio and video files in, text with times or subtitles out; macOS dictation can't. */
+function FilesArt() {
   const { t } = useLanguage()
   return (
-    <section className="py-14 md:py-24 scroll-mt-20" id="taiwan">
-      <div className="container px-4 md:px-6 max-w-6xl">
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">{t("vt_s_title")}</h2>
-        <p className="text-lg text-muted-foreground mb-8 md:mb-12 max-w-3xl">{t("vt_s_lead")}</p>
+    <figure className="border border-border p-6 m-0">
+      <div className="grid grid-cols-[1fr_auto_auto_auto_1fr] items-center gap-3">
+        <div className="space-y-2">
+          <p className="text-xs text-muted-foreground">{t("vt_s_file_in")}</p>
+          {["mp3", "wav", "m4a", "mp4"].map((x) => (
+            <div key={x} className="flex items-center gap-2 border border-border bg-card px-3 py-1.5 text-sm text-foreground">
+              <FileAudio className="h-4 w-4 text-muted-foreground" aria-hidden="true" />.{x}
+            </div>
+          ))}
+        </div>
+        <ArrowRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/voicetecx-mark.svg" alt="VoiceTecx" className="block w-full h-full" />
+        </div>
+        <ArrowRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+        <div className="space-y-2">
+          <div className="border border-primary bg-card px-3 py-2">
+            <FileText className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
+            <p className="text-sm font-semibold text-foreground">.txt</p>
+            <p className="text-xs text-muted-foreground">{t("vt_s_file_out_txt")}</p>
+          </div>
+          <div className="border border-primary bg-card px-3 py-2">
+            <Subtitles className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
+            <p className="text-sm font-semibold text-foreground">.srt</p>
+            <p className="text-xs text-muted-foreground">{t("vt_s_file_out_srt")}</p>
+          </div>
+        </div>
+      </div>
+      <div className="mt-8 border-t border-border pt-5">
+        <p className="text-sm font-semibold text-foreground mb-3">{t("vt_s_file_cap")}</p>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-foreground">VoiceTecx</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-primary">
+              <Check className="h-4 w-4" aria-hidden="true" />{t("vt_s_yes")}
+            </span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">{t("vt_c_macos")}</span>
+            <span className="inline-flex items-center gap-1 text-muted-foreground">
+              <X className="h-4 w-4" aria-hidden="true" />{t("vt_s_no")}
+            </span>
+          </div>
+        </div>
+      </div>
+      <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t("vt_s_file_note")}</p>
+    </figure>
+  )
+}
 
-        <h3 className="text-2xl font-semibold tracking-tight text-foreground mb-6">{t("vt_s_ba_title")}</h3>
+/** One function, one section: a number, a short title, one plain sentence, and a picture (Niko, 2026-11-29). */
+function Feature({
+  n, id, title, lead, muted, wide, children,
+}: { n: number; id?: string; title: Key; lead: Key; muted?: boolean; wide?: boolean; children: ReactNode }) {
+  const { t } = useLanguage()
+  const head = (
+    <div className={wide ? "mb-8 max-w-3xl" : ""}>
+      <p className="text-sm font-semibold text-primary mb-2 tabular-nums">{String(n).padStart(2, "0")}</p>
+      <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">{t(title)}</h2>
+      <p className="text-lg text-muted-foreground leading-relaxed">{t(lead)}</p>
+    </div>
+  )
+  return (
+    <section id={id} className={`py-14 md:py-20 scroll-mt-20 ${muted ? "bg-muted" : ""}`}>
+      <div className="container px-4 md:px-6 max-w-6xl">
+        {wide ? (
+          <>
+            {head}
+            {children}
+          </>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-8 lg:gap-14 items-center">
+            {head}
+            <div className="min-w-0">{children}</div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/** 01: the same dictation lands in whatever app has the cursor; each window fills in turn. */
+function AnyAppArt() {
+  const apps = ["LINE", "Mail", "Word", "Notes", "Slack", "Safari"]
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-hidden="true">
+      {apps.map((a, i) => (
+        <div key={a} className="bg-card border border-border p-3">
+          <p className="text-xs font-semibold text-muted-foreground mb-2">{a}</p>
+          <div className="space-y-1.5">
+            <span className="block h-1.5 w-[70%] rounded-full bg-zinc-200 dark:bg-zinc-700" />
+            <span
+              className="block h-1.5 rounded-full bg-primary motion-safe:animate-[vt-line_6s_ease-in-out_infinite] motion-reduce:w-[85%]"
+              style={{ "--w": "85%", animationDelay: `${i * 0.8}s`, width: 0 } as CSSProperties}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** 02: one sentence, two languages; the English words light up one after another. */
+function MixedArt() {
+  const { t } = useLanguage()
+  const parts: [string, boolean][] = [
+    ["下週的 ", false], ["deadline", true], [" 改到 ", false], ["Friday", true], ["，", false], ["PowerPoint", true], [" 我再寄給你。", false],
+  ]
+  let k = 0
+  return (
+    <figure className="bg-card border border-border p-6 m-0">
+      <p className="text-xl md:text-2xl leading-relaxed text-foreground">
+        {parts.map(([w, en], i) =>
+          en ? (
+            <span
+              key={i}
+              className="rounded px-1 text-primary font-semibold motion-safe:animate-[vt-glow_4s_ease-in-out_infinite]"
+              style={{ animationDelay: `${k++ * 0.6}s` }}
+            >
+              {w}
+            </span>
+          ) : (
+            <span key={i}>{w}</span>
+          ),
+        )}
+      </p>
+      <figcaption className="mt-4 flex gap-4 text-xs text-muted-foreground">
+        <span><span className="inline-block h-2 w-2 rounded-full bg-zinc-400 mr-1.5" />{t("vt_fn_mixed_zh")}</span>
+        <span><span className="inline-block h-2 w-2 rounded-full bg-primary mr-1.5" />{t("vt_fn_mixed_en")}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** 05: the user's own words, and a fix in History that VoiceTecx keeps. */
+function WordsArt() {
+  const { t } = useLanguage()
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <figure className="bg-card border border-border p-5 m-0">
+        <figcaption className="text-sm font-semibold text-foreground mb-3">{t("vt_fn_words_list")}</figcaption>
+        <div className="flex flex-wrap gap-2">
+          {["TECXMATE", "VoiceTecx", "PowerPoint", "臺灣商情", "王雅婷"].map((w) => (
+            <span key={w} className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-foreground">{w}</span>
+          ))}
+        </div>
+      </figure>
+      <figure className="bg-card border border-border p-5 m-0">
+        <figcaption className="text-sm font-semibold text-foreground mb-3">{t("vt_fn_words_hist")}</figcaption>
+        <p className="text-sm text-muted-foreground line-through decoration-[#AEAEB2]">{t("vt_fn_words_before")}</p>
+        <ArrowDown className="h-4 w-4 text-muted-foreground my-1.5" aria-hidden="true" />
+        <p className="text-sm font-semibold text-foreground">{t("vt_fn_words_after")}</p>
+        <p className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("vt_fn_words_kept")}
+        </p>
+      </figure>
+    </div>
+  )
+}
+
+/** 08: everything happens inside the Mac; nothing goes to a cloud. */
+function PrivateArt() {
+  const { t } = useLanguage()
+  return (
+    <div className="flex items-center gap-4 sm:gap-6" aria-hidden="true">
+      <div className="flex-1 border-2 border-foreground/80 rounded-xl p-4 sm:p-6">
+        <p className="text-xs font-semibold text-muted-foreground mb-4">{t("vt_fn_priv_mac")}</p>
+        <div className="flex items-center justify-around gap-2">
+          <Mic className="h-7 w-7 text-foreground" strokeWidth={1.75} />
+          <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
+          <Mark className="h-10 w-10" />
+          <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
+          <FileText className="h-7 w-7 text-foreground" strokeWidth={1.75} />
+        </div>
+        <p className="mt-5 text-center text-sm">
+          <span className="font-semibold text-foreground tabular-nums">0 GB</span>{" "}
+          <span className="text-muted-foreground">{t("vt_fn_priv_idle")}</span>
+        </p>
+      </div>
+      <div className="text-center shrink-0">
+        <CloudOff className="h-10 w-10 text-muted-foreground mx-auto" strokeWidth={1.5} />
+        <p className="mt-2 text-xs text-muted-foreground">{t("vt_fn_priv_cloud")}</p>
+      </div>
+    </div>
+  )
+}
+
+function Mark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-block rounded-[22.5%] bg-[#141414] overflow-hidden ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/products/voicetecx-mark.svg" alt="" className="block w-full h-full" />
+    </span>
+  )
+}
+
+/**
+ * What VoiceTecx can do for you, right after the hero (Niko, 2026-11-29: what it is, what it can do, then the
+ * benchmark, then the specifications). One function per section, each said simply, then who it's for.
+ */
+export function VoiceTecxIntro() {
+  const { t } = useLanguage()
+  return (
+    <>
+      <Feature n={1} title="vt_fn_any_t" lead="vt_fn_any_d" muted>
+        <AnyAppArt />
+      </Feature>
+
+      <Feature n={2} title="vt_fn_mixed_t" lead="vt_fn_mixed_d">
+        <MixedArt />
+      </Feature>
+
+      <Feature n={3} id="taiwan" title="vt_fn_format_t" lead="vt_fn_format_d" muted wide>
         <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-4`}>
           {BEFORE_AFTER.map((b) => (
             <div key={b.kind} className={`${ITEM} !w-[70%] md:!w-auto flex`}>
@@ -331,9 +516,9 @@ function VoiceTecxStrengths() {
             <p className="text-sm leading-relaxed text-white/85">{t("vt_s_zero_d")}</p>
           </article>
         </div>
+      </Feature>
 
-        <h3 className="mt-12 md:mt-16 text-2xl font-semibold tracking-tight text-foreground mb-2">{t("vt_s_scale_title")}</h3>
-        <p className="text-muted-foreground mb-6 max-w-3xl">{t("vt_s_scale_lead")}</p>
+      <Feature n={4} title="vt_fn_names_t" lead="vt_fn_names_d" wide>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {SCALE.map(({ n, label }) => (
             <div key={label} className="border-t-2 border-primary pt-4">
@@ -360,93 +545,30 @@ function VoiceTecxStrengths() {
             </div>
           </figure>
         </div>
+      </Feature>
 
-        <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
-            <h3 className="text-2xl font-semibold tracking-tight text-foreground mb-2">{t("vt_s_live_title")}</h3>
-            <p className="text-muted-foreground mb-6">{t("vt_s_live_lead")}</p>
-            <BarChart {...LIVETAKE}>
-              <div className="hidden sm:block">
-                <LiveTakeTimeline />
-              </div>
-              <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
-            </BarChart>
-          </div>
-          <div>
-            <h3 className="text-2xl font-semibold tracking-tight text-foreground mb-2">{t("vt_s_file_title")}</h3>
-            <p className="text-muted-foreground mb-6">{t("vt_s_file_lead")}</p>
-            <figure className="border border-border p-6 m-0">
-              <div className="grid grid-cols-[1fr_auto_auto_auto_1fr] items-center gap-3">
-                <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground">{t("vt_s_file_in")}</p>
-                  {["mp3", "wav", "m4a", "mp4"].map((x) => (
-                    <div key={x} className="flex items-center gap-2 border border-border bg-card px-3 py-1.5 text-sm text-foreground">
-                      <FileAudio className="h-4 w-4 text-muted-foreground" aria-hidden="true" />.{x}
-                    </div>
-                  ))}
-                </div>
-                <ArrowRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/products/voicetecx-mark.svg" alt="VoiceTecx" className="block w-full h-full" />
-                </div>
-                <ArrowRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                <div className="space-y-2">
-                  <div className="border border-primary bg-card px-3 py-2">
-                    <FileText className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
-                    <p className="text-sm font-semibold text-foreground">.txt</p>
-                    <p className="text-xs text-muted-foreground">{t("vt_s_file_out_txt")}</p>
-                  </div>
-                  <div className="border border-primary bg-card px-3 py-2">
-                    <Subtitles className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
-                    <p className="text-sm font-semibold text-foreground">.srt</p>
-                    <p className="text-xs text-muted-foreground">{t("vt_s_file_out_srt")}</p>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-8 border-t border-border pt-5">
-                <p className="text-sm font-semibold text-foreground mb-3">{t("vt_s_file_cap")}</p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-foreground">VoiceTecx</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-primary">
-                      <Check className="h-4 w-4" aria-hidden="true" />{t("vt_s_yes")}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">{t("vt_c_macos")}</span>
-                    <span className="inline-flex items-center gap-1 text-muted-foreground">
-                      <X className="h-4 w-4" aria-hidden="true" />{t("vt_s_no")}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t("vt_s_file_note")}</p>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+      <Feature n={5} title="vt_f4_t" lead="vt_f4_d" muted>
+        <WordsArt />
+      </Feature>
 
-/**
- * What VoiceTecx is for, right after the hero (Niko, 2026-11-29: what it is, what it can do for you, then the
- * benchmark, then the specifications): what it does, who it's for, and where it does better.
- */
-export function VoiceTecxIntro() {
-  const { t } = useLanguage()
-  return (
-    <>
-      {/* TODO(Niko): a 15-second screen recording here (dictating mixed Mandarin and English into LINE, Notes, Mail). */}
+      <Feature n={6} title="vt_s_live_title" lead="vt_s_live_lead">
+        <BarChart {...LIVETAKE}>
+          <div className="hidden sm:block">
+            <LiveTakeTimeline />
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
+        </BarChart>
+      </Feature>
+
+      <Feature n={7} title="vt_s_file_title" lead="vt_s_file_lead" muted>
+        <FilesArt />
+      </Feature>
+
+      <Feature n={8} title="vt_fn_priv_t" lead="vt_fn_priv_d">
+        <PrivateArt />
+      </Feature>
+
       <section className="bg-muted py-14 md:py-24">
-        <div className="container px-4 md:px-6 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-10">{t("vt_feat_title")}</h2>
-          <Cards items={FEATURES} />
-        </div>
-      </section>
-
-      <section className="py-14 md:py-24">
         <div className="container px-4 md:px-6 max-w-6xl">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-10">{t("vt_aud_title")}</h2>
           <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-4 md:gap-6`}>
@@ -460,10 +582,6 @@ export function VoiceTecxIntro() {
           </div>
         </div>
       </section>
-
-      <div className="bg-muted">
-        <VoiceTecxStrengths />
-      </div>
     </>
   )
 }
