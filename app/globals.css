@@ -564,3 +564,45 @@ html[data-idle] *::after {
   0%, 100% { background-color: transparent; }
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
+
+/* Home hero backgrounds (components/hero-bg): one series look. Dark navy, thin white/grey lines, purple the only
+   accent. Animations run only when the visitor has not asked for reduced motion. */
+.hbg-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hbg-grid line { stroke: rgba(255,255,255,0.06); stroke-width: 1; }
+.hbg-line { stroke: rgba(255,255,255,0.22); stroke-width: 1.5; fill: none; }
+.hbg-line-strong { stroke: rgba(255,255,255,0.45); stroke-width: 2; fill: none; }
+.hbg-accent-line { stroke: #8c52ff; stroke-width: 2.5; fill: none; }
+.hbg-shape { stroke: rgba(255,255,255,0.32); stroke-width: 1.5; fill: rgba(255,255,255,0.02); }
+.hbg-accent-stroke { stroke: #8c52ff; }
+.hbg-dim { opacity: 0.6; }
+.hbg-frame { stroke: rgba(255,255,255,0.14); stroke-width: 1.5; stroke-dasharray: 8 8; fill: none; }
+.hbg-cross { stroke: #8c52ff; stroke-width: 3; }
+.hbg-led { fill: #8c52ff; }
+.hbg-dot { fill: #8c52ff; opacity: 0.55; }
+.hbg-pulse { stroke: #8c52ff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.04 1; stroke-dashoffset: 0; opacity: 0; }
+.hbg-schematic line, .hbg-schematic path { stroke: rgba(255,255,255,0.32); stroke-width: 2; fill: none; }
+.hbg-candle-up { fill: #8c52ff; opacity: 0.7; }
+.hbg-candle-down { fill: rgba(255,255,255,0.35); }
+.hbg-bar { height: 5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hbg-dot { animation: hbg-dot 4s ease-in-out infinite; opacity: 0.15; }
+  .hbg-pulse { stroke-dasharray: 12 2000; animation: hbg-pulse 2.6s linear infinite; opacity: 1; }
+  .hbg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hbg-draw 3.2s ease-out forwards; }
+  .hbg-candle { opacity: 0; animation: hbg-fade 0.5s ease-out forwards; }
+  .hbg-led, .hbg-blink { animation: hbg-blink 1.6s ease-in-out infinite; }
+  .hbg-bar { animation: hbg-bar 0.9s ease-in-out infinite alternate; }
+  .hbg-type { clip-path: inset(0 100% 0 0); animation: hbg-type 2.8s steps(28) 0.4s forwards; }
+  .hero-progress { animation: hero-progress var(--hero-ms, 4500ms) linear forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress { display: none; }
+}
+@keyframes hbg-dot { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.9; } }
+@keyframes hbg-pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -600; } }
+@keyframes hbg-draw { to { stroke-dashoffset: 0; } }
+@keyframes hbg-fade { to { opacity: 1; } }
+@keyframes hbg-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes hbg-bar { from { height: 4px; } to { height: 12px; } }
+@keyframes hbg-type { to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
