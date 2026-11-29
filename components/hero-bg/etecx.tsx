@@ -62,7 +62,7 @@ function Circuit() {
   )
 }
 
-// Two layouts: landscape on wider screens (circuit scaled up across the top, traces below), portrait on phones
+// Two layouts: landscape on wider screens (circuit on the right, traces across the whole frame), portrait on phones
 // (circuit at full width, taller traces stacked under it), so each fills its frame.
 export default function ETecxBg() {
   return (
@@ -83,20 +83,14 @@ export default function ETecxBg() {
           </g>
         </g>
       </svg>
-      <svg className="hbg-svg hidden md:block" viewBox="80 150 1180 590" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs>
-          <clipPath id="hbg-et-d">
-            <rect x={80} y={150} width={1180} height={590} />
-          </clipPath>
-        </defs>
-        <g className="hbg-schematic hbg-scaled" transform="translate(160 170) scale(1.3) translate(-130 -190)">
+      {/* wider screens: the circuit on the right, the two traces running the full width of the frame, under the text */}
+      <svg className="hbg-svg hidden md:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g className="hbg-schematic" transform="translate(730 120) scale(1.05) translate(-130 -190)">
           <Circuit />
         </g>
-        <g clipPath="url(#hbg-et-d)">
-          <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${W}px`, ["--hbg-dur" as string]: "1.6s" }}>
-            <path d={square(80, 612, W, 62, 17)} className="hbg-draw hbg-line-strong" pathLength={1} />
-            <path d={triangle(80, 682, W, 36, 17)} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.4s" }} />
-          </g>
+        <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${W}px`, ["--hbg-dur" as string]: "1.6s" }}>
+          <path d={square(-80, 590, W, 72, 23)} className="hbg-draw hbg-line-strong" pathLength={1} />
+          <path d={triangle(-80, 720, W, 46, 23)} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.4s" }} />
         </g>
       </svg>
     </>

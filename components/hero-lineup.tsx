@@ -16,6 +16,7 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
 const STEP_MS = 4500
 
 // Each background loads the first time its product is featured.
+const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })
 const BACKGROUNDS: Record<string, ComponentType> = {
   tecxmap: dynamic(() => import("@/components/hero-bg/tecxmap"), { ssr: false }),
   datatecx: dynamic(() => import("@/components/hero-bg/datatecx"), { ssr: false }),
@@ -139,11 +140,11 @@ export function HeroLineup() {
       }}
       className={`${userPaused ? "hero-paused " : ""}[touch-action:pan-y] relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
-      {/* The scenes stay clear of the text: the top half on phones (fading out before the text), the right side
-          on desktop. Busy art never sits behind words. The TecxMap island is the exception (Niko, 2026-11-29): it fills
-          the frame, and its south may run under the text, behind the scrim. */}
+      {/* On phones the scenes fill the top of the frame and fade out before the text (the TecxMap island runs a little
+          under it). On wider screens every scene fills the whole frame, its main subject on the right; what runs
+          under the text on the left is quiet and sits behind the scrim (Niko, 2026-11-29). */}
       <div
-        className="absolute inset-0 md:left-[46%] -z-10 md:[mask-image:linear-gradient(to_right,transparent,black_14%)]"
+        className="absolute inset-0 -z-10"
         aria-hidden="true"
       >
         {products.map((p, i) => {
@@ -152,7 +153,7 @@ export function HeroLineup() {
           return (
             <div
               key={p.id}
-              className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%] md:h-[108%]" : p.id === "alphatecx" || p.id === "etecx" ? "h-[66%] md:h-full" : "h-[54%] md:h-full"} [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
+              className={`absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : p.id === "voicetecx" ? "h-[54%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none] transition-opacity duration-[600ms] ease-out`}
               style={{ opacity: i + 1 === active ? 1 : 0 }}
             >
               {/* remount when featured again, so its drawing animation replays */}
@@ -161,12 +162,16 @@ export function HeroLineup() {
           )
         })}
       </div>
-      {/* the intro slide's picture: a soft purple glow, nothing to read behind the headline */}
+      {/* the intro slide's picture: the x lattice over a soft purple glow */}
       <div
         className="hero-intro-glow absolute inset-0 -z-10 transition-opacity duration-[600ms] ease-out"
         style={{ opacity: active === 0 ? 1 : 0 }}
         aria-hidden="true"
-      />
+      >
+        <div className="absolute inset-x-0 top-0 h-[66%] md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]">
+          {active === 0 && <IntroBg />}
+        </div>
+      </div>
       {/* keep the text readable: a soft shadow only behind the text in the lower left */}
       <div
         className="hero-scrim absolute inset-0 -z-10"
@@ -177,7 +182,7 @@ export function HeroLineup() {
         <div
           // follows the finger at half speed during a swipe (transform and opacity only), then eases back
           style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
-          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-12 md:before:-inset-y-10 before:rounded-[48px] before:bg-[rgb(var(--hero-bg)/0.75)] before:blur-2xl before:content-['']`}
+          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']`}
         >
         {/* The one h1 stays in the page on every slide; on product slides it is for screen readers and search only. */}
         <h1
