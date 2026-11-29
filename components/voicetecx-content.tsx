@@ -67,14 +67,14 @@ const LIVETAKE: Chart = {
 }
 // Before and after, each from the app's own tests: eval/results-vocab-gate.md (h024 林雅區 → 苓雅區; agencies rule A,
 // 建保署 → 健保署, in 「{誤}寄來一封信」) and Tests/DictationCoreTests/NumberStyleTests.swift (the rest, verbatim).
+// Money (3 萬 5 千 → 35,000) and time (11 點 45 分 → 11:45) are off the page until the team decides on the style:
+// Niko, 2026-11-29: Taiwan often writes 3 萬 5 千 and 11 點 45 分, and the app should accept both.
 const BEFORE_AFTER: { kind: Key; heard: string; wrote: string; mark: string }[] = [
   { kind: "vt_s_k_district", heard: "高雄市林雅區", wrote: "高雄市苓雅區", mark: "苓雅區" },
   { kind: "vt_s_k_agency", heard: "建保署寄來一封信", wrote: "健保署寄來一封信", mark: "健保署" },
   { kind: "vt_s_k_mobile", heard: "我的電話是 0 9 1 2 3 4 5 6 7 8", wrote: "我的電話是 0912-345-678", mark: "0912-345-678" },
   { kind: "vt_s_k_landline", heard: "公司的市話是 02 23456789", wrote: "公司的市話是 (02) 2345-6789", mark: "(02) 2345-6789" },
-  { kind: "vt_s_k_money", heard: "薪水大概 3 萬 5 千", wrote: "薪水大概 35,000", mark: "35,000" },
   { kind: "vt_s_k_law", heard: "依民法第一百八十四條第一項", wrote: "依民法第 184 條第 1 項", mark: "第 184 條第 1 項" },
-  { kind: "vt_s_k_time", heard: "晚上 11 點 45 分起飛", wrote: "晚上 11:45 起飛", mark: "11:45" },
 ]
 // eval/results-vocab-gate.md: list sizes, and false changes on correct text at each version ("How it got to zero").
 const SCALE: { n: string; label: Key }[] = [
@@ -527,7 +527,7 @@ export function VoiceTecxIntro() {
       </Feature>
 
       <Feature n={3} id="taiwan" title="vt_fn_format_t" lead="vt_fn_format_d" muted wide>
-        <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-4`}>
+        <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-3`}>
           {BEFORE_AFTER.map((b) => (
             <div key={b.kind} className={`${ITEM} !w-[70%] md:!w-auto flex`}>
               <BeforeAfter {...b} />
