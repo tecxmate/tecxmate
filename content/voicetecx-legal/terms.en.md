@@ -1,6 +1,6 @@
 # VoiceTecx Licence Agreement
 
-Effective [TO FILL: date] · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
+Effective 29 November 2026 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
 
 ## 1. Free use
 VoiceTecx can be used free of charge: unlimited for the first 7 days, then 30 minutes of speech a month (dictation

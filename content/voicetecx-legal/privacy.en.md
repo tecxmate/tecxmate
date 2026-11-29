@@ -1,6 +1,6 @@
 # VoiceTecx Privacy Policy
 
-Effective [TO FILL: date] · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
+Effective 29 November 2026 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
 
 VoiceTecx turns speech into text **on your Mac**. This page says exactly what the app and our shop do with your data.
 
