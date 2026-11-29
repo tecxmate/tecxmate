@@ -48,7 +48,7 @@ export function HeroLineup() {
   const [held, setHeld] = useState(false) // pointer or focus inside the list
   const [hidden, setHidden] = useState(false)
   const [loaded, setLoaded] = useState<Set<string>>(() => new Set([products[0]?.id]))
-  const listRef = useRef<HTMLUListElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
 
   const paused = reduced || stopped || held || hidden
 
@@ -79,8 +79,8 @@ export function HeroLineup() {
 
   return (
     <section className="relative isolate overflow-hidden bg-[#07070c] text-white min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]">
-      {/* backgrounds, cross-fading; on desktop the picture sits on the right */}
-      <div className="absolute inset-0 md:right-[32%] -z-10" aria-hidden="true">
+      {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
+      <div className="absolute inset-0 md:left-[32%] -z-10" aria-hidden="true">
         {products.map((p, i) => {
           const Bg = BACKGROUNDS[p.id]
           if (!Bg || !loaded.has(p.id)) return null
@@ -96,20 +96,20 @@ export function HeroLineup() {
           )
         })}
       </div>
-      {/* keep white text readable: stronger behind the text */}
+      {/* keep white text readable: a soft shadow only behind the text in the lower left */}
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_120%_75%_at_100%_100%,rgba(7,7,12,0.92)_0%,rgba(7,7,12,0.7)_40%,rgba(7,7,12,0.15)_75%,transparent_100%)] md:bg-[radial-gradient(ellipse_70%_80%_at_100%_100%,rgba(7,7,12,0.95)_0%,rgba(7,7,12,0.75)_45%,transparent_80%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_120%_60%_at_0%_100%,rgba(7,7,12,0.9)_0%,rgba(7,7,12,0.65)_40%,rgba(7,7,12,0.1)_75%,transparent_100%)] md:bg-[radial-gradient(ellipse_65%_75%_at_0%_100%,rgba(7,7,12,0.95)_0%,rgba(7,7,12,0.7)_45%,transparent_80%)]"
         aria-hidden="true"
       />
 
-      <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-6 md:pt-10 md:pb-12 flex flex-col justify-end items-end text-right [text-shadow:0_1px_14px_rgba(0,0,0,0.75)]">
-        <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-6 md:mb-10" suppressHydrationWarning>
+      <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-6 md:pt-10 md:pb-12 flex flex-col justify-end items-start text-left [text-shadow:0_1px_14px_rgba(0,0,0,0.75)]">
+        <h1 className="text-white text-[1.65rem] md:text-5xl font-semibold tracking-tight leading-tight mb-5 md:mb-8" suppressHydrationWarning>
           {t("ph_hero_title")}
         </h1>
 
-        <ul
+        <div
           ref={listRef}
-          className="flex flex-col items-end gap-1 md:gap-2 max-w-md"
+          className="max-w-md"
           onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
           onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
           onFocus={(e) => (e.target as HTMLElement).matches(":focus-visible") && setHeld(true)}
@@ -117,62 +117,68 @@ export function HeroLineup() {
             if (!listRef.current?.contains(e.relatedTarget as Node)) setHeld(false)
           }}
         >
-          {products.map((p, i) => {
-            const on = i === active
+          {/* Only the featured product shows; tapping it opens its page. */}
+          {(() => {
+            const p = products[active]
+            if (!p) return null
             const pill = status(p.id)
             return (
-              <li key={p.id}>
-                <a
-                  href={p.href}
-                  {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  aria-current={on ? "true" : undefined}
-                  className={`group block rounded-lg py-1.5 md:py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] transition-opacity duration-300 ${
-                    on ? "opacity-100" : "opacity-40 hover:opacity-70"
-                  }`}
-                  // A phone tap also fires enter and focus events, so hover counts only for a mouse and focus only from
-                  // the keyboard; otherwise the first tap would open the product instead of featuring it.
-                  onPointerEnter={(e) => e.pointerType === "mouse" && feature(i)}
-                  onFocus={(e) => e.currentTarget.matches(":focus-visible") && feature(i)}
-                  onClick={(e) => {
-                    // First tap features the row; a tap on the featured row opens it.
-                    if (!on) {
-                      e.preventDefault()
-                      feature(i)
-                      setStopped(true)
-                    }
-                  }}
-                >
-                  <span className="flex items-center justify-end gap-3">
-                    <ProductWordmark
-                      name={p.name as ProductName}
-                      className={`block w-auto text-white transition-[height] duration-300 ${on ? "h-7 md:h-9" : "h-5 md:h-7"}`}
-                      markClassName={`text-[#8c52ff] ${on ? "[filter:drop-shadow(0_0_6px_rgba(140,82,255,0.9))]" : ""}`}
-                    />
-                    {on && pill && (
-                      <span className="whitespace-nowrap rounded-full border border-white/25 px-2 py-0.5 text-[11px] font-medium text-white/80">
-                        {pill}
-                      </span>
-                    )}
-                  </span>
-                  {on && (
-                    <>
-                      <span className="mt-1 block text-sm text-white/65">{t(p.sub)}</span>
-                      {!paused && (
-                        <span className="mt-2 ml-auto block h-px w-full max-w-[16rem] bg-white/15 overflow-hidden" aria-hidden="true">
-                          <span
-                            key={active}
-                            className="hero-progress block h-full w-full origin-left bg-[#8c52ff]"
-                            style={{ ["--hero-ms" as string]: `${STEP_MS}ms` }}
-                          />
-                        </span>
-                      )}
-                    </>
+              <a
+                key={p.id}
+                href={p.href}
+                {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="hero-feature block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
+              >
+                <span className="flex items-center gap-3">
+                  <ProductWordmark
+                    name={p.name as ProductName}
+                    className="block w-auto h-10 md:h-14 text-white"
+                    markClassName="text-[#8c52ff] [filter:drop-shadow(0_0_8px_rgba(140,82,255,0.9))]"
+                  />
+                  {pill && (
+                    <span className="whitespace-nowrap rounded-full border border-white/25 px-2 py-0.5 text-[11px] font-medium text-white/80 [text-shadow:none]">
+                      {pill}
+                    </span>
                   )}
-                </a>
-              </li>
+                </span>
+                <span className="mt-1.5 block text-sm md:text-base text-white/70">{t(p.sub)}</span>
+              </a>
             )
-          })}
-        </ul>
+          })()}
+
+          {/* One dot per product: shows where the carousel is, and picks a product. */}
+          <div className="mt-4 flex items-center gap-2" role="group" aria-label={t("products")}>
+            {products.map((p, i) => {
+              const on = i === active
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-label={p.name}
+                  aria-pressed={on}
+                  onClick={() => {
+                    feature(i)
+                    setStopped(true)
+                  }}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && feature(i)}
+                  className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] ${
+                    on ? "w-10 bg-white/20" : "w-1.5 bg-white/35 hover:bg-white/60"
+                  }`}
+                >
+                  {on && (
+                    <span
+                      key={active}
+                      className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
+                      style={{ ["--hero-ms" as string]: `${STEP_MS}ms` }}
+                    />
+                  )}
+                  {/* a bigger, invisible tap target */}
+                  <span className="absolute -inset-3" aria-hidden="true" />
+                </button>
+              )
+            })}
+          </div>
+        </div>
 
         <div className="mt-6 md:mt-10">
           <a

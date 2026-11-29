@@ -245,7 +245,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
     // "Meeting" comes back only when the app records and transcribes meetings itself.
     tagline: b("Private Voice Typing and Transcription", "私密語音輸入・逐字稿"),
-    sub: b("On-device dictation for the Mac", "Mac 裝置端語音輸入"),
+    sub: b("On-device dictation for Mac", "Mac 裝置端語音輸入"),
     line: b(
       "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Fully offline, private and secure.",
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。完全離線，私密又安全。",
