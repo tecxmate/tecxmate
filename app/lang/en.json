@@ -382,7 +382,7 @@
   "vte_how_t": "How it runs",
   "vte_how_d": "We set it up with your IT team. Your staff keep working the way they do now.",
   "vte_s1": "We install the server",
-  "vte_s1_d": "On your own Linux server, with or without a GPU, or on a TECXMATE server we provide.",
+  "vte_s1_d": "On your own Linux server, with or without a GPU, or on the DataTecx server we provide.",
   "vte_s2": "Each Mac connects",
   "vte_s2_d": "In VoiceTecx settings, choose Office server and enter the team key. If the server can't be reached, the Mac does the work itself.",
   "vte_s3": "Press and talk",
@@ -404,5 +404,17 @@
   "vte_q4_a": "Only the minutes used per seat and a usage log (time, seat, length). Never the audio or the text.",
   "vte_q5": "Can we add our own words?",
   "vte_q5_a": "Yes. An admin adds the team's words once and every seat gets them. Each person can still add their own.",
-  "vte_note": "VoiceTecx Enterprise is in pilot. Details are agreed with each firm."
+  "vte_note": "VoiceTecx Enterprise is in pilot. Details are agreed with each firm.",
+  "vte_part_of": "Part of DataTecx",
+  "vte_dt_t": "The voice input for DataTecx",
+  "vte_dt_d": "VoiceTecx Enterprise is part of DataTecx, our knowledge system that runs offline on your own server. What your team says becomes text that DataTecx can search and answer from.",
+  "vte_dt_box": "Your own server, offline",
+  "vte_dt_1": "Speak",
+  "vte_dt_1_d": "Staff dictate notes, records and meetings with VoiceTecx.",
+  "vte_dt_2": "Text",
+  "vte_dt_2_d": "Clean Traditional Chinese and English, with punctuation and Taiwan names written right.",
+  "vte_dt_3": "DataTecx",
+  "vte_dt_3_d": "Search it and ask questions. Every answer shows its source and date.",
+  "vte_dt_note": "The speech server still keeps nothing. Only the text your team chooses to save goes into DataTecx.",
+  "vte_dt_link": "About DataTecx"
 }
