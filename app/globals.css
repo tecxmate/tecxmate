@@ -556,6 +556,10 @@ html[data-idle] *::after {
   35%, 85% { width: var(--w, 100%); opacity: 1; }
   100% { width: var(--w, 100%); opacity: 0; }
 }
+/* VoiceTecx Enterprise diagram: speech flowing along the office network (components/voicetecx-enterprise.tsx) */
+@keyframes vte-flow {
+  to { stroke-dashoffset: -22; }
+}
 @keyframes vt-glow {
   0%, 100% { background-color: transparent; }
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }

@@ -251,6 +251,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     ctas: [
       { label: b("Download the beta", "下載測試版"), href: VOICETECX_DMG, primary: true },
       { label: b("Join the early-bird list", "加入早鳥名單"), href: "/products/voicetecx/early-bird" },
+      { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
       "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded. No account, no subscription.",
