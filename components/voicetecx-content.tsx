@@ -170,7 +170,7 @@ export function VoiceTecxResults() {
     [String(std.punct), "vt_hl_punct", apple.punct],
   ]
   return (
-    <Chapter id="results" title="vt_num_title" lead="vt_num_lead" muted>
+    <Chapter id="results" title="vt_num_title" muted>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-4">
         {HEAD.map(([n, label, vs]) => (
           <div key={label} className="rounded-3xl bg-card border border-border p-8 text-center">
@@ -217,14 +217,13 @@ function around(text: string, part: string): [string, string, string] {
   return i < 0 ? [text, "", ""] : [text.slice(0, i), part, text.slice(i + part.length)]
 }
 
-function BeforeAfter({ kind, why, heard, wrote, mark, wrong }: (typeof BEFORE_AFTER)[number]) {
+function BeforeAfter({ kind, heard, wrote, mark, wrong }: (typeof BEFORE_AFTER)[number]) {
   const { t } = useLanguage()
   const [pre, , post] = around(wrote, mark)
   const [hPre, hWrong, hPost] = wrong ? around(heard, wrong) : [heard, "", ""]
   return (
     <article className="w-full rounded-2xl bg-card border border-border p-5 flex flex-col">
       <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">{t(kind)}</p>
-      <p className="text-xs text-muted-foreground mb-3">{t(why)}</p>
       <p className="text-xs text-muted-foreground mb-1">{t("vt_s_heard")}</p>
       <p className="text-base text-muted-foreground line-through decoration-[#AEAEB2] break-words">
         {hPre}
@@ -330,7 +329,6 @@ function FilesArt() {
           </div>
         </div>
       </div>
-      <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t("vt_s_file_note")}</p>
     </figure>
   )
 }
@@ -472,13 +470,12 @@ function Chapter({
   )
 }
 
-/** A rounded feature tile: title, one line, and its picture. */
-function Tile({ title, lead, className = "", children }: { title: Key; lead: Key; className?: string; children: ReactNode }) {
+/** A rounded feature tile: a title and its picture, no explanation line (Niko, 2026-11-29). */
+function Tile({ title, className = "", children }: { title: Key; className?: string; children: ReactNode }) {
   const { t } = useLanguage()
   return (
     <article className={`rounded-3xl bg-card border border-border p-6 md:p-8 flex flex-col overflow-hidden ${className}`}>
-      <h3 className="text-2xl font-semibold tracking-tight text-foreground">{t(title)}</h3>
-      <p className="mt-2 mb-6 text-base text-muted-foreground leading-relaxed">{t(lead)}</p>
+      <h3 className="mb-6 text-2xl font-semibold tracking-tight text-foreground">{t(title)}</h3>
       <div className="min-w-0">{children}</div>
     </article>
   )
@@ -488,7 +485,7 @@ export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
     <>
-      <Chapter id="overview" title="vt_fn_any_t" lead="vt_fn_any_d" dark>
+      <Chapter id="overview" title="vt_fn_any_t" dark>
         <div className="mx-auto max-w-4xl md:pb-8">
           <AnyAppArt />
         </div>
@@ -501,7 +498,7 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      <Chapter id="taiwan" title="vt_fn_format_t" lead="vt_fn_format_d" muted>
+      <Chapter id="taiwan" title="vt_fn_format_t" muted>
         <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-3`}>
           {BEFORE_AFTER.map((b) => (
             <div key={b.kind} className={`${ITEM} !w-[70%] md:!w-auto flex`}>
@@ -516,9 +513,9 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      <Chapter title="vt_more_t" lead="vt_more_d">
+      <Chapter title="vt_more_t">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <Tile title="vt_fn_names_t" lead="vt_fn_names_d" className="lg:col-span-2">
+          <Tile title="vt_fn_names_t" className="lg:col-span-2">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {SCALE.map(({ n, label }) => (
                 <div key={label}>
@@ -535,20 +532,20 @@ export function VoiceTecxIntro() {
               </p>
             </div>
           </Tile>
-          <Tile title="vt_f4_t" lead="vt_f4_d">
+          <Tile title="vt_f4_t">
             <WordsArt />
           </Tile>
-          <Tile title="vt_s_file_title" lead="vt_s_file_lead" className="lg:col-span-2">
+          <Tile title="vt_s_file_title" className="lg:col-span-2">
             <FilesArt />
           </Tile>
-          <Tile title="vt_s_live_title" lead="vt_s_live_lead">
+          <Tile title="vt_s_live_title">
             <LiveTakeTimeline />
             <p className="mt-5 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
           </Tile>
         </div>
       </Chapter>
 
-      <Chapter title="vt_fn_priv_t" lead="vt_fn_priv_d" dark>
+      <Chapter title="vt_fn_priv_t" dark>
         <div className="mx-auto max-w-2xl">
           <PrivateArt />
         </div>
