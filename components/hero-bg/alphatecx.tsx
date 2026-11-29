@@ -1,59 +1,111 @@
 /**
- * Home hero background for AlphaTecx: a live-looking chart that keeps moving. Two price lines in the upper band,
- * candles and volume in the lower band (the bands never overlap), all scrolling left in a seamless loop: the series
- * are periodic (sums of harmonics, made by a script), so the copy one period on lines up with the first. Not market
- * data: no tickers, prices or company names. Motion is transform only.
+ * Home hero background for AlphaTecx, showing what it reads that a stock app doesn't (Niko, 2026-11-29):
+ * - the price, as big candles with real swings;
+ * - under it, the three institutional investors' net buying and selling each day (三大法人: foreign investors in
+ *   purple, investment trusts lighter, dealers grey), bars up for net buy and down for net sell, moving with price;
+ * - beside it, a supply chain: suppliers feeding one company (purple) feeding its customers, data flowing along the
+ *   links.
+ * Price and flows scroll left together in a seamless loop (the series are periodic: 24 days, made by a script).
+ * Not market data: no tickers, prices or company names. Motion is transform, opacity and dash offset only.
  */
-const LINE_A = "M40,236 L60,233 L80,217 L100,210 L120,208 L140,213 L160,215 L180,205 L200,203 L220,200 L240,182 L260,181 L280,173 L300,142 L320,137 L340,136 L360,127 L380,137 L400,134 L420,125 L440,128 L460,122 L480,114 L500,105 L520,98 L540,92 L560,108 L580,149 L600,159 L620,161 L640,173 L660,167 L680,170 L700,179 L720,186 L740,195 L760,186 L780,174 L800,154 L820,140 L840,159 L860,171 L880,155 L900,150 L920,173 L940,188 L960,178 L980,182 L1000,190 L1020,198 L1040,202 L1060,195 L1080,203 L1100,207 L1120,203 L1140,217 L1160,220 L1180,218 L1200,224 L1220,227 L1240,236 L1260,233 L1280,217 L1300,210 L1320,208 L1340,213 L1360,215 L1380,205 L1400,203 L1420,200 L1440,182 L1460,181 L1480,173 L1500,142 L1520,137 L1540,136 L1560,127 L1580,137 L1600,134 L1620,125 L1640,128 L1660,122 L1680,114 L1700,105 L1720,98 L1740,92 L1760,108 L1780,149 L1800,159 L1820,161 L1840,173 L1860,167 L1880,170 L1900,179 L1920,186 L1940,195 L1960,186 L1980,174 L2000,154 L2020,140 L2040,159 L2060,171 L2080,155 L2100,150 L2120,173 L2140,188 L2160,178 L2180,182 L2200,190 L2220,198 L2240,202 L2260,195 L2280,203 L2300,207 L2320,203 L2340,217 L2360,220 L2380,218 L2400,224 L2420,227 L2440,236"
-const LINE_B = "M40,372 L60,366 L80,366 L100,372 L120,372 L140,367 L160,354 L180,349 L200,352 L220,350 L240,345 L260,334 L280,322 L300,329 L320,339 L340,336 L360,339 L380,339 L400,333 L420,334 L440,323 L460,321 L480,330 L500,324 L520,323 L540,320 L560,317 L580,320 L600,310 L620,307 L640,307 L660,306 L680,316 L700,312 L720,306 L740,307 L760,307 L780,312 L800,313 L820,306 L840,295 L860,285 L880,274 L900,262 L920,268 L940,271 L960,269 L980,283 L1000,300 L1020,321 L1040,331 L1060,312 L1080,308 L1100,328 L1120,337 L1140,340 L1160,356 L1180,366 L1200,355 L1220,359 L1240,372 L1260,366 L1280,366 L1300,372 L1320,372 L1340,367 L1360,354 L1380,349 L1400,352 L1420,350 L1440,345 L1460,334 L1480,322 L1500,329 L1520,339 L1540,336 L1560,339 L1580,339 L1600,333 L1620,334 L1640,323 L1660,321 L1680,330 L1700,324 L1720,323 L1740,320 L1760,317 L1780,320 L1800,310 L1820,307 L1840,307 L1860,306 L1880,316 L1900,312 L1920,306 L1940,307 L1960,307 L1980,312 L2000,313 L2020,306 L2040,295 L2060,285 L2080,274 L2100,262 L2120,268 L2140,271 L2160,269 L2180,283 L2200,300 L2220,321 L2240,331 L2260,312 L2280,308 L2300,328 L2320,337 L2340,340 L2360,356 L2380,366 L2400,355 L2420,359 L2440,372"
-const CANDLES: [number, number, number, number, number][] = [[40, 594, 640, 652, 579], [90, 640, 640, 648, 634], [140, 640, 572, 662, 556], [190, 572, 529, 586, 509], [240, 529, 511, 542, 491], [290, 511, 484, 531, 475], [340, 484, 475, 494, 464], [390, 475, 473, 484, 457], [440, 473, 470, 483, 457], [490, 470, 495, 503, 449], [540, 495, 526, 538, 482], [590, 526, 540, 555, 506], [640, 540, 547, 560, 519], [690, 547, 540, 561, 526], [740, 540, 521, 554, 515], [790, 521, 518, 534, 509], [840, 518, 527, 533, 499], [890, 527, 549, 557, 514], [940, 549, 579, 597, 534], [990, 579, 595, 606, 565], [1040, 595, 612, 627, 576], [1090, 612, 627, 635, 597], [1140, 627, 603, 637, 592], [1190, 603, 594, 621, 580], [1240, 594, 640, 652, 579], [1290, 640, 640, 648, 634], [1340, 640, 572, 662, 556], [1390, 572, 529, 586, 509], [1440, 529, 511, 542, 491], [1490, 511, 484, 531, 475], [1540, 484, 475, 494, 464], [1590, 475, 473, 484, 457], [1640, 473, 470, 483, 457], [1690, 470, 495, 503, 449], [1740, 495, 526, 538, 482], [1790, 526, 540, 555, 506], [1840, 540, 547, 560, 519], [1890, 547, 540, 561, 526], [1940, 540, 521, 554, 515], [1990, 521, 518, 534, 509], [2040, 518, 527, 533, 499], [2090, 527, 549, 557, 514], [2140, 549, 579, 597, 534], [2190, 579, 595, 606, 565], [2240, 595, 612, 627, 576], [2290, 612, 627, 635, 597], [2340, 627, 603, 637, 592], [2390, 603, 594, 621, 580], [2440, 594, 640, 652, 579]]
-const VOLUME = [35, 43, 49, 31, 37, 33, 33, 40, 31, 34, 32, 50, 41, 47, 50, 24, 35, 50, 46, 19, 19, 31, 17, 23]
+// [open, close, high, low, foreign, trust, dealer]: price 0..1 (1 = top), flows -1..1 (+ = net buy)
+const DAYS: number[][] = [[0.259, 0.043, 0.316, 0.005, -0.233, -0.072, -0.313], [0.043, 0.153, 0.272, -0.074, 0.296, 0.184, -0.233], [0.153, 0.309, 0.341, 0.076, 0.046, -0.063, -0.176], [0.309, 0.3, 0.342, 0.228, -0.053, 0.224, 0.013], [0.3, 0.103, 0.387, 0.028, -0.281, -0.216, -0.152], [0.103, 0.0, 0.223, -0.12, -0.002, 0.044, -0.127], [0.0, 0.182, 0.233, -0.056, 0.101, 0.355, -0.068], [0.182, 0.159, 0.288, 0.094, 0.216, 0.214, -0.342], [0.159, 0.259, 0.308, 0.047, 0.175, 0.423, -0.07], [0.259, 0.404, 0.44, 0.173, 0.433, -0.021, -0.283], [0.404, 0.555, 0.615, 0.287, 0.435, -0.118, -0.173], [0.555, 0.148, 0.594, 0.112, -0.605, -0.607, 0.04], [0.148, 0.137, 0.218, 0.09, 0.112, -0.262, 0.099], [0.137, 0.171, 0.212, 0.069, -0.099, -0.125, 0.323], [0.171, 0.211, 0.313, 0.114, 0.294, -0.159, -0.072], [0.211, 0.179, 0.318, 0.091, -0.288, 0.304, -0.195], [0.179, 0.616, 0.67, 0.079, 0.732, 0.277, -0.292], [0.616, 1.0, 1.038, 0.534, 0.581, 0.433, -0.087], [1.0, 0.478, 1.071, 0.362, -1.0, -0.444, 0.25], [0.478, 0.73, 0.777, 0.435, 0.71, 0.455, -0.171], [0.73, 0.461, 0.777, 0.365, -0.26, -0.463, 0.307], [0.461, 0.529, 0.638, 0.377, 0.083, -0.207, -0.315], [0.529, 0.674, 0.791, 0.478, 0.393, -0.028, 0.222], [0.674, 0.259, 0.758, 0.203, -0.973, -0.243, -0.294]]
 
-// The chart always fills its frame (slice): a closer crop on phones; on wider screens it runs the full width, under
-// the text.
-export default function AlphaTecxBg() {
+type Area = { x0: number; x1: number; top: number; bottom: number; zero: number; amp: number; step: number; id: string }
+
+function Market({ a }: { a: Area }) {
+  const n = Math.ceil((a.x1 - a.x0) / a.step) + DAYS.length + 2
+  const py = (v: number) => a.bottom - v * (a.bottom - a.top)
+  const cw = a.step * 0.62 // candle body
+  const bw = a.step * 0.24 // one flow bar; three side by side
   return (
     <>
-      <Chart id="hbg-at-p" fit="slice" className="hbg-svg md:hidden" />
-      <Chart id="hbg-at-d" fit="slice" className="hbg-svg hidden md:block" />
+      <defs>
+        <clipPath id={a.id}>
+          <rect x={a.x0} y={a.top - 40} width={a.x1 - a.x0} height={a.zero + a.amp - a.top + 80} />
+        </clipPath>
+      </defs>
+      <line x1={a.x0} y1={a.zero} x2={a.x1} y2={a.zero} className="hbg-line" />
+      <g clipPath={`url(#${a.id})`}>
+        <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${DAYS.length * a.step}px`, ["--hbg-dur" as string]: "26s" }}>
+          {Array.from({ length: n }, (_, i) => {
+            const [o, c, h, l, f, t, d] = DAYS[i % DAYS.length]
+            const x = a.x0 + i * a.step + a.step / 2
+            const up = c > o
+            return (
+              <g key={i} className="hbg-candle" style={{ animationDelay: `${(0.2 + (i % 24) * 0.04).toFixed(2)}s` }}>
+                <line x1={x} y1={py(h)} x2={x} y2={py(l)} className="hbg-line-strong" />
+                <rect
+                  x={x - cw / 2}
+                  y={py(Math.max(o, c))}
+                  width={cw}
+                  height={Math.max(6, Math.abs(py(o) - py(c)))}
+                  rx={3}
+                  className={up ? "hbg-candle-up" : "hbg-candle-down"}
+                />
+                {[f, t, d].map((v, k) => (
+                  <rect
+                    key={k}
+                    x={x - bw * 1.5 + k * bw + 1}
+                    y={v > 0 ? a.zero - v * a.amp : a.zero}
+                    width={bw - 2}
+                    height={Math.max(2, Math.abs(v) * a.amp)}
+                    className={`hbg-flowbar hbg-flowbar-${k}`}
+                  />
+                ))}
+              </g>
+            )
+          })}
+        </g>
+      </g>
     </>
   )
 }
 
-function Chart({ id, fit, className }: { id: string; fit: "slice" | "meet"; className: string }) {
+// suppliers (left) → the company (middle, purple) → customers (right); links drawn first, boxes over them
+function SupplyChain({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  const col = [x, x + w / 2, x + w]
+  const sup = [y, y + h / 2, y + h]
+  const cus = [y + h * 0.15, y + h * 0.5, y + h * 0.85]
+  const me: [number, number] = [col[1], y + h / 2]
+  const curve = (x1: number, y1: number, x2: number, y2: number) =>
+    `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`
+  const links = [...sup.map((sy) => curve(col[0], sy, me[0], me[1])), ...cus.map((cy) => curve(me[0], me[1], col[2], cy))]
+  const R = Math.min(w, h) * 0.07
   return (
-    <svg className={className} viewBox="20 60 1240 660" preserveAspectRatio={`xMidYMid ${fit}`} aria-hidden="true">
-      <defs>
-        <clipPath id={id}>
-          <rect x={20} y={60} width={1240} height={660} />
-        </clipPath>
-      </defs>
-      <g className="hbg-grid">
-        {[100, 180, 260, 340, 460, 540, 620, 700].map((y) => (
-          <line key={y} x1={20} y1={y} x2={1260} y2={y} />
-        ))}
-      </g>
-      <line x1={20} y1={405} x2={1260} y2={405} className="hbg-line" />
-      <g clipPath={`url(#${id})`}>
-        <g className="hbg-scroll" style={{ ["--hbg-period" as string]: "-1200px", ["--hbg-dur" as string]: "28s" }}>
-          <path d={LINE_B} className="hbg-draw hbg-line-strong" pathLength={1} />
-          <path d={LINE_A} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: "0.3s" }} />
-          {CANDLES.map(([x, o, c, h, l], i) => (
-            <g key={i} className="hbg-candle" style={{ animationDelay: `${(0.4 + (i % 24) * 0.05).toFixed(2)}s` }}>
-              <line x1={x} y1={h} x2={x} y2={l} className="hbg-line" />
-              <rect
-                x={x - 11}
-                y={Math.min(o, c)}
-                width={22}
-                height={Math.max(5, Math.abs(c - o))}
-                rx={2}
-                className={c < o ? "hbg-candle-up" : "hbg-candle-down"}
-              />
-              <rect x={x - 11} y={712 - VOLUME[i % 24]} width={22} height={VOLUME[i % 24]} rx={2} className="hbg-volume" />
-            </g>
-          ))}
+    <>
+      {links.map((d, i) => (
+        <path key={`l${i}`} d={d} className="hbg-line" />
+      ))}
+      {links.map((d, i) => (
+        <path key={`f${i}`} d={d} pathLength={1000} className="hbg-flow" style={{ animationDelay: `${(i * 0.45).toFixed(2)}s` }} />
+      ))}
+      {[...sup.map((sy) => [col[0], sy]), ...cus.map((cy) => [col[2], cy])].map(([cx, cy], i) => (
+        <g key={`n${i}`}>
+          <circle cx={cx} cy={cy} r={R} className="hbg-solid" />
+          <circle cx={cx} cy={cy} r={R} className="hbg-shape" />
         </g>
-      </g>
-    </svg>
+      ))}
+      <circle cx={me[0]} cy={me[1]} r={R * 1.5} className="hbg-solid" />
+      <circle cx={me[0]} cy={me[1]} r={R * 1.5} className="hbg-shape hbg-accent-stroke" />
+      <circle cx={me[0]} cy={me[1]} r={R * 0.6} className="hbg-led" />
+    </>
+  )
+}
+
+export default function AlphaTecxBg() {
+  return (
+    <>
+      {/* phones: price, flows, then the supply chain under them */}
+      <svg className="hbg-svg md:hidden" viewBox="0 0 800 820" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <Market a={{ x0: 0, x1: 800, top: 50, bottom: 300, zero: 400, amp: 80, step: 50, id: "hbg-at-p" }} />
+        <SupplyChain x={120} y={540} w={560} h={220} />
+      </svg>
+      {/* wider screens: price and flows across the frame (under the text on the left), the supply chain on the right */}
+      <svg className="hbg-svg hidden md:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <Market a={{ x0: 0, x1: 1040, top: 110, bottom: 470, zero: 640, amp: 120, step: 56, id: "hbg-at-d" }} />
+        <SupplyChain x={1130} y={200} w={360} h={460} />
+      </svg>
+    </>
   )
 }
