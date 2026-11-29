@@ -12,7 +12,7 @@ import { useLanguage, type Language } from "@/components/language-provider"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
 import { SHOW_PRODUCTS } from "@/lib/features"
-import { CAREERS_URL, NAV_PRODUCTS } from "@/lib/products-nav"
+import { NAV_PRODUCTS } from "@/lib/products-nav"
 
 const DEFAULT_SECTIONS: SectionVisibility = {
   hero: true,
@@ -163,6 +163,12 @@ export function Navbar() {
               {t("team")}
             </Link>
           )}
+          <Link
+            href="/research"
+            className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+          >
+            {t("nav_research")}
+          </Link>
           {sections.about && (
             <Link
               href="/about"
@@ -171,15 +177,6 @@ export function Navbar() {
               {t("about")}
             </Link>
           )}
-          <Link
-            href="/research"
-            className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
-          >
-            {t("nav_research")}
-          </Link>
-          <a href={CAREERS_URL} className="text-sm font-medium transition-colors hover:text-primary">
-            {t("nav_careers")}
-          </a>
         </nav>
         {/* Language, then theme, in the bar on phones too, beside the menu button (Niko, 2026-11-29). With only two
             languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
@@ -252,6 +249,13 @@ export function Navbar() {
                 {t("team")}
               </Link>
             )}
+            <Link
+              href="/research"
+              className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+              onClick={closeMenu}
+            >
+              {t("nav_research")}
+            </Link>
             {sections.about && (
               <Link
                 href="/about"
@@ -261,16 +265,6 @@ export function Navbar() {
                 {t("about")}
               </Link>
             )}
-            <Link
-              href="/research"
-              className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
-              onClick={closeMenu}
-            >
-              {t("nav_research")}
-            </Link>
-            <a href={CAREERS_URL} className="text-sm font-medium transition-colors hover:text-primary" onClick={closeMenu}>
-              {t("nav_careers")}
-            </a>
           </nav>
         </div>
       )}
