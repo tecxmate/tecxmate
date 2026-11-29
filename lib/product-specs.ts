@@ -306,10 +306,10 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "tecxwork",
     name: "TecxWork",
-    sub: b("Hiring platform for career fairs", "徵才博覽會招募平台"),
+    sub: b("Job board and applicant tracking", "職缺平台與應徵者管理"),
     line: b(
-      "Job seekers find jobs and book interviews, recruiters move candidates through their pipeline, and organizers run the event, all in one place.",
-      "求職者找職缺、預約面試，招募人員推進候選人流程，主辦單位管理整場活動，全部在同一個平台。",
+      "Post jobs, screen CVs and move applicants from application to hire, all in one place. Companies, recruiting agencies and career fairs run on it.",
+      "刊登職缺、篩選履歷，把應徵者從投遞一路推進到錄用，全部在同一個平台。企業、人力仲介與徵才博覽會都在使用。",
     ),
     status: b("Live", "已上線"),
     statusLink: { label: b("work.tecxmate.com", "work.tecxmate.com"), href: "https://work.tecxmate.com", joiner: "at" },
@@ -325,7 +325,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       {
         title: b("General specifications", "基本規格"),
         rows: [
-          [b("Product type", "產品類型"), b("Web app for career fairs and recruiting", "徵才博覽會與招募網頁應用程式")],
+          [b("Product type", "產品類型"), b("Job board and applicant tracking system (ATS)", "職缺平台與應徵者追蹤系統（ATS）")],
           [b("Supported platforms", "支援平台"), b("Any web browser, desktop and phone", "任何網頁瀏覽器，電腦與手機皆可")],
           [b("Languages", "語言"), b("English, 繁體中文, Tiếng Việt", "英文、繁體中文、越南文")],
           [b("Time zone", "時區"), b("Events run on Taipei time", "活動以臺北時間為準")],
@@ -342,13 +342,22 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       {
         title: b("For recruiters", "給招募人員"),
         rows: [
-          [b("Pipeline", "招募看板"), b("Move candidates from application to hire on a board", "在看板上把候選人從收到履歷推進到錄用")],
-          [b("AI screening", "AI 初篩"), b("An AI interviewer runs a first screening and writes a report", "AI 面試官進行初步篩選並寫出報告")],
+          [b("Job listings", "職缺刊登"), b("Post openings; applicants apply in a few taps", "刊登職缺，應徵者幾個步驟就能投遞")],
+          [b("CV screening", "履歷篩選"), b("Search candidates and their CVs; an AI interviewer runs a first screening and writes a report", "搜尋候選人與履歷；AI 面試官進行初步篩選並寫出報告")],
+          [b("Pipeline", "招募看板"), b("Move applicants from application to hire on a board, with stages you set", "在看板上把應徵者從投遞推進到錄用，階段可自訂")],
+          [b("Scorecards and interviews", "評分與面試"), b("Score candidates and book interview slots", "為候選人評分並安排面試時段")],
           [b("Notifications", "通知"), b("Push notifications for new activity", "新動態推播通知")],
         ],
       },
       {
-        title: b("For organizers", "給主辦單位"),
+        title: b("For recruiting agencies", "給人力仲介"),
+        rows: [
+          [b("Clients", "客戶"), b("Clients, job orders, submissions and placements", "客戶、職缺委託、推薦與成功媒合")],
+          [b("Compliance", "合規"), b("ARC and work-permit expiry alerts", "居留證與工作許可到期提醒")],
+        ],
+      },
+      {
+        title: b("For career fair organizers", "給徵才博覽會主辦單位"),
         rows: [
           [b("Event admin", "活動管理"), b("Companies, schedule and bookings in one admin panel", "在同一個後台管理公司、時程與預約")],
           [b("Your own site", "專屬網址"), b("Each organization can run on its own subdomain", "每個單位都能有自己的子網域")],
@@ -357,7 +366,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       },
     ],
     metaDescription:
-      "TecxWork: a hiring platform for career fairs. Job seekers book interviews, recruiters run their pipeline, organizers run the event. English, Chinese and Vietnamese.",
+      "TecxWork: a job board and applicant tracking system. Post jobs, screen CVs and move applicants to hire. For companies, recruiting agencies and career fairs, in English, Chinese and Vietnamese.",
   },
 ]
 
