@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
 import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
@@ -62,6 +63,7 @@ export default function VoiceTecxPage() {
         <VoiceTecxContent />
         <VoiceTecxCta ctas={spec.ctas} />
       </main>
+      <VoiceTecxFooterLinks />
       <Footer />
     </div>
   )
