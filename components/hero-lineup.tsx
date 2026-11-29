@@ -223,11 +223,6 @@ export function HeroLineup() {
         >
           {t("ph_hero_title")}
         </h1>
-        {active === 0 && (
-          <p className="hero-feature mt-3 md:mt-4 text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)]">
-            {products.map((p) => p.name).join(" · ")}
-          </p>
-        )}
 
         <div
           ref={listRef}

@@ -129,6 +129,10 @@ export function Footer() {
                     disclosure list still needs checking against the official text. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_enterprise_code")}: {co.taxNumber}
+                  {/* the certificate's date and place of issue, which the owner details also list */}
+                  {language === "zh"
+                    ? `（${company.registrationDate.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日")}於${company.registrationPlace.zh}核發）`
+                    : `, issued ${new Date(company.registrationDate + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, ${company.registrationPlace.en}`}
                 </p>
                 <p className="text-xs sm:text-sm">
                   <a href={`mailto:${co.contactEmail}`} className="text-white hover:text-primary transition-colors duration-200">
