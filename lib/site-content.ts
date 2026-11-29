@@ -528,7 +528,7 @@ export const defaultContent: SiteContent = {
   },
   seo: {
     // Kept under ~60 characters so Google does not truncate it in results.
-    title: "TECXMATE — Frontier AI-native products",
+    title: "TECXMATE — Frontier AI products",
     description:
       "TECXMATE builds AI-native products: TecxMap (Taiwan business map), DataTecx (sovereign AI for Taiwan data), AlphaTecx (Taiwan stock AI) and eTecx.",
     keywords: [
@@ -542,7 +542,7 @@ export const defaultContent: SiteContent = {
       "AI integration",
       "app development",
     ],
-    ogTitle: "TECXMATE — Frontier AI-native products",
+    ogTitle: "TECXMATE — Frontier AI products",
     ogDescription: "TECXMATE builds AI-native products: TecxMap (Taiwan business map), DataTecx (sovereign AI for Taiwan data), AlphaTecx (Taiwan stock AI) and eTecx.",
     twitterDescription: "AI-native products for Taiwan data, stock markets and circuit design.",
     twitterCreator: "@tecxmate",
