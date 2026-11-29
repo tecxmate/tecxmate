@@ -79,10 +79,10 @@ export function VoiceTecxPricingPage() {
           {PLANS.map((p) => (
             <article
               key={p.name}
-              className={`relative flex flex-col bg-card p-6 ${p.best ? "border-2 border-primary shadow-md" : "border border-border"}`}
+              className={`relative flex flex-col rounded-3xl bg-card p-6 ${p.best ? "border-2 border-primary shadow-md" : "border border-border"}`}
             >
               {p.best && (
-                <span className="absolute -top-3 left-6 bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">{t("vtp_best")}</span>
+                <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">{t("vtp_best")}</span>
               )}
               <h2 className="text-lg font-semibold text-foreground">{t(p.name)}</h2>
               <p className="mt-3 min-h-[3.25rem]">
@@ -103,7 +103,7 @@ export function VoiceTecxPricingPage() {
                 {p.cta.href ? (
                   <a
                     href={p.cta.href}
-                    className={`block text-center px-4 py-3 text-sm font-semibold border-[1.5px] transition-colors ${
+                    className={`block rounded-full text-center px-4 py-3 text-sm font-semibold border-[1.5px] transition-colors ${
                       p.best ? "border-primary bg-primary text-white hover:bg-[#6b3fcc]" : "border-foreground text-foreground hover:bg-foreground hover:text-background"
                     }`}
                   >
@@ -113,7 +113,7 @@ export function VoiceTecxPricingPage() {
                   <button
                     type="button"
                     disabled
-                    className={`block w-full px-4 py-3 text-sm font-semibold border-[1.5px] cursor-not-allowed ${
+                    className={`block w-full rounded-full px-4 py-3 text-sm font-semibold border-[1.5px] cursor-not-allowed ${
                       p.best ? "border-primary/50 bg-primary/50 text-white" : "border-border text-muted-foreground"
                     }`}
                   >

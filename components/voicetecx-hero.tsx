@@ -7,7 +7,7 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
 
 /**
  * The VoiceTecx page in the Apple style (Niko, 2026-11-29): one menu bar only (the site's), then the hero: the
- * dictation scene beside the name, one line and two buttons.
+ * dictation scene beside the name, the tagline and two buttons; nothing else (Niko, 2026-11-29: fewer levels of text).
  */
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language } = useLanguage()
@@ -27,7 +27,6 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
             <span className="sr-only">VoiceTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
           </h1>
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
-          <p className="mt-4 text-lg text-muted-foreground [text-wrap:balance]">{tx(spec.line)}</p>
           <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">
             {ctas.map((c) => (
               <a
@@ -43,7 +42,6 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
               </a>
             ))}
           </div>
-          <p className="mt-4 text-sm font-medium text-primary">{tx(spec.status)}</p>
         </div>
       </div>
     </section>

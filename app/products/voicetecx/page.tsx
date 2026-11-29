@@ -58,7 +58,7 @@ const voiceTecxJsonLd = {
   downloadUrl: VOICETECX_DMG,
   offers: {
     "@type": "Offer",
-    name: "Free public beta",
+    name: "Public beta",
     price: "0",
     priceCurrency: "TWD",
     url: `${baseUrl}/products/voicetecx`,

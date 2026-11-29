@@ -93,7 +93,6 @@ const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q2", a: "vt_q2_a" },
   { q: "vt_q3", a: "vt_q3_a" },
   { q: "vt_q4", a: "vt_q4_a" },
-  { q: "vt_q5", a: "vt_q5_a" },
   { q: "vt_q6", a: "vt_q6_a" },
   { q: "vt_q7", a: "vt_q7_a" },
 ]
@@ -291,7 +290,7 @@ function FilesArt() {
         <div className="space-y-2">
           <p className="text-xs text-muted-foreground">{t("vt_s_file_in")}</p>
           {["mp3", "wav", "m4a", "mp4"].map((x) => (
-            <div key={x} className="flex items-center gap-2 border border-border bg-card px-3 py-1.5 text-sm text-foreground">
+            <div key={x} className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-foreground">
               <FileAudio className="h-4 w-4 text-muted-foreground" aria-hidden="true" />.{x}
             </div>
           ))}
@@ -303,12 +302,12 @@ function FilesArt() {
         </div>
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-2">
-          <div className="border border-primary bg-card px-3 py-2">
+          <div className="rounded-2xl border border-primary bg-card px-3 py-2">
             <FileText className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
             <p className="text-sm font-semibold text-foreground">.txt</p>
             <p className="text-xs text-muted-foreground">{t("vt_s_file_out_txt")}</p>
           </div>
-          <div className="border border-primary bg-card px-3 py-2">
+          <div className="rounded-2xl border border-primary bg-card px-3 py-2">
             <Subtitles className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
             <p className="text-sm font-semibold text-foreground">.srt</p>
             <p className="text-xs text-muted-foreground">{t("vt_s_file_out_srt")}</p>
@@ -393,14 +392,14 @@ function AnyAppArt() {
 function MixedArt() {
   const { t } = useLanguage()
   const parts: [string, boolean][] = [
-    ["下週的 ", false], ["deadline", true], [" 改到 ", false], ["Friday", true], ["，", false], ["PowerPoint", true], [" 我再寄給你。", false],
+    ["這個 ", false], ["project", true], [" 的 ", false], ["budget", true], ["，我下午再 ", false], ["check", true], [" 一下。", false],
   ]
   return (
     <div className="space-y-3">
       <p className="text-xs font-semibold text-muted-foreground">{t("vt_fn_you_say")}</p>
-      <SpokenPill text="下週的 deadline 改到 friday powerpoint 我再寄給你" />
+      <SpokenPill text="這個 project 的 budget 我下午再 check 一下" />
       <p className="pt-3 text-xs font-semibold text-muted-foreground">{t("vt_s_wrote")}</p>
-      <div className="rounded-[28px] bg-primary px-6 py-5 text-xl md:text-2xl leading-relaxed text-white shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.55)]">
+      <div className="rounded-3xl bg-primary px-6 py-5 text-xl md:text-2xl leading-relaxed text-white shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.55)]">
         {parts.map(([w, en], i) =>
           en ? (
             <span key={i} className="rounded-md bg-white/20 px-1 font-semibold">{w}</span>
