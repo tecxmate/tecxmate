@@ -19,6 +19,7 @@ const LINES = {
     listening: "聆聽中",
     done: "完成",
     key: "快捷鍵",
+    replay: "按快捷鍵，重播示範",
   },
   en: {
     app: "Notes",
@@ -27,6 +28,7 @@ const LINES = {
     listening: "Listening",
     done: "Done",
     key: "Shortcut",
+    replay: "Press the shortcut to replay the demo",
   },
 }
 
@@ -76,6 +78,13 @@ export function VoiceTecxHeroArt() {
     return () => window.clearInterval(id)
   }, [phase, still, L.typed.length])
 
+  // The shortcut key can be clicked to play the scene again from the start (Niko, 2026-11-29).
+  const replay = () => {
+    setStill(false)
+    setChars(0)
+    setPhase("press")
+  }
+
   const pressed = phase === "press" || phase === "speak"
   const pill = phase === "press" || phase === "speak" || phase === "write"
   const speaking = phase === "speak"
@@ -83,14 +92,15 @@ export function VoiceTecxHeroArt() {
 
   return (
     <div className="relative w-full select-none">
-      <div className="flex items-end gap-3 sm:gap-4" aria-hidden="true">
+      <div className="flex items-end gap-3 sm:gap-4">
         {/* MacBook Pro 16-inch screen: thin black bezel, rounded corners, no notch */}
         <div className="flex-1 min-w-0">
           <div className="rounded-[16px] bg-[#0b0b0c] p-[1.1%] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/40">
             <div className="relative aspect-[3456/2234] overflow-hidden rounded-[11px] bg-[#f5f5f7] dark:bg-[#2c2c2e]">
               {/* the VoiceTecx pill, at the top as in the app: listens, then done */}
               <div
-                className={`absolute left-1/2 top-[5%] z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#141414]/95 px-3 py-1.5 text-white shadow-lg transition-all duration-300 ${
+                aria-hidden="true"
+                className={`absolute left-1/2 top-[4%] z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#141414]/95 px-3 py-1.5 text-white shadow-lg transition-all duration-300 ${
                   pill ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
                 }`}
               >
@@ -114,7 +124,7 @@ export function VoiceTecxHeroArt() {
                 )}
               </div>
               {/* the note window */}
-              <div className="absolute left-[8%] right-[8%] top-[18%] bottom-[22%] rounded-md bg-white shadow-sm dark:bg-[#1c1c1e]">
+              <div aria-hidden="true" className="absolute left-[8%] right-[8%] top-[21%] bottom-[22%] rounded-md bg-white shadow-sm dark:bg-[#1c1c1e]">
                 <div className="flex items-center gap-1 border-b border-zinc-200 px-[4%] py-[2.5%] dark:border-zinc-700">
                   {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
                     <span key={c} className="h-[7px] w-[7px] rounded-full" style={{ background: c }} />
@@ -126,24 +136,27 @@ export function VoiceTecxHeroArt() {
                   <span className="ml-px inline-block h-[1.05em] w-[1.5px] translate-y-[2px] bg-primary motion-safe:animate-pulse" />
                 </p>
               </div>
-              {/* The shortcut, pressed by the animation: inside the screen frame (Niko, 2026-11-29) */}
-              <div className="absolute inset-x-0 bottom-[5%] flex justify-center" aria-hidden="true">
-                <span
-                  className={`w-28 sm:w-36 h-7 sm:h-9 rounded-md border text-xs sm:text-sm font-medium flex items-center justify-center transition-all duration-150 ${
+              {/* The shortcut, pressed by the animation, inside the screen frame; click it to replay (Niko, 2026-11-29) */}
+              <div className="absolute inset-x-0 bottom-[5%] flex justify-center">
+                <button
+                  type="button"
+                  onClick={replay}
+                  aria-label={L.replay}
+                  className={`w-28 sm:w-36 h-7 sm:h-9 cursor-pointer rounded-md border text-xs sm:text-sm font-medium flex items-center justify-center transition-all duration-150 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     pressed
                       ? "translate-y-[2px] border-primary bg-primary text-white shadow-none"
                       : "border-zinc-300 bg-white text-zinc-700 shadow-[0_2px_0_#d4d4d8] dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-[0_2px_0_#3f3f46]"
                   }`}
                 >
                   {L.key}
-                </span>
+                </button>
               </div>
             </div>
           </div>
         </div>
 
         {/* The person, speaking: on the left, facing the screen, the sound going right towards it (Niko, 2026-11-29) */}
-        <div className="relative hidden w-[24%] shrink-0 sm:block order-first">
+        <div aria-hidden="true" className="relative hidden w-[24%] shrink-0 sm:block order-first">
           <div
             className={`absolute bottom-[calc(100%+10px)] left-0 w-[230%] rounded-2xl rounded-bl-sm border border-border bg-card px-3 py-2 text-xs sm:text-sm text-foreground shadow-md transition-all duration-300 ${
               speaking ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
