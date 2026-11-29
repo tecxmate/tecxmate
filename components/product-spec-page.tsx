@@ -8,8 +8,10 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
 
 /** A product page in the spec-sheet layout. Chinese for zh readers, English for everyone else. */
 /** `afterHero`: a product's own section between the hero and the specifications (VoiceTecx: its test results). */
-/** `heroArt`: an animated picture in place of the icon (VoiceTecx: the dictation scene). */
-export function ProductSpecPage({ spec, afterHero, heroArt }: { spec: ProductSpec; afterHero?: ReactNode; heroArt?: ReactNode }) {
+/** `heroArt`: an animated picture in place of the icon. `customHero`: a product's own hero in place of this one (VoiceTecx). */
+export function ProductSpecPage({
+  spec, afterHero, heroArt, customHero,
+}: { spec: ProductSpec; afterHero?: ReactNode; heroArt?: ReactNode; customHero?: ReactNode }) {
   const { language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
   const tx = (v: Bi) => v[lang]
@@ -22,6 +24,7 @@ export function ProductSpecPage({ spec, afterHero, heroArt }: { spec: ProductSpe
 
   return (
     <>
+    {customHero ?? (
     <div className="container px-4 md:px-6 max-w-6xl pt-6 md:pt-10">
       <p className="text-sm text-muted-foreground mb-6">
         <a href="/#products" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
@@ -90,11 +93,12 @@ export function ProductSpecPage({ spec, afterHero, heroArt }: { spec: ProductSpe
         </div>
       </section>
       </div>
+    )}
 
       {afterHero}
 
       <div className="container px-4 md:px-6 max-w-6xl pb-20 md:pb-24">
-      <section className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14">
+      <section id="specs" className={`grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14 scroll-mt-28 ${customHero ? "pt-20 md:pt-28" : ""}`}>
         <aside>
           <h2 className="text-2xl font-semibold text-foreground mb-2">{L.specs}</h2>
           <p className="text-sm text-muted-foreground">{tx(spec.summary)}</p>
