@@ -209,7 +209,7 @@ export function HeroLineup() {
         aria-hidden="true"
       />
 
-      <div className="container px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-8 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+      <div className="container relative px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
         <div
           // follows the finger at half speed during a swipe (transform and opacity only), then eases back
           style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
@@ -257,8 +257,37 @@ export function HeroLineup() {
             )
           })()}
 
-          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. */}
-          <div className="mt-5 md:mt-6 flex items-center gap-2" role="group" aria-label={t("products")}>
+        </div>
+
+        {(() => {
+          const p = products[active - 1]
+          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#products" }
+          const external = !/^[/#]/.test(a.href)
+          return (
+            <div className="mt-6 md:mt-8">
+              <a
+                key={p?.id ?? "intro"}
+                href={a.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {a.label}
+                <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
+              </a>
+            </div>
+          )
+        })()}
+        </div>
+          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. They sit in
+              the lower right (Niko, 2026-11-30), out of the text's way: on wider screens level with the button, on
+              phones just under it, in the bottom margin, since a phone's row is too narrow for both. */}
+          <div
+            className="absolute right-5 bottom-3 md:right-8 md:bottom-[66px] flex items-center gap-2"
+            role="group"
+            aria-label={t("products")}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+          >
             {[{ id: "intro", name: t("ph_hero_title") }, ...products].map((p, i) => {
               const on = i === active
               return (
@@ -303,27 +332,6 @@ export function HeroLineup() {
               </button>
             )}
           </div>
-        </div>
-
-        {(() => {
-          const p = products[active - 1]
-          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#products" }
-          const external = !/^[/#]/.test(a.href)
-          return (
-            <div className="mt-6 md:mt-8">
-              <a
-                key={p?.id ?? "intro"}
-                href={a.href}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                {a.label}
-                <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
-              </a>
-            </div>
-          )
-        })()}
-        </div>
       </div>
     </section>
   )
