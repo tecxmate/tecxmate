@@ -1,7 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useRef, useState, type ComponentType, type TouchEvent as RTouchEvent } from "react"
+import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type TouchEvent as RTouchEvent } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
@@ -16,22 +16,45 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
+const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
 // The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
-const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "datatecx", "alphatecx", "etecx"]
+const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "coretecx", "alphatecx", "etecx"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
   (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
 )
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
 // the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). eTecx builds and optimizes its
-// circuit until about 6.5 s (components/hero-bg/etecx.tsx), so it stays longer too (Niko, 2026-11-30).
-const SLIDE_MS: Record<string, number> = { voicetecx: 8000, etecx: 9000 }
+// circuit until about 5 s (components/hero-bg/etecx.tsx), so it stays longer too (Niko, 2026-11-30).
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000, etecx: 8000 }
 
-// Each background loads the first time its product is featured.
+// Each background is its own small file. All of them are fetched once the page is idle (below), not the first time a
+// product is featured: a page left open across a deploy otherwise asked for an old build's file, which the new deploy
+// no longer serves, and the whole page fell to "Something went wrong" (Niko's iPhone, 2026-11-30, swiping to TecxMap).
+const LOADERS = [
+  () => import("@/components/hero-bg/tecxmap"),
+  () => import("@/components/hero-bg/tecxwork"),
+  () => import("@/components/hero-bg/voicetecx"),
+  () => import("@/components/hero-bg/coretecx"),
+  () => import("@/components/hero-bg/alphatecx"),
+  () => import("@/components/hero-bg/etecx"),
+]
+// A background that still fails to load or render leaves its slide without a picture, never the page without a hero.
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(error: unknown) {
+    console.error("[hero] a background failed:", error)
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })
 const BACKGROUNDS: Record<string, ComponentType> = {
   tecxmap: dynamic(() => import("@/components/hero-bg/tecxmap"), { ssr: false }),
-  datatecx: dynamic(() => import("@/components/hero-bg/datatecx"), { ssr: false }),
+  coretecx: dynamic(() => import("@/components/hero-bg/coretecx"), { ssr: false }),
   alphatecx: dynamic(() => import("@/components/hero-bg/alphatecx"), { ssr: false }),
   etecx: dynamic(() => import("@/components/hero-bg/etecx"), { ssr: false }),
   voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
@@ -116,6 +139,33 @@ export function HeroLineup() {
     (dir: 1 | -1) => setActive((i) => (i + dir + slides) % slides),
     [slides],
   )
+  useEffect(() => {
+    const load = () => LOADERS.forEach((f) => f().catch(() => {}))
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(load, { timeout: 3000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(load, 1500)
+    return () => window.clearTimeout(id)
+  }, [])
+
+  // Left and right arrow keys step through the slides like the edge arrows (Niko, 2026-11-30), while the hero is on
+  // screen and the keys are not meant for a field, a menu or a modified shortcut.
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      const el = document.activeElement as HTMLElement | null
+      if (el && (el.isContentEditable || el.closest("input, textarea, select, [role=menu], [role=listbox], [role=slider], [role=tablist], [role=dialog]"))) return
+      const box = sectionRef.current?.getBoundingClientRect()
+      if (!box || box.bottom < window.innerHeight * 0.3 || box.top > window.innerHeight * 0.7) return
+      e.preventDefault()
+      step(e.key === "ArrowRight" ? 1 : -1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [step])
   const onTouchStart = (e: RTouchEvent) => {
     const t0 = e.touches[0]
     swipe.current = { x: t0.clientX, y: t0.clientY, moved: false }
@@ -155,6 +205,7 @@ export function HeroLineup() {
 
   return (
     <section
+      ref={sectionRef}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -188,7 +239,9 @@ export function HeroLineup() {
               key={p.id}
               className={`${on ? "hero-scene-in" : "hero-scene-out"} absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]`}
             >
-              <Bg />
+              <SceneBoundary>
+                <Bg />
+              </SceneBoundary>
             </div>
           )
         })}

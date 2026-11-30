@@ -12,12 +12,25 @@ import { ProductWordmark } from "@/components/brand/product-wordmark"
  * VoiceTecx Enterprise (Niko, 2026-11-29): the office's own server does the recognition for every Mac in the office.
  * Facts only from tecxmate/voicetecx DESKTOP-ENTERPRISE-PLAN.md and docs/SERVER-API.md (draft v0). It is a pilot:
  * server mode is being built, Windows comes later, and server speed is measured on each firm's hardware, so the page
- * makes no speed or accuracy claims of its own and marks what is not built yet as "coming".
+ * makes no speed or accuracy claims of its own and marks what is not built yet as "coming". One exception (Niko,
+ * 2026-11-30, "use estimates"): how many staff one server serves, labelled as an estimate (SIZING, below).
  * Niko (2026-11-29): VoiceTecx Enterprise is part of the upcoming DataTecx system, its voice input: what the team says
- * becomes text that DataTecx (the knowledge system on the same server) can search and answer from.
+ * becomes text that DataTecx (the knowledge system on the same server) can search and answer from. Since 2026-11-30
+ * the system is CoreTecx, enterprise AI infrastructure, and DataTecx is its data layer (Niko).
  */
 
 type T = ReturnType<typeof useLanguage>["t"]
+
+// Staff one server serves, by machine: voicetecx-core's estimate (2026-11-30), the lower end of its ranges. Scaled
+// from the M5's measured 1.78 s a dictation (both models, on battery) by each card's rated speed; about a third of
+// the staff dictating at the busiest moment, about once a minute each, at half the GPU's capacity. Not measured on
+// NVIDIA cards: replace with measurements when they exist.
+const SIZING: { machine: string; staff: number }[] = [
+  { machine: "NVIDIA RTX 3060 12GB", staff: 50 },
+  { machine: "Mac mini M4 Pro", staff: 60 },
+  { machine: "NVIDIA RTX 5060 Ti 16GB", staff: 80 },
+  { machine: "NVIDIA RTX 4090 / L40S", staff: 150 },
+]
 type Key = Parameters<T>[0]
 
 const PILOT = "/quote?product=voicetecx-enterprise"
@@ -41,7 +54,7 @@ const FEATURES: { icon: LucideIcon; title: Key; body: Key; soon?: boolean }[] = 
   { icon: Monitor, title: "vte_f_windows", body: "vte_f_windows_d", soon: true },
 ]
 
-/** Speech → text → DataTecx, all on the firm's own server. */
+/** Speech → text → DataTecx (CoreTecx's data layer), all on the firm's own server. */
 const FLOW: { icon: LucideIcon; title: Key; body: Key; soon?: boolean }[] = [
   { icon: Mic, title: "vte_dt_1", body: "vte_dt_1_d" },
   { icon: FileText, title: "vte_dt_2", body: "vte_dt_2_d" },
@@ -166,7 +179,7 @@ export function VoiceTecxEnterprise() {
       <section className="pt-28 pb-14 md:pt-32 md:pb-20">
         <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div>
-            <a href="#datatecx" className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">
+            <a href="#coretecx" className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">
               {t("vte_part_of")}
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -228,8 +241,8 @@ export function VoiceTecxEnterprise() {
         </div>
       </Section>
 
-      {/* Part of DataTecx: the voice input for the knowledge system on the same server */}
-      <section id="datatecx" className="bg-muted py-16 md:py-24 scroll-mt-20">
+      {/* Part of CoreTecx: the voice input for the AI system on the same server */}
+      <section id="coretecx" className="bg-muted py-16 md:py-24 scroll-mt-20">
         <div className="container px-4 md:px-6 max-w-6xl">
           <div className="mb-10 max-w-3xl">
             <p className="text-sm font-semibold text-primary mb-2">{t("vte_part_of")}</p>
@@ -262,7 +275,7 @@ export function VoiceTecxEnterprise() {
             </ol>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">{t("vte_dt_note")}</p>
-          <a href="/products/datatecx" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
+          <a href="/products/coretecx" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
         </div>
       </section>
 
@@ -277,6 +290,38 @@ export function VoiceTecxEnterprise() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Server sizing: estimates, labelled as such */}
+      <Section title="vte_size_t" lead="vte_size_d">
+        {/* phones: one compact row per machine, without "NVIDIA " so the names fit; wider screens: cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {SIZING.map(({ machine, staff }) => (
+            <article key={machine} className="flex sm:block items-center justify-between gap-3 rounded-2xl sm:rounded-3xl bg-card border border-border px-5 py-4 sm:p-6">
+              <p className="min-w-0 truncate sm:mb-4 text-sm font-semibold text-foreground whitespace-nowrap">{machine.startsWith("NVIDIA ") ? (
+                  <>
+                    <span className="hidden sm:inline">NVIDIA </span>
+                    {machine.slice(7)}
+                  </>
+                ) : (
+                  machine
+                )}
+              </p>
+              <p className="flex shrink-0 items-baseline gap-1.5 text-foreground">
+                {/* "about" only where there is room; the Estimated tag below says it on phones */}
+                <span className="hidden sm:inline text-sm text-muted-foreground">{t("vte_size_about")}</span>
+                <span className="text-2xl sm:text-4xl md:text-5xl font-semibold tabular-nums">{staff}</span>
+                <span className="text-sm text-muted-foreground">{t("vte_size_staff")}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          <span className="mr-2 inline-block rounded-full border border-border px-2 py-0.5 text-xs font-medium whitespace-nowrap">
+            {t("vte_size_est")}
+          </span>
+          {t("vte_size_note")}
+        </p>
       </Section>
 
       {/* Pilot */}

@@ -48,13 +48,17 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    When asked how data is located, matched or combined: name the source and
    date, and say we publish sources, not methods. Never describe a method.
 
-2. **DATATECX** — sovereign AI for Taiwan data. A data layer and a small open AI
-   model, built to run offline on an agency's own servers; the offline AI has
-   been tested on one laptop. The model answers
-   only from sourced records of Taiwan's agencies, with source and date, so it
-   does not invent facts. Status: built and in internal tests; we are looking
-   for a first government pilot. Do not quote test scores. Do not claim any
-   government partnership, pilot, or benchmark participation.
+2. **CoreTecx** — enterprise AI infrastructure that runs offline on a company's
+   or an agency's own servers; nothing goes to the cloud. Inside it: the
+   **DataTecx** data layer, a small open AI model, and VoiceTecx Enterprise as
+   its voice input. DataTecx (named DATATECX before 2026-11-30, when the whole
+   system became CoreTecx) holds sourced records of Taiwan's agencies, so the
+   model answers with source and date and does not invent facts. The offline AI
+   has been tested on one laptop. Status: built and in internal tests; we are
+   looking for first pilots with companies and agencies. Do not quote test
+   scores. Do not claim any government partnership, pilot, or benchmark
+   participation. Server sizing for VoiceTecx Enterprise is an estimate, not a
+   measurement: say so if asked.
 
 3. **AlphaTecx (Taiwan Stock AI Connector)** — connects Claude to Taiwan
    stock-market open data (TWSE, TPEx, MOPS), so investors ask in plain language
