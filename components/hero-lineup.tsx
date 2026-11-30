@@ -14,6 +14,9 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
  */
 
 const STEP_MS = 4500
+// How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
+// 40 and 56px; it scales with the height), so the line under it can start where the letters do.
+const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
 // The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
 const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "datatecx", "alphatecx", "etecx"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
@@ -252,7 +255,13 @@ export function HeroLineup() {
                     markClassName="text-[#8c52ff] [filter:drop-shadow(0_0_8px_rgba(140,82,255,0.9))]"
                   />
                 </span>
-                <span className="mt-2 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)]">{t(p.sub)}</span>
+                <span
+                  className="mt-2 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)] [--wm-h:2.5rem] md:[--wm-h:3.5rem]"
+                  // starts under the logo's first letter, not under the drawing's margin (Niko, 2026-11-30)
+                  style={{ paddingLeft: `calc(${WORDMARK_INSET[p.name] ?? 0} * var(--wm-h))` }}
+                >
+                  {t(p.sub)}
+                </span>
               </a>
             )
           })()}

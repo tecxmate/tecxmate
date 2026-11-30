@@ -18,6 +18,7 @@ const CONTACT_LINKS = (co: { social: Record<string, string> }, bookLabel: string
   { label: "Facebook", href: co.social.facebook, icon: <SocialIconSvg name="facebook" /> },
   { label: "Instagram", href: co.social.instagram, icon: <SocialIconSvg name="instagram" /> },
   { label: "X", href: co.social.x, icon: <SocialIconSvg name="x" className="h-[18px] w-[18px]" /> },
+  { label: "Hugging Face", href: "https://huggingface.co/tecxmate", icon: <SocialIconSvg name="huggingface" /> },
   { label: bookLabel, href: co.social.booking, icon: <CalendarDays className="h-5 w-5" /> },
 ]
 
