@@ -603,7 +603,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-led { fill: #8c52ff; }
 .hbg-dot { fill: #8c52ff; opacity: 0.55; }
 .hbg-pulse { stroke: #8c52ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.04 1; stroke-dashoffset: 0; opacity: 0; }
-.hbg-schematic line, .hbg-schematic path { stroke: rgb(var(--hero-fg) / 0.42); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* a solid colour, not a see-through one, so wires that meet or overlap do not darken where they cross */
+.hbg-schematic line, .hbg-schematic path { stroke: rgb(var(--hero-fg) / 0.42); stroke: color-mix(in srgb, rgb(var(--hero-fg)) 42%, rgb(var(--hero-bg))); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hbg-candle-up { fill: #8c52ff; }
 .hbg-candle-down { fill: rgb(var(--hero-fg) / 0.35); }
 .hbg-bar { height: 5px; }
