@@ -23,8 +23,9 @@ const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === i
   (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
 )
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
-// the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29).
-const SLIDE_MS: Record<string, number> = { voicetecx: 8000 }
+// the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). eTecx builds and optimizes its
+// circuit until about 6.5 s (components/hero-bg/etecx.tsx), so it stays longer too (Niko, 2026-11-30).
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000, etecx: 9000 }
 
 // Each background loads the first time its product is featured.
 const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })

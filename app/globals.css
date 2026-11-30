@@ -370,7 +370,7 @@ html[data-idle] *::after {
    and freezing one at its first frame leaves a slide invisible (2026-11-29). Only the hero's loops stop when idle. */
 html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, .hbg-xin-r, .hbg-draw, .hbg-rise,
   .hbg-land, .hbg-candle, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
-  .hbg-tw-move) {
+  .hbg-tw-move, .hbg-et-label) {
   animation-play-state: running !important;
 }
 
@@ -630,10 +630,31 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-volume { fill: rgb(var(--hero-fg) / 0.1); }
 /* the eTecx schematic is drawn at 1.3x: thinner strokes in its own units keep the series' line weight */
 .hbg-schematic.hbg-scaled line, .hbg-schematic.hbg-scaled path { stroke-width: 3.1; }
+/* eTecx: parts placed one by one, then edited (components/hero-bg/etecx.tsx). The state comes from the scene's clock,
+   so these are transitions, which the idle pause does not freeze. */
+.hbg-et-part { transform-box: fill-box; transform-origin: center; }
+.hbg-et-off { opacity: 0; transform: scale(0.6); }
+.hbg-schematic .hbg-et-flag line, .hbg-schematic .hbg-et-flag path { stroke: #f43f5e; }
+.hbg-schematic .hbg-et-new line, .hbg-schematic .hbg-et-new path { stroke: #8c52ff; }
+.hbg-et-text { fill: rgb(var(--hero-fg) / 0.75); font: 600 26px Inter, system-ui, sans-serif; }
+.hbg-et-small { fill: rgb(var(--hero-fg) / 0.55); font: 500 20px Inter, system-ui, sans-serif; }
+.hbg-et-track { fill: rgb(var(--hero-fg) / 0.08); }
+.hbg-et-fill { fill: #8c52ff; transform-box: fill-box; transform-origin: left center; }
+.hbg-et-fill-muted { fill: rgb(var(--hero-fg) / 0.35); }
+.hbg-led-still { fill: #8c52ff; }
+.hbg-schematic .hbg-et-tick { stroke: #fff; stroke-width: 3; fill: none; }
+.hbg-et-amp { transform-box: fill-box; transform-origin: center; }
+/* the current in the circuit: purple and heavier than the wires it runs along */
+.hbg-schematic .hbg-pulse { stroke: #8c52ff; stroke-width: 7; }
+/* the phone draws the scene at about half size: larger type keeps the labels readable there */
+@media (max-width: 767px) {
+  .hbg-et-text { font-size: 34px; }
+  .hbg-et-small { font-size: 27px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .hbg-dot { animation: hbg-dot 4s ease-in-out infinite; opacity: 0.15; }
-  .hbg-pulse { stroke-dasharray: 12 2000; animation: hbg-pulse 2.6s linear infinite; opacity: 1; }
+  .hbg-pulse { stroke-dasharray: 16 2000; animation: hbg-pulse 2.6s linear infinite; opacity: 1; }
   .hbg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hbg-draw 3.2s ease-out forwards; }
   .hbg-candle { opacity: 0; animation: hbg-fade 0.5s ease-out forwards; }
   .hbg-led, .hbg-blink { animation: hbg-blink 1.6s ease-in-out infinite; }
@@ -661,6 +682,10 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   .hbg-tw-cross { animation: hbg-tw-b 2.4s step-end infinite; }
   .hbg-tw-new { animation: hbg-tw-new 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
   .hbg-tw-move { animation: hbg-tw-move 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .hbg-et-part { transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.3); }
+  .hbg-et-part line, .hbg-et-part path { transition: stroke 0.25s ease-out; }
+  .hbg-et-fill, .hbg-et-amp { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+  .hbg-et-label { animation: hbg-vin 0.25s ease-out both; }
   /* the featured scene fades in; the one before it fades out, then unmounts */
   .hero-scene-in { animation: hbg-scene-in 0.6s ease-out both; }
   .hero-scene-out { opacity: 1; animation: hbg-scene-out 0.6s ease-out forwards; }
@@ -690,7 +715,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   .hero-progress { display: none; }
 }
 @keyframes hbg-dot { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.9; } }
-@keyframes hbg-pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -600; } }
+/* along a path drawn with pathLength=1000: start to end */
+@keyframes hbg-pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1000; } }
 @keyframes hbg-draw { to { stroke-dashoffset: 0; } }
 @keyframes hbg-fade { to { opacity: 1; } }
 @keyframes hbg-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
