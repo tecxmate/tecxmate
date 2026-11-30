@@ -370,7 +370,7 @@ html[data-idle] *::after {
    and freezing one at its first frame leaves a slide invisible (2026-11-29). Only the hero's loops stop when idle. */
 html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, .hbg-xin-r, .hbg-draw, .hbg-rise,
   .hbg-land, .hbg-candle, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
-  .hbg-tw-move, .et-in, .et-gone, .et-say, .et-said, .et-check, .et-eff, .et-rip, .et-amp) {
+  .hbg-tw-move, .et-in, .et-gone, .et-say, .et-said, .et-check, .et-eff, .et-rip, .et-amp, .hbg-lock-shackle) {
   animation-play-state: running !important;
 }
 
@@ -624,6 +624,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-vt-bar { fill: rgb(var(--hero-fg) / 0.2); transform-box: fill-box; transform-origin: center; }
 .hbg-vt-group { transform-box: fill-box; transform-origin: center; }
 .hbg-vt-ring { opacity: 0; }
+/* DataTecx: the padlock on the wall and its label (components/hero-bg/datatecx.tsx) */
+.hbg-badge { fill: rgb(140 82 255 / 0.08); stroke: #8c52ff; stroke-width: 2.5; }
+.hbg-badge-text { fill: rgb(var(--hero-fg) / 0.85); font-family: Inter, system-ui, sans-serif; font-weight: 600; }
+.hbg-lock-body { fill: #8c52ff; }
+.hbg-lock-line { stroke: #8c52ff; stroke-width: 4; fill: none; stroke-linecap: round; }
 .hbg-tw-dot { fill: rgb(var(--hero-fg) / 0.22); }
 .hbg-tw-col { fill: rgb(var(--hero-fg) / 0.04); stroke: rgb(var(--hero-fg) / 0.1); stroke-width: 2; }
 .hbg-tw-cross { opacity: 0; }
@@ -685,6 +690,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   .hbg-tw-cross { animation: hbg-tw-b 2.4s step-end infinite; }
   .hbg-tw-new { animation: hbg-tw-new 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
   .hbg-tw-move { animation: hbg-tw-move 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .hbg-lock-shackle { animation: hbg-lock 0.35s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both; }
   /* eTecx: four beats (place, simulate, optimize, done), each element on its own delay */
   .et-in { animation: et-in 0.4s ease-out var(--d) both; }
   .et-gone { animation: et-in 0.4s ease-out var(--d) both, et-out 0.3s ease-in var(--out) forwards; }
@@ -725,6 +731,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 @keyframes et-rip1 { from { transform: scaleX(0); } to { transform: scaleX(0.86); } }
 @keyframes et-rip2 { from { transform: scaleX(0.86); } to { transform: scaleX(0.28); } }
 @keyframes et-amp { from { transform: scaleY(1); } to { transform: scaleY(0.38); } }
+@keyframes hbg-lock { from { transform: translateY(-6px); } to { transform: none; } }
 @keyframes hbg-scroll { to { transform: translateX(var(--hbg-period, -1200px)); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-progress { display: none; }
