@@ -10,11 +10,11 @@ import { Flow } from "@/components/hero-bg/flow"
  * In: the team's documents, voice notes and meeting recordings. They run over the internal network (a switch) to the
  * CoreTecx server and its three parts: the AI model (a chip, purple), memory and data (a database: DataTecx) and voice
  * (a waveform: VoiceTecx). Out, through the security shield on the server's right side: text, an AI analysis and new
- * documents on the staff's screens. Everything stays inside the wall: a line towards the cloud is stopped at the wall,
- * and the cloud outside is struck through. No words (Niko, 2026-11-30: no text); the full frame on desktop.
+ * documents on the staff's screens. Everything stays inside the wall (the struck-through cloud was dropped, Niko
+ * 2026-11-30). No words (Niko, 2026-11-30: no text); the full frame on desktop.
  *
  * The data moving along the lines is the transform-moved pill (components/hero-bg/flow.tsx), so the scene paints
- * little. Parts fade in in order: inputs, network, server, its parts, shield, screens, then the stopped cloud.
+ * little. Parts fade in in order: inputs, network, server, its parts, shield, then the screens.
  */
 
 const fade = (s: number) => ({ animationDelay: `${s}s` })
@@ -100,24 +100,6 @@ function Shield() {
     </>
   )
 }
-function Cloud() {
-  return (
-    <>
-      <path d="M-40,12 C-62,12 -62,-16 -38,-16 C-36,-38 -4,-42 4,-22 C12,-34 38,-30 38,-10 C58,-10 58,12 38,12 Z" className="hbg-ct-cloud" />
-      <path d="M-46,-32 L46,24" className="hbg-ct-strike" />
-    </>
-  )
-}
-// an × where the way out meets the wall
-function Stop() {
-  return (
-    <>
-      <circle r={13} className="hbg-solid" />
-      <path d="M-7,-7 L7,7 M7,-7 L-7,7" className="hbg-ct-strike" />
-    </>
-  )
-}
-
 // a card holding one input
 function Card({ x, y, children }: { x: number; y: number; children: ReactNode }) {
   return (
@@ -185,7 +167,6 @@ function Wide() {
   const fan = 1000 // the way out splits to the screens here
   const outX = 1150
   const outY = [210, 410, 610]
-  const wallR = wall.x + wall.w
   return (
     <svg className="hbg-svg hidden xl:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect x={wall.x} y={wall.y} width={wall.w} height={wall.h} rx={24} className="hbg-frame hbg-fade-in" />
@@ -195,7 +176,6 @@ function Wide() {
       {mods.map((y) => <line key={`m${y}`} x1={bus.x + bus.w} y1={y + mh / 2} x2={rack.x} y2={y + mh / 2} className="hbg-line" />)}
       <path d={`M${rack.x + rack.w},${sh.y} H${fan} M${fan},${outY[0]} V${outY[2]}`} className="hbg-line" />
       {outY.map((y) => <line key={`o${y}`} x1={fan} y1={y} x2={outX - 75} y2={y} className="hbg-line" />)}
-      <line x1={outX + 75} y1={outY[1]} x2={wallR} y2={outY[1]} className="hbg-ct-out" />
 
       {/* in, through the network, into the server; out through the shield to the screens */}
       {inY.map((y, i) => <Flow key={`fi${y}`} d={`M${inX + 55},${y} L${bus.x},${y}`} delay={1.6 + i * 0.45} duration={1.4} />)}
@@ -237,12 +217,6 @@ function Wide() {
           <Screen x={outX} y={outY[i]} kind={kind} />
         </g>
       ))}
-
-      {/* nothing leaves: the way out stops at the wall, the cloud stays outside */}
-      <g className="hbg-fade-in" style={fade(2.1)}>
-        <g transform={`translate(${wallR} ${outY[1]})`}><Stop /></g>
-        <g transform={`translate(${wallR + 120} ${outY[1]}) scale(1.1)`}><Cloud /></g>
-      </g>
     </svg>
   )
 }
@@ -261,7 +235,6 @@ function Tall() {
   const fan = 560 // the way out splits to the screens here
   const outX = [200, 420, 640]
   const outY = 668
-  const exitX = sh.x // the way out runs up from the shield and stops at the wall
   return (
     <svg className="hbg-svg xl:hidden" viewBox="0 0 840 790" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
       <rect x={wall.x} y={wall.y} width={wall.w} height={wall.h} rx={22} className="hbg-frame hbg-fade-in" />
@@ -270,7 +243,6 @@ function Tall() {
       {mods.map((x) => <line key={`m${x}`} x1={x + mw / 2} y1={bus.y + bus.h} x2={x + mw / 2} y2={rack.y} className="hbg-line" />)}
       <path d={`M${sh.x},${sh.y + 40} V${fan} M${outX[0]},${fan} H${sh.x}`} className="hbg-line" />
       {outX.map((x) => <line key={`o${x}`} x1={x} y1={fan} x2={x} y2={outY - 50} className="hbg-line" />)}
-      <line x1={exitX} y1={wall.y} x2={exitX} y2={sh.y - 40} className="hbg-ct-out" />
 
       {inX.map((x, i) => <Flow key={`fi${x}`} d={`M${x},${inY + 42} L${x},${bus.y}`} delay={1.6 + i * 0.45} duration={1} />)}
       {mods.map((x, i) => <Flow key={`fm${x}`} d={`M${x + mw / 2},${bus.y + bus.h} L${x + mw / 2},${rack.y}`} delay={2.2 + i * 0.4} duration={0.8} />)}
@@ -311,11 +283,6 @@ function Tall() {
           <Screen x={outX[i]} y={outY} kind={kind} />
         </g>
       ))}
-
-      <g className="hbg-fade-in" style={fade(2.1)}>
-        <g transform={`translate(${exitX} ${wall.y})`}><Stop /></g>
-        <g transform={`translate(${exitX} ${wall.y - 38}) scale(0.7)`}><Cloud /></g>
-      </g>
     </svg>
   )
 }
