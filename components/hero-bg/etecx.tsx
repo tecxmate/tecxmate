@@ -113,7 +113,13 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
       </Part>
       <Part now={now} on={T.sw}>
         <line x1={160} y1={220} x2={300} y2={220} />
-        <line x1={300} y1={220} x2={360} y2={190} />
+        {/* the switch: drawn open while the parts are placed, it closes when the simulation starts, so the current
+            never runs through an open switch (Niko, 2026-11-30). Two blades, one open and one closed, cross-fade. */}
+        <line x1={300} y1={220} x2={360} y2={190} className={`hbg-et-blade${now >= T.sim ? " hbg-et-gone" : ""}`} />
+        <line x1={300} y1={220} x2={372} y2={220} className={`hbg-et-blade${now >= T.sim ? "" : " hbg-et-gone"}`} />
+        {/* its two contacts, so a closed switch still reads as a switch */}
+        <circle cx={300} cy={220} r={6} className="hbg-et-contact" />
+        <circle cx={372} cy={220} r={6} className="hbg-et-contact" />
         <line x1={372} y1={220} x2={470} y2={220} />
       </Part>
       {/* the rectifier's leads stay through the swap */}
@@ -167,10 +173,10 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
       {sim && (
         <>
           <circle cx={470} cy={220} r={6} className="hbg-led" />
-          {/* the current follows the wire: over each turn of the coil, through R1 while it is there, down the load */}
+          {/* the current follows the wire: from the source through the closed switch, over each turn of the coil, through R1 while it is there, down the load */}
           <path
             key={now >= T.r1Wire ? "direct" : "r1"}
-            d={`M372,220 L520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 L700,220 ${
+            d={`M160,220 L520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 L700,220 ${
               now >= T.r1Wire ? "L760,220" : "L708,208 L720,232 L732,208 L744,232 L756,208 L760,220"
             } L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`}
             pathLength={1000}

@@ -645,6 +645,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-led-still { fill: #8c52ff; }
 .hbg-schematic .hbg-et-tick { stroke: #fff; stroke-width: 3; fill: none; }
 .hbg-et-amp { transform-box: fill-box; transform-origin: center; }
+.hbg-et-gone { opacity: 0; }
+.hbg-et-contact { fill: rgb(var(--hero-bg)); stroke: color-mix(in srgb, rgb(var(--hero-fg)) 42%, rgb(var(--hero-bg))); stroke-width: 3; }
 /* the current in the circuit: purple and heavier than the wires it runs along */
 .hbg-schematic .hbg-pulse { stroke: #8c52ff; stroke-width: 7; }
 /* the phone draws the scene at about half size: larger type keeps the labels readable there */
@@ -685,6 +687,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   .hbg-tw-move { animation: hbg-tw-move 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
   .hbg-et-part { transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.3); }
   .hbg-et-part line, .hbg-et-part path { transition: stroke 0.25s ease-out; }
+  .hbg-et-part .hbg-et-blade { transition: opacity 0.3s ease-out, stroke 0.25s ease-out; }
   .hbg-et-fill, .hbg-et-amp { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
   .hbg-et-label { animation: hbg-vin 0.25s ease-out both; }
   /* the featured scene fades in; the one before it fades out, then unmounts */
