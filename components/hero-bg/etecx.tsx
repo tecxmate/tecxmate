@@ -26,8 +26,8 @@ const T = {
 const MARKS = [...new Set(Object.values(T))].sort((a, b) => a - b)
 
 const LABELS = {
-  en: { place: "Placing parts", sim: "Simulating", r1: "Removing R1", swap: "Diode → MOSFET", c2: "Adding C2", done: "Optimized", eff: "Efficiency", ripple: "Ripple" },
-  zh: { place: "放置元件", sim: "模擬中", r1: "刪除 R1", swap: "二極體 → MOSFET", c2: "加入 C2", done: "已最佳化", eff: "效率", ripple: "漣波" },
+  en: { place: "Placing parts", sim: "Simulating", r1: "Removing R1", swap: "Diode → MOSFET", c2: "Adding C2" eff: "Efficiency", ripple: "Ripple" },
+  zh: { place: "放置元件", sim: "模擬中", r1: "刪除 R1", swap: "二極體 → MOSFET", c2: "加入 C2" eff: "效率", ripple: "漣波" },
 }
 
 // Seconds since the scene mounted (it remounts each time eTecx is featured), ticking at each step.
@@ -78,16 +78,17 @@ function Part({ now, on, off, flag, added, children }: { now: number; on: number
 function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
   const L = LABELS[lang]
   const status =
-    now < T.sim ? L.place : now < T.r1Flag ? L.sim : now < T.dFlag ? L.r1 : now < T.c2 ? L.swap : now < T.done ? L.c2 : L.done
+    now < T.sim ? L.place : now < T.r1Flag ? L.sim : now < T.dFlag ? L.r1 : now < T.c2 ? L.swap : L.c2
   const sim = now >= T.sim
   const eff = !sim ? 0 : now >= T.fet ? 0.92 : now >= T.r1Wire ? 0.72 : 0.52
   const ripple = !sim ? 0 : now >= T.c2 ? 0.28 : 0.86
   return (
     <>
       {/* status: what the AI is doing now */}
-      {now >= T.source && (
+      {/* it leaves when the work is done: the check on the efficiency bar says so (Niko, 2026-11-30) */}
+      {now >= T.source && now < T.done && (
         <g key={status} className="hbg-et-label">
-          <circle cx={142} cy={129} r={7} className={now >= T.done ? "hbg-led-still" : "hbg-led"} />
+          <circle cx={142} cy={129} r={7} className="hbg-led" />
           <text x={168} y={140} className="hbg-et-text">{status}</text>
         </g>
       )}
