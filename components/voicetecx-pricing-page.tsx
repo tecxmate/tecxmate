@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Check } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { VOICETECX_DMG } from "@/lib/product-specs"
+import { CheckoutDetails, CheckoutResult, PaddleScript, useVoiceTecxCheckout } from "@/components/voicetecx-checkout"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -12,7 +13,7 @@ type Key = Parameters<T>[0]
  * VoiceTecx pricing. The one price list is tecxmate/voicetecx business/PRICES.md (Niko, 2026-11-29); it wins over this file.
  * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
  * on request. Founder offer (Niko, 2026-11-29, decided; voicetecx NOTES-FOR-CLOUD "prices are final"): NT$99 a month
- * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
+ * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Founder and Personal open the Paddle checkout (components/voicetecx-checkout.tsx); Team is not final, so it still says "Coming soon".
  */
 type Plan = {
   name: Key
@@ -21,7 +22,7 @@ type Plan = {
   sub?: Key
   lead: Key
   features: Key[]
-  cta: { label: Key; href?: string }
+  cta: { label: Key; href?: string; buy?: boolean }
   best?: boolean
 }
 
@@ -33,8 +34,8 @@ const PLANS: Plan[] = [
   },
   {
     name: "vtp_personal", price: "NT$149", per: "vtp_month", sub: "vtp_personal_year", lead: "vtp_personal_d",
-    features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_macs", "vtp_f_updates", "vtp_f_cancel"],
-    cta: { label: "vtp_cta_soon" }, best: true,
+    features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_updates", "vtp_f_cancel"],
+    cta: { label: "vtp_cta_soon", buy: true }, best: true,
   },
   {
     name: "vtp_team", price: "NT$149", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
@@ -50,14 +51,18 @@ const PLANS: Plan[] = [
 
 export function VoiceTecxPricingPage() {
   const { t } = useLanguage()
+  const checkout = useVoiceTecxCheckout()
   return (
     <section className="pt-28 pb-16 md:pt-32 md:pb-24">
+      <PaddleScript onReady={checkout.initPaddle} />
       <div className="container px-4 md:px-6 max-w-6xl">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
           <Link href="/products/voicetecx" className="hover:underline">VoiceTecx</Link>
         </p>
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">{t("vtp_title")}</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mb-10">{t("vtp_lead")}</p>
+
+        {checkout.outcome ? <CheckoutResult outcome={checkout.outcome} /> : <CheckoutDetails c={checkout} />}
 
         {/* The founder offer, first: the smallest number on the page */}
         <div className="mb-8 flex flex-col gap-5 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white md:flex-row md:items-center md:justify-between">
@@ -71,9 +76,9 @@ export function VoiceTecxPricingPage() {
             <p className="mt-1 text-sm font-medium text-white">{t("vtp_founder_rule")}</p>
             <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
           </div>
-          <Link href="/products/voicetecx/early-bird" className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
-            {t("vt_eb_cta")}
-          </Link>
+          <button type="button" onClick={() => checkout.buy("founder")} className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
+            {t("vtc_buy_founder")}
+          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -101,7 +106,24 @@ export function VoiceTecxPricingPage() {
                 ))}
               </ul>
               <div className="mt-auto">
-                {p.cta.href ? (
+                {p.cta.buy ? (
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => checkout.buy("yearly")}
+                      className="block w-full rounded-full border-[1.5px] border-primary bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors"
+                    >
+                      {t("vtc_buy_yearly")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => checkout.buy("monthly")}
+                      className="block w-full rounded-full border-[1.5px] border-foreground px-4 py-3 text-sm font-semibold text-foreground hover:bg-foreground hover:text-background transition-colors"
+                    >
+                      {t("vtc_buy_monthly")}
+                    </button>
+                  </div>
+                ) : p.cta.href ? (
                   <a
                     href={p.cta.href}
                     className={`block rounded-full text-center px-4 py-3 text-sm font-semibold border-[1.5px] transition-colors ${
