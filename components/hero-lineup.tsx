@@ -284,17 +284,8 @@ export function HeroLineup() {
                 {a.label}
                 <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
               </a>
-              {/* Contact us on every slide, beside the main action, unless the main action already is it (AlphaTecx,
-                  eTecx). It opens the quote form with the product chosen (Niko, 2026-11-30). */}
-              {!a.href.startsWith("/quote") && (
-                <a
-                  key={`contact-${p?.id ?? "intro"}`}
-                  href={p ? `/quote?product=${p.id}` : "/quote"}
-                  className="hero-feature inline-flex items-center rounded-full border border-[rgb(var(--hero-fg)/0.3)] hover:border-[rgb(var(--hero-fg)/0.6)] bg-[rgb(var(--hero-bg)/0.6)] px-5 py-3 text-base font-semibold text-[rgb(var(--hero-fg))] whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
-                >
-                  {t("hero_contact")}
-                </a>
-              )}
+              {/* One button per slide. A second "Contact us" beside it repeated on every slide and shifted as the main
+                  button's width changed; it was dropped (Niko, 2026-11-30). Contact stays at the bottom of the page. */}
             </div>
           )
         })()}
