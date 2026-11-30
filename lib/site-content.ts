@@ -535,7 +535,7 @@ export const defaultContent: SiteContent = {
       "AI-native products",
       "Taiwan business map",
       "Taiwan open data",
-      "sovereign AI",
+      "Taiwan local AI",
       "Taiwan stock AI",
       "MCP connector",
       "power electronics simulator",
