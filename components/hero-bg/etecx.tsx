@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
+import { Flow } from "@/components/hero-bg/flow"
 
 /**
  * Home hero background for eTecx (Niko, 2026-11-30): the AI designs a buck converter in front of you. It places the
@@ -117,8 +118,11 @@ function Meters({ x, y, width, gapX, gapY, lang }: { x: number; y: number; width
 }
 
 const R1 = "L708,208 L720,232 L732,208 L744,232 L756,208 L760,220"
+// The current's route, in straight lines and curves only (components/hero-bg/flow.tsx): each turn of the coil, a
+// half circle of radius 20, as one cubic curve.
+const turn = (x: number) => `C${x},193.3 ${x + 40},193.3 ${x + 40},220`
 const pulse = (via: string) =>
-  `M372,220 L520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 L700,220 ${via} L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`
+  `M372,220 L520,220 ${turn(520)} ${turn(560)} ${turn(600)} ${turn(640)} L700,220 ${via} L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`
 
 // The circuit in its own units (x 130..915)
 function Circuit() {
@@ -181,15 +185,16 @@ function Circuit() {
       </In>
 
       {/* beat 2, the simulation: the switch node blinks and the current follows the wire, over each turn of the
-          coil, through R1 while it is there (the two paths cross-fade at the edit), down the load */}
+          coil, through R1 while it is there (the two paths cross-fade at the edit), down the load. It moves by transform,
+          not an animated dash, which repainted the whole circuit every frame (Niko, 2026-11-30: the phone got hot). */}
       <g className="et-in" style={at({ d: T.sim })}>
         <circle cx={470} cy={220} r={6} className="hbg-led" />
       </g>
       <g className="et-gone" style={at({ d: T.sim, out: T.opt })}>
-        <path d={pulse(R1)} pathLength={1000} className="hbg-pulse" />
+        <Flow d={pulse(R1)} duration={2.6} samples={96} />
       </g>
       <g className="et-in" style={at({ d: T.opt })}>
-        <path d={pulse("L760,220")} pathLength={1000} className="hbg-pulse" />
+        <Flow d={pulse("L760,220")} duration={2.6} samples={96} />
       </g>
     </>
   )

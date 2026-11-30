@@ -6,6 +6,8 @@
  * padlock sits on the server, no words: privacy is the product's first promise (Niko, 2026-11-30). Its shackle
  * closes once as the scene comes in.
  */
+import { Flow } from "@/components/hero-bg/flow"
+
 type Layout = { w: number; h: number; rows: number[]; cols: number[]; server: [number, number, number, number]; frame: [number, number, number, number] }
 
 // phones: two desks per row; wider screens: three, the rows spreading left under the text
@@ -43,7 +45,7 @@ function Office({ l, fit, className }: { l: Layout; fit: string; className: stri
         <line key={`c${y}`} x1={first} y1={y} x2={sx} y2={y} className="hbg-line" />
       ))}
       {l.rows.map((y, i) => (
-        <line key={`f${y}`} x1={first} y1={y} x2={sx} y2={y} pathLength={1000} className="hbg-flow" style={{ animationDelay: `${(i * 0.6).toFixed(1)}s` }} />
+        <Flow key={`f${y}`} d={`M${first},${y} L${sx},${y}`} delay={i * 0.6} />
       ))}
       {l.rows.map((y) =>
         l.cols.map((x) => (
