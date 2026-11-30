@@ -121,7 +121,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "datatecx",
     name: "DataTecx",
-    sub: b("Data system for Taiwan Local AI", "臺灣在地 AI 資料系統"),
+    sub: b("Data system for Taiwan Local AI", "臺灣地端 AI 資料系統"),
     line: b(
       "Built to run offline on an agency's own servers. Offline AI tested on one laptop.",
       "設計為在機關自己的伺服器上離線運作。離線 AI 已在一台筆電上測試。",
