@@ -491,12 +491,14 @@
   "hero_intro_cta": "探索我們的產品",
   "footer_add": "地址",
   "footer_tax": "稅號",
-  "footer_mail": "信箱",
+  "footer_mail": "郵箱",
   "nav_short_tecxmap": "臺灣地圖集",
   "nav_short_datatecx": "地端 AI 資料系統",
   "nav_short_alphatecx": "臺股 AI",
   "nav_short_etecx": "電力電子與 PCB 模擬",
   "nav_short_voicetecx": "Mac 語音輸入",
   "nav_short_tecxwork": "職缺與應徵者管理",
-  "hero_contact": "聯絡我們"
+  "hero_contact": "聯絡我們",
+  "footer_tw_rep": "在台代表人",
+  "footer_phone": "電話"
 }
