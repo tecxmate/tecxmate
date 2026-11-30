@@ -121,7 +121,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "datatecx",
     name: "DataTecx",
-    sub: b("Sovereign AI for Taiwan data", "臺灣資料主權 AI"),
+    sub: b("Data system for Taiwan Local AI", "臺灣在地 AI 資料系統"),
     line: b(
       "Built to run offline on an agency's own servers. Offline AI tested on one laptop.",
       "設計為在機關自己的伺服器上離線運作。離線 AI 已在一台筆電上測試。",
@@ -151,7 +151,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         ],
       },
     ],
-    metaDescription: "DataTecx: sovereign AI for Taiwan data, built to run offline on an agency's own servers.",
+    metaDescription: "DataTecx: a data system for Taiwan local AI, built to run offline on an agency's own servers.",
   },
   {
     id: "alphatecx",
@@ -201,7 +201,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "etecx",
     name: "eTecx",
-    sub: b("Power-electronics simulator", "電力電子模擬器"),
+    sub: b("AI-Driven Power Electronics and PCB Simulator", "AI 驅動的電力電子與 PCB 模擬器"),
     line: b(
       "A circuit simulator, desktop and web, for engineers who design power converters.",
       "給設計電源轉換器的工程師使用的電路模擬器，有桌面版與網頁版。",
@@ -217,7 +217,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       {
         title: b("General specifications", "基本規格"),
         rows: [
-          [b("Product type", "產品類型"), b("Circuit simulator for power electronics", "電力電子電路模擬器")],
+          [b("Product type", "產品類型"), b("AI-driven simulator for power electronics and PCBs", "AI 驅動的電力電子與 PCB 模擬器")],
           [b("Supported platforms", "支援平台"), b("Desktop app and web browser", "桌面應用程式與網頁瀏覽器")],
           [b("Languages", "語言"), b("English, 繁體中文", "英文、繁體中文")],
           [b("AI", "AI"), b("Built-in design assistant", "內建設計助理")],
@@ -232,7 +232,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         ],
       },
     ],
-    metaDescription: "eTecx: a power-electronics circuit simulator, desktop and web, for engineers who design power converters.",
+    metaDescription: "eTecx: an AI-driven power electronics and PCB simulator, desktop and web, for engineers who design power converters.",
   },
   {
     // Every row traces to tecxmate/voicetecx (WEBSITE-FACTCHECK.md, eval/results-apple-niko.md); owned by the VoiceTecx session.
