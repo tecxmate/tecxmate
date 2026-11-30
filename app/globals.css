@@ -624,11 +624,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-vt-bar { fill: rgb(var(--hero-fg) / 0.2); transform-box: fill-box; transform-origin: center; }
 .hbg-vt-group { transform-box: fill-box; transform-origin: center; }
 .hbg-vt-ring { opacity: 0; }
-/* DataTecx: the padlock on the wall and its label (components/hero-bg/datatecx.tsx) */
-.hbg-badge { fill: rgb(140 82 255 / 0.08); stroke: #8c52ff; stroke-width: 2.5; }
-.hbg-badge-text { fill: rgb(var(--hero-fg) / 0.85); font-family: Inter, system-ui, sans-serif; font-weight: 600; }
-.hbg-lock-body { fill: #8c52ff; }
-.hbg-lock-line { stroke: #8c52ff; stroke-width: 4; fill: none; stroke-linecap: round; }
+/* DataTecx: the small padlock on the server (components/hero-bg/datatecx.tsx) */
+.hbg-lock :is(path, rect, line) { stroke: #8c52ff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
 .hbg-tw-dot { fill: rgb(var(--hero-fg) / 0.22); }
 .hbg-tw-col { fill: rgb(var(--hero-fg) / 0.04); stroke: rgb(var(--hero-fg) / 0.1); stroke-width: 2; }
 .hbg-tw-cross { opacity: 0; }
