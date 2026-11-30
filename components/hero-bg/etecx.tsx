@@ -9,7 +9,7 @@ import { useLanguage } from "@/components/language-provider"
  * simulated (current runs along the top rail, the gate and output-ripple traces start), and then it improves the
  * design in three visible edits: it deletes the lossy series resistor R1 (marked red, removed, the wire closed), swaps
  * the diode for a MOSFET (synchronous rectification), and adds a second output capacitor C2, which shrinks the ripple
- * trace. Two meters follow along (efficiency up, ripple down) and a check closes it. Parts the AI added stay purple.
+ * trace. Two meters follow along (efficiency up, ripple down) and a check at the end of the efficiency bar closes it. Parts the AI added stay purple.
  * No numbers: this is an illustration, not a benchmark. Every change is opacity or transform; with reduced motion the
  * optimized circuit shows at once.
  */
@@ -87,17 +87,7 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
       {/* status: what the AI is doing now */}
       {now >= T.source && (
         <g key={status} className="hbg-et-label">
-          {now >= T.done ? (
-            // the dot becomes a check; the pop-in animates transform, so the position lives on an outer group
-            <g transform="translate(142 129)">
-              <g className="hbg-vt-done hbg-et-part">
-                <circle r={16} className="hbg-led-still" />
-                <path d="M-7,0 L-2,5 L7,-5" className="hbg-et-tick" />
-              </g>
-            </g>
-          ) : (
-            <circle cx={142} cy={129} r={7} className="hbg-led" />
-          )}
+          <circle cx={142} cy={129} r={7} className={now >= T.done ? "hbg-led-still" : "hbg-led"} />
           <text x={168} y={140} className="hbg-et-text">{status}</text>
         </g>
       )}
@@ -184,6 +174,16 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
         <text x={575} y={482} className="hbg-et-small">{L.ripple}</text>
         <rect x={575} y={496} width={340} height={10} rx={5} className="hbg-et-track" />
         <rect x={575} y={496} width={340} height={10} rx={5} className="hbg-et-fill hbg-et-fill-muted" style={{ transform: `scaleX(${ripple})` }} />
+        {/* done: a check at the end of the efficiency bar (Niko, 2026-11-30: not up by the status line). The pop-in
+            animates transform, so the position lives on an outer group. */}
+        {now >= T.done && (
+          <g transform="translate(500 501)">
+            <g className="hbg-vt-done hbg-et-part">
+              <circle r={14} className="hbg-led-still" />
+              <path d="M-6,0 L-2,4 L6,-4" className="hbg-et-tick" />
+            </g>
+          </g>
+        )}
       </g>
     </>
   )
