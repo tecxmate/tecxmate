@@ -271,18 +271,20 @@ export function HeroLineup() {
 
         {(() => {
           const p = products[active - 1]
-          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#products" }
+          // the intro's "Explore" shows the first product (the Products section below is off, Niko 2026-11-30)
+          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#" }
           const external = !/^[/#]/.test(a.href)
           return (
             <div className="mt-6 md:mt-8 flex flex-wrap items-center gap-2.5 md:gap-3 w-max max-w-[calc(100vw-2.5rem)]">
               <a
                 key={p?.id ?? "intro"}
                 href={a.href}
+                onClick={!p ? (e) => { e.preventDefault(); feature(1) } : undefined}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {a.label}
-                <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
+                <span aria-hidden="true">{!p ? "→" : external ? "↗" : "→"}</span>
               </a>
               {/* One button per slide. A second "Contact us" beside it repeated on every slide and shifted as the main
                   button's width changed; it was dropped (Niko, 2026-11-30). Contact stays at the bottom of the page. */}
@@ -290,11 +292,13 @@ export function HeroLineup() {
           )
         })()}
         </div>
-          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. They sit in
+          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. A soft patch
+              of the background colour sits behind them, like the one behind the text, so no scene line runs through
+              them (Niko, 2026-11-30). They sit in
               the lower right (Niko, 2026-11-30), out of the text's way: on wider screens level with the button, on
               phones just under it, in the bottom margin, since a phone's row is too narrow for both. */}
           <div
-            className="absolute right-5 bottom-3 md:right-8 md:bottom-[66px] flex items-center gap-2"
+            className="absolute right-5 bottom-3 md:right-8 md:bottom-[66px] flex items-center gap-2 isolate before:absolute before:-z-10 before:-inset-x-5 before:-inset-y-4 before:rounded-full before:bg-[rgb(var(--hero-bg)/0.92)] before:blur-xl before:content-['']"
             role="group"
             aria-label={t("products")}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}

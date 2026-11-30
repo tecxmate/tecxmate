@@ -4,8 +4,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import dynamic from "next/dynamic"
 import { AnimationPauser } from "@/components/animation-pauser"
-import { FinalCta, ProductsGrid, ProductsHero } from "@/components/products-home"
-import { SHOW_PRODUCTS } from "@/lib/features"
+import { FinalCta, ProductsHero } from "@/components/products-home"
 
 // The homepage frames TECXMATE as a product company. The order is fixed here;
 // the admin "homepage order" setting only applied to the old sales sections.
@@ -94,7 +93,7 @@ export default function Home() {
       />
       <ProductsHero />
       <StoriesSection />
-      {SHOW_PRODUCTS && <ProductsGrid />}
+      {/* The product cards section is off (Niko, 2026-11-30): the hero's lineup already shows every product. */}
       <TeamSection />
       <FinalCta />
       <Footer />

@@ -41,14 +41,23 @@ export default function TecxMapBg() {
       <svg className="hbg-svg md:hidden" viewBox={`-10 0 ${W + 20} ${H}`} preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <Columns land={LAND} bands={BANDS} />
       </svg>
-      {/* wider screens: the islands too, right-aligned, over the dot lattice that runs to the left edge of the frame */}
-      <svg className="hbg-svg hidden md:block" viewBox={`-20 -10 ${W_ALL + 100} ${H_ALL + 20}`} preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+      {/* wider screens: the islands too, over the dot lattice that runs to both edges of the frame. The main island's
+          centre (x 808 of the 1128-wide picture, 73.4 %) sits two thirds of the way across the hero, so there is less
+          empty space on the right; it is 85 % of the hero tall, with space above and below so the southern tip never touches
+          the edge (Niko, 2026-11-30). */}
+      <svg
+        className="hbg-tm hidden md:block absolute top-[5%] h-[85%] w-auto overflow-visible left-2/3 -translate-x-[73.4%]"
+        style={{ aspectRatio: `${W_ALL + 100} / ${H_ALL + 20}` }}
+        viewBox={`-20 -10 ${W_ALL + 100} ${H_ALL + 20}`}
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
         <defs>
           <pattern id="hbg-tm-dots" width={SX * 2} height={SQ * 2} patternUnits="userSpaceOnUse" x={4} y={0}>
             <circle cx={SX} cy={SQ} r={1.6} className="hbg-lattice" />
           </pattern>
         </defs>
-        <rect x={-4000} y={-400} width={W_ALL + 4200} height={H_ALL + 800} fill="url(#hbg-tm-dots)" className="hbg-fade-in" />
+        <rect x={-4000} y={-400} width={W_ALL + 8000} height={H_ALL + 800} fill="url(#hbg-tm-dots)" className="hbg-fade-in" />
         <Columns land={LAND_ALL} bands={BANDS_ALL} />
       </svg>
     </>

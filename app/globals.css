@@ -729,5 +729,5 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 @keyframes hero-feature-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* WCAG 2.2.2: the visitor can pause everything in the hero that moves on its own */
-.hero-paused .hbg-svg, .hero-paused .hbg-svg *, .hero-paused .hero-progress { animation-play-state: paused !important; }
+.hero-paused .hbg-svg, .hero-paused .hbg-svg *, .hero-paused .hbg-tm, .hero-paused .hbg-tm *, .hero-paused .hero-progress { animation-play-state: paused !important; }
 @keyframes hbg-rise { from { opacity: 0; transform: translateY(24px) scaleY(0.6); } to { opacity: 1; transform: none; } }
