@@ -618,6 +618,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-wbar { fill: rgb(var(--hero-fg) / 0.16); transform-box: fill-box; transform-origin: center; }
 .hbg-wbar-accent { fill: #8c52ff; opacity: 0.6; }
 .hbg-flow { stroke: #8c52ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 1000; fill: none; }
+/* data moving along a line, by transform (components/hero-bg/flow.tsx); hidden with reduced motion */
+.hbg-flowdot { stroke: #8c52ff; stroke-width: 7; stroke-linecap: round; display: none; }
 .hbg-flowbar-0 { fill: #8c52ff; }
 .hbg-flowbar-1 { fill: #b394ff; }
 .hbg-flowbar-2 { fill: rgb(var(--hero-fg) / 0.3); }
@@ -652,6 +654,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-et-amp { transform-box: fill-box; transform-origin: center; }
 /* the current in the circuit: purple and heavier than the wires it runs along */
 .hbg-schematic .hbg-pulse { stroke: #8c52ff; stroke-width: 7; }
+.hbg-schematic .hbg-flowdot { stroke: #8c52ff; stroke-width: 7; }
 /* the phone draws the scene at about half size: larger type keeps the labels readable there */
 @media (max-width: 767px) {
   .hbg-et-text { font-size: 34px; }
@@ -675,6 +678,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   .hbg-xin-r { animation: hbg-xin-r 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .hbg-wbar { animation: hbg-wbar 1.4s ease-in-out infinite alternate; }
   .hbg-flow { stroke-dasharray: 18 1000; animation: hbg-flow 3.2s linear infinite; }
+  .hbg-flowdot { display: inline; }
   /* VoiceTecx: sound in, model, raw words, three passes, done (components/hero-bg/voicetecx.tsx) */
   .hbg-vt-bar { animation: hbg-vt-in 0.4s ease-out both; }
   .hbg-vt-group { animation: hbg-wbar-g 1.4s ease-in-out infinite alternate; }
