@@ -626,7 +626,21 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-vt-bar { fill: rgb(var(--hero-fg) / 0.2); transform-box: fill-box; transform-origin: center; }
 .hbg-vt-group { transform-box: fill-box; transform-origin: center; }
 .hbg-vt-ring { opacity: 0; }
-/* CoreTecx: the small padlock on the server (components/hero-bg/coretecx.tsx) */
+/* CoreTecx: the AI system inside the company's wall, from inputs to outputs (components/hero-bg/coretecx.tsx) */
+.hbg-ct-module { fill: rgb(var(--hero-fg) / 0.03); stroke: rgb(var(--hero-fg) / 0.16); stroke-width: 2; }
+.hbg-ct-icon :is(path, ellipse, rect, circle) { stroke: rgb(var(--hero-fg) / 0.55); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-ct-ai :is(path, rect) { stroke: #8c52ff; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-ct-ai .hbg-ct-node { fill: #8c52ff; }
+.hbg-ct-text { stroke: rgb(var(--hero-fg) / 0.4); stroke-width: 4; stroke-linecap: round; fill: none; }
+.hbg-ct-bar { fill: rgb(var(--hero-fg) / 0.22); }
+.hbg-ct-bar-accent { fill: #8c52ff; }
+.hbg-ct-spark { fill: #8c52ff; }
+.hbg-ct-plus { stroke: #8c52ff; stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.hbg-ct-out { stroke: rgb(var(--hero-fg) / 0.3); stroke-width: 3; stroke-dasharray: 8 8; fill: none; }
+.hbg-ct-cloud { stroke: rgb(var(--hero-fg) / 0.3); stroke-width: 3; fill: none; stroke-dasharray: 8 7; stroke-linejoin: round; }
+.hbg-ct-strike { stroke: rgb(var(--hero-fg) / 0.45); stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.hbg-ct-shield { stroke: #8c52ff; stroke-width: 3.5; fill: rgb(140 82 255 / 0.08); stroke-linejoin: round; }
+/* the padlock, in the CoreTecx shield and in the kept DataTecx picture (components/hero-bg/datatecx.tsx) */
 .hbg-lock :is(path, rect, line) { stroke: #8c52ff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
 .hbg-tw-dot { fill: rgb(var(--hero-fg) / 0.22); }
 .hbg-tw-col { fill: rgb(var(--hero-fg) / 0.04); stroke: rgb(var(--hero-fg) / 0.1); stroke-width: 2; }
