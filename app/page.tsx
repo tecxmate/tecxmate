@@ -52,28 +52,14 @@ export default function Home() {
               "addressLocality": "Ho Chi Minh City",
               "addressCountry": "VN"
             },
+            // Email only: no phone numbers on the site (Niko, 2026-11-30)
             "contactPoint": [
               {
                 "@type": "ContactPoint",
                 "email": "official@tecxmate.com",
-                "telephone": "+1-617-272-9992",
                 "contactType": "Customer Service",
-                "areaServed": "US",
+                "areaServed": ["TW", "VN", "US"],
                 "availableLanguage": ["English", "Chinese"]
-              },
-              {
-                "@type": "ContactPoint",
-                "telephone": "+886-966-860-2602",
-                "contactType": "Customer Service",
-                "areaServed": "TW",
-                "availableLanguage": ["English", "Chinese"]
-              },
-              {
-                "@type": "ContactPoint",
-                "telephone": "+84-33-746-0602",
-                "contactType": "Customer Service",
-                "areaServed": "VN",
-                "availableLanguage": ["English", "Vietnamese"]
               }
             ],
             "sameAs": [

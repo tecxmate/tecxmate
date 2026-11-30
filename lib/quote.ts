@@ -50,7 +50,7 @@ export const quoteSchema = z
     budget: z.enum(BUDGET_OPTIONS).default("not-decided"),
     timeline: z.enum(TIMELINE_OPTIONS).default("exploring"),
     details: z.string().trim().min(1, "Tell us a little about the project").max(4000),
-    language: z.enum(["en", "vi", "zh"]).default("en"),
+    language: z.enum(["en", "zh"]).catch("en"),
     /** Carried over when the assistant hands the visitor to the form. */
     conversationId: z.string().trim().max(80).optional().or(z.literal("")),
     /**
