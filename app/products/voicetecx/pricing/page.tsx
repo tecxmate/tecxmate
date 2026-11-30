@@ -8,11 +8,11 @@ import type { Metadata } from "next"
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
 const title = "VoiceTecx pricing"
 const description =
-  "VoiceTecx pricing: free to start, founder offer NT$99 a month, Personal NT$149 a month or NT$1,490 a year, Team per seat, Enterprise on your own server. Prices in NT$, tax included."
+  "VoiceTecx pricing: free to start, Personal NT$990 a year (about NT$83 a month) or NT$99 a month, the first 200 subscribers keep their price for life, Team per seat, Enterprise on your own server. Prices in NT$, tax included."
 
 const zhTitle = "VoiceTecx 價格｜Mac 繁體中文語音輸入"
 const zhDescription =
-  "VoiceTecx 價格：免費開始（前 7 天不限時間，之後每月 30 分鐘）；創始會員優惠每月 NT$99；個人版每月 NT$149 或每年 NT$1,490；團隊與企業版另洽。新台幣計價，含稅。"
+  "VoiceTecx 價格：免費開始（前 7 天不限時間，之後每月 30 分鐘）；個人版年繳 NT$990（約每月 NT$83）或月繳 NT$99；前 200 位創始會員價格終身不變；團隊與企業版另洽。新台幣計價，含稅。"
 
 type Props = { searchParams?: Promise<Record<string, string | string[] | undefined>> }
 

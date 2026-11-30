@@ -23,14 +23,13 @@ export const PROFESSIONAL_LISTS = b(
 )
 
 export const PRICES = {
-  founder: 99, // NT$ a month: the first 200 people, in the first 3 months after launch; kept while subscribed
-  monthly: 149,
-  yearly: 1490,
+  monthly: 99, // NT$, tax included, for everyone (Niko, 2026-12-01)
+  yearly: 990, // about NT$83 a month; the recommended default
 }
 
 const priceLine = b(
-  `Free: unlimited for the first 7 days, then 30 minutes of speech a month. Personal: NT$${PRICES.monthly} a month or NT$1,490 a year. Founder offer: NT$${PRICES.founder} a month for the first 200 people in the first 3 months after launch, kept for as long as you stay subscribed. Prices in NT$, tax included.`,
-  `免費：前 7 天不限時間，之後每月 30 分鐘語音。個人版：每月 NT$${PRICES.monthly}，或每年 NT$1,490。創始會員優惠：每月 NT$${PRICES.founder}，限前 200 位、上市後前 3 個月，只要持續訂閱就一直是這個價格。價格以新台幣計，含稅。`,
+  `Free: unlimited for the first 7 days, then 30 minutes of speech a month. Personal: NT$${PRICES.yearly} a year (about NT$83 a month) or NT$${PRICES.monthly} a month. The first 200 subscribers keep their price for life. Prices in NT$, tax included.`,
+  `免費：前 7 天不限時間，之後每月 30 分鐘語音。個人版：年繳 NT$${PRICES.yearly}（約每月 NT$83），或月繳 NT$${PRICES.monthly}。前 200 位創始會員：價格終身不變。價格以新台幣計，含稅。`,
 )
 
 /** The plain facts, stated once near the top of the FAQ. */
@@ -141,7 +140,6 @@ export function voiceTecxAppJsonLd(description: string, image: string) {
     featureList: FACTS.slice(1, 5).map(([, v]) => v.zh),
     offers: [
       { "@type": "Offer", name: "免費 Free", price: "0", priceCurrency: "TWD", url: VOICETECX_PRICING_URL },
-      monthly("創始會員優惠 Founder offer", PRICES.founder),
       monthly("個人版月繳 Personal monthly", PRICES.monthly),
       {
         ...monthly("個人版年繳 Personal yearly", PRICES.yearly),
@@ -195,7 +193,7 @@ const LINKS: [Bi, string][] = [
   [b("Download for Mac (free)", "下載 Mac 版（免費）"), VOICETECX_DMG],
   [b("FAQ", "常見問題"), `${VOICETECX_URL}#faq`],
   [b("Privacy", "隱私權政策"), `${VOICETECX_URL}/privacy`],
-  [b("Founder offer sign-up", "創始會員優惠登記"), `${VOICETECX_URL}/early-bird`],
+  [b("Founder sign-up (the first 200 keep their price for life)", "創始會員登記（前 200 位價格終身不變）"), `${VOICETECX_URL}/early-bird`],
   [b("VoiceTecx Enterprise (office server)", "VoiceTecx 企業版（辦公室伺服器）"), `${VOICETECX_URL}/enterprise`],
 ]
 
