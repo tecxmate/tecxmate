@@ -21,9 +21,9 @@ export const company = {
     countryCode: "VN",
   },
   addressDisplay: {
-    en: "Villa Park Compound, HCMC, Vietnam",
-    vi: "Khu Villa Park, TP Hồ Chí Minh, Việt Nam",
-    zh: "越南胡志明市 Villa Park 別墅區",
+    en: "Villa Park, HCMC, Vietnam",
+    vi: "Villa Park, TP Hồ Chí Minh, Việt Nam",
+    zh: "越南胡志明市 Villa Park",
   },
   /** Tax identification number (the enterprise code) */
   taxNumber: "0319431089",
