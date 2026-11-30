@@ -1,3 +1,5 @@
+import { Flow } from "@/components/hero-bg/flow"
+
 /**
  * Home hero background for AlphaTecx, showing what it reads that a stock app doesn't (Niko, 2026-11-29):
  * - the price, as big candles with real swings;
@@ -78,7 +80,7 @@ function SupplyChain({ x, y, w, h }: { x: number; y: number; w: number; h: numbe
         <path key={`l${i}`} d={d} className="hbg-line" />
       ))}
       {links.map((d, i) => (
-        <path key={`f${i}`} d={d} pathLength={1000} className="hbg-flow" style={{ animationDelay: `${(i * 0.45).toFixed(2)}s` }} />
+        <Flow key={`f${i}`} d={d} delay={i * 0.45} />
       ))}
       {[...sup.map((sy) => [col[0], sy]), ...cus.map((cy) => [col[2], cy])].map(([cx, cy], i) => (
         <g key={`n${i}`}>
