@@ -26,8 +26,8 @@ const T = {
 const MARKS = [...new Set(Object.values(T))].sort((a, b) => a - b)
 
 const LABELS = {
-  en: { place: "Placing parts", sim: "Simulating", r1: "Removing R1", swap: "Diode → MOSFET", c2: "Adding C2" eff: "Efficiency", ripple: "Ripple" },
-  zh: { place: "放置元件", sim: "模擬中", r1: "刪除 R1", swap: "二極體 → MOSFET", c2: "加入 C2" eff: "效率", ripple: "漣波" },
+  en: { place: "Placing parts", sim: "Simulating", r1: "Removing R1", swap: "Diode → MOSFET", c2: "Adding C2", eff: "Efficiency", ripple: "Ripple" },
+  zh: { place: "放置元件", sim: "模擬中", r1: "刪除 R1", swap: "二極體 → MOSFET", c2: "加入 C2", eff: "效率", ripple: "漣波" },
 }
 
 // Seconds since the scene mounted (it remounts each time eTecx is featured), ticking at each step.
