@@ -1,48 +1,34 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
 
 /**
- * Home hero background for eTecx (Niko, 2026-11-30): the AI designs a buck converter in front of you. Its parts are
- * placed one at a time (source, ground, switch, diode, inductor, a series resistor, capacitor, load), the circuit is
- * simulated (current runs along the top rail, the gate and output-ripple traces start), and then it improves the
- * design in three visible edits: it deletes the lossy series resistor R1 (marked red, removed, the wire closed), swaps
- * the diode for a MOSFET (synchronous rectification), and adds a second output capacitor C2, which shrinks the ripple
- * trace. Two meters follow along (efficiency up, ripple down) and "Optimized" with a check closes it (Niko, 2026-11-30). Parts the AI added stay purple.
- * No numbers: this is an illustration, not a benchmark. Every change is opacity or transform; with reduced motion the
- * optimized circuit shows at once.
+ * Home hero background for eTecx (Niko, 2026-11-30): the AI designs a buck converter in front of you. It places the
+ * parts in three groups, simulates the circuit (current runs along the top rail, the gate and output-ripple traces
+ * start), then optimizes it in one beat: the lossy series resistor R1 and the diode turn red, R1 goes (the wire
+ * closes), the diode becomes a MOSFET and a second output capacitor C2 comes in, which shrinks the ripple trace. Two
+ * meters follow (efficiency up, ripple down) and "Optimized" with a check closes it. Parts the AI added stay purple.
+ * No numbers: this is an illustration, not a benchmark.
+ *
+ * Four beats, not a dozen (Niko, 2026-11-30: "too many steps", janky). The whole timeline is CSS animation delays,
+ * not React timers, so nothing re-renders while it plays, and the hero's pause button, the off-screen pause and the
+ * idle pause freeze it in one piece (with timers the story ran on behind a pause and its labels stayed invisible).
+ * Only opacity and transform animate. The elements' resting styles are the optimized end state, which is what
+ * reduced motion shows.
  */
 
-// when each step happens, in seconds from the slide's start
-const T = {
-  source: 0.2, ground: 0.4, sw: 0.6, diode: 0.8, inductor: 1.0, r1: 1.2, cap: 1.4, load: 1.6,
-  sim: 2.0,
-  r1Flag: 3.0, r1Gone: 3.5, r1Wire: 3.7,
-  dFlag: 4.3, dGone: 4.7, fet: 4.9,
-  c2: 5.6,
-  done: 6.5,
-}
-const MARKS = [...new Set(Object.values(T))].sort((a, b) => a - b)
+// when each beat starts, in seconds from the slide's start
+const T = { a: 0.2, b: 0.5, c: 0.8, sim: 1.5, flag: 3.0, opt: 3.5, done: 4.8 }
 
 const LABELS = {
-  en: { place: "Placing parts", sim: "Simulating", r1: "Removing R1", swap: "Diode → MOSFET", c2: "Adding C2", done: "Optimized", eff: "Efficiency", ripple: "Ripple" },
-  zh: { place: "放置元件", sim: "模擬中", r1: "刪除 R1", swap: "二極體 → MOSFET", c2: "加入 C2", done: "已最佳化", eff: "效率", ripple: "漣波" },
+  en: { place: "Placing parts", sim: "Simulating", opt: "Optimizing", done: "Optimized", eff: "Efficiency", ripple: "Ripple" },
+  zh: { place: "放置元件", sim: "模擬中", opt: "最佳化中", done: "已最佳化", eff: "效率", ripple: "漣波" },
 }
 
-// Seconds since the scene mounted (it remounts each time eTecx is featured), ticking at each step.
-function useClock() {
-  const [now, setNow] = useState(-1)
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setNow(99)
-      return
-    }
-    const ids = MARKS.map((m) => window.setTimeout(() => setNow(m), m * 1000))
-    return () => ids.forEach((id) => window.clearTimeout(id))
-  }, [])
-  return now
-}
+// CSS custom properties for the animation delays (globals.css, "eTecx")
+const at = (vars: Record<string, number>): CSSProperties =>
+  Object.fromEntries(Object.entries(vars).map(([k, v]) => [`--${k}`, `${v}s`])) as CSSProperties
 
 function square(x0: number, y0: number, w: number, h: number, n: number) {
   let d = `M${x0},${y0}`
@@ -63,183 +49,170 @@ function triangle(x0: number, y0: number, w: number, a: number, n: number) {
 }
 const W = 80 // one switching period, in picture units
 
-// one part of the circuit: hidden until `on`, marked red while `flag`, gone after `off`; `added` parts stay purple
-function Part({ now, on, off, flag, added, children }: { now: number; on: number; off?: number; flag?: number; added?: boolean; children: React.ReactNode }) {
-  const shown = now >= on && (off === undefined || now < off)
-  const flagged = flag !== undefined && now >= flag
-  return (
-    <g className={`hbg-et-part${shown ? "" : " hbg-et-off"}${flagged ? " hbg-et-flag" : ""}${added ? " hbg-et-new" : ""}`}>
+// a part that fades in at `on`
+const In = ({ on, added, children }: { on: number; added?: boolean; children: ReactNode }) => (
+  <g className={`et-in${added ? " hbg-et-new" : ""}`} style={at({ d: on })}>
+    {children}
+  </g>
+)
+// a part of the first draft that turns red at the flag and goes at the edit. The red is a copy that fades in over it:
+// animating the stroke colour from the wires' color-mix() lands on the wrong colour in Chromium (green, not red).
+const Cut = ({ on, children }: { on: number; children: ReactNode }) => (
+  <g className="et-gone" style={at({ d: on, out: T.opt })}>
+    {children}
+    <g className="et-in hbg-et-red" style={at({ d: T.flag })}>
       {children}
+    </g>
+  </g>
+)
+
+// What the AI is doing now: a blinking dot and a line of text per beat, the dot turning into a check at the end.
+// (x, y) is the dot's centre, (tx, ty) where the text starts.
+function Status({ x, y, tx, ty, lang }: { x: number; y: number; tx: number; ty: number; lang: "en" | "zh" }) {
+  const L = LABELS[lang]
+  const beats: [string, number, number?][] = [
+    [L.place, T.a, T.sim],
+    [L.sim, T.sim + 0.1, T.flag],
+    [L.opt, T.flag + 0.1, T.done],
+    [L.done, T.done + 0.1],
+  ]
+  return (
+    <>
+      <g className="et-gone" style={at({ d: T.a, out: T.done })}>
+        <circle cx={x} cy={y} r={7} className="hbg-led" />
+      </g>
+      {/* the pop-in animates transform, so the position lives on an outer group */}
+      <g transform={`translate(${x} ${y})`}>
+        <g className="et-check" style={at({ d: T.done })}>
+          <circle r={16} className="hbg-led-still" />
+          <path d="M-7,0 L-2,5 L7,-5" className="hbg-et-tick" />
+        </g>
+      </g>
+      {beats.map(([text, on, off]) => (
+        <g key={text} className={off === undefined ? "et-say" : "et-say et-said"} style={at(off === undefined ? { d: on } : { d: on, out: off })}>
+          <text x={tx} y={ty} className="hbg-et-text">{text}</text>
+        </g>
+      ))}
+    </>
+  )
+}
+
+// Efficiency and ripple, no numbers: only the direction each edit moves them. (x, y) is the first label's baseline.
+function Meters({ x, y, width, gapX, gapY, lang }: { x: number; y: number; width: number; gapX: number; gapY: number; lang: "en" | "zh" }) {
+  const L = LABELS[lang]
+  const bar = (bx: number, by: number, cls: string) => (
+    <>
+      <rect x={bx} y={by + 14} width={width} height={10} rx={5} className="hbg-et-track" />
+      <rect x={bx} y={by + 14} width={width} height={10} rx={5} className={cls} style={at({ sim: T.sim, opt: T.opt })} />
+    </>
+  )
+  return (
+    <g className="et-in" style={at({ d: T.sim })}>
+      <text x={x} y={y} className="hbg-et-small">{L.eff}</text>
+      {bar(x, y, "hbg-et-fill et-eff")}
+      <text x={x + gapX} y={y + gapY} className="hbg-et-small">{L.ripple}</text>
+      {bar(x + gapX, y + gapY, "hbg-et-fill hbg-et-fill-muted et-rip")}
     </g>
   )
 }
 
-// The circuit, the status line above it and the two meters under it, in the circuit's own units (x 130..915)
-function Scene({ now, lang, side = true }: { now: number; lang: "en" | "zh"; side?: boolean }) {
-  const L = LABELS[lang]
-  const status =
-    now < T.sim ? L.place : now < T.r1Flag ? L.sim : now < T.dFlag ? L.r1 : now < T.c2 ? L.swap : now < T.done ? L.c2 : L.done
-  const sim = now >= T.sim
-  const eff = !sim ? 0 : now >= T.fet ? 0.92 : now >= T.r1Wire ? 0.72 : 0.52
-  const ripple = !sim ? 0 : now >= T.c2 ? 0.28 : 0.86
+const R1 = "L708,208 L720,232 L732,208 L744,232 L756,208 L760,220"
+const pulse = (via: string) =>
+  `M372,220 L520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 L700,220 ${via} L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`
+
+// The circuit in its own units (x 130..915)
+function Circuit() {
   return (
     <>
-      {/* status: what the AI is doing now */}
-      {side && now >= T.source && (
-        <g key={status} className="hbg-et-label">
-          {now >= T.done ? (
-            // the dot becomes a check; the pop-in animates transform, so the position lives on an outer group
-            <g transform="translate(142 129)">
-              <g className="hbg-vt-done hbg-et-part">
-                <circle r={16} className="hbg-led-still" />
-                <path d="M-7,0 L-2,5 L7,-5" className="hbg-et-tick" />
-              </g>
-            </g>
-          ) : (
-            <circle cx={142} cy={129} r={7} className="hbg-led" />
-          )}
-          <text x={168} y={140} className="hbg-et-text">{status}</text>
-        </g>
-      )}
-
-      <Part now={now} on={T.source}>
+      {/* beat 1: the parts, in three groups: source, ground and switch; rectifier, coil and R1; output */}
+      <In on={T.a}>
         <line x1={160} y1={220} x2={160} y2={300} />
         <line x1={130} y1={300} x2={190} y2={300} />
         <line x1={145} y1={318} x2={175} y2={318} />
         <line x1={160} y1={318} x2={160} y2={420} />
-      </Part>
-      <Part now={now} on={T.ground}>
         <line x1={160} y1={420} x2={900} y2={420} />
-      </Part>
-      <Part now={now} on={T.sw}>
         <line x1={160} y1={220} x2={300} y2={220} />
         <line x1={300} y1={220} x2={360} y2={190} />
         <line x1={372} y1={220} x2={470} y2={220} />
-      </Part>
-      {/* the rectifier's leads stay through the swap */}
-      <Part now={now} on={T.diode}>
+      </In>
+      <In on={T.b}>
+        {/* the rectifier's leads stay through the swap */}
         <line x1={470} y1={220} x2={470} y2={290} />
         <line x1={470} y1={330} x2={470} y2={420} />
-      </Part>
-      <Part now={now} on={T.diode} off={T.dGone} flag={T.dFlag}>
-        <path d="M450,330 L490,330 L470,290 Z" />
-        <line x1={450} y1={290} x2={490} y2={290} />
-      </Part>
-      {/* its replacement: a MOSFET, drain up, gate to the right */}
-      <Part now={now} on={T.fet} added>
-        <path d="M470,290 L488,290 M470,330 L488,330" />
-        <line x1={488} y1={284} x2={488} y2={336} />
-        <line x1={500} y1={290} x2={500} y2={330} />
-        <line x1={500} y1={310} x2={530} y2={310} />
-        <path d="M488,330 L480,324 M488,330 L480,336" />
-      </Part>
-      <Part now={now} on={T.inductor}>
         <line x1={470} y1={220} x2={520} y2={220} />
         <path d="M520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0" />
         <line x1={680} y1={220} x2={700} y2={220} />
-      </Part>
-      {/* R1: a series resistor the first draft carries, and the first thing the AI deletes */}
-      <Part now={now} on={T.r1} off={T.r1Gone} flag={T.r1Flag}>
-        <path d="M700,220 L708,208 L720,232 L732,208 L744,232 L756,208 L760,220" />
-      </Part>
-      <Part now={now} on={T.r1Wire} added>
-        <line x1={700} y1={220} x2={760} y2={220} />
-      </Part>
-      <Part now={now} on={T.cap}>
+      </In>
+      <Cut on={T.b}>
+        <path d="M450,330 L490,330 L470,290 Z" />
+        <line x1={450} y1={290} x2={490} y2={290} />
+      </Cut>
+      {/* R1: a series resistor the first draft carries */}
+      <Cut on={T.b}>
+        <path d={`M700,220 ${R1}`} />
+      </Cut>
+      <In on={T.c}>
         <line x1={760} y1={220} x2={780} y2={220} />
         <line x1={780} y1={220} x2={780} y2={300} />
         <line x1={750} y1={300} x2={810} y2={300} />
         <line x1={750} y1={318} x2={810} y2={318} />
         <line x1={780} y1={318} x2={780} y2={420} />
-      </Part>
-      <Part now={now} on={T.load}>
         <line x1={780} y1={220} x2={900} y2={220} />
         <path d="M900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420" />
-      </Part>
-      {/* C2: the capacitor the AI adds in parallel, which cuts the ripple */}
-      <Part now={now} on={T.c2} added>
+      </In>
+
+      {/* beat 3, the edit: the wire closes where R1 was, a MOSFET (drain up, gate to the right) replaces the diode,
+          and C2 goes in parallel, which cuts the ripple */}
+      <In on={T.opt} added>
+        <line x1={700} y1={220} x2={760} y2={220} />
+      </In>
+      <In on={T.opt + 0.1} added>
+        <path d="M470,290 L488,290 M470,330 L488,330" />
+        <line x1={488} y1={284} x2={488} y2={336} />
+        <line x1={500} y1={290} x2={500} y2={330} />
+        <line x1={500} y1={310} x2={530} y2={310} />
+        <path d="M488,330 L480,324 M488,330 L480,336" />
+      </In>
+      <In on={T.opt + 0.2} added>
         <line x1={842} y1={220} x2={842} y2={300} />
         <line x1={822} y1={300} x2={862} y2={300} />
         <line x1={822} y1={318} x2={862} y2={318} />
         <line x1={842} y1={318} x2={842} y2={420} />
-      </Part>
+      </In>
 
-      {sim && (
-        <>
-          <circle cx={470} cy={220} r={6} className="hbg-led" />
-          {/* the current follows the wire: over each turn of the coil, through R1 while it is there, down the load */}
-          <path
-            key={now >= T.r1Wire ? "direct" : "r1"}
-            d={`M372,220 L520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 L700,220 ${
-              now >= T.r1Wire ? "L760,220" : "L708,208 L720,232 L732,208 L744,232 L756,208 L760,220"
-            } L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`}
-            pathLength={1000}
-            className="hbg-pulse"
-          />
-        </>
-      )}
-
-      {/* meters: no numbers, only the direction each edit moves them */}
-      {side && <g className={`hbg-et-part${sim ? "" : " hbg-et-off"}`}>
-        <text x={130} y={482} className="hbg-et-small">{L.eff}</text>
-        <rect x={130} y={496} width={340} height={10} rx={5} className="hbg-et-track" />
-        <rect x={130} y={496} width={340} height={10} rx={5} className="hbg-et-fill" style={{ transform: `scaleX(${eff})` }} />
-        <text x={575} y={482} className="hbg-et-small">{L.ripple}</text>
-        <rect x={575} y={496} width={340} height={10} rx={5} className="hbg-et-track" />
-        <rect x={575} y={496} width={340} height={10} rx={5} className="hbg-et-fill hbg-et-fill-muted" style={{ transform: `scaleX(${ripple})` }} />
-      </g>}
-    </>
-  )
-}
-
-// Wider screens: the status and the two meters in a column on the left, above the eTecx name, so the empty left of the
-// frame tells the story and the circuit on the right stays clean (Niko, 2026-11-30). Same states as in Scene.
-function SidePanel({ now, lang }: { now: number; lang: "en" | "zh" }) {
-  const L = LABELS[lang]
-  const status =
-    now < T.sim ? L.place : now < T.r1Flag ? L.sim : now < T.dFlag ? L.r1 : now < T.c2 ? L.swap : now < T.done ? L.c2 : L.done
-  const sim = now >= T.sim
-  const eff = !sim ? 0 : now >= T.fet ? 0.92 : now >= T.r1Wire ? 0.72 : 0.52
-  const ripple = !sim ? 0 : now >= T.c2 ? 0.28 : 0.86
-  return (
-    <>
-      {now >= T.source && (
-        <g key={status} className="hbg-et-label">
-          {now >= T.done ? (
-            <g transform="translate(16 -12)">
-              <g className="hbg-vt-done hbg-et-part">
-                <circle r={16} className="hbg-led-still" />
-                <path d="M-7,0 L-2,5 L7,-5" className="hbg-et-tick" />
-              </g>
-            </g>
-          ) : (
-            <circle cx={16} cy={-12} r={7} className="hbg-led" />
-          )}
-          <text x={46} y={0} className="hbg-et-text">{status}</text>
-        </g>
-      )}
-      <g className={`hbg-et-part${sim ? "" : " hbg-et-off"}`}>
-        <text x={0} y={92} className="hbg-et-small">{L.eff}</text>
-        <rect x={0} y={106} width={380} height={10} rx={5} className="hbg-et-track" />
-        <rect x={0} y={106} width={380} height={10} rx={5} className="hbg-et-fill" style={{ transform: `scaleX(${eff})` }} />
-        <text x={0} y={182} className="hbg-et-small">{L.ripple}</text>
-        <rect x={0} y={196} width={380} height={10} rx={5} className="hbg-et-track" />
-        <rect x={0} y={196} width={380} height={10} rx={5} className="hbg-et-fill hbg-et-fill-muted" style={{ transform: `scaleX(${ripple})` }} />
+      {/* beat 2, the simulation: the switch node blinks and the current follows the wire, over each turn of the
+          coil, through R1 while it is there (the two paths cross-fade at the edit), down the load */}
+      <g className="et-in" style={at({ d: T.sim })}>
+        <circle cx={470} cy={220} r={6} className="hbg-led" />
+      </g>
+      <g className="et-gone" style={at({ d: T.sim, out: T.opt })}>
+        <path d={pulse(R1)} pathLength={1000} className="hbg-pulse" />
+      </g>
+      <g className="et-in" style={at({ d: T.opt })}>
+        <path d={pulse("L760,220")} pathLength={1000} className="hbg-pulse" />
       </g>
     </>
   )
 }
 
-// Two layouts: landscape on wider screens (circuit on the right, traces across the whole frame), portrait on phones
-// (circuit at full width, taller traces stacked under it), so each fills its frame.
+// the gate and ripple traces, scrolling; they draw in when the simulation starts and the ripple shrinks at the edit
+function Traces({ x0, yGate, yRipple, period, hGate, aRipple, n }: { x0: number; yGate: number; yRipple: number; period: number; hGate: number; aRipple: number; n: number }) {
+  return (
+    <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${period}px`, ["--hbg-dur" as string]: "1.6s" }}>
+      <path d={square(x0, yGate, period, hGate, n)} className="hbg-draw hbg-line-strong" pathLength={1} style={{ animationDelay: `${T.sim}s` }} />
+      <g className="hbg-et-amp et-amp" style={at({ opt: T.opt })}>
+        <path d={triangle(x0, yRipple, period, aRipple, n)} className="hbg-draw hbg-accent-line" pathLength={1} style={{ animationDelay: `${T.sim + 0.4}s` }} />
+      </g>
+    </g>
+  )
+}
+
+// Two layouts: portrait on phones (circuit at full width, status above it, meters and taller traces under it) and
+// landscape on wider screens (circuit on the right, status and meters on the left above the eTecx name, traces
+// across the whole frame), so each fills its frame. The scene remounts each time eTecx is featured, which restarts it.
 export default function ETecxBg() {
   const { language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
-  const now = useClock()
-  const sim = now >= T.sim
-  // the ripple trace shrinks once C2 is in
-  const rippleScale = now >= T.c2 ? 0.38 : 1
-  const traceStyle = (delay: string) => ({ animationDelay: delay, visibility: sim ? ("visible" as const) : ("hidden" as const) })
   return (
     <>
       <svg className="hbg-svg md:hidden" viewBox="100 30 840 940" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
@@ -249,32 +222,23 @@ export default function ETecxBg() {
           </clipPath>
         </defs>
         <g className="hbg-schematic">
-          <Scene now={now} lang={lang} />
+          <Status x={142} y={129} tx={168} ty={140} lang={lang} />
+          <Circuit />
+          <Meters x={130} y={482} width={340} gapX={445} gapY={0} lang={lang} />
         </g>
         <g clipPath="url(#hbg-et-p)">
-          <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${W * 1.5}px`, ["--hbg-dur" as string]: "1.6s" }}>
-            {sim && <path d={square(100, 690, W * 1.5, 110, 9)} className="hbg-draw hbg-line-strong" pathLength={1} style={traceStyle("0s")} />}
-            <g className="hbg-et-amp" style={{ transform: `scaleY(${rippleScale})` }}>
-              {sim && <path d={triangle(100, 860, W * 1.5, 75, 9)} className="hbg-draw hbg-accent-line" pathLength={1} style={traceStyle("0.4s")} />}
-            </g>
-          </g>
+          <Traces x0={100} yGate={690} yRipple={860} period={W * 1.5} hGate={110} aRipple={75} n={9} />
         </g>
       </svg>
-      {/* wider screens: the circuit on the right, the two traces running the full width of the frame, under the text */}
       <svg className="hbg-svg hidden md:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g className="hbg-schematic" transform="translate(700 100) scale(1.05) translate(-130 -170)">
-          <Scene now={now} lang={lang} side={false} />
+          <Circuit />
         </g>
-        {/* the status and meters on the left, near the hero text's left edge */}
         <g className="hbg-schematic" transform="translate(150 170)">
-          <SidePanel now={now} lang={lang} />
+          <Status x={16} y={-12} tx={46} ty={0} lang={lang} />
+          <Meters x={0} y={92} width={380} gapX={0} gapY={90} lang={lang} />
         </g>
-        <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${W}px`, ["--hbg-dur" as string]: "1.6s" }}>
-          {sim && <path d={square(-80, 620, W, 72, 23)} className="hbg-draw hbg-line-strong" pathLength={1} style={traceStyle("0s")} />}
-          <g className="hbg-et-amp" style={{ transform: `scaleY(${rippleScale})` }}>
-            {sim && <path d={triangle(-80, 750, W, 46, 23)} className="hbg-draw hbg-accent-line" pathLength={1} style={traceStyle("0.4s")} />}
-          </g>
-        </g>
+        <Traces x0={-80} yGate={620} yRipple={750} period={W} hGate={72} aRipple={46} n={23} />
       </svg>
     </>
   )
