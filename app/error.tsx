@@ -13,6 +13,17 @@ export default function Error({
   useEffect(() => {
     // Log the error to an error reporting service
     console.error(error)
+    // A page left open across a deploy asks for an old build's file, which is gone: reload once to get the new build
+    // (Chrome: ChunkLoadError; Safari: "Importing a module script failed"; Firefox: "error loading dynamically imported
+    // module"). At most once a minute, so a real outage never reloads in a loop.
+    const stale = /ChunkLoadError|Loading (CSS )?chunk|dynamically imported module|Importing a module script failed/i.test(`${error?.name} ${error?.message}`)
+    try {
+      const last = Number(sessionStorage.getItem("tecxmate:reloaded") || 0)
+      if (stale && Date.now() - last > 60_000) {
+        sessionStorage.setItem("tecxmate:reloaded", String(Date.now()))
+        window.location.reload()
+      }
+    } catch {}
   }, [error])
 
   return (

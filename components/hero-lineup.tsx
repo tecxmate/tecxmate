@@ -1,7 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useRef, useState, type ComponentType, type TouchEvent as RTouchEvent } from "react"
+import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type TouchEvent as RTouchEvent } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
@@ -16,22 +16,45 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
+const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
 // The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
-const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "datatecx", "alphatecx", "etecx"]
+const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "coretecx", "alphatecx", "etecx"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
   (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
 )
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
 // the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). eTecx builds and optimizes its
-// circuit until about 6.5 s (components/hero-bg/etecx.tsx), so it stays longer too (Niko, 2026-11-30).
-const SLIDE_MS: Record<string, number> = { voicetecx: 8000, etecx: 9000 }
+// circuit until about 5 s (components/hero-bg/etecx.tsx), so it stays longer too (Niko, 2026-11-30).
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000, etecx: 8000 }
 
-// Each background loads the first time its product is featured.
+// Each background is its own small file. All of them are fetched once the page is idle (below), not the first time a
+// product is featured: a page left open across a deploy otherwise asked for an old build's file, which the new deploy
+// no longer serves, and the whole page fell to "Something went wrong" (Niko's iPhone, 2026-11-30, swiping to TecxMap).
+const LOADERS = [
+  () => import("@/components/hero-bg/tecxmap"),
+  () => import("@/components/hero-bg/tecxwork"),
+  () => import("@/components/hero-bg/voicetecx"),
+  () => import("@/components/hero-bg/coretecx"),
+  () => import("@/components/hero-bg/alphatecx"),
+  () => import("@/components/hero-bg/etecx"),
+]
+// A background that still fails to load or render leaves its slide without a picture, never the page without a hero.
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(error: unknown) {
+    console.error("[hero] a background failed:", error)
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })
 const BACKGROUNDS: Record<string, ComponentType> = {
   tecxmap: dynamic(() => import("@/components/hero-bg/tecxmap"), { ssr: false }),
-  datatecx: dynamic(() => import("@/components/hero-bg/datatecx"), { ssr: false }),
+  coretecx: dynamic(() => import("@/components/hero-bg/coretecx"), { ssr: false }),
   alphatecx: dynamic(() => import("@/components/hero-bg/alphatecx"), { ssr: false }),
   etecx: dynamic(() => import("@/components/hero-bg/etecx"), { ssr: false }),
   voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
@@ -116,6 +139,33 @@ export function HeroLineup() {
     (dir: 1 | -1) => setActive((i) => (i + dir + slides) % slides),
     [slides],
   )
+  useEffect(() => {
+    const load = () => LOADERS.forEach((f) => f().catch(() => {}))
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(load, { timeout: 3000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(load, 1500)
+    return () => window.clearTimeout(id)
+  }, [])
+
+  // Left and right arrow keys step through the slides like the edge arrows (Niko, 2026-11-30), while the hero is on
+  // screen and the keys are not meant for a field, a menu or a modified shortcut.
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      const el = document.activeElement as HTMLElement | null
+      if (el && (el.isContentEditable || el.closest("input, textarea, select, [role=menu], [role=listbox], [role=slider], [role=tablist], [role=dialog]"))) return
+      const box = sectionRef.current?.getBoundingClientRect()
+      if (!box || box.bottom < window.innerHeight * 0.3 || box.top > window.innerHeight * 0.7) return
+      e.preventDefault()
+      step(e.key === "ArrowRight" ? 1 : -1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [step])
   const onTouchStart = (e: RTouchEvent) => {
     const t0 = e.touches[0]
     swipe.current = { x: t0.clientX, y: t0.clientY, moved: false }
@@ -155,6 +205,7 @@ export function HeroLineup() {
 
   return (
     <section
+      ref={sectionRef}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -188,7 +239,9 @@ export function HeroLineup() {
               key={p.id}
               className={`${on ? "hero-scene-in" : "hero-scene-out"} absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]`}
             >
-              <Bg />
+              <SceneBoundary>
+                <Bg />
+              </SceneBoundary>
             </div>
           )
         })}
@@ -271,18 +324,20 @@ export function HeroLineup() {
 
         {(() => {
           const p = products[active - 1]
-          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#products" }
+          // the intro's "Explore" shows the first product (the Products section below is off, Niko 2026-11-30)
+          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#" }
           const external = !/^[/#]/.test(a.href)
           return (
             <div className="mt-6 md:mt-8 flex flex-wrap items-center gap-2.5 md:gap-3 w-max max-w-[calc(100vw-2.5rem)]">
               <a
                 key={p?.id ?? "intro"}
                 href={a.href}
+                onClick={!p ? (e) => { e.preventDefault(); feature(1) } : undefined}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {a.label}
-                <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
+                <span aria-hidden="true">{!p ? "→" : external ? "↗" : "→"}</span>
               </a>
               {/* One button per slide. A second "Contact us" beside it repeated on every slide and shifted as the main
                   button's width changed; it was dropped (Niko, 2026-11-30). Contact stays at the bottom of the page. */}
@@ -290,11 +345,13 @@ export function HeroLineup() {
           )
         })()}
         </div>
-          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. They sit in
+          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. A soft patch
+              of the background colour sits behind them, like the one behind the text, so no scene line runs through
+              them (Niko, 2026-11-30). They sit in
               the lower right (Niko, 2026-11-30), out of the text's way: on wider screens level with the button, on
               phones just under it, in the bottom margin, since a phone's row is too narrow for both. */}
           <div
-            className="absolute right-5 bottom-3 md:right-8 md:bottom-[66px] flex items-center gap-2"
+            className="absolute right-5 bottom-3 md:right-8 md:bottom-[66px] flex items-center gap-2 isolate before:absolute before:-z-10 before:-inset-x-5 before:-inset-y-4 before:rounded-full before:bg-[rgb(var(--hero-bg)/0.92)] before:blur-xl before:content-['']"
             role="group"
             aria-label={t("products")}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
@@ -345,6 +402,24 @@ export function HeroLineup() {
             )}
           </div>
       </div>
+      {/* Previous and next on the left and right edges, desktop only (phones swipe); minimal until hovered (Niko,
+          2026-11-30). */}
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label={t("hero_prev")}
+          className="group absolute left-3 lg:left-5 top-1/2 z-10 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full text-[rgb(var(--hero-fg)/0.45)] hover:text-[rgb(var(--hero-fg)/0.9)] hover:bg-[rgb(var(--hero-bg)/0.8)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
+        >
+          <svg viewBox="0 0 16 16" className="h-5 w-5" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label={t("hero_next")}
+          className="group absolute right-3 lg:right-5 top-1/2 z-10 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full text-[rgb(var(--hero-fg)/0.45)] hover:text-[rgb(var(--hero-fg)/0.9)] hover:bg-[rgb(var(--hero-bg)/0.8)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
+        >
+          <svg viewBox="0 0 16 16" className="h-5 w-5" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
     </section>
   )
 }

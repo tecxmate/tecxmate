@@ -40,7 +40,11 @@ const nextConfig = {
   poweredByHeader: false,
   // Careers lives on TECXWORK itself; the old /careers page is retired.
   async redirects() {
-    return [{ source: "/careers", destination: "https://work.tecxmate.com", permanent: false }]
+    return [
+      { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
+      // DataTecx became CoreTecx's data layer (Niko, 2026-11-30); its old page now lives at CoreTecx's
+      { source: "/products/datatecx", destination: "/products/coretecx", permanent: true },
+    ]
   },
   reactStrictMode: true,
   // NOTE: no `webpack()` hook here. `npm run dev` uses `next dev --turbo`, and

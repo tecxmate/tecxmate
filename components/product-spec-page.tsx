@@ -29,7 +29,7 @@ export function ProductSpecPage({
     {customHero ?? (
     <div className="container px-4 md:px-6 max-w-6xl pt-6 md:pt-10">
       <p className="text-sm text-muted-foreground mb-6">
-        <a href="/#products" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
+        <a href="/" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
       </p>
 
       <section className={`grid grid-cols-1 ${heroArt ? "md:grid-cols-2" : "md:grid-cols-[5fr_7fr]"} gap-8 md:gap-14 items-center pb-12`}>

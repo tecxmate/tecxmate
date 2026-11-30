@@ -147,11 +147,6 @@ export function Navbar() {
                     </a>
                   </DropdownMenuItem>
                 ))}
-                <DropdownMenuItem asChild className="cursor-pointer border-t border-border mt-1 rounded-none px-2.5 py-2 font-medium text-primary">
-                  <a href="/#products">
-                    {t("nav_all_products")}
-                  </a>
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
@@ -222,9 +217,7 @@ export function Navbar() {
             )}
             {SHOW_PRODUCTS && sections.products && (
               <div className="flex flex-col gap-3">
-                <Link href="/#products" className="text-sm font-medium transition-colors hover:text-primary" onClick={closeMenu}>
-                  {t("nav_products")}
-                </Link>
+                <span className="text-sm font-medium">{t("nav_products")}</span>
                 <div className="flex flex-col gap-3 pl-4 border-l border-border">
                   {NAV_PRODUCTS.map((p) => (
                     <a

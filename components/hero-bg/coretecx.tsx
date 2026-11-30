@@ -1,8 +1,10 @@
 /**
- * Home hero background for DataTecx: an office whose computers all talk to one server inside the building. Desks
+ * Home hero background for CoreTecx (DataTecx until 2026-11-30): an office whose computers all talk to one server inside the building. Desks
  * stand in rows; each row is one cable from the farthest desk to its own port on the server, with data pulsing along
  * it. Every line runs between boxes, never through one (the boxes are drawn over the cables, filled with the hero's
- * ground), so nothing overlaps. The building's wall frames it all; there is no cloud, since nothing leaves.
+ * ground), so nothing overlaps. The building's wall frames it all; there is no cloud, since nothing leaves. A small
+ * padlock sits on the server, no words: privacy is the product's first promise (Niko, 2026-11-30). Its shackle
+ * closes once as the scene comes in.
  */
 type Layout = { w: number; h: number; rows: number[]; cols: number[]; server: [number, number, number, number]; frame: [number, number, number, number] }
 
@@ -12,6 +14,23 @@ const WIDE: Layout = { w: 1600, h: 880, rows: [170, 305, 440, 575, 710], cols: [
 
 const DW = 96 // desk monitor
 const DH = 62
+
+// A small padlock on the server, centred between its top and the first port. Outline only, so it stays quiet.
+function Lock({ l }: { l: Layout }) {
+  const [sx, sy, sw] = l.server
+  const phone = l === PHONE // drawn at about half size there, so the lock is larger in its units
+  const k = phone ? 1.4 : 1.2
+  const cy = (sy + l.rows[0]) / 2 + (phone ? 8 : 4)
+  return (
+    <g transform={`translate(${sx + sw / 2} ${cy}) scale(${k})`} className="hbg-lock">
+      <g className="hbg-lock-shackle">
+        <path d="M-7,-7 V-12 a7,7 0 0 1 14,0 V-7" />
+      </g>
+      <rect x={-11} y={-7} width={22} height={17} rx={4} />
+      <line x1={0} y1={0} x2={0} y2={3} />
+    </g>
+  )
+}
 
 function Office({ l, fit, className }: { l: Layout; fit: string; className: string }) {
   const [sx, sy, sw, sh] = l.server
@@ -43,11 +62,12 @@ function Office({ l, fit, className }: { l: Layout; fit: string; className: stri
           <circle cx={sx + sw - 22} cy={y} r={6} className="hbg-led" style={{ animationDelay: `${(i * 0.3).toFixed(1)}s` }} />
         </g>
       ))}
+      <Lock l={l} />
     </svg>
   )
 }
 
-export default function DataTecxBg() {
+export default function CoreTecxBg() {
   return (
     <>
       <Office l={PHONE} fit="xMidYMin meet" className="hbg-svg md:hidden" />

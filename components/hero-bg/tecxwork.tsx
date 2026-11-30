@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react"
+"use client"
+
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
 
 /**
  * Home hero background for TecxWork (Niko, 2026-11-29): a job board and applicant tracking system, told as one flow.
@@ -49,7 +51,32 @@ function Card({ x, y, w, className, style }: { x: number; y: number; w: number; 
   )
 }
 
-function Scene({ l, fit, className, id }: { l: L; fit: string; className: string; id: string }) {
+// A card moving one column right. Drawn with SVG's own animation (in picture units) rather than a CSS translate: Safari
+// applied the CSS one at a different scale and the cards landed between columns, over the column edges (Niko,
+// 2026-11-30). With reduced motion the card stays where it starts, in a free slot.
+function Move({ dx, delay, still, children }: { dx: number; delay: number; still: boolean; children: ReactNode }) {
+  return (
+    <g>
+      {!still && (
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          from="0 0"
+          to={`${dx} 0`}
+          begin={`${delay}s`}
+          dur="0.8s"
+          fill="freeze"
+          calcMode="spline"
+          keyTimes="0;1"
+          keySplines="0.4 0 0.2 1"
+        />
+      )}
+      {children}
+    </g>
+  )
+}
+
+function Scene({ l, fit, className, id, still }: { l: L; fit: string; className: string; id: string; still: boolean }) {
   const { gate, rows } = l.stream
   const b = l.board
   const cols = [0, 1, 2, 3].map((i) => b.x + i * (b.colW + b.gap))
@@ -105,18 +132,20 @@ function Scene({ l, fit, className, id }: { l: L; fit: string; className: string
       {/* new applicants arriving, and cards moving on: applied → screened → interview → hired. Each mover lands in a
           free slot of the next column (its row there stays empty until it arrives), so no two cards ever overlap. */}
       <Card x={cols[0] + 10} y={slot(0)} w={cardW} className="hbg-tw-new" />
-      <Card x={cols[0] + 10} y={slot(3)} w={cardW} className="hbg-tw-move" style={{ ["--tw-dx" as string]: `${b.colW + b.gap}px`, animationDelay: "0.6s" }} />
-      <Card x={cols[1] + 10} y={slot(2)} w={cardW} className="hbg-tw-move" style={{ ["--tw-dx" as string]: `${b.colW + b.gap}px`, animationDelay: "1.6s" }} />
-      <Card x={cols[2] + 10} y={slot(3)} w={cardW} className="hbg-tw-move" style={{ ["--tw-dx" as string]: `${b.colW + b.gap}px`, animationDelay: "2.6s" }} />
+      <Move dx={b.colW + b.gap} delay={0.6} still={still}><Card x={cols[0] + 10} y={slot(3)} w={cardW} /></Move>
+      <Move dx={b.colW + b.gap} delay={1.6} still={still}><Card x={cols[1] + 10} y={slot(2)} w={cardW} /></Move>
+      <Move dx={b.colW + b.gap} delay={2.6} still={still}><Card x={cols[2] + 10} y={slot(3)} w={cardW} /></Move>
     </svg>
   )
 }
 
 export default function TecxWorkBg() {
+  const [still, setStill] = useState(false)
+  useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), [])
   return (
     <>
-      <Scene id="hbg-tw-p" l={PHONE} fit="xMidYMin meet" className="hbg-svg md:hidden" />
-      <Scene id="hbg-tw-d" l={WIDE} fit="xMidYMid slice" className="hbg-svg hidden md:block" />
+      <Scene id="hbg-tw-p" l={PHONE} fit="xMidYMin meet" className="hbg-svg md:hidden" still={still} />
+      <Scene id="hbg-tw-d" l={WIDE} fit="xMidYMid slice" className="hbg-svg hidden md:block" still={still} />
     </>
   )
 }

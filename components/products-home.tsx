@@ -38,13 +38,13 @@ const PRODUCTS: ProductCardData[] = [
     link: { label: "ph_read_more", href: "/products/tecxmap", internal: true },
   },
   {
-    id: "datatecx",
-    name: "DataTecx",
-    sub: "ph_datatecx_sub",
+    id: "coretecx",
+    name: "CoreTecx",
+    sub: "ph_coretecx_sub",
     status: "ph_status_pilot",
-    line: "ph_datatecx_line",
-    points: ["ph_datatecx_p1", "ph_datatecx_p3"],
-    link: { label: "ph_read_more", href: "/products/datatecx", internal: true },
+    line: "ph_coretecx_line",
+    points: ["ph_coretecx_p1", "ph_coretecx_p3"],
+    link: { label: "ph_read_more", href: "/products/coretecx", internal: true },
   },
   {
     id: "alphatecx",
@@ -161,7 +161,7 @@ export function FinalCta() {
             asChild
           >
             {/* About tecxmate as a whole, not one product (Niko, 2026-11-29) */}
-            <a href="/#products">{t("ph_cta_products")}</a>
+            <a href="/">{t("ph_cta_products")}</a>
           </Button>
           <Button
             size="lg"
