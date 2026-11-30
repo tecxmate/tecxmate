@@ -66,8 +66,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.9,
         }]
       : []),
-    { 
-      url: `${rootUrl}/privacy-policy`, 
+    // VoiceTecx: one address per page for both languages; ?lang=zh is the Traditional Chinese one (hreflang).
+    ...["/products/voicetecx", "/products/voicetecx/pricing"].map((path) => ({
+      url: `${rootUrl}${path}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          "zh-Hant": `${rootUrl}${path}?lang=zh`,
+          en: `${rootUrl}${path}`,
+          "x-default": `${rootUrl}${path}`,
+        },
+      },
+    })),
+    ...["/products/voicetecx/early-bird", "/products/voicetecx/enterprise"].map((path) => ({
+      url: `${rootUrl}${path}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${rootUrl}/privacy-policy`,
       lastModified: new Date(), 
       changeFrequency: "yearly", 
       priority: 0.5 

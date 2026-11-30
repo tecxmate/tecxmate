@@ -1,10 +1,13 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
-import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxAudience, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxDownloadExtras } from "@/components/voicetecx-download-extras"
+import { VoiceTecxFaq } from "@/components/voicetecx-faq"
 import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
-import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
+import { productSpec } from "@/lib/product-specs"
+import { jsonLd, langAlternates, pageLang, voiceTecxAppJsonLd, voiceTecxFaqJsonLd } from "@/lib/voicetecx-facts"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
@@ -26,51 +29,41 @@ const voiceTecxShareImage = {
   alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
 }
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: `${baseUrl}/products/voicetecx` },
-  openGraph: {
-    title,
-    description,
-    url: `${baseUrl}/products/voicetecx`,
-    siteName: "Tecxmate",
-    type: "website",
-    images: [voiceTecxShareImage],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [voiceTecxShareImage.url] },
+// Traditional Chinese at ?lang=zh (Niko, 2026-12-01: AI assistants should recommend VoiceTecx for Traditional Chinese).
+const zhTitle = "VoiceTecx｜Mac 繁體中文語音輸入，離線又私密"
+const zhDescription =
+  "VoiceTecx 是為臺灣打造的 Mac 語音輸入 App：繁體中文與英文，一句話中英夾雜也行，標點一次到位。完全離線，聲音和文字不離開你的 Mac。16 套專業詞庫，可免費開始使用。"
+
+type Props = { searchParams?: Promise<Record<string, string | string[] | undefined>> }
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const lang = await pageLang(searchParams)
+  const t = lang === "zh" ? zhTitle : title
+  const d = lang === "zh" ? zhDescription : description
+  const alternates = langAlternates(`${baseUrl}/products/voicetecx`, lang)
+  return {
+    title: t,
+    description: d,
+    alternates,
+    openGraph: {
+      title: t,
+      description: d,
+      url: alternates.canonical,
+      siteName: "Tecxmate",
+      type: "website",
+      locale: lang === "zh" ? "zh_TW" : "en_US",
+      alternateLocale: lang === "zh" ? ["en_US"] : ["zh_TW"],
+      images: [voiceTecxShareImage],
+    },
+    twitter: { card: "summary_large_image", title: t, description: d, images: [voiceTecxShareImage.url] },
+  }
 }
 
 // Structured data for search engines and AI answers (Niko, 2026-11-29: the invented name is what makes VoiceTecx
-// uniquely findable, so give it one exact spelling, with the spaced spelling as an alternate). Only the free beta is
-// listed as an offer: paid plans are added here when buying opens on Paddle.
-const voiceTecxJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "VoiceTecx",
-  alternateName: ["Voice Tecx", "VoiceTecx by Tecxmate"],
-  description,
-  url: `${baseUrl}/products/voicetecx`,
-  image: voiceTecxShareImage.url,
-  applicationCategory: "UtilitiesApplication",
-  operatingSystem: "macOS 14 or later (Apple silicon)",
-  inLanguage: ["zh-TW", "en"],
-  downloadUrl: VOICETECX_DMG,
-  offers: {
-    "@type": "Offer",
-    name: "Public beta",
-    price: "0",
-    priceCurrency: "TWD",
-    url: `${baseUrl}/products/voicetecx`,
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "Tecxmate",
-    legalName: "TECXMATE COMPANY LIMITED",
-    alternateName: "特科盟",
-    url: baseUrl,
-  },
-}
+// uniquely findable, so give it one exact spelling, with the spaced spelling as an alternate). Prices and FAQ:
+// lib/voicetecx-facts.ts.
+const appJsonLd = voiceTecxAppJsonLd(zhDescription + " " + description, voiceTecxShareImage.url)
+const faqJsonLd = voiceTecxFaqJsonLd()
 
 export default function VoiceTecxPage() {
   const spec = productSpec("voicetecx")!
@@ -78,8 +71,9 @@ export default function VoiceTecxPage() {
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(voiceTecxJsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(appJsonLd) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <Navbar />
       <main>
         {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
@@ -95,8 +89,10 @@ export default function VoiceTecxPage() {
             </>
           }
         />
-        <VoiceTecxContent />
-        <VoiceTecxCta ctas={spec.ctas} />
+        <VoiceTecxFaq />
+        <VoiceTecxCta ctas={spec.ctas}>
+          <VoiceTecxDownloadExtras />
+        </VoiceTecxCta>
       </main>
       <VoiceTecxFooterLinks />
       <Footer />

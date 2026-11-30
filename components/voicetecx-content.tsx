@@ -5,7 +5,6 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 
 type T = ReturnType<typeof useLanguage>["t"]
@@ -80,14 +79,6 @@ const MODES: Chart[] = [
 // 2026-11-28: "mobile is too long"); from md up they are a grid again.
 const SWIPE = "flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-4 -mx-4 px-4 pb-3 after:content-[''] after:w-px after:shrink-0 md:scroll-px-0 md:after:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid"
 const ITEM = "shrink-0 w-[85%] snap-start md:w-auto"
-const FAQ: { q: Key; a: Key }[] = [
-  { q: "vt_q1", a: "vt_q1_a" },
-  { q: "vt_q2", a: "vt_q2_a" },
-  { q: "vt_q3", a: "vt_q3_a" },
-  { q: "vt_q4", a: "vt_q4_a" },
-  { q: "vt_q6", a: "vt_q6_a" },
-  { q: "vt_q7", a: "vt_q7_a" },
-]
 
 // Wide enough for "Best 92.8/100" and "Measuring", so every bar ends at the same place.
 const VALUE_COL = "w-[6.75rem] shrink-0"
@@ -546,7 +537,7 @@ export function VoiceTecxAudience() {
 }
 
 /** The closing call to action: the app icon, one line, the buttons. */
-export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string }; href: string; primary?: boolean }[] }) {
+export function VoiceTecxCta({ ctas, children }: { ctas: { label: { en: string; zh: string }; href: string; primary?: boolean }[]; children?: ReactNode }) {
   const { t, language } = useLanguage()
   return (
     <section className="py-20 md:py-28 bg-muted">
@@ -569,29 +560,8 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
             </a>
           ))}
         </div>
+        {children}
       </div>
     </section>
-  )
-}
-
-/** The questions, after the specifications. */
-export function VoiceTecxContent() {
-  const { t } = useLanguage()
-  return (
-    <>
-      <section className="py-14 md:py-24">
-        <div className="container px-4 md:px-6 max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-8">{t("vt_faq_title")}</h2>
-          <Accordion type="single" collapsible>
-            {FAQ.map(({ q, a }) => (
-              <AccordionItem key={q} value={q}>
-                <AccordionTrigger className="text-left text-base">{t(q)}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">{t(a)}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-    </>
   )
 }
