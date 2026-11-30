@@ -349,6 +349,24 @@ export function HeroLineup() {
             )}
           </div>
       </div>
+      {/* Previous and next on the left and right edges, desktop only (phones swipe); minimal until hovered (Niko,
+          2026-11-30). */}
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label={t("hero_prev")}
+          className="group absolute left-3 lg:left-5 top-1/2 z-10 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full text-[rgb(var(--hero-fg)/0.45)] hover:text-[rgb(var(--hero-fg)/0.9)] hover:bg-[rgb(var(--hero-bg)/0.8)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
+        >
+          <svg viewBox="0 0 16 16" className="h-5 w-5" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label={t("hero_next")}
+          className="group absolute right-3 lg:right-5 top-1/2 z-10 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full text-[rgb(var(--hero-fg)/0.45)] hover:text-[rgb(var(--hero-fg)/0.9)] hover:bg-[rgb(var(--hero-bg)/0.8)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
+        >
+          <svg viewBox="0 0 16 16" className="h-5 w-5" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
     </section>
   )
 }
