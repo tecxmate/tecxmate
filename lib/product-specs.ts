@@ -47,7 +47,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     status: b("Live", "已上線"),
     statusLink: { label: b("map.tecxmate.com", "map.tecxmate.com"), href: "https://map.tecxmate.com", joiner: "at" },
     ctas: [
-      { label: b("Open the map", "開啟地圖"), href: "https://map.tecxmate.com", primary: true },
+      { label: b("Open TecxMap", "開啟 TecxMap"), href: "https://map.tecxmate.com", primary: true },
       { label: b("Book a pilot", "預約試用"), href: salesDeck.bookingUrl },
     ],
     summary: b(

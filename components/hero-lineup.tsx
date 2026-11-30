@@ -116,6 +116,23 @@ export function HeroLineup() {
     (dir: 1 | -1) => setActive((i) => (i + dir + slides) % slides),
     [slides],
   )
+  // Left and right arrow keys step through the slides like the edge arrows (Niko, 2026-11-30), while the hero is on
+  // screen and the keys are not meant for a field, a menu or a modified shortcut.
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      const el = document.activeElement as HTMLElement | null
+      if (el && (el.isContentEditable || el.closest("input, textarea, select, [role=menu], [role=listbox], [role=slider], [role=tablist], [role=dialog]"))) return
+      const box = sectionRef.current?.getBoundingClientRect()
+      if (!box || box.bottom < window.innerHeight * 0.3 || box.top > window.innerHeight * 0.7) return
+      e.preventDefault()
+      step(e.key === "ArrowRight" ? 1 : -1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [step])
   const onTouchStart = (e: RTouchEvent) => {
     const t0 = e.touches[0]
     swipe.current = { x: t0.clientX, y: t0.clientY, moved: false }
@@ -155,6 +172,7 @@ export function HeroLineup() {
 
   return (
     <section
+      ref={sectionRef}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
