@@ -54,7 +54,6 @@ export function Footer() {
                 <Wordmark className="block h-[0.78em] w-auto" markClassName="text-primary" />
               </span>
             </Link>
-            <p className="text-sm text-gray-300 leading-relaxed">{t("got_idea")}</p>
             {/* Contact as icons (Niko, 2026-11-29): socials, chat apps and booking in one row; the email is spelled out
                 in the company block on the right, where the law asks for a contact method. Each target is 40px. */}
             <ul className="-ml-2.5 flex flex-wrap items-center">
