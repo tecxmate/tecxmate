@@ -36,6 +36,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       return
     }
 
+    // ?lang=zh or ?lang=en (the language links in the sitemap and hreflang) wins over the stored choice.
+    const urlLanguage = new URLSearchParams(window.location.search).get('lang')
+    if (urlLanguage && isAvailableLanguage(urlLanguage)) {
+      setLanguageState(urlLanguage)
+      return
+    }
+
     const storedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
 
     // A visitor who previously chose a now-disabled language falls back to English.
