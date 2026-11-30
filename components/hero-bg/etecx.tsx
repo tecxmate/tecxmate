@@ -201,10 +201,10 @@ export default function ETecxBg() {
   const traceStyle = (delay: string) => ({ animationDelay: delay, visibility: sim ? ("visible" as const) : ("hidden" as const) })
   return (
     <>
-      <svg className="hbg-svg md:hidden" viewBox="100 90 840 940" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+      <svg className="hbg-svg md:hidden" viewBox="100 30 840 940" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <defs>
           <clipPath id="hbg-et-p">
-            <rect x={100} y={90} width={840} height={940} />
+            <rect x={100} y={30} width={840} height={940} />
           </clipPath>
         </defs>
         <g className="hbg-schematic">
