@@ -75,7 +75,7 @@ function Part({ now, on, off, flag, added, children }: { now: number; on: number
 }
 
 // The circuit, the status line above it and the two meters under it, in the circuit's own units (x 130..915)
-function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
+function Scene({ now, lang, side = true }: { now: number; lang: "en" | "zh"; side?: boolean }) {
   const L = LABELS[lang]
   const status =
     now < T.sim ? L.place : now < T.r1Flag ? L.sim : now < T.dFlag ? L.r1 : now < T.c2 ? L.swap : now < T.done ? L.c2 : L.done
@@ -85,7 +85,7 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
   return (
     <>
       {/* status: what the AI is doing now */}
-      {now >= T.source && (
+      {side && now >= T.source && (
         <g key={status} className="hbg-et-label">
           {now >= T.done ? (
             // the dot becomes a check; the pop-in animates transform, so the position lives on an outer group
@@ -180,13 +180,51 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
       )}
 
       {/* meters: no numbers, only the direction each edit moves them */}
-      <g className={`hbg-et-part${sim ? "" : " hbg-et-off"}`}>
+      {side && <g className={`hbg-et-part${sim ? "" : " hbg-et-off"}`}>
         <text x={130} y={482} className="hbg-et-small">{L.eff}</text>
         <rect x={130} y={496} width={340} height={10} rx={5} className="hbg-et-track" />
         <rect x={130} y={496} width={340} height={10} rx={5} className="hbg-et-fill" style={{ transform: `scaleX(${eff})` }} />
         <text x={575} y={482} className="hbg-et-small">{L.ripple}</text>
         <rect x={575} y={496} width={340} height={10} rx={5} className="hbg-et-track" />
         <rect x={575} y={496} width={340} height={10} rx={5} className="hbg-et-fill hbg-et-fill-muted" style={{ transform: `scaleX(${ripple})` }} />
+      </g>}
+    </>
+  )
+}
+
+// Wider screens: the status and the two meters in a column on the left, above the eTecx name, so the empty left of the
+// frame tells the story and the circuit on the right stays clean (Niko, 2026-11-30). Same states as in Scene.
+function SidePanel({ now, lang }: { now: number; lang: "en" | "zh" }) {
+  const L = LABELS[lang]
+  const status =
+    now < T.sim ? L.place : now < T.r1Flag ? L.sim : now < T.dFlag ? L.r1 : now < T.c2 ? L.swap : now < T.done ? L.c2 : L.done
+  const sim = now >= T.sim
+  const eff = !sim ? 0 : now >= T.fet ? 0.92 : now >= T.r1Wire ? 0.72 : 0.52
+  const ripple = !sim ? 0 : now >= T.c2 ? 0.28 : 0.86
+  return (
+    <>
+      {now >= T.source && (
+        <g key={status} className="hbg-et-label">
+          {now >= T.done ? (
+            <g transform="translate(16 -12)">
+              <g className="hbg-vt-done hbg-et-part">
+                <circle r={16} className="hbg-led-still" />
+                <path d="M-7,0 L-2,5 L7,-5" className="hbg-et-tick" />
+              </g>
+            </g>
+          ) : (
+            <circle cx={16} cy={-12} r={7} className="hbg-led" />
+          )}
+          <text x={46} y={0} className="hbg-et-text">{status}</text>
+        </g>
+      )}
+      <g className={`hbg-et-part${sim ? "" : " hbg-et-off"}`}>
+        <text x={0} y={92} className="hbg-et-small">{L.eff}</text>
+        <rect x={0} y={106} width={380} height={10} rx={5} className="hbg-et-track" />
+        <rect x={0} y={106} width={380} height={10} rx={5} className="hbg-et-fill" style={{ transform: `scaleX(${eff})` }} />
+        <text x={0} y={182} className="hbg-et-small">{L.ripple}</text>
+        <rect x={0} y={196} width={380} height={10} rx={5} className="hbg-et-track" />
+        <rect x={0} y={196} width={380} height={10} rx={5} className="hbg-et-fill hbg-et-fill-muted" style={{ transform: `scaleX(${ripple})` }} />
       </g>
     </>
   )
@@ -225,7 +263,11 @@ export default function ETecxBg() {
       {/* wider screens: the circuit on the right, the two traces running the full width of the frame, under the text */}
       <svg className="hbg-svg hidden md:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g className="hbg-schematic" transform="translate(700 100) scale(1.05) translate(-130 -170)">
-          <Scene now={now} lang={lang} />
+          <Scene now={now} lang={lang} side={false} />
+        </g>
+        {/* the status and meters on the left, near the hero text's left edge */}
+        <g className="hbg-schematic" transform="translate(150 170)">
+          <SidePanel now={now} lang={lang} />
         </g>
         <g className="hbg-scroll" style={{ ["--hbg-period" as string]: `-${W}px`, ["--hbg-dur" as string]: "1.6s" }}>
           {sim && <path d={square(-80, 620, W, 72, 23)} className="hbg-draw hbg-line-strong" pathLength={1} style={traceStyle("0s")} />}

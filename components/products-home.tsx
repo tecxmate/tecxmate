@@ -161,7 +161,7 @@ export function FinalCta() {
             asChild
           >
             {/* About tecxmate as a whole, not one product (Niko, 2026-11-29) */}
-            <a href="/#products">{t("ph_cta_products")}</a>
+            <a href="/">{t("ph_cta_products")}</a>
           </Button>
           <Button
             size="lg"
