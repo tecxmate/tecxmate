@@ -1,0 +1,338 @@
+"use client"
+
+import dynamic from "next/dynamic"
+import { useCallback, useEffect, useRef, useState, type ComponentType, type TouchEvent as RTouchEvent } from "react"
+import { useLanguage } from "@/components/language-provider"
+import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
+import { NAV_PRODUCTS } from "@/lib/products-nav"
+import { PRODUCT_SPECS } from "@/lib/product-specs"
+
+/**
+ * The home page hero (Niko, 2026-11-29): the product lineup. One product is featured at a time, its own picture
+ * behind the hero; it moves on every few seconds, a tap features a row and a second tap opens it. Names, lines and
+ * hrefs come from lib/products-nav.ts, statuses from lib/product-specs.ts, so a rename is one change.
+ */
+
+const STEP_MS = 4500
+// The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
+const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "datatecx", "alphatecx", "etecx"]
+const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
+  (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
+)
+// VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
+// the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29).
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000 }
+
+// Each background loads the first time its product is featured.
+const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })
+const BACKGROUNDS: Record<string, ComponentType> = {
+  tecxmap: dynamic(() => import("@/components/hero-bg/tecxmap"), { ssr: false }),
+  datatecx: dynamic(() => import("@/components/hero-bg/datatecx"), { ssr: false }),
+  alphatecx: dynamic(() => import("@/components/hero-bg/alphatecx"), { ssr: false }),
+  etecx: dynamic(() => import("@/components/hero-bg/etecx"), { ssr: false }),
+  voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
+  tecxwork: dynamic(() => import("@/components/hero-bg/tecxwork"), { ssr: false }),
+}
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setReduced(mq.matches)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
+  return reduced
+}
+
+export function HeroLineup() {
+  const { t, language } = useLanguage()
+  const lang = language === "zh" ? "zh" : "en"
+  const products = HERO_PRODUCTS
+  // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
+  // its name, so the headline never repeats (Niko, 2026-11-29).
+  const slides = products.length + 1
+  const reduced = usePrefersReducedMotion()
+
+  const [active, setActive] = useState(0)
+  const [stopped, setStopped] = useState(false) // a tap or click took over
+  const [userPaused, setUserPaused] = useState(false) // the pause button (WCAG 2.2.2)
+  const [held, setHeld] = useState(false) // pointer or focus inside the list
+  const [hidden, setHidden] = useState(false)
+  // AnimationPauser marks the page idle after a minute with no input and pauses every CSS animation; the carousel
+  // must stop with it, or it goes on switching to slides whose fade-ins are frozen at their first, invisible frame
+  // (Niko's phone, 2026-11-29: blank slides advancing). Any touch, scroll or key resumes both.
+  const [idle, setIdle] = useState(false)
+  // Only the featured scene is mounted, plus the one fading out for 0.6 s. Every scene animates, and keeping the
+  // others mounted at opacity 0 left an iPhone running hundreds of SVG animations at once after one loop, until
+  // Safari stopped painting (Niko's phone, 2026-11-29: text and the big x never faded in, the carousel froze).
+  const [leaving, setLeaving] = useState<number | null>(null)
+  const lastActive = useRef(0)
+  const listRef = useRef<HTMLDivElement>(null)
+  // Horizontal swipe between products. The section is touch-action: pan-y, so vertical scrolling stays the
+  // browser's own and never fights the page; only a sideways gesture is ours.
+  const [dragX, setDragX] = useState(0)
+  const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null)
+  const swiped = useRef(false)
+
+  const slideMs = SLIDE_MS[products[active - 1]?.id ?? ""] ?? STEP_MS
+  const paused = reduced || stopped || held || hidden || userPaused || idle
+
+  useEffect(() => {
+    const onIdle = (e: Event) => setIdle(Boolean((e as CustomEvent<{ idle: boolean }>).detail?.idle))
+    window.addEventListener("app:idle", onIdle)
+    return () => window.removeEventListener("app:idle", onIdle)
+  }, [])
+
+  useEffect(() => {
+    const onVis = () => setHidden(document.hidden)
+    onVis()
+    document.addEventListener("visibilitychange", onVis)
+    return () => document.removeEventListener("visibilitychange", onVis)
+  }, [])
+
+  useEffect(() => {
+    if (paused) return
+    const id = window.setTimeout(() => setActive((i) => (i + 1) % slides), slideMs)
+    return () => window.clearTimeout(id)
+  }, [active, paused, slides, slideMs])
+
+  useEffect(() => {
+    if (lastActive.current === active) return
+    const from = lastActive.current
+    lastActive.current = active
+    setLeaving(from)
+    const id = window.setTimeout(() => setLeaving((l) => (l === from ? null : l)), 650)
+    return () => window.clearTimeout(id)
+  }, [active])
+
+  const feature = useCallback((i: number) => setActive(i), [])
+  const step = useCallback(
+    (dir: 1 | -1) => setActive((i) => (i + dir + slides) % slides),
+    [slides],
+  )
+  const onTouchStart = (e: RTouchEvent) => {
+    const t0 = e.touches[0]
+    swipe.current = { x: t0.clientX, y: t0.clientY, moved: false }
+    swiped.current = false
+  }
+  const onTouchMove = (e: RTouchEvent) => {
+    const s0 = swipe.current
+    if (!s0) return
+    const dx = e.touches[0].clientX - s0.x
+    const dy = e.touches[0].clientY - s0.y
+    if (!s0.moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+      swipe.current = null // a vertical scroll: leave it to the browser
+      return
+    }
+    if (Math.abs(dx) > 8) s0.moved = true
+    if (s0.moved && !reduced) setDragX(dx)
+  }
+  const onTouchEnd = (e: RTouchEvent) => {
+    const s0 = swipe.current
+    swipe.current = null
+    setDragX(0)
+    if (!s0?.moved) return
+    const dx = e.changedTouches[0].clientX - s0.x
+    swiped.current = true
+    if (Math.abs(dx) > 48) {
+      step(dx < 0 ? 1 : -1)
+      setStopped(true)
+    }
+  }
+
+  // The button is the product's own main action from its page (lib/product-specs.ts), so it also says where the
+  // product stands: Open the map (live), Download the beta, Talk about a pilot, Contact us.
+  const action = (id: string, href: string) => {
+    const c = PRODUCT_SPECS.find((p) => p.id === id)?.ctas.find((x) => x.primary)
+    return c ? { label: c.label[lang], href: c.href } : { label: t("ph_read_more"), href }
+  }
+
+  return (
+    <section
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => {
+        swipe.current = null
+        setDragX(0)
+      }}
+      // after a swipe, the lifted finger must not count as a tap on a link
+      onClickCapture={(e) => {
+        if (swiped.current) {
+          e.preventDefault()
+          e.stopPropagation()
+          swiped.current = false
+        }
+      }}
+      className={`${userPaused ? "hero-paused " : ""}[touch-action:pan-y] relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
+      {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
+      {/* On phones the scenes fill the top of the frame and fade out before the text (the TecxMap island runs a little
+          under it). On wider screens every scene fills the whole frame, its main subject on the right; what runs
+          under the text on the left is quiet and sits behind the scrim (Niko, 2026-11-29). */}
+      <div
+        className="absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
+        {products.map((p, i) => {
+          const Bg = BACKGROUNDS[p.id]
+          const on = i + 1 === active
+          if (!Bg || (!on && i + 1 !== leaving)) return null
+          return (
+            <div
+              key={p.id}
+              className={`${on ? "hero-scene-in" : "hero-scene-out"} absolute inset-x-0 top-0 ${p.id === "tecxmap" ? "h-[84%]" : "h-[66%]"} md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]`}
+            >
+              <Bg />
+            </div>
+          )
+        })}
+      </div>
+      {/* the intro slide's picture: the x lattice over a soft purple glow */}
+      <div
+        className="hero-intro-glow absolute inset-0 -z-10 transition-opacity duration-[600ms] ease-out"
+        style={{ opacity: active === 0 ? 1 : 0 }}
+        aria-hidden="true"
+      >
+        <div className="absolute inset-x-0 top-0 h-[66%] md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]">
+          {(active === 0 || leaving === 0) && (
+            <div className={`${active === 0 ? "hero-scene-in" : "hero-scene-out"} absolute inset-0`}>
+              <IntroBg />
+            </div>
+          )}
+        </div>
+      </div>
+      {/* keep the text readable: a soft shadow only behind the text in the lower left */}
+      <div
+        className="hero-scrim absolute inset-0 -z-10"
+        aria-hidden="true"
+      />
+
+      <div className="container relative px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+        <div
+          // follows the finger at half speed during a swipe (transform and opacity only), then eases back
+          style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
+          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']`}
+        >
+        {/* The one h1 stays in the page on every slide; on product slides it is for screen readers and search only. */}
+        <h1
+          key={active === 0 ? "intro" : "sr"}
+          className={active === 0 ? "hero-feature font-accent font-bold text-[2rem] md:text-7xl tracking-tight leading-[1.1] whitespace-nowrap" : "sr-only"}
+          suppressHydrationWarning
+        >
+          {t("ph_hero_title")}
+        </h1>
+
+        <div
+          ref={listRef}
+          className="max-w-md"
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+          onFocus={(e) => (e.target as HTMLElement).matches(":focus-visible") && setHeld(true)}
+          onBlur={(e) => {
+            if (!listRef.current?.contains(e.relatedTarget as Node)) setHeld(false)
+          }}
+        >
+          {/* Only the featured product shows; tapping it opens its page. */}
+          {(() => {
+            const p = products[active - 1]
+            if (!p) return null
+            return (
+              <a
+                key={p.id}
+                href={p.href}
+                {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="hero-feature block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
+              >
+                <span className="flex items-center gap-3">
+                  <ProductWordmark
+                    name={p.name as ProductName}
+                    className="block w-auto h-10 md:h-14"
+                    markClassName="text-[#8c52ff] [filter:drop-shadow(0_0_8px_rgba(140,82,255,0.9))]"
+                  />
+                </span>
+                <span className="mt-2 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)]">{t(p.sub)}</span>
+              </a>
+            )
+          })()}
+
+        </div>
+
+        {(() => {
+          const p = products[active - 1]
+          const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#products" }
+          const external = !/^[/#]/.test(a.href)
+          return (
+            <div className="mt-6 md:mt-8">
+              <a
+                key={p?.id ?? "intro"}
+                href={a.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="hero-feature inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {a.label}
+                <span aria-hidden="true">{!p ? "↓" : external ? "↗" : "→"}</span>
+              </a>
+            </div>
+          )
+        })()}
+        </div>
+          {/* One dot per slide (the intro, then each product): shows where the carousel is, and picks a slide. They sit in
+              the lower right (Niko, 2026-11-30), out of the text's way: on wider screens level with the button, on
+              phones just under it, in the bottom margin, since a phone's row is too narrow for both. */}
+          <div
+            className="absolute right-5 bottom-3 md:right-8 md:bottom-[66px] flex items-center gap-2"
+            role="group"
+            aria-label={t("products")}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+          >
+            {[{ id: "intro", name: t("ph_hero_title") }, ...products].map((p, i) => {
+              const on = i === active
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-label={p.name}
+                  aria-pressed={on}
+                  onClick={() => {
+                    feature(i)
+                    setStopped(true)
+                  }}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && feature(i)}
+                  className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] ${
+                    on ? "w-10 bg-[rgb(var(--hero-fg)/0.2)]" : "w-1.5 bg-[rgb(var(--hero-fg)/0.35)] hover:bg-[rgb(var(--hero-fg)/0.6)]"
+                  }`}
+                >
+                  {on && (
+                    <span
+                      key={active}
+                      className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
+                      style={{ ["--hero-ms" as string]: `${slideMs}ms` }}
+                    />
+                  )}
+                  {/* a bigger, invisible tap target */}
+                  <span className="absolute -inset-3" aria-hidden="true" />
+                </button>
+              )
+            })}
+            {!reduced && (
+              <button
+                type="button"
+                onClick={() => setUserPaused((v) => !v)}
+                aria-label={userPaused ? t("hero_play") : t("hero_pause")}
+                className="ml-2 grid h-7 w-7 place-items-center rounded-full border border-[rgb(var(--hero-fg)/0.25)] text-[rgb(var(--hero-fg)/0.8)] hover:border-[rgb(var(--hero-fg)/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] [text-shadow:none]"
+              >
+                {userPaused ? (
+                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
+                ) : (
+                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" /></svg>
+                )}
+              </button>
+            )}
+          </div>
+      </div>
+    </section>
+  )
+}

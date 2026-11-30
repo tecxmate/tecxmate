@@ -1,12 +1,12 @@
 "use client"
 
 import { ArrowRight, Check } from "lucide-react"
-import ShaderBackground from "@/components/shader-background"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { salesDeck } from "@/lib/sales-deck"
 import { useSiteContent } from "@/lib/use-site-content"
 import { SHOW_PRODUCTS } from "@/lib/features"
+import { HeroLineup } from "@/components/hero-lineup"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 
 /**
@@ -73,45 +73,19 @@ const PRODUCTS: ProductCardData[] = [
     points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
     link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
   },
+  {
+    id: "tecxwork",
+    name: "TecxWork",
+    sub: "ph_tecxwork_sub",
+    status: "ph_status_live",
+    line: "ph_tecxwork_line",
+    points: ["ph_tecxwork_p1", "ph_tecxwork_p2"],
+    link: { label: "ph_read_more", href: "/products/tecxwork", internal: true },
+  },
 ]
 
 export function ProductsHero() {
-  const { t } = useLanguage()
-  return (
-    <ShaderBackground>
-      <div className="absolute inset-0 flex flex-col items-start justify-center px-8 md:px-8 pt-20 pb-24 z-10">
-        <div className="max-w-xl text-left">
-          <h1
-            className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight text-gray-900 dark:text-white leading-[1.1] mb-8 [text-shadow:none] dark:[text-shadow:0_2px_18px_rgba(140,82,255,0.45)] md:[text-shadow:0_1px_2px_rgba(255,255,255,0.8)] dark:md:[text-shadow:0_2px_20px_rgba(140,82,255,0.5)]"
-            suppressHydrationWarning
-          >
-            {t("ph_hero_title")}
-          </h1>
-          <div className="flex flex-wrap gap-3">
-            {SHOW_PRODUCTS && (
-              <Button
-                size="lg"
-                className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 whitespace-nowrap"
-                asChild
-              >
-                <a href="#products">{t("ph_cta_products")}</a>
-              </Button>
-            )}
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-base px-8 py-6 rounded-full bg-white/70 dark:bg-white/5 whitespace-nowrap"
-              asChild
-            >
-              <a href={salesDeck.bookingUrl} target="_blank" rel="noopener noreferrer">
-                {t("ph_cta_call")}
-              </a>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </ShaderBackground>
-  )
+  return <HeroLineup />
 }
 
 function ProductCard({ product }: { product: ProductCardData }) {
