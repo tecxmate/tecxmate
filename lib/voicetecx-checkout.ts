@@ -7,16 +7,14 @@ export const VOICETECX_CHECKOUT = {
   environment: process.env.NEXT_PUBLIC_PADDLE_ENV ?? "sandbox",
   token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? "test_f3e91a9b5c5a41e28e5c914683d",
   prices: {
-    monthly: process.env.NEXT_PUBLIC_VOICETECX_PRICE_MONTHLY ?? "pri_01m8kmba1x8cx5rrntb4p3hyb0",
-    yearly: process.env.NEXT_PUBLIC_VOICETECX_PRICE_YEARLY ?? "pri_01m8kmba7tttxdw6cw0skx962x",
+    monthly: process.env.NEXT_PUBLIC_VOICETECX_PRICE_MONTHLY ?? "pri_01m8q371v0dw6a2nnhmaefezbm",
+    yearly: process.env.NEXT_PUBLIC_VOICETECX_PRICE_YEARLY ?? "pri_01m8q372jcdc9q571jfrx4fysn",
   },
-  /** The founder offer is the monthly price with this discount code. */
-  founderDiscountCode: process.env.NEXT_PUBLIC_VOICETECX_FOUNDER_CODE ?? "FOUNDER",
   claimUrl: process.env.NEXT_PUBLIC_VOICETECX_CLAIM_URL ?? "https://licence.tecxmate.com/claim",
   consentVersion: "placeholder-2026-11-29",
 } as const
 
-export type VoiceTecxPlan = "founder" | "yearly" | "monthly"
+export type VoiceTecxPlan = "yearly" | "monthly"
 
 export const PADDLE_JS_URL = "https://cdn.paddle.com/paddle/v2/paddle.js"
 
@@ -72,7 +70,6 @@ export type PaddleGlobal = {
   Checkout: {
     open: (opts: {
       items: { priceId: string; quantity: number }[]
-      discountCode?: string
       customData?: Record<string, string>
       settings?: { displayMode?: "overlay" | "inline"; theme?: "light" | "dark"; locale?: string }
     }) => void

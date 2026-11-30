@@ -86,12 +86,11 @@ export function useVoiceTecxCheckout() {
       const paddle = getPaddle()
       if (!paddle || !paddleInitialized) return setError("loading")
       setError(null)
-      const { prices, founderDiscountCode, consentVersion } = VOICETECX_CHECKOUT
+      const { prices, consentVersion } = VOICETECX_CHECKOUT
       // The page language (set from the app's ?lang=zh|en); the licence server emails the key in it.
       const lang: "zh" | "en" = language === "zh" ? "zh" : "en"
       paddle.Checkout.open({
         items: [{ priceId: plan === "yearly" ? prices.yearly : prices.monthly, quantity: 1 }],
-        ...(plan === "founder" ? { discountCode: founderDiscountCode } : {}),
         customData: { mac, consent: consentVersion, lang },
         settings: { displayMode: "overlay", theme: "light", locale: lang === "zh" ? "zh-Hant" : "en" },
       })

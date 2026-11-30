@@ -14,7 +14,7 @@ const shareImage = {
   height: 630,
   alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
 }
-const description = "Get the VoiceTecx founder price, NT$99 a month for as long as you stay subscribed: leave your email and we will send it when buying opens."
+const description = "The first 200 VoiceTecx subscribers keep their price for life: leave your email and we will tell you when buying opens."
 
 export const metadata: Metadata = {
   title,

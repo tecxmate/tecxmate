@@ -11,9 +11,9 @@ type Key = Parameters<T>[0]
 
 /**
  * VoiceTecx pricing. The one price list is tecxmate/voicetecx business/PRICES.md (Niko, 2026-11-29); it wins over this file.
- * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
- * on request. Founder offer (Niko, 2026-11-29, decided; voicetecx NOTES-FOR-CLOUD "prices are final"): NT$99 a month
- * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Founder and Personal open the Paddle checkout (components/voicetecx-checkout.tsx); Team is not final, so it still says "Coming soon".
+ * Personal NT$990 a year (about NT$83 a month, the recommended default) or NT$99 a month, for everyone (Niko, 2026-12-01).
+ * No founder discount any more: the first 200 subscribers keep their price for life. Team from business/2026-11-29-SUBSCRIPTION.md
+ * (not final, so it still says "Coming soon"); Enterprise on request. Personal opens the Paddle checkout (components/voicetecx-checkout.tsx).
  */
 type Plan = {
   name: Key
@@ -33,7 +33,7 @@ const PLANS: Plan[] = [
     cta: { label: "vtp_cta_download", href: VOICETECX_DMG },
   },
   {
-    name: "vtp_personal", price: "NT$149", per: "vtp_month", sub: "vtp_personal_year", lead: "vtp_personal_d",
+    name: "vtp_personal", price: "NT$990", per: "vtp_year", sub: "vtp_personal_year", lead: "vtp_personal_d",
     features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_updates", "vtp_f_cancel"],
     cta: { label: "vtp_cta_soon", buy: true }, best: true,
   },
@@ -63,23 +63,6 @@ export function VoiceTecxPricingPage() {
         <p className="text-lg text-muted-foreground max-w-2xl mb-10">{t("vtp_lead")}</p>
 
         {checkout.outcome ? <CheckoutResult outcome={checkout.outcome} /> : <CheckoutDetails c={checkout} />}
-
-        {/* The founder offer, first: the smallest number on the page */}
-        <div className="mb-8 flex flex-col gap-5 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("vtp_founder")}</p>
-            <p className="mt-2">
-              <span className="text-5xl font-semibold tracking-tight tabular-nums text-white">NT$99</span>
-              <span className="ml-1 text-white/70">{t("vtp_month")}</span>
-            </p>
-            <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
-            <p className="mt-1 text-sm font-medium text-white">{t("vtp_founder_rule")}</p>
-            <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
-          </div>
-          <button type="button" onClick={() => checkout.buy("founder")} className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
-            {t("vtc_buy_founder")}
-          </button>
-        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {PLANS.map((p) => (
@@ -122,6 +105,7 @@ export function VoiceTecxPricingPage() {
                     >
                       {t("vtc_buy_monthly")}
                     </button>
+                    <p className="pt-1 text-center text-sm font-medium text-primary">{t("vtp_founder")}</p>
                   </div>
                 ) : p.cta.href ? (
                   <a
