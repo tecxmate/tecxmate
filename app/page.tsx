@@ -77,10 +77,9 @@ export default function Home() {
               }
             ],
             "sameAs": [
-              "https://www.facebook.com/tecxmate",
-              "https://x.com/tecxmate",
-              "https://www.instagram.com/tecxmate",
-              "https://tw.linkedin.com/company/tecxmate"
+              // Facebook, Instagram and X are left out until we are on them (Niko, 2026-11-30)
+              "https://tw.linkedin.com/company/tecxmate",
+              "https://huggingface.co/tecxmate"
             ],
             "makesOffer": PRODUCTS_JSONLD.map((product) => ({
               "@type": "Offer",

@@ -15,9 +15,8 @@ const CONTACT_LINKS = (co: { social: Record<string, string> }, bookLabel: string
   { label: "LINE", href: "https://lin.ee/PHAOtCo", icon: <SocialIconSvg name="line" /> },
   { label: "WhatsApp", href: "https://wa.me/886966860602", icon: <SocialIconSvg name="whatsapp" /> },
   { label: "LinkedIn", href: co.social.linkedin, icon: <SocialIconSvg name="linkedin" /> },
-  { label: "Facebook", href: co.social.facebook, icon: <SocialIconSvg name="facebook" /> },
-  { label: "Instagram", href: co.social.instagram, icon: <SocialIconSvg name="instagram" /> },
-  { label: "X", href: co.social.x, icon: <SocialIconSvg name="x" className="h-[18px] w-[18px]" /> },
+  // Facebook, Instagram and X are off until we are on them (Niko, 2026-11-30); their icons stay in
+  // components/brand/social-icons.tsx and their links in lib/company.ts, so turning one back on is one line here.
   { label: "Hugging Face", href: "https://huggingface.co/tecxmate", icon: <SocialIconSvg name="huggingface" /> },
   { label: bookLabel, href: co.social.booking, icon: <CalendarDays className="h-5 w-5" /> },
 ]
