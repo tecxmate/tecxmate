@@ -167,7 +167,12 @@ function Scene({ now, lang }: { now: number; lang: "en" | "zh" }) {
       {sim && (
         <>
           <circle cx={470} cy={220} r={6} className="hbg-led" />
-          <path d="M372,220 L900,220 L900,420" className="hbg-pulse" />
+          {/* the current follows the wire, over each turn of the coil */}
+          <path
+            d="M372,220 L520,220 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 a20,20 0 0 1 40,0 L900,220 L900,420"
+            pathLength={1000}
+            className="hbg-pulse"
+          />
         </>
       )}
 

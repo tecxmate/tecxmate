@@ -644,6 +644,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-led-still { fill: #8c52ff; }
 .hbg-schematic .hbg-et-tick { stroke: #fff; stroke-width: 3; fill: none; }
 .hbg-et-amp { transform-box: fill-box; transform-origin: center; }
+/* the current in the circuit: purple and heavier than the wires it runs along */
+.hbg-schematic .hbg-pulse { stroke: #8c52ff; stroke-width: 7; }
 /* the phone draws the scene at about half size: larger type keeps the labels readable there */
 @media (max-width: 767px) {
   .hbg-et-text { font-size: 34px; }
@@ -652,7 +654,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 
 @media (prefers-reduced-motion: no-preference) {
   .hbg-dot { animation: hbg-dot 4s ease-in-out infinite; opacity: 0.15; }
-  .hbg-pulse { stroke-dasharray: 12 2000; animation: hbg-pulse 2.6s linear infinite; opacity: 1; }
+  .hbg-pulse { stroke-dasharray: 16 2000; animation: hbg-pulse 2.6s linear infinite; opacity: 1; }
   .hbg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hbg-draw 3.2s ease-out forwards; }
   .hbg-candle { opacity: 0; animation: hbg-fade 0.5s ease-out forwards; }
   .hbg-led, .hbg-blink { animation: hbg-blink 1.6s ease-in-out infinite; }
@@ -713,7 +715,8 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   .hero-progress { display: none; }
 }
 @keyframes hbg-dot { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.9; } }
-@keyframes hbg-pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -600; } }
+/* along a path drawn with pathLength=1000: start to end */
+@keyframes hbg-pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1000; } }
 @keyframes hbg-draw { to { stroke-dashoffset: 0; } }
 @keyframes hbg-fade { to { opacity: 1; } }
 @keyframes hbg-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
