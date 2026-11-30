@@ -231,10 +231,12 @@ export function Navbar() {
                       key={p.id}
                       href={p.href}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                      // name in bold, a few words on what it is in a light weight on the right (Niko, 2026-11-30)
+                      className="group flex items-baseline justify-between gap-4 text-sm transition-colors"
                       onClick={closeMenu}
                     >
-                      {p.name}
+                      <span className="shrink-0 font-semibold text-foreground group-hover:text-primary">{p.name}</span>
+                      <span className="min-w-0 text-right font-light text-muted-foreground">{t(p.short)}</span>
                     </a>
                   ))}
                 </div>

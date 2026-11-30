@@ -491,5 +491,11 @@
   "hero_intro_cta": "Explore our products",
   "footer_add": "Add",
   "footer_tax": "Tax",
-  "footer_mail": "Mail"
+  "footer_mail": "Mail",
+  "nav_short_tecxmap": "Taiwan Atlas",
+  "nav_short_datatecx": "Taiwan local AI data",
+  "nav_short_alphatecx": "Taiwan stock AI",
+  "nav_short_etecx": "Power & PCB simulator",
+  "nav_short_voicetecx": "Dictation for Mac",
+  "nav_short_tecxwork": "Jobs & applicant tracking"
 }
