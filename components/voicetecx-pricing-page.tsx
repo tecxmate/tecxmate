@@ -12,13 +12,13 @@ type Key = Parameters<T>[0]
 /**
  * VoiceTecx pricing. The one price list is tecxmate/voicetecx business/PRICES.md (Niko, 2026-11-29); it wins over this file.
  * Personal NT$990 a year (about NT$83 a month, the recommended default) or NT$99 a month, for everyone (Niko, 2026-12-01).
- * No founder discount any more: the first 200 subscribers keep their price for life. Team from business/2026-11-29-SUBSCRIPTION.md
- * (not final, so it still says "Coming soon"); Enterprise on request. Personal opens the Paddle checkout (components/voicetecx-checkout.tsx).
+ * No founder discount any more: the first 200 subscribers keep their price for life. The office version has no
+ * price on the site (Niko, 2026-12-01): plans and pricing on request. Enterprise on request. Personal opens the Paddle checkout (components/voicetecx-checkout.tsx).
  */
 type Plan = {
   name: Key
   price: string
-  per: Key
+  per?: Key
   sub?: Key
   lead: Key
   features: Key[]
@@ -38,9 +38,9 @@ const PLANS: Plan[] = [
     cta: { label: "vtp_cta_soon", buy: true }, best: true,
   },
   {
-    name: "vtp_team", price: "NT$149", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
-    features: ["vtp_f_all_personal", "vtp_f_shared", "vtp_f_admin", "vtp_f_onebill"],
-    cta: { label: "vtp_cta_soon" },
+    name: "vtp_office", price: "", lead: "vtp_office_d",
+    features: [],
+    cta: { label: "vtp_cta_contact", href: "/quote?product=voicetecx-enterprise" },
   },
   {
     name: "vtp_enterprise", price: "", per: "vtp_contact", lead: "vtp_enterprise_d",
@@ -76,7 +76,7 @@ export function VoiceTecxPricingPage() {
               <h2 className="text-lg font-semibold text-foreground">{t(p.name)}</h2>
               <p className="mt-3 min-h-[3.25rem]">
                 {p.price && <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums">{p.price}</span>}
-                <span className={p.price ? "ml-1 text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>
+                {p.per && <span className={p.price ? "ml-1 text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>}
               </p>
               <p className="min-h-[1.25rem] text-sm font-medium text-primary">{p.sub ? t(p.sub) : ""}</p>
               <p className="mt-3 text-sm text-muted-foreground">{t(p.lead)}</p>

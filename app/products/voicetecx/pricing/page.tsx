@@ -7,7 +7,7 @@ import type { Metadata } from "next"
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
 const title = "VoiceTecx pricing"
 const description =
-  "VoiceTecx pricing: free to start, Personal NT$990 a year (about NT$83 a month) or NT$99 a month, the first 200 subscribers keep their price for life, Team per seat, Enterprise on your own server. Prices in NT$, tax included."
+  "VoiceTecx pricing: free to start, Personal NT$990 a year (about NT$83 a month) or NT$99 a month, the first 200 subscribers keep their price for life, an office version on your own server, plans and pricing on request. Prices in NT$, tax included."
 
 export const metadata: Metadata = {
   title,
