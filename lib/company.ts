@@ -21,7 +21,7 @@ export const company = {
     countryCode: "VN",
   },
   addressDisplay: {
-    en: "Villa Park Compound, Ho Chi Minh City, Vietnam",
+    en: "Villa Park Compound, HCMC, Vietnam",
     vi: "Khu Villa Park, TP Hồ Chí Minh, Việt Nam",
     zh: "越南胡志明市 Villa Park 別墅區",
   },
@@ -29,7 +29,7 @@ export const company = {
   taxNumber: "0319431089",
   /** When the enterprise registration certificate was issued (Niko, 2026-11-29), and where */
   registrationDate: "2026-03-06",
-  registrationPlace: { en: "Ho Chi Minh City", zh: "胡志明市" },
+  registrationPlace: { en: "HCMC", zh: "胡志明市" },
   /** Operating markets */
   operatingMarkets: ["Taiwan", "US", "Vietnam"],
   /** Contact email */

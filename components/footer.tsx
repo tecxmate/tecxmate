@@ -120,20 +120,21 @@ export function Footer() {
             <div className="space-y-4 text-sm text-gray-300">
               <div className="space-y-2">
                 <p className="font-medium text-white text-sm sm:text-base">{co.legalName.en}</p>
-                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">ADD: {displayAddress}</p>
+                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">{t("footer_add")}: {displayAddress}</p>
                 {/* Owner details a selling website in Vietnam shows: name, head-office address, business registration
                     number (the enterprise code, which is also the tax code) and a phone number or another online
                     contact (here the email). That list is Decree 52/2013 art. 29 as amended by Decree 85/2021; since
                     1 July 2026 the Law on E-commerce 2025 (122/2025/QH15) and Decree 248/2026 govern, and their
                     disclosure list still needs checking against the official text. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
-                  {t("footer_enterprise_code")}: {co.taxNumber}
+                  {t("footer_tax")}: {co.taxNumber}
                   {/* the certificate's date and place of issue, which the owner details also list */}
                   {language === "zh"
-                    ? `（${company.registrationDate.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日")}於${company.registrationPlace.zh}核發）`
+                    ? `，${company.registrationDate.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日")}於${company.registrationPlace.zh}核發`
                     : `, issued ${new Date(company.registrationDate + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, ${company.registrationPlace.en}`}
                 </p>
-                <p className="text-xs sm:text-sm">
+                <p className="text-gray-300 text-xs sm:text-sm">
+                  {t("footer_mail")}:{" "}
                   <a href={`mailto:${co.contactEmail}`} className="text-white hover:text-primary transition-colors duration-200">
                     {co.contactEmail}
                   </a>
