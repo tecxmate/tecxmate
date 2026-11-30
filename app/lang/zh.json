@@ -88,7 +88,7 @@
   "ph_alphatecx_line": "將 Claude 連上臺股開放資料（證交所、櫃買中心、公開資訊觀測站）。用白話提問，取得附來源的回答。",
   "ph_alphatecx_p1": "資金流向、供應鏈、風險提醒",
   "ph_alphatecx_p2": "不讀取任何銀行或券商帳戶",
-  "ph_etecx_sub": "電力電子模擬器",
+  "ph_etecx_sub": "AI 驅動的電力電子與 PCB 模擬器",
   "ph_etecx_line": "電路模擬器（桌面版與網頁版），為設計電源轉換器的工程師打造。",
   "ph_etecx_p1": "內建 AI 設計協助",
   "ph_etecx_p2": "桌面版與網頁版",

@@ -70,7 +70,7 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-agents", "AI agents, chatbots and knowledge"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"], ["ai-integration", "AI consulting and strategy"],
-    ["tecxmap", "TecxMap (Taiwan Atlas)"], ["datatecx", "DataTecx (data system for Taiwan local AI)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"], ["etecx", "eTecx (circuit simulator)"], ["voicetecx", "VoiceTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"],
+    ["tecxmap", "TecxMap (Taiwan Atlas)"], ["datatecx", "DataTecx (data system for Taiwan local AI)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"], ["etecx", "eTecx (power electronics and PCB simulator)"], ["voicetecx", "VoiceTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"],
     ["not-sure", "Not sure yet — help me work it out"],
   ],
   vi: [

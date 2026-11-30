@@ -539,6 +539,7 @@ export const defaultContent: SiteContent = {
       "Taiwan stock AI",
       "MCP connector",
       "power electronics simulator",
+      "PCB simulator",
       "AI integration",
       "app development",
     ],
