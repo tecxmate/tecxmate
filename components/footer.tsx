@@ -15,9 +15,9 @@ const CONTACT_LINKS = (co: { social: Record<string, string> }, bookLabel: string
   { label: "LINE", href: "https://lin.ee/PHAOtCo", icon: <SocialIconSvg name="line" /> },
   { label: "WhatsApp", href: "https://wa.me/886966860602", icon: <SocialIconSvg name="whatsapp" /> },
   { label: "LinkedIn", href: co.social.linkedin, icon: <SocialIconSvg name="linkedin" /> },
-  { label: "Facebook", href: co.social.facebook, icon: <SocialIconSvg name="facebook" /> },
-  { label: "Instagram", href: co.social.instagram, icon: <SocialIconSvg name="instagram" /> },
-  { label: "X", href: co.social.x, icon: <SocialIconSvg name="x" className="h-[18px] w-[18px]" /> },
+  // Facebook, Instagram and X are off until we are on them (Niko, 2026-11-30); their icons stay in
+  // components/brand/social-icons.tsx and their links in lib/company.ts, so turning one back on is one line here.
+  { label: "Hugging Face", href: "https://huggingface.co/tecxmate", icon: <SocialIconSvg name="huggingface" /> },
   { label: bookLabel, href: co.social.booking, icon: <CalendarDays className="h-5 w-5" /> },
 ]
 
@@ -39,6 +39,8 @@ export function Footer() {
 
   // Live content overrides the static defaults once it arrives.
   const co = live ?? company
+  // Chinese takes the full-width colon (：), English a colon and a space
+  const sep = language === "zh" ? "：" : ": "
   // The short address is set in code (Niko, 2026-11-18); Admin still stores the long one.
   // The full street address stays in the legal pages and the structured data.
   const displayAddress = company.addressDisplay?.[language] || company.addressDisplay?.en || t("address")
@@ -115,24 +117,36 @@ export function Footer() {
             <div className="space-y-4 text-sm text-gray-300">
               <div className="space-y-2">
                 <p className="font-medium text-white text-sm sm:text-base">{co.legalName.en}</p>
-                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">{t("footer_add")}: {displayAddress}</p>
+                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">{t("footer_add")}{sep}{displayAddress}</p>
                 {/* Owner details a selling website in Vietnam shows: name, head-office address, business registration
                     number (the enterprise code, which is also the tax code) and a phone number or another online
                     contact (here the email). That list is Decree 52/2013 art. 29 as amended by Decree 85/2021; since
                     1 July 2026 the Law on E-commerce 2025 (122/2025/QH15) and Decree 248/2026 govern, and their
                     disclosure list still needs checking against the official text. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
-                  {t("footer_tax")}: {co.taxNumber}
+                  {t("footer_tax")}{sep}{co.taxNumber}
                   {/* the certificate's date and place of issue, which the owner details also list */}
                   {language === "zh"
                     ? `，${company.registrationDate.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日")}於${company.registrationPlace.zh}核發`
                     : `, issued ${new Date(company.registrationDate + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, ${company.registrationPlace.en}`}
                 </p>
                 <p className="text-gray-300 text-xs sm:text-sm">
-                  {t("footer_mail")}:{" "}
+                  {t("footer_mail")}{sep}
                   <a href={`mailto:${co.contactEmail}`} className="text-white hover:text-primary transition-colors duration-200">
                     {co.contactEmail}
                   </a>
+                </p>
+              </div>
+              {/* Taiwan representative, below the Vietnamese company's details (Niko, 2026-11-30) */}
+              <div className="space-y-2">
+                <p className="text-gray-300 text-xs sm:text-sm">{t("footer_tw_rep")}{sep}Nikolas Doan 段皇方</p>
+                <p className="text-gray-300 text-xs sm:text-sm">
+                  {t("footer_phone")}{sep}
+                  <a href="tel:+886966860602" className="text-white hover:text-primary transition-colors duration-200">0966860602</a>
+                </p>
+                <p className="text-gray-300 text-xs sm:text-sm">
+                  {t("footer_mail")}{sep}
+                  <a href="mailto:nikolas@tecxmate.com" className="text-white hover:text-primary transition-colors duration-200">nikolas@tecxmate.com</a>
                 </p>
               </div>
             </div>

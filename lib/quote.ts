@@ -5,14 +5,15 @@ import { Redis } from "@upstash/redis"
 import { Resend } from "resend"
 import { z } from "zod"
 import { company } from "./company"
+import { bucket, useR2 } from "./storage"
 
 /**
  * Quote requests: a short qualification form the assistant can hand people to
  * when they would rather fill something in than keep chatting.
  *
- * Every submission goes to two places on purpose — email for immediate
- * awareness, Jira for the pipeline. One failing must never lose the lead, so
- * both are attempted and only a total failure is an error.
+ * Every submission is saved to the site's own private storage, then sent on
+ * by email and as a GitHub issue in a private repository. One failing must
+ * never lose the lead, so all are attempted and only a total failure is an error.
  */
 
 export const SERVICE_OPTIONS = [
@@ -50,7 +51,7 @@ export const quoteSchema = z
     budget: z.enum(BUDGET_OPTIONS).default("not-decided"),
     timeline: z.enum(TIMELINE_OPTIONS).default("exploring"),
     details: z.string().trim().min(1, "Tell us a little about the project").max(4000),
-    language: z.enum(["en", "vi", "zh"]).default("en"),
+    language: z.enum(["en", "zh"]).catch("en"),
     /** Carried over when the assistant hands the visitor to the form. */
     conversationId: z.string().trim().max(80).optional().or(z.literal("")),
     /**
@@ -87,21 +88,44 @@ export async function enforceQuoteRateLimit(input: {
   return { ok: true }
 }
 
-export type DeliveryResult = { email: boolean; jira: boolean }
+export type DeliveryResult = { stored: boolean; email: boolean; github: boolean }
 
+/**
+ * Every request is first saved to the site's own storage (R2, under private/, which the media route never serves),
+ * then sent on by email and as a GitHub issue. The saved copy needs no secret, so a lead survives even when both channels
+ * fail; a channel that is not configured is logged as an error, never skipped silently (2026-11-30: the email and
+ * Jira secrets copied from Vercel had arrived empty, and every request since the move was lost without a trace).
+ */
 export async function deliverQuote(quote: QuoteRequest, meta: { receivedAt: string }): Promise<DeliveryResult> {
-  const [email, jira] = await Promise.allSettled([
+  const [stored, email, github] = await Promise.allSettled([
+    storeQuote(quote, meta.receivedAt),
     sendQuoteEmail(quote, meta.receivedAt),
-    createJiraIssue(quote, meta.receivedAt),
+    createGithubIssue(quote, meta.receivedAt),
   ])
 
+  if (stored.status === "rejected") console.error("[quote] saving the request failed:", stored.reason)
   if (email.status === "rejected") console.error("[quote] email delivery failed:", email.reason)
-  if (jira.status === "rejected") console.error("[quote] jira delivery failed:", jira.reason)
+  if (github.status === "rejected") console.error("[quote] github delivery failed:", github.reason)
+  if (email.status === "fulfilled" && !email.value) console.error("[quote] email is not configured: RESEND_API_KEY is empty")
+  if (github.status === "fulfilled" && !github.value) console.error("[quote] github is not configured: GITHUB_LEADS_REPO or GITHUB_LEADS_TOKEN is empty")
 
-  return {
+  const result = {
+    stored: stored.status === "fulfilled" && stored.value,
     email: email.status === "fulfilled" && email.value,
-    jira: jira.status === "fulfilled" && jira.value,
+    github: github.status === "fulfilled" && github.value,
   }
+  if (!result.email && !result.github) console.error("[quote] NOBODY WAS NOTIFIED of this request; saved:", result.stored)
+  return result
+}
+
+async function storeQuote(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  if (!useR2()) return false
+  const day = receivedAt.slice(0, 10)
+  const key = `private/leads/${day}/${receivedAt.replace(/[:.]/g, "-")}-${crypto.randomUUID().slice(0, 8)}.json`
+  await (await bucket()).put(key, JSON.stringify({ receivedAt, ...quote }, null, 2), {
+    httpMetadata: { contentType: "application/json" },
+  })
+  return true
 }
 
 function formatQuote(quote: QuoteRequest, receivedAt: string): string {
@@ -145,56 +169,42 @@ async function sendQuoteEmail(quote: QuoteRequest, receivedAt: string): Promise<
 }
 
 /**
- * Files the lead as a Jira issue. Uses REST v3, which requires the description
- * in Atlassian Document Format rather than a plain string — a raw string is
- * accepted by the API and then renders empty, so it is built explicitly here.
+ * Opens a GitHub issue for the request, in the repository named by GITHUB_LEADS_REPO ("owner/name") with the token in
+ * GITHUB_LEADS_TOKEN (fine-grained: Issues read and write on that one repository). The issue holds the person's name,
+ * email and phone, so it is only ever filed in a PRIVATE repository: the repository is checked first, and a public
+ * one is refused (tecxmate/tecxmate, the website's own, is public). Replaces Jira (Niko, 2026-11-30).
  */
-async function createJiraIssue(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
-  const baseUrl = (process.env.JIRA_BASE_URL || "https://tecxmate.atlassian.net").replace(/\/$/, "")
-  const projectKey = process.env.JIRA_PROJECT_KEY
-  const email = process.env.JIRA_EMAIL
-  const token = process.env.JIRA_API_TOKEN
-  if (!projectKey || !email || !token) return false
+async function createGithubIssue(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  const repo = process.env.GITHUB_LEADS_REPO
+  const token = process.env.GITHUB_LEADS_TOKEN
+  if (!repo || !token || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return false
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "tecxmate-website",
+  }
 
-  const auth = Buffer.from(`${email}:${token}`).toString("base64")
-  const response = await fetch(`${baseUrl}/rest/api/3/issue`, {
+  const info = await fetch(`https://api.github.com/repos/${repo}`, { headers, signal: AbortSignal.timeout(10_000) })
+  if (!info.ok) throw new Error(`GitHub could not open ${repo}: ${info.status}`)
+  const { private: isPrivate } = (await info.json()) as { private?: boolean }
+  if (isPrivate !== true) throw new Error(`${repo} is public; a lead holds personal data, so it is not filed there`)
+
+  const fence = "~~~"
+  const response = await fetch(`https://api.github.com/repos/${repo}/issues`, {
     method: "POST",
-    headers: {
-      Authorization: `Basic ${auth}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
+    headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({
-      fields: {
-        project: { key: projectKey },
-        issuetype: { name: process.env.JIRA_ISSUE_TYPE || "Task" },
-        summary: `Lead: ${quote.name}${quote.company ? ` — ${quote.company}` : ""} (${quote.service})`,
-        description: toAdf(formatQuote(quote, receivedAt)),
-      },
+      title: `Lead: ${quote.name}${quote.company ? ` (${quote.company})` : ""}, ${quote.service}`,
+      body: `${fence}\n${formatQuote(quote, receivedAt).replaceAll(fence, "~ ~ ~")}\n${fence}`,
     }),
     signal: AbortSignal.timeout(10_000),
   })
-
   if (!response.ok) {
     const detail = await response.text().catch(() => "")
-    throw new Error(`Jira returned ${response.status}: ${detail.slice(0, 300)}`)
+    throw new Error(`GitHub returned ${response.status}: ${detail.slice(0, 300)}`)
   }
   return true
-}
-
-/** Minimal Atlassian Document Format: one paragraph per line, blanks skipped. */
-function toAdf(text: string) {
-  return {
-    type: "doc",
-    version: 1,
-    content: text
-      .split("\n")
-      .filter((line) => line.trim().length > 0)
-      .map((line) => ({
-        type: "paragraph",
-        content: [{ type: "text", text: line }],
-      })),
-  }
 }
 
 let redisClient: Redis | null | undefined

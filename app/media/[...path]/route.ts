@@ -5,7 +5,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
   if (!useR2()) return new Response("Not found", { status: 404 })
   const { path } = await params
   const key = path.map(decodeURIComponent).join("/")
-  if (!key || key.includes("..")) return new Response("Not found", { status: 404 })
+  // private/ holds what must never be public, such as contact-form leads (lib/quote.ts)
+  if (!key || key.includes("..") || key.startsWith("private/")) return new Response("Not found", { status: 404 })
   const obj = await (await bucket()).get(key)
   if (!obj) return new Response("Not found", { status: 404 })
   return new Response(obj.body, {

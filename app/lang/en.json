@@ -170,7 +170,7 @@
   "vt_q6_a": "Not yet for a Taiwan 統一發票 with your 統一編號: our reseller Paddle sends a receipt for every payment, but it can't issue one. If your company needs it, email us.",
   "vt_q7": "What is it built on?",
   "vt_q7_a": "VoiceTecx builds on open models — Breeze-ASR-25 by MediaTek Research (Apache 2.0) and Whisper large-v3-turbo by OpenAI (MIT), run with whisper.cpp (MIT) — combined and tuned by TECXMATE for the way Taiwan writes.",
-  "vt_download": "Download beta for Mac",
+  "vt_download": "Download Mac beta",
   "vt_download_note": "Free beta · macOS 14 or later · Mac with Apple silicon (M1 or later) · 6 MB, then the language files in the app",
   "vt_c_breeze": "MediaTek Breeze-ASR-25 (original)",
   "vt_c_whisper": "OpenAI Whisper turbo (original)",
@@ -250,7 +250,7 @@
   "vt_eb_b2_d": "The founder offer and big releases only. Leave the list any time.",
   "vt_eb_b3_t": "Try it now",
   "vt_eb_b3_d": "The beta works today on a Mac with Apple silicon.",
-  "vt_eb_download": "Download beta for Mac",
+  "vt_eb_download": "Download Mac beta",
   "vt_eb_email": "Email",
   "vt_eb_name": "Name",
   "vt_eb_optional": "optional",
@@ -455,7 +455,7 @@
   "vtp_f_server": "Runs on your own server",
   "vtp_f_datatecx": "The voice input for DataTecx",
   "vtp_f_pilot": "Start with a 30-day pilot",
-  "vtp_cta_download": "Download beta for Mac",
+  "vtp_cta_download": "Download Mac beta",
   "vtp_cta_soon": "Coming soon",
   "vtp_cta_enterprise": "VoiceTecx Enterprise",
   "vtp_note_tax": "Prices in NT$ include tax. Prices for other countries are shown in US$ at checkout.",
@@ -497,5 +497,8 @@
   "nav_short_alphatecx": "Taiwan stock AI",
   "nav_short_etecx": "Power & PCB simulator",
   "nav_short_voicetecx": "Dictation for Mac",
-  "nav_short_tecxwork": "Jobs & applicant tracking"
+  "nav_short_tecxwork": "Jobs & applicant tracking",
+  "hero_contact": "Contact us",
+  "footer_tw_rep": "Taiwan representative",
+  "footer_phone": "Phone"
 }

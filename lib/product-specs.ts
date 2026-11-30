@@ -121,7 +121,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "datatecx",
     name: "DataTecx",
-    sub: b("Data system for Taiwan Local AI", "臺灣在地 AI 資料系統"),
+    sub: b("Data system for Taiwan Local AI", "臺灣地端 AI 資料系統"),
     line: b(
       "Built to run offline on an agency's own servers. Offline AI tested on one laptop.",
       "設計為在機關自己的伺服器上離線運作。離線 AI 已在一台筆電上測試。",
@@ -251,7 +251,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     // The notarized beta (#60): VoiceTecx.dmg is always the latest release.
     status: b("Public beta · Mac with Apple silicon", "公開測試中 · 搭載 Apple 晶片的 Mac"),
     ctas: [
-      { label: b("Download beta for Mac", "下載 Mac 測試版"), href: VOICETECX_DMG, primary: true },
+      { label: b("Download Mac beta", "下載 Mac 測試版"), href: VOICETECX_DMG, primary: true },
       // The sign-up for the founder offer (Niko, 2026-11-29: the early-bird list and the founder offer are one thing now).
       { label: b("Get the founder offer", "登記創始會員優惠"), href: "/products/voicetecx/early-bird" },
       { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
