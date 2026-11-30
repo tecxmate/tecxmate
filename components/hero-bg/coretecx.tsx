@@ -3,7 +3,7 @@
  * stand in rows; each row is one cable from the farthest desk to its own port on the server, with data pulsing along
  * it. Every line runs between boxes, never through one (the boxes are drawn over the cables, filled with the hero's
  * ground), so nothing overlaps. The building's wall frames it all; there is no cloud, since nothing leaves. A small
- * padlock sits on the server, no words: privacy is the product's first promise (Niko, 2026-11-30). Its shackle
+ * padlock sits beside the server, on its right, no words: privacy is the product's first promise (Niko, 2026-11-30). Its shackle
  * closes once as the scene comes in.
  */
 import { Flow } from "@/components/hero-bg/flow"
@@ -17,14 +17,16 @@ const WIDE: Layout = { w: 1600, h: 880, rows: [170, 305, 440, 575, 710], cols: [
 const DW = 96 // desk monitor
 const DH = 62
 
-// A small padlock on the server, centred between its top and the first port. Outline only, so it stays quiet.
+// A small padlock beside the server, on its right. Outline only, so it stays quiet.
 function Lock({ l }: { l: Layout }) {
   const [sx, sy, sw] = l.server
   const phone = l === PHONE // drawn at about half size there, so the lock is larger in its units
   const k = phone ? 1.4 : 1.2
-  const cy = (sy + l.rows[0]) / 2 + (phone ? 8 : 4)
+  // just outside the server's right side, its shackle level with the server's top (Niko, 2026-11-30)
+  const cx = sx + sw + 18 + 11 * k
+  const cy = sy + 19 * k
   return (
-    <g transform={`translate(${sx + sw / 2} ${cy}) scale(${k})`} className="hbg-lock">
+    <g transform={`translate(${cx} ${cy}) scale(${k})`} className="hbg-lock">
       <g className="hbg-lock-shackle">
         <path d="M-7,-7 V-12 a7,7 0 0 1 14,0 V-7" />
       </g>
