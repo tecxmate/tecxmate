@@ -88,11 +88,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="https://work.tecxmate.com" className="hover:text-white transition-colors duration-200">
-                  {t("nav_careers")}
-                </a>
-              </li>
-              <li>
                 <Link href="/blog" className="hover:text-white transition-colors duration-200">
                   {t("news_insights")}
                 </Link>
