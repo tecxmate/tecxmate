@@ -43,7 +43,7 @@ const PLANS: Plan[] = [
   },
   {
     name: "vtp_enterprise", price: "", per: "vtp_contact", lead: "vtp_enterprise_d",
-    features: ["vtp_f_server", "vtp_f_datatecx", "vtp_f_pilot"],
+    features: ["vtp_f_server", "vtp_f_coretecx", "vtp_f_pilot"],
     cta: { label: "vtp_cta_enterprise", href: "/products/voicetecx/enterprise" },
   },
 ]

@@ -24,7 +24,7 @@ export const SERVICE_OPTIONS = [
   "data",
   "ai-integration",
   "tecxmap",
-  "datatecx",
+  "coretecx",
   "alphatecx",
   "etecx",
   "voicetecx",
@@ -33,7 +33,7 @@ export const SERVICE_OPTIONS = [
 ] as const
 
 /** Products a visitor can preselect on /quote with ?product=<id>. */
-export const PRODUCT_OPTIONS = ["tecxmap", "datatecx", "alphatecx", "etecx", "voicetecx", "voicetecx-enterprise"] as const
+export const PRODUCT_OPTIONS = ["tecxmap", "coretecx", "alphatecx", "etecx", "voicetecx", "voicetecx-enterprise"] as const
 export type ProductOption = (typeof PRODUCT_OPTIONS)[number]
 
 export const BUDGET_OPTIONS = ["under-10k", "10-30k", "30-100k", "over-100k", "not-decided"] as const

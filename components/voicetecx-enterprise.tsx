@@ -15,7 +15,8 @@ import { ProductWordmark } from "@/components/brand/product-wordmark"
  * makes no speed or accuracy claims of its own and marks what is not built yet as "coming". One exception (Niko,
  * 2026-11-30, "use estimates"): how many staff one server serves, labelled as an estimate (SIZING, below).
  * Niko (2026-11-29): VoiceTecx Enterprise is part of the upcoming DataTecx system, its voice input: what the team says
- * becomes text that DataTecx (the knowledge system on the same server) can search and answer from.
+ * becomes text that DataTecx (the knowledge system on the same server) can search and answer from. Since 2026-11-30
+ * the system is CoreTecx, enterprise AI infrastructure, and DataTecx is its data layer (Niko).
  */
 
 type T = ReturnType<typeof useLanguage>["t"]
@@ -53,7 +54,7 @@ const FEATURES: { icon: LucideIcon; title: Key; body: Key; soon?: boolean }[] = 
   { icon: Monitor, title: "vte_f_windows", body: "vte_f_windows_d", soon: true },
 ]
 
-/** Speech → text → DataTecx, all on the firm's own server. */
+/** Speech → text → DataTecx (CoreTecx's data layer), all on the firm's own server. */
 const FLOW: { icon: LucideIcon; title: Key; body: Key; soon?: boolean }[] = [
   { icon: Mic, title: "vte_dt_1", body: "vte_dt_1_d" },
   { icon: FileText, title: "vte_dt_2", body: "vte_dt_2_d" },
@@ -178,7 +179,7 @@ export function VoiceTecxEnterprise() {
       <section className="pt-28 pb-14 md:pt-32 md:pb-20">
         <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div>
-            <a href="#datatecx" className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">
+            <a href="#coretecx" className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">
               {t("vte_part_of")}
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -240,8 +241,8 @@ export function VoiceTecxEnterprise() {
         </div>
       </Section>
 
-      {/* Part of DataTecx: the voice input for the knowledge system on the same server */}
-      <section id="datatecx" className="bg-muted py-16 md:py-24 scroll-mt-20">
+      {/* Part of CoreTecx: the voice input for the AI system on the same server */}
+      <section id="coretecx" className="bg-muted py-16 md:py-24 scroll-mt-20">
         <div className="container px-4 md:px-6 max-w-6xl">
           <div className="mb-10 max-w-3xl">
             <p className="text-sm font-semibold text-primary mb-2">{t("vte_part_of")}</p>
@@ -274,7 +275,7 @@ export function VoiceTecxEnterprise() {
             </ol>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">{t("vte_dt_note")}</p>
-          <a href="/products/datatecx" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
+          <a href="/products/coretecx" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
         </div>
       </section>
 

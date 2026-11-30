@@ -119,39 +119,43 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "TecxMap (臺灣地圖集 Taiwan Atlas): a map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets.",
   },
   {
-    id: "datatecx",
-    name: "DataTecx",
-    sub: b("Data system for Taiwan Local AI", "臺灣地端 AI 資料系統"),
+    // CoreTecx (Niko, 2026-11-30): DataTecx reframed as enterprise AI infrastructure, with DataTecx kept as the data
+    // layer inside it. Only facts already public for DataTecx and VoiceTecx Enterprise; no test scores, no pilots.
+    id: "coretecx",
+    name: "CoreTecx",
+    sub: b("Enterprise AI, on your own servers", "企業地端 AI 基礎設施"),
     line: b(
-      "Built to run offline on an agency's own servers. Offline AI tested on one laptop.",
-      "設計為在機關自己的伺服器上離線運作。離線 AI 已在一台筆電上測試。",
+      "Your company's own AI, running offline on your own servers. Data and voice stay in the building; nothing goes to the cloud.",
+      "企業自己的 AI，在自己的伺服器上離線運作。資料與語音都留在公司內，不上雲。",
     ),
     status: b("Pilot wanted", "徵求試行"),
     statusLink: { label: b("Talk with us", "與我們聊聊"), href: salesDeck.bookingUrl, joiner: "dot" },
     ctas: [
       { label: b("Talk about a pilot", "洽談試行"), href: salesDeck.bookingUrl, primary: true },
-      { label: b("Contact us", "聯絡我們"), href: "/quote?product=datatecx" },
+      { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
+      { label: b("Contact us", "聯絡我們"), href: "/quote?product=coretecx" },
     ],
-    summary: b("Seeking a first government pilot.", "正在尋找第一個政府試行單位。"),
-    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
+    summary: b("Seeking first pilots with companies and agencies.", "正在尋找首批企業與機關試行單位。"),
     groups: [
       {
         title: b("General specifications", "基本規格"),
         rows: [
-          [b("Product type", "產品類型"), b("Offline AI for government data", "政府資料離線 AI")],
-          [b("Supported platforms", "支援平台"), b("The agency's own servers, offline", "機關自有伺服器，離線運作")],
+          [b("Product type", "產品類型"), b("Enterprise AI infrastructure", "企業 AI 基礎設施")],
+          [b("Runs on", "運作環境"), b("Your own servers, offline; no cloud", "自有伺服器，離線運作，不上雲")],
+          [b("Inside", "內含"), b("DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model", "DataTecx 資料層・VoiceTecx 企業版語音輸入・小型開放 AI 模型")],
           [b("Tested on", "測試環境"), b("One laptop, fully offline", "一台筆電，完全離線")],
         ],
       },
       {
-        title: b("Answers", "回答"),
+        title: b("DataTecx, the data layer", "DataTecx 資料層"),
         rows: [
           [b("Sources", "來源"), b("Sourced records of Taiwan's agencies", "臺灣各機關有來源的紀錄")],
           [b("Every answer", "每個回答"), b("With source and date", "附來源與日期")],
         ],
       },
     ],
-    metaDescription: "DataTecx: a data system for Taiwan local AI, built to run offline on an agency's own servers.",
+    metaDescription:
+      "CoreTecx: enterprise AI infrastructure that runs offline on your own servers, with the DataTecx data layer and VoiceTecx Enterprise voice input inside.",
   },
   {
     id: "alphatecx",

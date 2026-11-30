@@ -1,5 +1,5 @@
 /**
- * Home hero background for DataTecx: an office whose computers all talk to one server inside the building. Desks
+ * Home hero background for CoreTecx (DataTecx until 2026-11-30): an office whose computers all talk to one server inside the building. Desks
  * stand in rows; each row is one cable from the farthest desk to its own port on the server, with data pulsing along
  * it. Every line runs between boxes, never through one (the boxes are drawn over the cables, filled with the hero's
  * ground), so nothing overlaps. The building's wall frames it all; there is no cloud, since nothing leaves. A small
@@ -67,7 +67,7 @@ function Office({ l, fit, className }: { l: Layout; fit: string; className: stri
   )
 }
 
-export default function DataTecxBg() {
+export default function CoreTecxBg() {
   return (
     <>
       <Office l={PHONE} fit="xMidYMin meet" className="hbg-svg md:hidden" />

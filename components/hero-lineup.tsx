@@ -16,9 +16,9 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
+const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
 // The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
-const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "datatecx", "alphatecx", "etecx"]
+const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "coretecx", "alphatecx", "etecx"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
   (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
 )
@@ -34,7 +34,7 @@ const LOADERS = [
   () => import("@/components/hero-bg/tecxmap"),
   () => import("@/components/hero-bg/tecxwork"),
   () => import("@/components/hero-bg/voicetecx"),
-  () => import("@/components/hero-bg/datatecx"),
+  () => import("@/components/hero-bg/coretecx"),
   () => import("@/components/hero-bg/alphatecx"),
   () => import("@/components/hero-bg/etecx"),
 ]
@@ -54,7 +54,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 const IntroBg = dynamic(() => import("@/components/hero-bg/intro"), { ssr: false })
 const BACKGROUNDS: Record<string, ComponentType> = {
   tecxmap: dynamic(() => import("@/components/hero-bg/tecxmap"), { ssr: false }),
-  datatecx: dynamic(() => import("@/components/hero-bg/datatecx"), { ssr: false }),
+  coretecx: dynamic(() => import("@/components/hero-bg/coretecx"), { ssr: false }),
   alphatecx: dynamic(() => import("@/components/hero-bg/alphatecx"), { ssr: false }),
   etecx: dynamic(() => import("@/components/hero-bg/etecx"), { ssr: false }),
   voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
