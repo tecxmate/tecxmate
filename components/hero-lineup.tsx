@@ -96,10 +96,16 @@ export function HeroLineup() {
   // Safari stopped painting (Niko's phone, 2026-11-29: text and the big x never faded in, the carousel froze).
   const [leaving, setLeaving] = useState<number | null>(null)
   const lastActive = useRef(0)
+  // The background follows the featured slide two frames later. The new name and button start their (composited)
+  // entrance in a light frame, and the heavy work of building the next picture (TecxMap's is a thousand shapes) lands
+  // after it, so the text never stalls at the moment it changes (Niko, 2026-11-30: the wordmark was not smooth).
+  const [shown, setShown] = useState(0)
   const listRef = useRef<HTMLDivElement>(null)
   // Horizontal swipe between products. The section is touch-action: pan-y, so vertical scrolling stays the
-  // browser's own and never fights the page; only a sideways gesture is ours.
-  const [dragX, setDragX] = useState(0)
+  // browser's own and never fights the page; only a sideways gesture is ours. The text follows the finger by writing
+  // its transform straight to the element once a frame, not through React state, so nothing re-renders while it moves.
+  const textRef = useRef<HTMLDivElement>(null)
+  const dragFrame = useRef(0)
   const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null)
   const swiped = useRef(false)
 
@@ -126,13 +132,20 @@ export function HeroLineup() {
   }, [active, paused, slides, slideMs])
 
   useEffect(() => {
-    if (lastActive.current === active) return
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setShown(active))
+    })
+    return () => cancelAnimationFrame(id)
+  }, [active])
+
+  useEffect(() => {
+    if (lastActive.current === shown) return
     const from = lastActive.current
-    lastActive.current = active
+    lastActive.current = shown
     setLeaving(from)
     const id = window.setTimeout(() => setLeaving((l) => (l === from ? null : l)), 650)
     return () => window.clearTimeout(id)
-  }, [active])
+  }, [shown])
 
   const feature = useCallback((i: number) => setActive(i), [])
   const step = useCallback(
@@ -171,6 +184,23 @@ export function HeroLineup() {
     swipe.current = { x: t0.clientX, y: t0.clientY, moved: false }
     swiped.current = false
   }
+  // dx: follow the finger at half speed (transform and opacity only); null: ease back through the CSS transition
+  const dragTo = (dx: number | null) => {
+    const el = textRef.current
+    if (!el) return
+    cancelAnimationFrame(dragFrame.current)
+    if (dx === null) {
+      el.style.transition = ""
+      el.style.transform = ""
+      el.style.opacity = ""
+      return
+    }
+    dragFrame.current = requestAnimationFrame(() => {
+      el.style.transition = "none"
+      el.style.transform = `translate3d(${dx * 0.5}px,0,0)`
+      el.style.opacity = String(1 - Math.min(Math.abs(dx) / 400, 0.5))
+    })
+  }
   const onTouchMove = (e: RTouchEvent) => {
     const s0 = swipe.current
     if (!s0) return
@@ -181,12 +211,12 @@ export function HeroLineup() {
       return
     }
     if (Math.abs(dx) > 8) s0.moved = true
-    if (s0.moved && !reduced) setDragX(dx)
+    if (s0.moved && !reduced) dragTo(dx)
   }
   const onTouchEnd = (e: RTouchEvent) => {
     const s0 = swipe.current
     swipe.current = null
-    setDragX(0)
+    dragTo(null)
     if (!s0?.moved) return
     const dx = e.changedTouches[0].clientX - s0.x
     swiped.current = true
@@ -211,7 +241,7 @@ export function HeroLineup() {
       onTouchEnd={onTouchEnd}
       onTouchCancel={() => {
         swipe.current = null
-        setDragX(0)
+        dragTo(null)
       }}
       // after a swipe, the lifted finger must not count as a tap on a link
       onClickCapture={(e) => {
@@ -232,7 +262,7 @@ export function HeroLineup() {
       >
         {products.map((p, i) => {
           const Bg = BACKGROUNDS[p.id]
-          const on = i + 1 === active
+          const on = i + 1 === shown
           if (!Bg || (!on && i + 1 !== leaving)) return null
           return (
             <div
@@ -249,12 +279,12 @@ export function HeroLineup() {
       {/* the intro slide's picture: the x lattice over a soft purple glow */}
       <div
         className="hero-intro-glow absolute inset-0 -z-10 transition-opacity duration-[600ms] ease-out"
-        style={{ opacity: active === 0 ? 1 : 0 }}
+        style={{ opacity: shown === 0 ? 1 : 0 }}
         aria-hidden="true"
       >
         <div className="absolute inset-x-0 top-0 h-[66%] md:h-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:none]">
-          {(active === 0 || leaving === 0) && (
-            <div className={`${active === 0 ? "hero-scene-in" : "hero-scene-out"} absolute inset-0`}>
+          {(shown === 0 || leaving === 0) && (
+            <div className={`${shown === 0 ? "hero-scene-in" : "hero-scene-out"} absolute inset-0`}>
               <IntroBg />
             </div>
           )}
@@ -268,9 +298,10 @@ export function HeroLineup() {
 
       <div className="container relative px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
         <div
-          // follows the finger at half speed during a swipe (transform and opacity only), then eases back
-          style={dragX ? { transform: `translate3d(${dragX * 0.5}px,0,0)`, opacity: 1 - Math.min(Math.abs(dragX) / 400, 0.5) } : undefined}
-          className={`${dragX ? "" : "transition-[transform,opacity] duration-300 ease-out "}hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']`}
+          // follows the finger during a swipe (dragTo), then eases back. Its own GPU layer (will-change), so the blurred
+          // backdrop, the text shadow and the x's glow are painted once, not on every frame of a swipe or a slide change.
+          ref={textRef}
+          className={`transition-[transform,opacity] duration-300 ease-out [will-change:transform,opacity] hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']`}
         >
         {/* The one h1 stays in the page on every slide; on product slides it is for screen readers and search only. */}
         <h1
