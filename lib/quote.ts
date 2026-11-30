@@ -5,6 +5,7 @@ import { Redis } from "@upstash/redis"
 import { Resend } from "resend"
 import { z } from "zod"
 import { company } from "./company"
+import { bucket, useR2 } from "./storage"
 
 /**
  * Quote requests: a short qualification form the assistant can hand people to
@@ -87,21 +88,44 @@ export async function enforceQuoteRateLimit(input: {
   return { ok: true }
 }
 
-export type DeliveryResult = { email: boolean; jira: boolean }
+export type DeliveryResult = { stored: boolean; email: boolean; jira: boolean }
 
+/**
+ * Every request is first saved to the site's own storage (R2, under private/, which the media route never serves),
+ * then sent on by email and to Jira. The saved copy needs no secret, so a lead survives even when both channels
+ * fail; a channel that is not configured is logged as an error, never skipped silently (2026-11-30: the email and
+ * Jira secrets copied from Vercel had arrived empty, and every request since the move was lost without a trace).
+ */
 export async function deliverQuote(quote: QuoteRequest, meta: { receivedAt: string }): Promise<DeliveryResult> {
-  const [email, jira] = await Promise.allSettled([
+  const [stored, email, jira] = await Promise.allSettled([
+    storeQuote(quote, meta.receivedAt),
     sendQuoteEmail(quote, meta.receivedAt),
     createJiraIssue(quote, meta.receivedAt),
   ])
 
+  if (stored.status === "rejected") console.error("[quote] saving the request failed:", stored.reason)
   if (email.status === "rejected") console.error("[quote] email delivery failed:", email.reason)
   if (jira.status === "rejected") console.error("[quote] jira delivery failed:", jira.reason)
+  if (email.status === "fulfilled" && !email.value) console.error("[quote] email is not configured: RESEND_API_KEY is empty")
+  if (jira.status === "fulfilled" && !jira.value) console.error("[quote] jira is not configured: JIRA_PROJECT_KEY, JIRA_EMAIL or JIRA_API_TOKEN is empty")
 
-  return {
+  const result = {
+    stored: stored.status === "fulfilled" && stored.value,
     email: email.status === "fulfilled" && email.value,
     jira: jira.status === "fulfilled" && jira.value,
   }
+  if (!result.email && !result.jira) console.error("[quote] NOBODY WAS NOTIFIED of this request; saved:", result.stored)
+  return result
+}
+
+async function storeQuote(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  if (!useR2()) return false
+  const day = receivedAt.slice(0, 10)
+  const key = `private/leads/${day}/${receivedAt.replace(/[:.]/g, "-")}-${crypto.randomUUID().slice(0, 8)}.json`
+  await (await bucket()).put(key, JSON.stringify({ receivedAt, ...quote }, null, 2), {
+    httpMetadata: { contentType: "application/json" },
+  })
+  return true
 }
 
 function formatQuote(quote: QuoteRequest, receivedAt: string): string {

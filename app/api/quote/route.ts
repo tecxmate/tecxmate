@@ -33,9 +33,9 @@ export async function POST(request: NextRequest) {
 
   const result = await deliverQuote(parsed.data, { receivedAt: new Date().toISOString() })
 
-  // Both destinations failing means the lead is gone — tell them so they can
-  // reach us another way rather than assuming it arrived.
-  if (!result.email && !result.jira) {
+  // Nothing kept and nobody told means the lead is gone: tell them so they can reach us another way rather than
+  // assuming it arrived. A saved copy counts, since we read the saved requests even when no notice went out.
+  if (!result.stored && !result.email && !result.jira) {
     return NextResponse.json(
       { error: "We could not record your request. Please contact us directly and we will pick it up." },
       { status: 502 },
