@@ -13,6 +13,8 @@ import { BlogCitations } from "@/components/blog-citations"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
 import { trackBlogPostView } from "@/lib/keyword-tracking"
+import { useLanguage } from "@/components/language-provider"
+import { categoryLabel } from "@/lib/blog-categories"
 
 interface BlogPostContentProps {
   slug: string
@@ -28,6 +30,8 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
   const [views, setViews] = useState<number>(0)
   const [isLiking, setIsLiking] = useState(false)
   const router = useRouter()
+  // the post follows the site's language switch, like every other page
+  const { language, t } = useLanguage()
   const { toast } = useToast()
 
   const getPostUrl = () => {
@@ -66,8 +70,8 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
       await navigator.clipboard.writeText(postUrl)
       setLinkCopied(true)
       toast({
-        title: "Link copied!",
-        description: "The blog post link has been copied to your clipboard.",
+        title: t("news_link_copied"),
+        description: t("news_link_copied_desc"),
       })
       // Reset the copied state after 2 seconds
       setTimeout(() => {
@@ -76,8 +80,8 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
     } catch (err) {
       console.error('Failed to copy:', err)
       toast({
-        title: "Failed to copy",
-        description: "Please copy the link manually.",
+        title: t("news_copy_failed"),
+        description: t("news_copy_manual"),
         variant: "destructive",
       })
     }
@@ -193,16 +197,16 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
         }
       } else {
         toast({
-          title: "Failed to like post",
-          description: "Please try again later.",
+          title: t("news_like_failed"),
+          description: t("news_try_later"),
           variant: "destructive",
         })
       }
     } catch (err) {
       console.error('Error toggling like:', err)
       toast({
-        title: "Failed to like post",
-        description: "Please try again later.",
+        title: t("news_like_failed"),
+        description: t("news_try_later"),
         variant: "destructive",
       })
     } finally {
@@ -213,7 +217,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
   useEffect(() => {
     async function fetchPost() {
       try {
-        const response = await fetch(`/api/blog/post/${slug}`)
+        const response = await fetch(`/api/blog/post/${slug}?lang=${encodeURIComponent(language)}`)
 
         if (!response.ok) {
           if (response.status === 404) {
@@ -234,7 +238,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
     }
 
     fetchPost()
-  }, [slug, router])
+  }, [slug, router, language])
 
   if (loading) {
     return (
@@ -249,10 +253,10 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
       <div className="container px-4 py-12 md:px-6 md:py-16">
         <div className="mx-auto max-w-3xl">
           <div className="rounded-lg bg-red-50 p-6 text-center text-red-800">
-            <h3 className="mb-2 text-lg font-semibold">Error</h3>
-            <p>{error || "Failed to load blog post"}</p>
+            <h3 className="mb-2 text-lg font-semibold">{t("news_error")}</h3>
+            <p>{t("news_load_failed")}</p>
             <Link href="/blog" className="mt-4 inline-block text-primary">
-              Back to Blog
+              {t("news_back")}
             </Link>
           </div>
         </div>
@@ -268,27 +272,27 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
           <div className="md:col-span-3">
             {/* Breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-6">
-              <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary transition-colors">
-                <ArrowLeft className="h-4 w-4" /> Back to all posts
+              <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+                <ArrowLeft className="h-4 w-4" /> {t("news_back_all")}
               </Link>
             </nav>
 
             {/* WordPress-style Header */}
-            <header className="mb-8 pb-8 border-b border-gray-200">
+            <header className="mb-8 pb-8 border-b border-border">
               {/* Category */}
               <div className="mb-4">
                 <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                  {post.category}
+                  {categoryLabel(post.category, t)}
                 </span>
               </div>
 
               {/* Title */}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-6">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6">
                 {post.title}
               </h1>
 
               {/* Meta Information */}
-              <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
                   <span>{post.date}</span>
@@ -299,14 +303,14 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                 </div>
                 <div className="flex items-center gap-1">
                   <Eye className="h-4 w-4" />
-                  <span>{views.toLocaleString()} {views === 1 ? 'view' : 'views'}</span>
+                  <span>{views.toLocaleString()} {views === 1 ? t("news_view") : t("news_views")}</span>
                 </div>
               </div>
             </header>
 
             {/* Hero cover image */}
             {post.coverImage && (
-              <figure className="mb-8 overflow-hidden rounded-xl border border-gray-100 shadow-sm">
+              <figure className="mb-8 overflow-hidden rounded-xl border border-border shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={post.coverImage}
@@ -320,7 +324,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
             {/* Main Content */}
             <div className="overflow-x-hidden">
               <div
-                className="wp-content prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-700 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 prose-code:text-primary prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:rounded-lg prose-img:shadow-md prose-img:mx-auto prose-img:w-full prose-img:max-w-[36rem] prose-img:max-h-[28rem] prose-img:object-contain"
+                className="wp-content prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-foreground prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:rounded-lg prose-img:shadow-md prose-img:mx-auto prose-img:w-full prose-img:max-w-[36rem] prose-img:max-h-[28rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal"
                 dangerouslySetInnerHTML={{ __html: post.content || "" }} 
               />
             </div>
@@ -336,7 +340,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
             <BlogCitations citations={post.citations} />
 
             {/* Like and Share Buttons */}
-            <div className="mt-8 pt-8 border-t border-gray-200">
+            <div className="mt-8 pt-8 border-t border-border">
               <div className="flex items-center gap-4 flex-wrap">
                 <Button
                   variant="outline"
@@ -346,17 +350,17 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                   className={`flex items-center gap-2 ${liked ? 'text-primary border-primary bg-primary/5' : ''}`}
                 >
                   <Star className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />
-                  {isLiking ? '...' : liked ? 'Liked' : 'Like'}
+                  {isLiking ? '...' : liked ? t("news_liked") : t("news_like")}
                   {likes > 0 && (
                     <span className="ml-1 text-xs">({likes.toLocaleString()})</span>
                   )}
                 </Button>
                 <div className="flex items-center gap-3 flex-wrap">
-                  <span className="text-sm text-gray-600 font-medium">Share to:</span>
+                  <span className="text-sm text-muted-foreground font-medium">{t("news_share")}</span>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={shareToFacebook}
-                      className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                      className="p-2 rounded-full hover:bg-muted transition-colors"
                       aria-label="Share on Facebook"
                       title="Share on Facebook"
                     >
@@ -364,7 +368,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                     </button>
                     <button
                       onClick={shareToTwitter}
-                      className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                      className="p-2 rounded-full hover:bg-muted transition-colors"
                       aria-label="Share on Twitter"
                       title="Share on Twitter"
                     >
@@ -372,7 +376,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                     </button>
                     <button
                       onClick={shareToLinkedIn}
-                      className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                      className="p-2 rounded-full hover:bg-muted transition-colors"
                       aria-label="Share on LinkedIn"
                       title="Share on LinkedIn"
                     >
@@ -383,10 +387,10 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                       className={`p-2 rounded-full transition-all duration-300 ${
                         linkCopied 
                           ? 'bg-green-100 hover:bg-green-100' 
-                          : 'hover:bg-gray-100'
+                          : 'hover:bg-muted'
                       }`}
                       aria-label={linkCopied ? "Link copied!" : "Copy link"}
-                      title={linkCopied ? "Link copied!" : "Copy link"}
+                      title={linkCopied ? t("news_link_copied") : t("news_copy_link")}
                     >
                       <div className="relative h-5 w-5 flex items-center justify-center">
                         <Check 
@@ -397,7 +401,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                           }`}
                         />
                         <LinkIcon 
-                          className={`h-5 w-5 text-gray-600 absolute transition-all duration-200 ${
+                          className={`h-5 w-5 text-muted-foreground absolute transition-all duration-200 ${
                             linkCopied 
                               ? 'opacity-0 scale-50 rotate-90' 
                               : 'opacity-100 scale-100 rotate-0'

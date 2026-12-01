@@ -39,6 +39,8 @@ export function Navbar() {
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
   const onVoiceTecx = pathname?.startsWith("/products/voicetecx") ?? false
+  // The News pages name their section in the bar, like VoiceTecx names its product (Niko, 2026-12-01)
+  const onNews = pathname?.startsWith("/blog") ?? false
   const { language, setLanguage, t } = useLanguage()
 
   useEffect(() => {
@@ -103,6 +105,10 @@ export function Navbar() {
             <span className="text-2xl">
               <ProductWordmark name="VoiceTecx" className="block h-[0.78em] w-auto text-foreground" />
             </span>
+          </Link>
+        ) : onNews ? (
+          <Link href="/blog" className="flex items-baseline gap-2">
+            <span className="text-2xl font-bold tracking-tight text-primary dark:text-white">{t("nav_news")}</span>
           </Link>
         ) : (
           <Link href="/" className="flex items-baseline gap-2">

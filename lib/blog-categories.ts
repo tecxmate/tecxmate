@@ -59,3 +59,12 @@ export function postsForTab(posts: readonly WPBlogPost[], tab: BlogCategoryTab):
       (post.tags ?? []).some((tag) => tags.has(normalize(tag))),
   )
 }
+
+/** A post's category in the reader's language: the three News sections have labels; anything else shows as stored. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- t is typed by the site's key union
+export function categoryLabel(category: string, t: (key: any) => string): string {
+  const tab = BLOG_CATEGORY_TABS.find(
+    (tb) => normalize(tb.wpCategory) === normalize(category) || tb.aliases.some((a) => normalize(a) === normalize(category)),
+  )
+  return tab ? t(tab.labelKey) : category
+}

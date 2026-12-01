@@ -211,7 +211,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
         />
       ))}
-      <div className="min-h-screen bg-white overflow-x-hidden w-full">
+      <div className="min-h-screen bg-background overflow-x-hidden w-full">
         <Navbar />
         <BlogPostContent slug={slug} />
         <Footer />

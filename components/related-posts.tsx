@@ -6,6 +6,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import type { WPBlogPost } from "@/lib/wordpress"
+import { useLanguage } from "@/components/language-provider"
+import { categoryLabel } from "@/lib/blog-categories"
 
 interface RelatedPostsProps {
   currentPostSlug: string
@@ -16,11 +18,12 @@ interface RelatedPostsProps {
 export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: RelatedPostsProps) {
   const [relatedPosts, setRelatedPosts] = useState<WPBlogPost[]>([])
   const [loading, setLoading] = useState(true)
+  const { language, t } = useLanguage()
 
   useEffect(() => {
     async function fetchRelatedPosts() {
       try {
-        const response = await fetch("/api/blog/posts")
+        const response = await fetch(`/api/blog/posts?lang=${encodeURIComponent(language)}`)
         if (response.ok) {
           const allPosts: WPBlogPost[] = await response.json()
           const currentPost = allPosts.find(post => post.slug === currentPostSlug)
@@ -67,7 +70,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
     }
 
     fetchRelatedPosts()
-  }, [currentPostSlug, currentCategory, currentTags])
+  }, [currentPostSlug, currentCategory, currentTags, language])
 
   if (loading || relatedPosts.length === 0) {
     return null
@@ -76,7 +79,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
   return (
     <section className="container px-4 py-12 md:px-6 md:py-16">
       <div className="mx-auto max-w-6xl">
-        <h2 className="mb-8 text-2xl font-bold">Related Articles</h2>
+        <h2 className="mb-8 text-2xl font-bold">{t("news_related")}</h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {relatedPosts.map((post) => (
             <Link
@@ -84,7 +87,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
               href={`/blog/${post.slug}`}
               className="group block h-full"
             >
-              <Card className="h-full overflow-hidden border border-gray-200 bg-white shadow-sm hover:border-primary hover:shadow-md transition-all duration-300">
+              <Card className="h-full overflow-hidden border border-border bg-background shadow-sm hover:border-primary hover:shadow-md transition-all duration-300">
                 <div className="aspect-video w-full overflow-hidden relative">
                   <Image
                     src={post.coverImage || "/placeholder.svg?height=200&width=400"}
@@ -99,10 +102,10 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
                 <CardContent className="p-6">
                   <div className="mb-2">
                     <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-                      {post.category}
+                      {categoryLabel(post.category, t)}
                     </span>
                   </div>
-                  <div className="mb-4 flex items-center gap-4 text-sm text-gray-500">
+                  <div className="mb-4 flex items-center gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
                       <Calendar className="h-4 w-4" />
                       <span>{post.date}</span>
@@ -113,11 +116,11 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
                     </div>
                   </div>
                   <h3 className="mb-2 text-xl font-bold leading-tight tracking-tight group-hover:text-primary transition-colors">{post.title}</h3>
-                  <p className="mb-4 text-gray-500 line-clamp-2">{post.excerpt}</p>
+                  <p className="mb-4 text-muted-foreground line-clamp-2">{post.excerpt}</p>
                 </CardContent>
                 <CardFooter className="p-6 pt-0">
                   <div className="inline-flex items-center gap-1 font-medium text-primary">
-                    <span>Read More</span>
+                    <span>{t("news_read_more")}</span>
                     <ArrowRight className="h-4 w-4" />
                   </div>
                 </CardFooter>

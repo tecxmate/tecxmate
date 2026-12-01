@@ -25,6 +25,7 @@ export type WPComment = {
 }
 
 import { WORDPRESS_API_URL, WORDPRESS_CONFIGURED } from "./wp-config"
+import { NEWS_FROM_REPO, newsPost, newsPosts } from "./news"
 import { getStoredBlogPostBySlug, readStoredBlogPosts } from "./blog-store"
 import { sanitizeWpHtml } from "./sanitize-html"
 
@@ -116,6 +117,8 @@ function shouldShowAiNewsPosts(): boolean {
 }
 
 export async function wpGetAllPosts(language: string = "en"): Promise<WPBlogPost[]> {
+  // The News section's own posts, in both languages, are the only source once there are any (lib/news.ts).
+  if (NEWS_FROM_REPO) return newsPosts(language)
   const normalizedLanguage = language?.toLowerCase?.() || "en"
   const storedPosts = (await readStoredBlogPosts({ revalidate: 300 })).filter((post) => {
     const matchesLanguage = post.language === normalizedLanguage || (normalizedLanguage === "en" && post.tags?.includes("en"))
@@ -213,7 +216,8 @@ export async function wpGetAllPosts(language: string = "en"): Promise<WPBlogPost
   }
 }
 
-export async function wpGetPostBySlug(slug: string): Promise<WPBlogPost | null> {
+export async function wpGetPostBySlug(slug: string, language?: string): Promise<WPBlogPost | null> {
+  if (NEWS_FROM_REPO) return newsPost(slug, language)
   const storedPost = await getStoredBlogPostBySlug(slug)
   if (storedPost) {
     if (storedPost.source === "ai-news-agent" && !shouldShowAiNewsPosts()) {
