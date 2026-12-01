@@ -144,14 +144,11 @@ export default async function BlogPage() {
       />
       <div className="min-h-screen bg-background overflow-x-hidden w-full">
         <Navbar />
-        <main className="overflow-x-hidden w-full">
-          <section className="bg-primary/5 dark:bg-primary/10 py-16 md:py-24">
-            <div className="container px-4 md:px-6">
-              <NewsHeader />
-            </div>
-          </section>
+        <main className="overflow-x-hidden w-full pt-16">
+          {/* No banner: the bar already says News (Niko, 2026-12-01). The heading stays for screen readers and search. */}
+          <NewsHeader />
 
-          <section className="py-12 md:py-16">
+          <section>
             <div className="container px-4 md:px-6">
               <Suspense fallback={
                 <div className="flex justify-center py-12">

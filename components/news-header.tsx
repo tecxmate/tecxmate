@@ -2,17 +2,16 @@
 
 import { useLanguage } from "@/components/language-provider"
 
-/** The News page's heading, in the reader's language (it was a fixed English "News & Insights"). */
+/**
+ * The News page's heading, in the reader's language. It is visually hidden: the bar above already says News, and a
+ * banner repeating it was removed (Niko, 2026-12-01). Screen readers and search engines still get the page's heading.
+ */
 export function NewsHeader() {
   const { t } = useLanguage()
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <h1 className="text-3xl font-semibold md:text-4xl lg:text-5xl mb-6 text-foreground" suppressHydrationWarning>
-        {t("nav_news")}
-      </h1>
-      <p className="mt-4 text-muted-foreground md:text-xl/relaxed" suppressHydrationWarning>
-        {t("news_insights_subtitle")}
-      </p>
+    <div className="sr-only">
+      <h1 suppressHydrationWarning>{t("nav_news")}</h1>
+      <p suppressHydrationWarning>{t("news_insights_subtitle")}</p>
     </div>
   )
 }
