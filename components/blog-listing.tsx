@@ -163,7 +163,7 @@ export function BlogListing() {
   }
 
   return (
-    <section className="py-12 md:py-16 overflow-x-hidden w-full">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-hidden w-full">
       <div className="container px-4 md:px-6 w-full max-w-full">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-3">
