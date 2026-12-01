@@ -5,7 +5,7 @@ import { useLanguage } from "@/components/language-provider"
 import { Flow } from "@/components/hero-bg/flow"
 
 /**
- * Home hero background for eTecx (Niko, 2026-11-30): the AI designs a buck converter in front of you. It places the
+ * Home hero background for Voltecx (Niko, 2026-11-30): the AI designs a buck converter in front of you. It places the
  * parts in three groups, simulates the circuit (current runs along the top rail, the gate and output-ripple traces
  * start), then optimizes it in one beat: the lossy series resistor R1 and the diode turn red, R1 goes (the wire
  * closes), the diode becomes a MOSFET and a second output capacitor C2 comes in, which shrinks the ripple trace. Two
@@ -27,7 +27,7 @@ const LABELS = {
   zh: { place: "放置元件", sim: "模擬中", opt: "最佳化中", done: "已最佳化", eff: "效率", ripple: "漣波" },
 }
 
-// CSS custom properties for the animation delays (globals.css, "eTecx")
+// CSS custom properties for the animation delays (globals.css, "Voltecx")
 const at = (vars: Record<string, number>): CSSProperties =>
   Object.fromEntries(Object.entries(vars).map(([k, v]) => [`--${k}`, `${v}s`])) as CSSProperties
 
@@ -213,8 +213,8 @@ function Traces({ x0, yGate, yRipple, period, hGate, aRipple, n }: { x0: number;
 }
 
 // Two layouts: portrait on phones (circuit at full width, status above it, meters and taller traces under it) and
-// landscape on wider screens (circuit on the right, status and meters on the left above the eTecx name, traces
-// across the whole frame), so each fills its frame. The scene remounts each time eTecx is featured, which restarts it.
+// landscape on wider screens (circuit on the right, status and meters on the left above the Voltecx name, traces
+// across the whole frame), so each fills its frame. The scene remounts each time Voltecx is featured, which restarts it.
 export default function ETecxBg() {
   const { language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
