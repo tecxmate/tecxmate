@@ -19,7 +19,9 @@ export default async function QuotePage({
 }) {
   const { chat, product } = await searchParams
   // ?product=alphatecx preselects that product in the form; anything else is ignored.
-  const preselected = PRODUCT_OPTIONS.find((id) => id === product)
+  // links made before eTecx was renamed Voltecx (2026-12-01) still preselect it
+  const wanted = product === "etecx" ? "voltecx" : product
+  const preselected = PRODUCT_OPTIONS.find((id) => id === wanted)
 
   return (
     <main className="min-h-screen bg-background">

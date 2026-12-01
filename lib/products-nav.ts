@@ -8,7 +8,7 @@ export const NAV_PRODUCTS: { id: string; name: string; sub: Key; short: Key; hre
   { id: "tecxmap", name: "TecxMap", sub: "ph_tecxmap_sub", short: "nav_short_tecxmap", href: "/products/tecxmap" },
   { id: "coretecx", name: "CoreTecx", sub: "ph_coretecx_sub", short: "nav_short_coretecx", href: "/products/coretecx" },
   { id: "alphatecx", name: "AlphaTecx", sub: "ph_alphatecx_sub", short: "nav_short_alphatecx", href: "/products/alphatecx" },
-  { id: "etecx", name: "eTecx", sub: "ph_etecx_sub", short: "nav_short_etecx", href: "/products/etecx" },
+  { id: "voltecx", name: "Voltecx", sub: "ph_voltecx_sub", short: "nav_short_voltecx", href: "/products/voltecx" },
   { id: "voicetecx", name: "VoiceTecx", sub: "ph_voicetecx_sub", short: "nav_short_voicetecx", href: "/products/voicetecx" },
   { id: "tecxwork", name: "TecxWork", sub: "ph_tecxwork_sub", short: "nav_short_tecxwork", href: "/products/tecxwork" },
 ]

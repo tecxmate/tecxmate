@@ -59,14 +59,14 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-agents", "AI agents, chatbots and knowledge"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"], ["ai-integration", "AI consulting and strategy"],
-    ["tecxmap", "TecxMap (Taiwan Atlas)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"], ["etecx", "eTecx (power electronics and PCB simulator)"], ["voicetecx", "VoiceTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"],
+    ["tecxmap", "TecxMap (Taiwan Atlas)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["voicetecx", "VoiceTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"],
     ["not-sure", "Not sure yet — help me work it out"],
   ],
   zh: [
     ["ai-agents", "AI 代理、聊天機器人與知識庫"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"], ["ai-integration", "AI 顧問與策略"],
-    ["tecxmap", "TecxMap（臺灣地圖集）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"], ["etecx", "eTecx（電力電子與 PCB 模擬器）"], ["voicetecx", "VoiceTecx（Mac 語音輸入）"], ["voicetecx-enterprise", "VoiceTecx 企業版（自有伺服器）"],
+    ["tecxmap", "TecxMap（臺灣地圖集）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["voicetecx", "VoiceTecx（Mac 語音輸入）"], ["voicetecx-enterprise", "VoiceTecx 企業版（自有伺服器）"],
     ["not-sure", "還不確定——希望有人幫我釐清"],
   ],
 }
