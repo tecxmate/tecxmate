@@ -42,6 +42,19 @@ lets a quote carry the praise. The copy itself stays calm and plain.
 - **Plain verbs.** joins, launches, brings, expands, opens, connects. Not "revolutionises", "unleashes",
   "game-changing", "cutting-edge", "leverage".
 
+## Two voices (Niko, 2026-12-01)
+
+**Stories for buyers** (announcements, customer stories, company milestones). Readers are industry buyers who may not
+know much about AI. Tell it as a story: the background (the situation and what was at stake), the main character (a
+customer, a founder, a team), the turning point (what we built or decided, and the moment it worked), and what it
+means for the reader now. One concrete number beats three adjectives. No jargon without a plain-language gloss.
+
+**Technical posts** (how a system works, benchmarks, research notes). Follow Niko's academic structure, from his
+paper in *Measurement* (2023, tool condition monitoring): open with the industry shift, quantify the problem ("about
+20% of machine downtime is due to tool wear"), survey what exists and where it stops short, state what we built and
+how it is different, then give the reader a map of the sections. Keep that order and the precision of numbers and
+sources; drop the passive voice and the dense citation style, since this is a blog post.
+
 ## House rules that still apply
 
 - Only verified facts. No amounts, dates or customer names we cannot show.
@@ -60,3 +73,9 @@ AlphaTecx (Taiwan stock AI connector) and eTecx (AI-driven power electronics and
 www.tecxmate.com.
 
 **中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、TecxWork（求職平台與招募管理）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）、AlphaTecx（臺股 AI 連接器）與 eTecx（AI 驅動的電力電子與 PCB 模擬器）。了解更多：www.tecxmate.com。
+
+## Publishing a post
+
+Posts live in `content/news/posts.json`, one entry per post with `en` and `zh` versions (title, deck, HTML body), a
+date, a category (Our Stories, Our Products or Industry News) and a cover image in `public/news/`. A new post is a pull
+request: preview it, then it goes live with the next deploy. There is no WordPress (removed 2026-12-01).

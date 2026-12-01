@@ -4,7 +4,7 @@ import { BlogListing } from "@/components/blog-listing"
 import { NewsHeader } from "@/components/news-header"
 import type { Metadata } from "next"
 import Script from "next/script"
-import { wpGetAllPosts } from "@/lib/wordpress"
+import { getAllPosts } from "@/lib/blog"
 import { Suspense } from "react"
 import { generateCountryKeywords } from "@/lib/keywords"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
@@ -83,7 +83,7 @@ export default async function BlogPage() {
   const content = await readContent({ revalidate: 60 })
   if (!isSectionEnabled(content, "blog")) notFound()
 
-  const posts = await wpGetAllPosts()
+  const posts = await getAllPosts()
 
   // Generate structured data for blog listing page
   const blogStructuredData = {

@@ -1,5 +1,8 @@
 # AI News And Social Sharing Automation
 
+> **2026-12-01:** WordPress was removed (Niko). The News section reads only `content/news/posts.json`
+> (lib/news.ts); the WordPress notes below are history. Generated briefs are not shown on the site.
+
 This project keeps manual blog publishing and automated AI-news publishing as
 separate streams.
 

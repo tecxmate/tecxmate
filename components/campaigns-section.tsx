@@ -6,7 +6,7 @@ import Link from "next/link"
 import { useLanguage } from "@/components/language-provider"
 import { BLOG_CATEGORY_TABS, postsForTab, type BlogCategoryTab } from "@/lib/blog-categories"
 import { PRODUCTS, postForProduct, type Product } from "@/lib/products"
-import type { WPBlogPost as BlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
 
 /** Posts shown per row before the visitor is sent to the full blog listing. */
 const POSTS_PER_ROW = 3

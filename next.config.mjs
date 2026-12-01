@@ -11,23 +11,11 @@ const nextConfig = {
     unoptimized: process.env.NEXT_BUILD_TARGET === 'cloudflare',
     // Enable Next.js image optimization for better performance
     formats: ['image/avif', 'image/webp'],
-    // Allow images from WordPress domains
+    // Remote images allowed; News images are our own (public/news), WordPress is gone (Niko, 2026-12-01)
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'v0-exocar-experience.vercel.app',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wp.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.org',
       },
     ],
     // Optimize image caching and sizes

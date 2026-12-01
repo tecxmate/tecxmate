@@ -8,7 +8,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight, Search, X, Eye, Star } from "lucide-react"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
-import type { WPBlogPost as BlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
 import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 

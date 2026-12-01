@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { wpGetPostBySlug } from "@/lib/wordpress"
+import { getPostBySlug } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 
 // ?lang=en|zh picks the post's language; it follows the site's language switch.
@@ -14,7 +14,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
 
     const { slug } = await params
     const lang = new URL(request.url).searchParams.get("lang") ?? undefined
-    const post = await wpGetPostBySlug(slug, lang)
+    const post = await getPostBySlug(slug, lang)
 
     if (!post) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 })

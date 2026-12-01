@@ -3,7 +3,7 @@
     {
       "slug": "introducing-alphatecx",
       "date": "2026-10-02",
-      "image": "https://tecxmate.wordpress.com/wp-content/uploads/2026/10/a-c2b7-alphatecx402x.png",
+      "image": "/news/introducing-alphatecx.png",
       "category": "Our Products",
       "en": {
         "title": "AlphaTecx brings Taiwan's official market data to AI agents every trading day",
@@ -19,7 +19,7 @@
     {
       "slug": "introducing-tecxwork",
       "date": "2026-05-29",
-      "image": "https://tecxmate.wordpress.com/wp-content/uploads/2026/05/a-c2b7-tecxwork402x.png",
+      "image": "/news/introducing-tecxwork.png",
       "category": "Our Products",
       "en": {
         "title": "Introducing TecxWork, the hiring system TECXMATE built, runs and tested at a live fair",
@@ -35,7 +35,7 @@
     {
       "slug": "tecxmate-x-crypted-featured-on-harvard-innovation-labs-cohort-2025-2026",
       "date": "2025-08-06",
-      "image": "https://tecxmate.wordpress.com/wp-content/uploads/2025/08/crypted.png",
+      "image": "/news/tecxmate-x-crypted-featured-on-harvard-i.jpg",
       "category": "Our Stories",
       "en": {
         "title": "TECXMATE's Brian and Nikolas Doan join CryptED, a Harvard Innovation Labs Web3 venture",
@@ -51,7 +51,7 @@
     {
       "slug": "where-tecxmate-started",
       "date": "2023-11-29",
-      "image": "https://tecxmate.wordpress.com/wp-content/uploads/2026/08/img_2971-2.jpg",
+      "image": "/news/where-tecxmate-started.jpg",
       "category": "Our Stories",
       "en": {
         "title": "Where TECXMATE started: Demo Day at Taiwan Tech's Global Talent Entrepreneurship Program",

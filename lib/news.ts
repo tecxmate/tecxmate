@@ -1,4 +1,4 @@
-import type { WPBlogPost } from "./wordpress"
+import type { BlogPost } from "./blog"
 import data from "@/content/news/posts.json"
 
 /**
@@ -44,7 +44,7 @@ function readTime(html: string, lang: Lang): string {
   return lang === "zh" ? `${minutes} 分鐘閱讀` : `${minutes} min read`
 }
 
-function toPost(p: NewsPost, i: number, lang: Lang): WPBlogPost {
+function toPost(p: NewsPost, i: number, lang: Lang): BlogPost {
   const text = p[lang]
   return {
     id: i + 1,
@@ -64,12 +64,12 @@ function pickLang(lang?: string): Lang {
   return lang?.toLowerCase().startsWith("zh") ? "zh" : "en"
 }
 
-export function newsPosts(lang?: string): WPBlogPost[] {
+export function newsPosts(lang?: string): BlogPost[] {
   const l = pickLang(lang)
   return POSTS.map((p, i) => toPost(p, i, l))
 }
 
-export function newsPost(slug: string, lang?: string): WPBlogPost | null {
+export function newsPost(slug: string, lang?: string): BlogPost | null {
   const i = POSTS.findIndex((p) => p.slug === slug)
   return i < 0 ? null : toPost(POSTS[i], i, pickLang(lang))
 }
