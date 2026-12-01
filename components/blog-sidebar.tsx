@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { Search } from "lucide-react"
 import Link from "next/link"
 import type { BlogPost } from "@/lib/blog"
@@ -114,7 +115,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
               <li key={post.id}>
                 <Link href={`/blog/${post.slug}`} className="group flex gap-3">
                   <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md relative">
-                    <Image
+                    <ThemedImage srcDark={post.coverImageDark}
                       src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                       alt={post.title}
                       fill

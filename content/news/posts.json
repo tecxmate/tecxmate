@@ -3,7 +3,7 @@
     {
       "slug": "introducing-alphatecx",
       "date": "2026-10-02",
-      "image": "/news/introducing-alphatecx.png",
+      "image": "/news/introducing-alphatecx-light.jpg",
       "category": "Our Products",
       "en": {
         "title": "AlphaTecx brings Taiwan's market data to AI agents",
@@ -14,12 +14,13 @@
         "title": "AlphaTecx 為 AI 代理接上臺灣市場資料",
         "deck": "AlphaTecx 透過 53 個工具，讓 AI 代理取用證交所、櫃買中心與公開資訊觀測站的資料，每個答案都標明來源與資料日期。",
         "html": "<p>今天，TECXMATE 推出 AlphaTecx：一條接入臺灣官方市場資料的即時管道，資料來自臺灣證券交易所、證券櫃檯買賣中心與公開資訊觀測站，每個交易日更新，並透過 53 個工具提供給 AI 代理使用。</p>\n<p>資料管線做展示很容易，長期運作很難。展示只需要成功一次；管線卻得在每個平日下午 4:30 準時完成，撐過資料供應商更改欄位名稱，並在出錯的當下立刻通報，避免有人默默拿到昨天的數字。AlphaTecx 的用意，是證明我們能打造金融機構可以信賴的資料基礎設施。</p>\n<h2>管線內部</h2>\n<p>排程收集程式把官方公告與市場資料寫入自架的 PostgreSQL 資料庫。資料庫結構由 27 個受追蹤的遷移檔管理，以具體化檢視（materialized view）提升讀取效能，並以列層級安全性（row-level security）確保唯讀查詢層無法寫入。</p>\n<p>讀取透過 53 個具型別的工具提供。每筆回應都附上來源、資料日期與新鮮度標記，讓使用資料的 AI 代理能分辨新舊。</p>\n<h2>上線運作後才會遇到的細節</h2>\n<ul><li><strong>全面採用臺北時間。</strong> 證交所依臺北時間發布資料。若改用 UTC，每天約有八小時的資料日期會標錯，而且錯的方向正好讓舊資料看起來像新的。</li><li><strong>每 180 秒一輪的新聞輪詢。</strong> 輪詢採用條件式請求，來源沒有更新就不耗費資源。「未修改」的回應會如實記錄為未修改，正常的檢查就不會被誤記為失敗。冷啟動時，系統先安靜建立基準，不會把既有文章全部當成最新消息推送。</li><li><strong>冪等寫入。</strong> 每個寫入程序都以複合主鍵確保冪等，同一套排程可以在兩處同時執行，資料也不會重複。</li><li><strong>一個開關管住所有警示。</strong> 單一旗標即可關閉所有對外訊息。我們刻意不用「不設定憑證」的方式來關閉，因為未設定的 token 在發送當下與故障的串接看起來一模一樣，警示管道可能因此沉寂數週，表面上卻仍像設定正常。</li><li><strong>測試與備份。</strong> 819 項自動化測試分布在 47 個檔案中，全部不需要網路或資料庫；另有每晚的資料庫備份與書面還原程序。</li></ul>\n<h2>三種使用方式</h2>\n<ul><li><strong>分析師</strong>透過 AI 代理以日常語言提問，得到以官方公告為依據的答案，每個答案都附上來源與資料日期。</li><li><strong>營運人員</strong>在單一網址後的主控台工作，包括總覽、即時工具清單、資金流向儀表板與個股頁面，警示則透過 Telegram 送達。</li><li><strong>工程師</strong>使用刻意做好失敗隔離的排程工作。呈現步驟失敗，不會影響已寫入的資料；絕不能靜默失敗的步驟，則一定會明確報錯。</li></ul>\n<h2>對您的專案代表什麼</h2>\n<p>如果您需要的是一條資料管線，從官方或供應商來源收集資料、驗證、儲存，再提供給人或 AI 代理使用，這個問題我們已經完整解決過一次。排程、冪等寫入、遷移紀律、新鮮度標記、唯讀存取控制、不會靜默失敗的警示，以及經過還原測試的備份，都已建置完成並持續運作，可以直接接上您的資料來源。</p>\n<p>預約展示，請來信 official@tecxmate.com。</p>\n<h2>關於 TECXMATE</h2>\n<p>TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、TecxWork（求職平台與招募管理）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）、AlphaTecx（臺股 AI 連接器）與 eTecx（AI 驅動的電力電子與 PCB 模擬器）。了解更多：www.tecxmate.com。</p>\n<p><strong>媒體聯絡：</strong> official@tecxmate.com</p>"
-      }
+      },
+      "imageDark": "/news/introducing-alphatecx-dark.jpg"
     },
     {
       "slug": "introducing-tecxwork",
       "date": "2026-05-29",
-      "image": "/news/introducing-tecxwork.png",
+      "image": "/news/introducing-tecxwork-light.jpg",
       "category": "Our Products",
       "en": {
         "title": "Introducing TecxWork, our hiring system",
@@ -30,7 +31,8 @@
         "title": "TECXMATE 推出招募系統 TecxWork",
         "deck": "TecxWork 為雇主與人力仲介處理從應徵到開立發票的完整招募流程，並在臺北科大的 V-GEN TRIDENT 2026 徵才活動中經過實戰考驗。",
         "html": "<p>今天，TECXMATE 推出 TecxWork：一套由我們自行打造、自行營運的完整招募系統。它已經實際支援過一場徵才活動，保管移民相關文件，開立發票，也能防止兩家雇主在同一分鐘預約同一位求職者。</p>\n<p>任何廠商都能做展示。帶您走進一套我們實際在運作的系統，比任何簡報都更能說明我們的工程能力。</p>\n<h2>系統內部</h2>\n<p>TecxWork 建構在 45 張資料表上，從頭到尾為真實的招募作業而設計。</p>\n<ul><li><strong>可自訂的招募流程。</strong> 階段由您定義。求職者依序經過應徵、篩選、面試、錄取通知與到職，每一次轉換都有紀錄，每個決定背後都有評分表。</li><li><strong>人力仲介需要的商務層。</strong> 客戶帳戶、分為客戶訂單與內部職缺需求的工作委託、推薦、含生命週期追蹤的媒合紀錄、經過七種狀態審核流程的錄取通知（草稿、已核准、已寄出、已接受、已婉拒、已撤回、已過期）、收費標準、含明細的發票，以及折讓單。</li><li><strong>稽核那天才會用到的部分。</strong> 依用途分類的合規文件（履歷、居留證、工作許可、護照、畢業證書、合約），並對照每個職位的要求追蹤。七種成員角色，面試官看得到求職者，看不到收費標準。資料隔離的多租戶工作區、完整稽核紀錄、需經同意才能分享的履歷，以及定期清除，讓個人資料不會在系統裡停留超過必要時間。</li><li><strong>能偵測衝突的面試排程。</strong> 排程系統會跨公司偵測衝突，求職者不會被兩家雇主重複預約。由求職者預約、由雇主預約或雙方皆可，只是一項設定。</li></ul>\n<p>TecxWork 也提供文字形式的 AI 面試官，會閱讀求職者的履歷並即時追問。問題根據求職者本身的經歷與即時對話內容產生，因此從另一個瀏覽器分頁查來的通用答案對不上。它會追蹤整段對話的一致性，並交給招募人員一份有理有據的書面評估。</p>\n<h2>三種角色，一套系統</h2>\n<ul><li><strong>求職者</strong>建立個人檔案、匯出排版好的 PDF 履歷、依類別搜尋職缺、直接從職缺卡片應徵，並預約面試時段。履歷只會送到他們選擇的雇主手上。</li><li><strong>雇主與人力仲介</strong>管理職缺、以評分表推進求職者、接受或提出面試時間（衝突會自動擋下），並讓錄取通知走完審核。人力仲介另有客戶、媒合、合規與帳務功能，也能邀請團隊成員，每個人只看到自己角色所需的內容。</li><li><strong>管理員與主辦方</strong>審核招募人員後才開放刊登、管理職缺內容、產生面試時段、監督各工作區，並設定活動模式、品牌、隱私與資料保存。</li></ul>\n<h2>在真實徵才活動中驗證</h2>\n<p>TecxWork 在 V-GEN TRIDENT 2026 中經過實戰考驗。這是一場與 Vietnamese Student Association in Taiwan 合作、在國立臺北科技大學舉行的一日多雇主徵才活動：數百位求職者、固定時段內的 15 分鐘面試，不容許任何重複預約或遺失履歷。衝突偵測、同意機制、候補名單、提醒與活動後的資料清除，都在現場證明了自己的價值。</p>\n<p>這件事重要，是因為它可以重複使用。角色權限、多租戶隔離、具文件要求分類的文件庫、審核流程、稽核紀錄、排程工作、PDF 產生、同意機制與資料保存政策，是任何正式內部系統中最花成本的部分。這些都已建置完成並在運作，您的專案可以直接從這之後開始。</p>\n<h2>展望</h2>\n<p>TecxWork 已正式上線，共 51 個畫面皆可展示。它設計為授權給人力仲介使用，也展現了我們工程團隊能交付的系統水準。</p>\n<p>查看上線中的系統：work.tecxmate.com。</p>\n<h2>關於 TECXMATE</h2>\n<p>TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、TecxWork（求職平台與招募管理）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）、AlphaTecx（臺股 AI 連接器）與 eTecx（AI 驅動的電力電子與 PCB 模擬器）。了解更多：www.tecxmate.com。</p>\n<p><strong>媒體聯絡：</strong> official@tecxmate.com</p>"
-      }
+      },
+      "imageDark": "/news/introducing-tecxwork-dark.jpg"
     },
     {
       "slug": "tecxmate-x-crypted-featured-on-harvard-innovation-labs-cohort-2025-2026",

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
@@ -230,7 +231,7 @@ export function BlogListing() {
                     className="block"
                   >
                     <div className="aspect-video w-full overflow-hidden relative">
-                      <Image
+                      <ThemedImage srcDark={post.coverImageDark}
                         src={post.coverImage || "/placeholder.svg?height=200&width=400"}
                         alt={post.title}
                         fill
@@ -383,7 +384,7 @@ export function BlogListing() {
                     <li key={post.id}>
                       <Link href={`/blog/${post.slug}`} className="group flex gap-3">
                         <div className="h-16 w-16 shrink-0 overflow-hidden relative">
-                          <Image
+                          <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill

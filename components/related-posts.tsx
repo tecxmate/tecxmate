@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
@@ -89,7 +90,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
             >
               <Card className="h-full overflow-hidden border border-border bg-background shadow-sm hover:border-primary hover:shadow-md transition-all duration-300">
                 <div className="aspect-video w-full overflow-hidden relative">
-                  <Image
+                  <ThemedImage srcDark={post.coverImageDark}
                     src={post.coverImage || "/placeholder.svg?height=200&width=400"}
                     alt={post.title}
                     fill

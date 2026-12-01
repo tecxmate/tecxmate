@@ -13,6 +13,8 @@ export type BlogPost = {
   readTime: string
   category: string
   coverImage: string
+  /** the cover's dark-theme version, when it has one */
+  coverImageDark?: string
   content?: string
   tags?: string[]
   citations?: string

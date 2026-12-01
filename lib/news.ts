@@ -19,6 +19,7 @@ export type NewsPost = {
   slug: string
   date: string
   image: string
+  imageDark?: string
   category: "Our Stories" | "Our Products" | "Industry News"
   en: NewsText
   zh: NewsText
@@ -55,6 +56,7 @@ function toPost(p: NewsPost, i: number, lang: Lang): BlogPost {
     readTime: readTime(text.html, lang),
     category: p.category,
     coverImage: p.image,
+    coverImageDark: p.imageDark,
     content: text.html,
     tags: [],
   }
