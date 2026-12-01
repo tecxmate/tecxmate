@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogListing } from "@/components/blog-listing"
+import { NewsHeader } from "@/components/news-header"
 import type { Metadata } from "next"
 import Script from "next/script"
 import { wpGetAllPosts } from "@/lib/wordpress"
@@ -146,12 +147,7 @@ export default async function BlogPage() {
         <main className="overflow-x-hidden w-full">
           <section className="bg-primary/5 dark:bg-primary/10 py-16 md:py-24">
             <div className="container px-4 md:px-6">
-              <div className="mx-auto max-w-2xl text-center">
-                <h1 className="text-3xl font-semibold md:text-4xl lg:text-5xl mb-6 text-foreground">News & Insights</h1>
-                <p className="mt-4 text-muted-foreground md:text-xl/relaxed">
-                  Stay updated with the latest trends and insights
-                </p>
-              </div>
+              <NewsHeader />
             </div>
           </section>
 

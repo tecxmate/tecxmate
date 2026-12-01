@@ -169,7 +169,8 @@ export function BlogListing() {
           <div className="md:col-span-3">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
             <div className="mb-8 flex flex-wrap items-center gap-1 border-b border-border">
-              {BLOG_CATEGORY_TABS.map((tab) => {
+              {/* a section with no posts gets no tab */}
+              {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
                 return (
                   <Link
