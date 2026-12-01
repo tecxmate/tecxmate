@@ -1,8 +1,7 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogPostContent } from "@/components/blog-post-content"
-import { wpGetPostBySlug } from "@/lib/wordpress"
-import { WORDPRESS_API_URL, WORDPRESS_CONFIGURED } from "@/lib/wp-config"
+import { getPostBySlug } from "@/lib/blog"
 import { generateCountryKeywords } from "@/lib/keywords"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import type { Metadata } from "next"
@@ -14,7 +13,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!isSectionEnabled(content, "blog")) notFound()
 
   const { slug } = await params
-  const post = await wpGetPostBySlug(slug)
+  const post = await getPostBySlug(slug)
   
   if (!post) {
     notFound()
@@ -22,24 +21,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
   
-  // Fetch raw post data for structured data
-  const fallbackDate = (post as any).publishedAt || new Date(post.date).toISOString()
-  let rawPost: any = { date: fallbackDate, modified: (post as any).updatedAt || fallbackDate }
-  // The defaults above already describe the post; WordPress only sharpens the
-  // dates, so skip the request entirely when it is not configured.
-  try {
-    const res = WORDPRESS_CONFIGURED
-      ? await fetch(`${WORDPRESS_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed=1`, {
-          next: { revalidate: 300 }
-        })
-      : null
-    if (res?.ok) {
-      const data = await res.json()
-      if (data[0]) rawPost = data[0]
-    }
-  } catch (e) {
-    // ignore
-  }
+  // The post's own date; posts live in the repository (lib/news.ts)
+  const postDate = new Date(post.date).toISOString()
+  const rawPost = { date: postDate, modified: postDate }
 
   // Generate comprehensive structured data for SEO
   const structuredData = [
@@ -211,7 +195,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
         />
       ))}
-      <div className="min-h-screen bg-white overflow-x-hidden w-full">
+      <div className="min-h-screen bg-background overflow-x-hidden w-full">
         <Navbar />
         <BlogPostContent slug={slug} />
         <Footer />
@@ -227,7 +211,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const { slug } = await params
-  const post = await wpGetPostBySlug(slug)
+  const post = await getPostBySlug(slug)
 
   if (!post) {
     return {
@@ -239,25 +223,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const canonicalUrl = `${baseUrl}/blog/${slug}`
   const description = post.excerpt.slice(0, 160)
 
-  // Fetch raw post for date information
-  let publishedDate: string | undefined = (post as any).publishedAt
-  let modifiedDate: string | undefined = (post as any).updatedAt || publishedDate
-  try {
-    const res = WORDPRESS_CONFIGURED
-      ? await fetch(`${WORDPRESS_API_URL}/posts?slug=${encodeURIComponent(slug)}&_fields=date,modified`, {
-          next: { revalidate: 300 }
-        })
-      : null
-    if (res?.ok) {
-      const data = await res.json()
-      if (data[0]) {
-        publishedDate = data[0].date
-        modifiedDate = data[0].modified || data[0].date
-      }
-    }
-  } catch (e) {
-    // ignore
-  }
+  const publishedDate: string | undefined = new Date(post.date).toISOString()
+  const modifiedDate: string | undefined = publishedDate
 
   // Generate country-specific keywords
   const titleWords = post.title.toLowerCase().split(/\s+/).filter(w => w.length > 3).slice(0, 5)

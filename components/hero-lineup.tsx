@@ -16,16 +16,16 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, eTecx: 0.063 }
+const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
 // The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
-const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "coretecx", "alphatecx", "etecx"]
+const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "coretecx", "alphatecx", "voltecx"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
   (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
 )
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
-// the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). eTecx builds and optimizes its
-// circuit until about 5 s (components/hero-bg/etecx.tsx), so it stays longer too (Niko, 2026-11-30).
-const SLIDE_MS: Record<string, number> = { voicetecx: 8000, etecx: 8000 }
+// the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). Voltecx builds and optimizes its
+// circuit until about 5 s (components/hero-bg/voltecx.tsx), so it stays longer too (Niko, 2026-11-30).
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000, voltecx: 8000 }
 
 // Each background is its own small file. All of them are fetched once the page is idle (below), not the first time a
 // product is featured: a page left open across a deploy otherwise asked for an old build's file, which the new deploy
@@ -36,7 +36,7 @@ const LOADERS = [
   () => import("@/components/hero-bg/voicetecx"),
   () => import("@/components/hero-bg/coretecx"),
   () => import("@/components/hero-bg/alphatecx"),
-  () => import("@/components/hero-bg/etecx"),
+  () => import("@/components/hero-bg/voltecx"),
 ]
 // A background that still fails to load or render leaves its slide without a picture, never the page without a hero.
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -56,7 +56,7 @@ const BACKGROUNDS: Record<string, ComponentType> = {
   tecxmap: dynamic(() => import("@/components/hero-bg/tecxmap"), { ssr: false }),
   coretecx: dynamic(() => import("@/components/hero-bg/coretecx"), { ssr: false }),
   alphatecx: dynamic(() => import("@/components/hero-bg/alphatecx"), { ssr: false }),
-  etecx: dynamic(() => import("@/components/hero-bg/etecx"), { ssr: false }),
+  voltecx: dynamic(() => import("@/components/hero-bg/voltecx"), { ssr: false }),
   voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
   tecxwork: dynamic(() => import("@/components/hero-bg/tecxwork"), { ssr: false }),
 }

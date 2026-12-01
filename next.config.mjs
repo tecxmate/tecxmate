@@ -11,23 +11,11 @@ const nextConfig = {
     unoptimized: process.env.NEXT_BUILD_TARGET === 'cloudflare',
     // Enable Next.js image optimization for better performance
     formats: ['image/avif', 'image/webp'],
-    // Allow images from WordPress domains
+    // Remote images allowed; News images are our own (public/news), WordPress is gone (Niko, 2026-12-01)
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'v0-exocar-experience.vercel.app',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wp.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.org',
       },
     ],
     // Optimize image caching and sizes
@@ -44,6 +32,8 @@ const nextConfig = {
       { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
       // DataTecx became CoreTecx's data layer (Niko, 2026-11-30); its old page now lives at CoreTecx's
       { source: "/products/datatecx", destination: "/products/coretecx", permanent: true },
+      // eTecx was renamed Voltecx (Niko, 2026-12-01)
+      { source: "/products/etecx", destination: "/products/voltecx", permanent: true },
     ]
   },
   reactStrictMode: true,

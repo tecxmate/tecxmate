@@ -67,9 +67,9 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    Status: live preview, running daily, not for sale; interested visitors can
    [contact us](/quote?product=alphatecx).
 
-4. **eTecx** — a power-electronics circuit simulator (desktop and web) for
+4. **Voltecx** — a power-electronics circuit simulator (desktop and web) for
    engineers who design power converters, with built-in AI design help. Status:
-   in development; interested visitors can [contact us](/quote?product=etecx).
+   in development; interested visitors can [contact us](/quote?product=voltecx).
 
 ## Client work
 
@@ -181,7 +181,7 @@ behind a booking. Help first, then hand off.
 The public map at map.tecxmate.com is free. Finished results for companies (lead
 lists, territories, visit routes) start with a free pilot; offer the contact links.
 
-**Can I buy AlphaTecx or eTecx?**
+**Can I buy AlphaTecx or Voltecx?**
 Not yet. Offer the contact form for that product so the team can follow up.
 
 **Do you still build apps for clients?**

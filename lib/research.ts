@@ -5,7 +5,7 @@
  * public on its project's site, with the title and finding that site uses.
  */
 
-export type ResearchProject = "TecxMap" | "DataTecx" | "AlphaTecx" | "eTecx" | "VoiceTecx"
+export type ResearchProject = "TecxMap" | "DataTecx" | "AlphaTecx" | "Voltecx" | "VoiceTecx"
 
 type Bi = { en: string; zh: string }
 
@@ -54,8 +54,8 @@ export const STUDIES: Study[] = [
     public: true,
   },
   {
-    id: "etecx-accuracy",
-    project: "eTecx",
+    id: "voltecx-accuracy",
+    project: "Voltecx",
     title: { zh: "電力電子模擬器準確度報告", en: "Power Electronics Simulator Accuracy Report" },
     finding: {
       zh: "338 項比對中有 322 項落在容許誤差內，對照解析解、ngspice 與規格書數值",
@@ -64,7 +64,7 @@ export const STUDIES: Study[] = [
     topic: { zh: "電力電子", en: "Power electronics" },
     month: "2026-11",
     // Hidden (Niko, 2026-11-28) until the product's own site is public.
-    url: "/products/etecx",
+    url: "/products/voltecx",
     public: false,
   },
   // VoiceTecx: the study's home is the product page's results (tecxmate/voicetecx docs/BENCHMARK-REPORT.md, claims
@@ -99,4 +99,4 @@ export const STUDIES: Study[] = [
   },
 ]
 
-export const PROJECTS: ResearchProject[] = ["TecxMap", "DataTecx", "AlphaTecx", "eTecx", "VoiceTecx"]
+export const PROJECTS: ResearchProject[] = ["TecxMap", "DataTecx", "AlphaTecx", "Voltecx", "VoiceTecx"]

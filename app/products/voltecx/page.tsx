@@ -5,16 +5,16 @@ import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const spec = productSpec("etecx")!
+const spec = productSpec("voltecx")!
 
 export const metadata: Metadata = {
   title: spec.name,
   description: spec.metaDescription,
-  alternates: { canonical: `${baseUrl}/products/etecx` },
+  alternates: { canonical: `${baseUrl}/products/voltecx` },
   openGraph: {
     title: `${spec.name} · ${spec.sub.en}`,
     description: spec.metaDescription,
-    url: `${baseUrl}/products/etecx`,
+    url: `${baseUrl}/products/voltecx`,
     siteName: "Tecxmate",
     type: "website",
     images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],

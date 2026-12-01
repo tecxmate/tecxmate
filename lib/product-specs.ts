@@ -203,8 +203,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "AlphaTecx connects Claude to Taiwan stock-market open data (TWSE, TPEx, MOPS): fund flows, supply chain and risk alerts with sources.",
   },
   {
-    id: "etecx",
-    name: "eTecx",
+    id: "voltecx",
+    name: "Voltecx",
     sub: b("AI-Driven Power Electronics and PCB Simulator", "AI 驅動的電力電子與 PCB 模擬器"),
     line: b(
       "A circuit simulator, desktop and web, for engineers who design power converters.",
@@ -212,7 +212,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     ),
     status: b("In development", "開發中"),
     ctas: [
-      { label: b("Contact us", "聯絡我們"), href: "/quote?product=etecx", primary: true },
+      { label: b("Contact us", "聯絡我們"), href: "/quote?product=voltecx", primary: true },
       { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl },
     ],
     summary: b("Built-in AI design help, on the desktop and in the browser.", "內建 AI 設計協助，桌面版與網頁版都有。"),
@@ -236,7 +236,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         ],
       },
     ],
-    metaDescription: "eTecx: an AI-driven power electronics and PCB simulator, desktop and web, for engineers who design power converters.",
+    metaDescription: "Voltecx: an AI-driven power electronics and PCB simulator, desktop and web, for engineers who design power converters.",
   },
   {
     // Every row traces to tecxmate/voicetecx (WEBSITE-FACTCHECK.md, eval/results-apple-niko.md); owned by the VoiceTecx session.
