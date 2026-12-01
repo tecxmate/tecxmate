@@ -163,8 +163,8 @@ function Wide() {
   const pad = 16
   const mh = (rack.h - pad * 4) / 3
   const mods = [0, 1, 2].map((i) => rack.y + pad + i * (mh + pad))
-  const sh = { x: 885, y: rack.y + rack.h / 2 }
-  const fan = 1000 // the way out splits to the screens here
+  const sh = { x: 935, y: rack.y + rack.h / 2 } // clear of the server (Niko, 2026-12-01: too close)
+  const fan = 1035 // the way out splits to the screens here
   const outX = 1150
   const outY = [210, 410, 610]
   return (
@@ -226,12 +226,12 @@ function Tall() {
   const wall = { x: 24, y: 70, w: 792, h: 700 }
   const inX = [200, 420, 640]
   const inY = 150
-  const bus = { x: 120, y: 224, w: 600, h: 24 }
-  const rack = { x: 120, y: 290, w: 600, h: 190 }
+  const bus = { x: 120, y: 224, w: 560, h: 24 }
+  const rack = { x: 120, y: 290, w: 560, h: 190 }
   const pad = 14
   const mw = (rack.w - pad * 4) / 3
   const mods = [0, 1, 2].map((i) => rack.x + pad + i * (mw + pad))
-  const sh = { x: rack.x + rack.w + 46, y: rack.y + rack.h / 2 } // on the server's right side, as on desktop
+  const sh = { x: rack.x + rack.w + 72, y: rack.y + rack.h / 2 } // on the server's right side, clear of it, as on desktop
   const fan = 560 // the way out splits to the screens here
   const outX = [200, 420, 640]
   const outY = 668
