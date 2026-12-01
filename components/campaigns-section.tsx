@@ -6,7 +6,8 @@ import Link from "next/link"
 import { useLanguage } from "@/components/language-provider"
 import { BLOG_CATEGORY_TABS, postsForTab, type BlogCategoryTab } from "@/lib/blog-categories"
 import { PRODUCTS, postForProduct, type Product } from "@/lib/products"
-import type { WPBlogPost as BlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
+import { ThemedImg } from "@/components/themed-image"
 
 /** Posts shown per row before the visitor is sent to the full blog listing. */
 const POSTS_PER_ROW = 3
@@ -42,7 +43,8 @@ function PostCard({ post, readLabel }: { post: BlogPost; readLabel: string }) {
     >
       <div className="aspect-video w-full overflow-hidden bg-gray-100 relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ThemedImg
+          srcDark={post.coverImageDark}
           src={post.coverImage || "/placeholder.svg?height=200&width=400"}
           alt={post.title}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -139,7 +141,8 @@ function ProductCard({ product, post }: { product: Product; post: BlogPost | und
       <div className="aspect-video w-full overflow-hidden bg-gray-100 relative">
         {post ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <ThemedImg
+            srcDark={post.coverImageDark}
             src={post.coverImage || "/placeholder.svg?height=200&width=400"}
             alt={post.title}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"

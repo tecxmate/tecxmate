@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight, Search, X, Eye, Star } from "lucide-react"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
-import type { WPBlogPost as BlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
 import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
@@ -163,7 +164,7 @@ export function BlogListing() {
   }
 
   return (
-    <section className="py-12 md:py-16 overflow-x-hidden w-full">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-hidden w-full">
       <div className="container px-4 md:px-6 w-full max-w-full">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-3">
@@ -230,7 +231,7 @@ export function BlogListing() {
                     className="block"
                   >
                     <div className="aspect-video w-full overflow-hidden relative">
-                      <Image
+                      <ThemedImage srcDark={post.coverImageDark}
                         src={post.coverImage || "/placeholder.svg?height=200&width=400"}
                         alt={post.title}
                         fill
@@ -383,7 +384,7 @@ export function BlogListing() {
                     <li key={post.id}>
                       <Link href={`/blog/${post.slug}`} className="group flex gap-3">
                         <div className="h-16 w-16 shrink-0 overflow-hidden relative">
-                          <Image
+                          <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill

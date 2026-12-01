@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { Search } from "lucide-react"
 import Link from "next/link"
-import type { WPBlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
@@ -15,7 +16,7 @@ interface BlogSidebarProps {
 }
 
 export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) {
-  const [allPosts, setAllPosts] = useState<WPBlogPost[]>([])
+  const [allPosts, setAllPosts] = useState<BlogPost[]>([])
   const [searchQuery, setSearchQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const { language, t } = useLanguage()
@@ -25,7 +26,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
       try {
         const response = await fetch(`/api/blog/posts?lang=${encodeURIComponent(language)}`)
         if (response.ok) {
-          const posts: WPBlogPost[] = await response.json()
+          const posts: BlogPost[] = await response.json()
           setAllPosts(Array.isArray(posts) ? posts : [])
         } else {
           console.error("Failed to fetch posts:", response.status)
@@ -114,7 +115,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
               <li key={post.id}>
                 <Link href={`/blog/${post.slug}`} className="group flex gap-3">
                   <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md relative">
-                    <Image
+                    <ThemedImage srcDark={post.coverImageDark}
                       src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                       alt={post.title}
                       fill

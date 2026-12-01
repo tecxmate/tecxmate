@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
-import type { WPBlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
 import { useLanguage } from "@/components/language-provider"
 import { categoryLabel } from "@/lib/blog-categories"
 
@@ -16,7 +17,7 @@ interface RelatedPostsProps {
 }
 
 export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: RelatedPostsProps) {
-  const [relatedPosts, setRelatedPosts] = useState<WPBlogPost[]>([])
+  const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
   const { language, t } = useLanguage()
 
@@ -25,7 +26,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
       try {
         const response = await fetch(`/api/blog/posts?lang=${encodeURIComponent(language)}`)
         if (response.ok) {
-          const allPosts: WPBlogPost[] = await response.json()
+          const allPosts: BlogPost[] = await response.json()
           const currentPost = allPosts.find(post => post.slug === currentPostSlug)
           const currentPostTags = currentPost?.tags || currentTags || []
           
@@ -89,7 +90,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
             >
               <Card className="h-full overflow-hidden border border-border bg-background shadow-sm hover:border-primary hover:shadow-md transition-all duration-300">
                 <div className="aspect-video w-full overflow-hidden relative">
-                  <Image
+                  <ThemedImage srcDark={post.coverImageDark}
                     src={post.coverImage || "/placeholder.svg?height=200&width=400"}
                     alt={post.title}
                     fill

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Calendar, Clock, ArrowLeft, Star, Facebook, Twitter, Linkedin, Link as LinkIcon, Check, Eye } from "lucide-react"
 import Link from "next/link"
-import type { WPBlogPost as BlogPost } from "@/lib/wordpress"
+import type { BlogPost } from "@/lib/blog"
 import React from "react"
 import { useRouter } from "next/navigation"
 import { RelatedPosts } from "@/components/related-posts"
@@ -277,7 +277,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
               </Link>
             </nav>
 
-            {/* WordPress-style Header */}
+            {/* Post header */}
             <header className="mb-8 pb-8 border-b border-border">
               {/* Category */}
               <div className="mb-4">
@@ -315,9 +315,19 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                 <img
                   src={post.coverImage}
                   alt={post.title}
-                  className="w-full h-auto max-h-[480px] object-cover"
+                  className={`w-full h-auto max-h-[480px] object-cover${post.coverImageDark ? " dark:hidden" : ""}`}
                   loading="eager"
                 />
+                {post.coverImageDark && (
+                  // the cover's dark version, for dark mode
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={post.coverImageDark}
+                    alt={post.title}
+                    className="hidden dark:block w-full h-auto max-h-[480px] object-cover"
+                    loading="eager"
+                  />
+                )}
               </figure>
             )}
 
