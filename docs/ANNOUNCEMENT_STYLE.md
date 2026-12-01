@@ -36,6 +36,9 @@ lets a quote carry the praise. The copy itself stays calm and plain.
   use today.
 - **Let the quote carry the emotion.** Words like "proud" and "milestone" belong in Niko's quote, not the copy.
 - **Show, then claim.** A superlative ("the first", "the fastest") only with its proof beside it. Otherwise, leave it out.
+- **Frame it positively (Niko, 2026-12-01).** Tell setbacks as what was learned and where it led: "explored",
+  "learned", "found its direction". Never "failed", "mistake", "hit a wall" or "unconvinced" about TECXMATE, its
+  people or its partners. Engineering terms that describe reliability ("failure isolation") are fine.
 - **Plain verbs.** joins, launches, brings, expands, opens, connects. Not "revolutionises", "unleashes",
   "game-changing", "cutting-edge", "leverage".
 
