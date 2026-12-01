@@ -7,6 +7,7 @@ import Link from "next/link"
 import type { WPBlogPost } from "@/lib/wordpress"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/components/language-provider"
 
 interface BlogSidebarProps {
   currentPostSlug?: string
@@ -17,11 +18,12 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   const [allPosts, setAllPosts] = useState<WPBlogPost[]>([])
   const [searchQuery, setSearchQuery] = useState("")
   const [loading, setLoading] = useState(true)
+  const { language, t } = useLanguage()
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await fetch("/api/blog/posts")
+        const response = await fetch(`/api/blog/posts?lang=${encodeURIComponent(language)}`)
         if (response.ok) {
           const posts: WPBlogPost[] = await response.json()
           setAllPosts(Array.isArray(posts) ? posts : [])
@@ -38,7 +40,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
     }
 
     fetchData()
-  }, [])
+  }, [language])
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -59,8 +61,8 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   if (loading) {
     return (
       <div className="sticky top-24 space-y-6">
-        <div className="h-64 bg-gray-100 animate-pulse rounded-lg"></div>
-        <div className="h-64 bg-gray-100 animate-pulse rounded-lg"></div>
+        <div className="h-64 bg-muted animate-pulse rounded-lg"></div>
+        <div className="h-64 bg-muted animate-pulse rounded-lg"></div>
       </div>
     )
   }
@@ -69,14 +71,14 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
     <div className="sticky top-24 space-y-6">
       {/* Search */}
       <div>
-        <h3 className="mb-4 text-lg font-semibold">Search</h3>
+        <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
         <form onSubmit={handleSearch}>
           <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input 
               type="search" 
-              placeholder="Search articles..." 
-              className="w-full bg-white pl-9" 
+              placeholder={t("news_search_ph")} 
+              className="w-full bg-background pl-9" 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -86,7 +88,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
 
       {/* Categories */}
       <div>
-        <h3 className="mb-4 text-lg font-semibold">Categories</h3>
+        <h3 className="mb-4 text-lg font-semibold">{t("news_categories")}</h3>
         <ul className="space-y-2">
           {categories.map((category, index) => (
             <li key={index}>
@@ -105,7 +107,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
 
       {/* Recent Posts */}
       <div>
-        <h3 className="mb-4 text-lg font-semibold">Recent Posts</h3>
+        <h3 className="mb-4 text-lg font-semibold">{t("news_recent")}</h3>
         {recentPosts.length > 0 ? (
           <ul className="space-y-4">
             {recentPosts.map((post) => (
@@ -124,14 +126,14 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
                   </div>
                   <div>
                     <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
-                    <p className="text-xs text-gray-500">{post.date}</p>
+                    <p className="text-xs text-muted-foreground">{post.date}</p>
                   </div>
                 </Link>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-gray-500">No recent posts available.</p>
+          <p className="text-sm text-muted-foreground">No recent posts available.</p>
         )}
       </div>
     </div>

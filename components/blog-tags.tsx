@@ -13,10 +13,10 @@ export function BlogTags({ tags }: BlogTagsProps) {
   }
 
   return (
-    <div className="mt-8 pt-8 border-t border-gray-200">
+    <div className="mt-8 pt-8 border-t border-border">
       <div className="flex items-center gap-2 mb-4">
-        <Tag className="h-5 w-5 text-gray-500" />
-        <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Tags</h3>
+        <Tag className="h-5 w-5 text-muted-foreground" />
+        <h3 className="text-sm font-semibold text-foreground/80 uppercase tracking-wide">Tags</h3>
       </div>
       <div className="flex flex-wrap gap-2">
         {tags.map((tag) => (
