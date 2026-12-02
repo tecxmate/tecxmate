@@ -73,7 +73,7 @@ applicant tracking), VoiceTecx (on-device dictation for Mac), CoreTecx (enterpri
 AlphaTecx (Taiwan stock AI connector) and Voltecx (AI-driven power electronics and PCB simulator). Learn more at
 www.tecxmate.com.
 
-**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、TecxWork（求職平台與招募管理）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）、AlphaTecx（臺股 AI 連接器）與 Voltecx（AI 驅動的電力電子與 PCB 模擬器）。了解更多：www.tecxmate.com。
+**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）、AlphaTecx（臺股 AI 連接器）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
 
 ## Publishing a post
 
