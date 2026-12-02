@@ -122,7 +122,7 @@ const R1 = "L708,208 L720,232 L732,208 L744,232 L756,208 L760,220"
 // half circle of radius 20, as one cubic curve.
 const turn = (x: number) => `C${x},193.3 ${x + 40},193.3 ${x + 40},220`
 const pulse = (via: string) =>
-  `M372,220 L520,220 ${turn(520)} ${turn(560)} ${turn(600)} ${turn(640)} L700,220 ${via} L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`
+  `M160,220 L520,220 ${turn(520)} ${turn(560)} ${turn(600)} ${turn(640)} L700,220 ${via} L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`
 
 // The circuit in its own units (x 130..915)
 function Circuit() {
@@ -136,9 +136,19 @@ function Circuit() {
         <line x1={160} y1={318} x2={160} y2={420} />
         <line x1={160} y1={420} x2={900} y2={420} />
         <line x1={160} y1={220} x2={300} y2={220} />
-        <line x1={300} y1={220} x2={360} y2={190} />
         <line x1={372} y1={220} x2={470} y2={220} />
+        {/* the switch's two contacts, so a closed switch still reads as a switch */}
+        <circle cx={300} cy={220} r={6} className="hbg-et-contact" />
+        <circle cx={372} cy={220} r={6} className="hbg-et-contact" />
       </In>
+      {/* the switch is open while the parts go in and closes when the simulation starts, so the current never runs
+          through an open switch (Niko, 2026-11-30): the open blade fades out as the closed one fades in */}
+      <g className="et-gone" style={at({ d: T.a, out: T.sim })}>
+        <line x1={300} y1={220} x2={360} y2={190} />
+      </g>
+      <g className="et-in" style={at({ d: T.sim })}>
+        <line x1={300} y1={220} x2={372} y2={220} />
+      </g>
       <In on={T.b}>
         {/* the rectifier's leads stay through the swap */}
         <line x1={470} y1={220} x2={470} y2={290} />

@@ -651,6 +651,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-schematic .hbg-et-new line, .hbg-schematic .hbg-et-new path { stroke: #8c52ff; }
 .hbg-schematic .hbg-et-red line, .hbg-schematic .hbg-et-red path { stroke: #f43f5e; }
 .et-check { transform-box: fill-box; transform-origin: center; }
+.hbg-et-contact { fill: rgb(var(--hero-bg)); stroke: rgb(var(--hero-fg) / 0.42); stroke: color-mix(in srgb, rgb(var(--hero-fg)) 42%, rgb(var(--hero-bg))); stroke-width: 3; }
 .et-eff { transform: scaleX(0.92); }
 .et-rip { transform: scaleX(0.28); }
 .et-amp { transform: scaleY(0.38); }
