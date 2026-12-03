@@ -2,9 +2,7 @@ import "server-only"
 
 import { createHash } from "crypto"
 import { Redis } from "@upstash/redis"
-import { Resend } from "resend"
 import { z } from "zod"
-import { company } from "./company"
 import { bucket, useR2 } from "./storage"
 
 /**
@@ -88,45 +86,49 @@ export async function enforceQuoteRateLimit(input: {
   return { ok: true }
 }
 
-export type DeliveryResult = { stored: boolean; email: boolean; github: boolean }
+export type DeliveryResult = { stored: boolean; telegram: boolean; sheet: boolean }
 
 /**
- * Every request is first saved to the site's own storage (R2, under private/, which the media route never serves),
- * then sent on by email and as a GitHub issue. The saved copy needs no secret, so a lead survives even when both channels
- * fail; a channel that is not configured is logged as an error, never skipped silently (2026-11-30: the email and
- * Jira secrets copied from Vercel had arrived empty, and every request since the move was lost without a trace).
+ * Every request is first saved to the site's own storage (R2, under private/, which the media route never serves;
+ * listed at /admin/leads), then announced on Telegram and sent to the leads Google Sheet, whose Apps Script adds a row
+ * and emails official@ (docs/quote-intake-setup.md). The saved copy needs no secret, so a lead survives even when both
+ * channels fail; a channel that is not configured is logged as an error, never skipped silently.
+ * Niko, 2026-12-02: our own form and our own channels; Resend, Jira and GitHub issues are gone.
  */
 export async function deliverQuote(quote: QuoteRequest, meta: { receivedAt: string }): Promise<DeliveryResult> {
-  const [stored, email, github] = await Promise.allSettled([
+  const [stored, telegram, sheet] = await Promise.allSettled([
     storeQuote(quote, meta.receivedAt),
-    sendQuoteEmail(quote, meta.receivedAt),
-    createGithubIssue(quote, meta.receivedAt),
+    sendTelegram(quote, meta.receivedAt),
+    sendToSheet(quote, meta.receivedAt),
   ])
 
   if (stored.status === "rejected") console.error("[quote] saving the request failed:", stored.reason)
-  if (email.status === "rejected") console.error("[quote] email delivery failed:", email.reason)
-  if (github.status === "rejected") console.error("[quote] github delivery failed:", github.reason)
-  if (email.status === "fulfilled" && !email.value) console.error("[quote] email is not configured: RESEND_API_KEY is empty")
-  if (github.status === "fulfilled" && !github.value) console.error("[quote] github is not configured: GITHUB_LEADS_REPO or GITHUB_LEADS_TOKEN is empty")
+  if (telegram.status === "rejected") console.error("[quote] telegram delivery failed:", telegram.reason)
+  if (sheet.status === "rejected") console.error("[quote] sheet delivery failed:", sheet.reason)
+  if (telegram.status === "fulfilled" && !telegram.value) console.error("[quote] telegram is not configured: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is empty")
+  if (sheet.status === "fulfilled" && !sheet.value) console.error("[quote] sheet is not configured: LEADS_SHEET_URL or LEADS_SHEET_SECRET is empty")
 
   const result = {
     stored: stored.status === "fulfilled" && stored.value,
-    email: email.status === "fulfilled" && email.value,
-    github: github.status === "fulfilled" && github.value,
+    telegram: telegram.status === "fulfilled" && telegram.value,
+    sheet: sheet.status === "fulfilled" && sheet.value,
   }
-  if (!result.email && !result.github) console.error("[quote] NOBODY WAS NOTIFIED of this request; saved:", result.stored)
+  if (!result.telegram && !result.sheet) console.error("[quote] NOBODY WAS NOTIFIED of this request; saved:", result.stored)
   return result
 }
 
 async function storeQuote(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
   if (!useR2()) return false
   const day = receivedAt.slice(0, 10)
-  const key = `private/leads/${day}/${receivedAt.replace(/[:.]/g, "-")}-${crypto.randomUUID().slice(0, 8)}.json`
+  const key = `${LEADS_PREFIX}${day}/${receivedAt.replace(/[:.]/g, "-")}-${crypto.randomUUID().slice(0, 8)}.json`
   await (await bucket()).put(key, JSON.stringify({ receivedAt, ...quote }, null, 2), {
     httpMetadata: { contentType: "application/json" },
   })
   return true
 }
+
+/** Where saved requests live in R2; the media route refuses anything under private/. */
+export const LEADS_PREFIX = "private/leads/"
 
 function formatQuote(quote: QuoteRequest, receivedAt: string): string {
   return [
@@ -149,60 +151,47 @@ function formatQuote(quote: QuoteRequest, receivedAt: string): string {
   ].join("\n")
 }
 
-async function sendQuoteEmail(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) return false
-  const resend = new Resend(apiKey)
-  const to = process.env.QUOTE_NOTIFY_EMAIL || process.env.CHATBOT_TRANSCRIPT_EMAIL || company.contactEmail
-  const from = process.env.RESEND_FROM_EMAIL || "Tecxmate Website <onboarding@resend.dev>"
-  // Resend reports failures in the response body rather than throwing, so an
-  // unchecked call would report a delivered lead that never arrived.
-  const { error } = await resend.emails.send({
-    from,
-    to,
-    subject: `Quote request — ${quote.name}${quote.company ? ` (${quote.company})` : ""}`,
-    replyTo: quote.email || undefined,
-    text: formatQuote(quote, receivedAt),
+/**
+ * Announces the request in the team's Telegram chat, through a bot (TELEGRAM_BOT_TOKEN from @BotFather) posting to
+ * TELEGRAM_CHAT_ID (a group the bot was added to). Plain text, so nothing a visitor typed is read as formatting.
+ */
+async function sendTelegram(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim()
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim()
+  if (!token || !chatId) return false
+  const text = formatQuote(quote, receivedAt).slice(0, 4000) // Telegram's limit is 4096 characters
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(10_000),
   })
-  if (error) throw new Error(`Resend: ${error.name} — ${error.message}`)
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "")
+    throw new Error(`Telegram returned ${res.status}: ${detail.slice(0, 200)}`)
+  }
   return true
 }
 
 /**
- * Opens a GitHub issue for the request, in the repository named by GITHUB_LEADS_REPO ("owner/name") with the token in
- * GITHUB_LEADS_TOKEN (fine-grained: Issues read and write on that one repository). The issue holds the person's name,
- * email and phone, so it is only ever filed in a PRIVATE repository: the repository is checked first, and a public
- * one is refused (tecxmate/tecxmate, the website's own, is public). Replaces Jira (Niko, 2026-11-30).
+ * Sends the request to the leads Google Sheet's Apps Script web app (LEADS_SHEET_URL), which appends a row and emails
+ * official@ from the company's own Google account. LEADS_SHEET_SECRET goes with it, so the script ignores anyone else
+ * who finds the URL. The script is in docs/quote-intake-setup.md.
  */
-async function createGithubIssue(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
-  const repo = process.env.GITHUB_LEADS_REPO
-  const token = process.env.GITHUB_LEADS_TOKEN
-  if (!repo || !token || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return false
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "tecxmate-website",
-  }
-
-  const info = await fetch(`https://api.github.com/repos/${repo}`, { headers, signal: AbortSignal.timeout(10_000) })
-  if (!info.ok) throw new Error(`GitHub could not open ${repo}: ${info.status}`)
-  const { private: isPrivate } = (await info.json()) as { private?: boolean }
-  if (isPrivate !== true) throw new Error(`${repo} is public; a lead holds personal data, so it is not filed there`)
-
-  const fence = "~~~"
-  const response = await fetch(`https://api.github.com/repos/${repo}/issues`, {
+async function sendToSheet(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  const url = process.env.LEADS_SHEET_URL?.trim()
+  const secret = process.env.LEADS_SHEET_SECRET?.trim()
+  if (!url || !secret) return false
+  const res = await fetch(url, {
     method: "POST",
-    headers: { ...headers, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      title: `Lead: ${quote.name}${quote.company ? ` (${quote.company})` : ""}, ${quote.service}`,
-      body: `${fence}\n${formatQuote(quote, receivedAt).replaceAll(fence, "~ ~ ~")}\n${fence}`,
-    }),
-    signal: AbortSignal.timeout(10_000),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret, receivedAt, ...quote, website: undefined }),
+    redirect: "follow",
+    signal: AbortSignal.timeout(15_000),
   })
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "")
-    throw new Error(`GitHub returned ${response.status}: ${detail.slice(0, 300)}`)
+  const body = await res.text().catch(() => "")
+  if (!res.ok || !body.includes('"ok":true')) {
+    throw new Error(`Sheet script returned ${res.status}: ${body.slice(0, 200)}`)
   }
   return true
 }
