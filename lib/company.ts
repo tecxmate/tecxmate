@@ -9,7 +9,7 @@ export const company = {
   /** Legal names by locale */
   legalName: {
     en: "TECXMATE COMPANY LIMITED",
-    vi: "CÔNG TY TNHH TECXMATE",
+    vi: "",
   },
   /** Business formation type */
   formation: "Limited Liability Company (LLC)",
@@ -22,7 +22,7 @@ export const company = {
   },
   addressDisplay: {
     en: "Villa Park, HCMC, Vietnam",
-    vi: "Villa Park, TP Hồ Chí Minh, Việt Nam",
+    vi: "",
     zh: "越南胡志明市 Villa Park",
   },
   /** Tax identification number (the enterprise code) */

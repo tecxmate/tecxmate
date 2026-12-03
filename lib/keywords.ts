@@ -28,37 +28,6 @@ export const countryKeywords = {
     ],
   },
   
-  // Vietnamese (Vietnam)
-  vi: {
-    primary: [
-      'tư vấn công nghệ',
-      'phát triển AI',
-      'tự động hóa doanh nghiệp',
-      'phát triển web',
-      'tư vấn khởi nghiệp',
-      'giải pháp cho doanh nghiệp vừa và nhỏ',
-      'chuyển đổi số',
-      'tư vấn công nghệ Việt Nam',
-      'công ty công nghệ Việt Nam',
-      'phát triển phần mềm Việt Nam',
-      'tư vấn công nghệ thông tin',
-      'giải pháp công nghệ doanh nghiệp',
-      'tự động hóa quy trình kinh doanh',
-      'tích hợp AI',
-      'dịch vụ tư vấn công nghệ',
-    ],
-    longTail: [
-      'tư vấn công nghệ cho doanh nghiệp vừa và nhỏ',
-      'dịch vụ tích hợp AI',
-      'giải pháp tự động hóa doanh nghiệp Việt Nam',
-      'công ty phát triển web Việt Nam',
-      'tư vấn công nghệ cho startup',
-      'chuyển đổi số doanh nghiệp',
-      'giải pháp công nghệ thông tin cho doanh nghiệp',
-      'tư vấn chuyển đổi số',
-      'giải pháp công nghệ cho SME',
-    ],
-  },
   
   // Chinese (Taiwan/China)
   zh: {
@@ -97,7 +66,6 @@ export const countryKeywords = {
 export const regionalKeywords = {
   vietnam: {
     en: ['tech consulting Vietnam', 'Vietnam technology services', 'Vietnam software development', 'tech consultancy Vietnam'],
-    vi: ['tư vấn công nghệ Việt Nam', 'dịch vụ công nghệ Việt Nam', 'phát triển phần mềm Việt Nam', 'công ty tư vấn công nghệ Việt Nam'],
   },
   taiwan: {
     en: ['tech consulting Taiwan', 'Taiwan technology services', 'Taiwan software development', 'tech consultancy Taiwan'],
@@ -115,13 +83,10 @@ export function generateCountryKeywords(baseKeywords: string[] = []): string {
     ...baseKeywords,
     // English keywords
     ...countryKeywords.en.primary,
-    // Vietnamese keywords
-    ...countryKeywords.vi.primary,
     // Chinese keywords
     ...countryKeywords.zh.primary,
     // Regional keywords
     ...regionalKeywords.vietnam.en,
-    ...regionalKeywords.vietnam.vi,
     ...regionalKeywords.taiwan.en,
     ...regionalKeywords.taiwan.zh,
     ...regionalKeywords.china.en,
@@ -135,16 +100,14 @@ export function generateCountryKeywords(baseKeywords: string[] = []): string {
 }
 
 // Generate keywords for specific language
-export function generateLanguageKeywords(lang: 'en' | 'vi' | 'zh', baseKeywords: string[] = []): string {
+export function generateLanguageKeywords(lang: 'en' | 'zh', baseKeywords: string[] = []): string {
   const langKeywords = [
     ...baseKeywords,
     ...countryKeywords[lang].primary,
     ...countryKeywords[lang].longTail,
   ]
   
-  if (lang === 'vi') {
-    langKeywords.push(...regionalKeywords.vietnam.vi, ...regionalKeywords.vietnam.en)
-  } else if (lang === 'zh') {
+  if (lang === 'zh') {
     langKeywords.push(...regionalKeywords.taiwan.zh, ...regionalKeywords.china.zh, ...regionalKeywords.taiwan.en, ...regionalKeywords.china.en)
   } else {
     langKeywords.push(...regionalKeywords.vietnam.en, ...regionalKeywords.taiwan.en, ...regionalKeywords.china.en)

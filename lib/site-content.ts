@@ -212,7 +212,7 @@ export const defaultContent: SiteContent = {
       role: L("CEO"),
       description: M(
         "MSc AI/Robotics (NTU, exp. '26). Former Google Cloud Startups. CEO TECXMATE.COM",
-        "Thạc sĩ AI/Robotics (NTU, dự kiến '26). Cựu Google Cloud Startups. CEO TECXMATE.COM",
+        "",
         "NTU 人工智慧／機器人碩士（預計 2026 年取得）。前 Google Cloud Startups。TECXMATE.COM 執行長",
       ),
       photo: "/avatars/niko_ava_color.jpg",
@@ -227,7 +227,7 @@ export const defaultContent: SiteContent = {
       role: L("CTO"),
       description: M(
         "MS Gamification Engineering (NTUST, exp. '27). Built 3+ apps on App Store. Specialist in game mechanics for learning.",
-        "Thạc sĩ Kỹ thuật Game hóa (NTUST, dự kiến '27). Đã phát hành hơn 3 ứng dụng trên App Store. Chuyên gia về cơ chế game ứng dụng vào học tập.",
+        "",
         "NTUST 遊戲化工程碩士（預計 2027 年取得）。已在 App Store 推出 3 款以上應用程式。專長為學習導向的遊戲機制。",
       ),
       photo: "/avatars/brian_avatar.png",
@@ -238,7 +238,7 @@ export const defaultContent: SiteContent = {
     {
       id: "andrea",
       name: "Andrea Peretto",
-      role: M("Business Developer", "Phát triển kinh doanh", "業務開發"),
+      role: M("Business Developer", "", "業務開發"),
       description: L(""),
       photo: "/avatars/peretto_avatar.JPG",
       linkedin: "https://vn.linkedin.com/in/peretto-andrea-53624738",
@@ -249,73 +249,73 @@ export const defaultContent: SiteContent = {
   hero: {
     title: M(
       "Your technology partner.",
-      "Đối tác công nghệ của bạn.",
+      "",
       "您的技術夥伴。",
     ),
     subtitle: M(
       "Technology unlocks many businesses potential. Let's explore what's possible!",
-      "Công nghệ có thể mở ra tiềm năng thật sự cho doanh nghiệp bạn. Hãy cùng khám phá.",
+      "",
       "科技能為您的企業打開真正的潛力。一起來探索。",
     ),
     cta: {
-      label: M("Book a consultation call", "Đặt lịch tư vấn", "預約諮詢通話"),
+      label: M("Book a consultation call", "", "預約諮詢通話"),
       url: "https://cal.com/nikolasdoan/30min",
     },
   },
   services: {
-    title: M("Our Services", "Dịch vụ của chúng tôi", "我們的服務"),
+    title: M("Our Services", "", "我們的服務"),
     items: [
       {
         id: "mobile-app-development",
         icon: "smartphone",
         title: M(
           "iOS & Android App Development",
-          "Phát triển ứng dụng iOS & Android",
+          "",
           "iOS 與 Android 應用程式開發",
         ),
         description: M(
           "Native and cross-platform mobile applications built for performance and user experience.",
-          "Ứng dụng di động bản địa và đa nền tảng được tối ưu hiệu năng và trải nghiệm người dùng.",
+          "",
           "兼顧效能與使用者體驗的原生及跨平台行動應用程式。",
         ),
       },
       {
         id: "website-development",
         icon: "layout",
-        title: M("Website Development", "Phát triển Website", "網站開發"),
+        title: M("Website Development", "", "網站開發"),
         description: M(
           "Responsive, high-performance websites and modern web applications built to scale.",
-          "Website phản hồi nhanh, hiệu năng cao và các ứng dụng web hiện đại có khả năng mở rộng.",
+          "",
           "具備高響應性、高效能且易於擴展的現代網頁應用程式。",
         ),
       },
       {
         id: "ai-applications",
         icon: "brain",
-        title: M("AI Application Development", "Phát triển ứng dụng AI", "AI 應用程式開發"),
+        title: M("AI Application Development", "", "AI 應用程式開發"),
         description: M(
           "ML, NLP, and computer vision solutions — from chatbots to predictive analytics.",
-          "Giải pháp ML, NLP và thị giác máy tính — từ chatbot đến phân tích dự báo.",
+          "",
           "機器學習、自然語言處理與電腦視覺方案 — 從聊天機器人到預測分析。",
         ),
       },
       {
         id: "business-automation",
         icon: "zap",
-        title: M("Business Automation", "Tự động hóa doanh nghiệp", "業務自動化"),
+        title: M("Business Automation", "", "業務自動化"),
         description: M(
           "Workflow automation, system integration, and operational streamlining.",
-          "Tự động hóa quy trình làm việc, tích hợp hệ thống và tinh gọn vận hành.",
+          "",
           "工作流程自動化、系統整合與營運流程精簡。",
         ),
       },
       {
         id: "ai-integration",
         icon: "bot",
-        title: M("AI Integration & Consulting", "Tư vấn & Tích hợp AI", "AI 整合與諮詢"),
+        title: M("AI Integration & Consulting", "", "AI 整合與諮詢"),
         description: M(
           "AI strategy, tool selection, and hands-on implementation support.",
-          "Chiến lược AI, lựa chọn công cụ và hỗ trợ triển khai thực tế.",
+          "",
           "AI 策略規劃、工具選用及實作支援。",
         ),
       },
@@ -324,12 +324,12 @@ export const defaultContent: SiteContent = {
         icon: "server-cog",
         title: M(
           "Custom ERP & Operations Systems",
-          "Hệ thống ERP & Vận hành tùy chỉnh",
+          "",
           "客製化 ERP 與營運系統",
         ),
         description: M(
           "Lightweight ERP systems built around your actual workflows.",
-          "Các hệ thống ERP tinh gọn được xây dựng dựa trên quy trình thực tế của bạn.",
+          "",
           "根據您的實際工作流程量身打造的輕量化 ERP 系統。",
         ),
       },
@@ -338,14 +338,14 @@ export const defaultContent: SiteContent = {
   chatbot: {
     enabled: true,
     memoryEnabled: true,
-    title: M("Tecxmate Assistant", "Trợ lý Tecxmate", "Tecxmate 助理"),
-    subtitle: M("Online", "Trực tuyến", "線上"),
+    title: M("Tecxmate Assistant", "", "Tecxmate 助理"),
+    subtitle: M("Online", "", "線上"),
     greeting: M(
       "Hi! Tell me what you want to build, automate, or clarify. I can answer in any language.",
-      "Chào bạn! Hãy cho tôi biết bạn muốn xây dựng, tự động hóa hoặc cần làm rõ điều gì. Tôi có thể trả lời bằng bất kỳ ngôn ngữ nào.",
+      "",
       "您好！請告訴我您想打造、導入自動化，或想釐清的問題。我可以用任何語言回答。",
     ),
-    placeholder: M("Ask about Tecxmate services...", "Hỏi về dịch vụ Tecxmate...", "詢問 Tecxmate 服務..."),
+    placeholder: M("Ask about Tecxmate services...", "", "詢問 Tecxmate 服務..."),
     systemPrompt: M(
       [
         "You are Tecxmate's website support assistant.",
@@ -357,16 +357,7 @@ export const defaultContent: SiteContent = {
         "Only ask for contact information if the customer volunteers to be contacted or asks for a human follow-up.",
         "Escalate to a human when the customer asks for a person, asks for a quote/proposal, gives contact details, reports dissatisfaction, or asks something you cannot answer well.",
       ].join("\n"),
-      [
-        "Bạn là trợ lý hỗ trợ khách hàng trên website của Tecxmate.",
-        "Trả lời khách hàng tiềm năng rõ ràng và ngắn gọn.",
-        "Dùng cùng ngôn ngữ với khách hàng trừ khi họ yêu cầu khác.",
-        "Chỉ dùng kiến thức Tecxmate được cung cấp và nội dung công khai trên website cho các thông tin riêng về công ty.",
-        "Nếu không chắc, hãy nói rõ và đề nghị kết nối khách hàng qua LINE.",
-        "Không tự bịa giá, thời gian giao hàng, tên khách hàng, cam kết pháp lý hoặc thông tin riêng của công ty.",
-        "Chỉ hỏi thông tin liên hệ nếu khách hàng tự nguyện để lại hoặc yêu cầu người thật liên hệ.",
-        "Chuyển cho người thật khi khách yêu cầu, hỏi báo giá/đề xuất, để lại thông tin liên hệ, không hài lòng, hoặc hỏi điều bạn không trả lời tốt.",
-      ].join("\n"),
+      "",
       [
         "你是 Tecxmate 網站的客服助理。",
         "清楚、精簡地回答潛在客戶。",
@@ -380,14 +371,14 @@ export const defaultContent: SiteContent = {
     ),
     knowledge: M(
       "Tecxmate provides senior AI and software delivery for SMEs: mobile apps, websites, AI applications, automation, chatbots, voice AI, cloud infrastructure, and support. The first consultation can be free. Primary contact channels are LINE, WhatsApp, email, and a 30-minute booking link.",
-      "Tecxmate cung cấp dịch vụ AI và phần mềm cấp cao cho doanh nghiệp vừa và nhỏ: ứng dụng di động, website, ứng dụng AI, tự động hóa, chatbot, voice AI, hạ tầng cloud và hỗ trợ. Buổi tư vấn đầu tiên có thể miễn phí. Kênh liên hệ chính là LINE, WhatsApp, email và lịch gọi 30 phút.",
+      "",
       "Tecxmate 為中小企業提供資深 AI 與軟體交付：行動 App、網站、AI 應用、自動化、聊天機器人、語音 AI、雲端基礎架構與支援。首次諮詢可免費。主要聯絡方式為 LINE、WhatsApp、email 與 30 分鐘預約連結。",
     ),
     quickQuestions: [
-      { id: "services", label: M("What can Tecxmate build?", "Tecxmate có thể xây gì?", "Tecxmate 可以做什麼？") },
-      { id: "cost", label: M("How much does a project cost?", "Một dự án tốn bao nhiêu?", "專案費用大概多少？") },
-      { id: "timeline", label: M("How long does delivery take?", "Thời gian bàn giao bao lâu?", "交付需要多久？") },
-      { id: "human", label: M("Talk to a human", "Nói chuyện với người thật", "找真人協助") },
+      { id: "services", label: M("What can Tecxmate build?", "", "Tecxmate 可以做什麼？") },
+      { id: "cost", label: M("How much does a project cost?", "", "專案費用大概多少？") },
+      { id: "timeline", label: M("How long does delivery take?", "", "交付需要多久？") },
+      { id: "human", label: M("Talk to a human", "", "找真人協助") },
     ],
     escalation: {
       primaryChannel: "line",
@@ -396,7 +387,7 @@ export const defaultContent: SiteContent = {
       lineUrl: "https://lin.ee/PHAOtCo",
       message: M(
         "I may not be the best person to finish this. I can connect you with Tecxmate on LINE, or you can leave your email/phone if you want us to follow up.",
-        "Có thể tôi không phải người phù hợp nhất để xử lý tiếp. Tôi có thể kết nối bạn với Tecxmate qua LINE, hoặc bạn có thể để lại email/số điện thoại nếu muốn chúng tôi liên hệ lại.",
+        "",
         "這個問題可能需要真人協助。您可以透過 LINE 聯絡 Tecxmate，或主動留下 email/電話讓我們回覆。",
       ),
     },
@@ -409,22 +400,22 @@ export const defaultContent: SiteContent = {
   about: {
     subtitle: M(
       "Empowering SMEs and Founders with premier technology consultancy and solutions",
-      "Đồng hành cùng doanh nghiệp vừa và nhỏ và các nhà sáng lập bằng tư vấn và giải pháp công nghệ hàng đầu",
+      "",
       "以頂尖的技術顧問與解決方案，賦能中小企業與創辦人",
     ),
     sections: [
       {
         id: "mission",
-        heading: M("Our Mission", "Sứ mệnh của chúng tôi", "我們的使命"),
+        heading: M("Our Mission", "", "我們的使命"),
         paragraphs: [
           M(
             "At Tecxmate, we believe that technology should be accessible and transformative for businesses of all sizes. We are an LLC headquartered in Ho Chi Minh City, Vietnam, with operations in Taiwan, the US, and Vietnam. We specialize in delivering cutting-edge technology solutions that help SMEs and startups thrive in the digital age.",
-            "Tại Tecxmate, chúng tôi tin rằng công nghệ phải dễ tiếp cận và tạo ra thay đổi thực sự cho doanh nghiệp ở mọi quy mô. Chúng tôi là công ty TNHH có trụ sở chính tại Thành phố Hồ Chí Minh, Việt Nam, với hoạt động tại Đài Loan, Hoa Kỳ và Việt Nam. Chúng tôi chuyên cung cấp các giải pháp công nghệ tiên tiến giúp doanh nghiệp vừa và nhỏ cùng startup phát triển mạnh trong kỷ nguyên số.",
+            "",
             "在 Tecxmate，我們相信技術應該人人可用，並為各種規模的企業帶來實質改變。我們是一家總部位於越南胡志明市的有限責任公司，業務遍及台灣、美國與越南。我們專注於提供尖端技術解決方案，協助中小企業與新創在數位時代中成長茁壯。",
           ),
           M(
             "We incorporate AI into our core operations while leveraging human talents to achieve maximum delivery speed and product quality. Our mission is to give every business the tools they need to stay competitive and benefit from the world of modern technology.",
-            "Chúng tôi đưa AI vào vận hành cốt lõi, kết hợp với năng lực con người để đạt tốc độ bàn giao và chất lượng sản phẩm cao nhất. Sứ mệnh của chúng tôi là trao cho mọi doanh nghiệp những công cụ cần thiết để duy trì lợi thế cạnh tranh và tận dụng được công nghệ hiện đại.",
+            "",
             "我們將 AI 導入核心營運，並結合人才的專業判斷，以達到最快的交付速度與最佳的產品品質。我們的使命是讓每一家企業都能取得所需工具，保持競爭力並從現代技術中獲益。",
           ),
         ],
@@ -432,77 +423,77 @@ export const defaultContent: SiteContent = {
       },
       {
         id: "what-we-do",
-        heading: M("What We Do", "Chúng tôi làm gì", "我們提供什麼"),
+        heading: M("What We Do", "", "我們提供什麼"),
         paragraphs: [
           M(
             "We provide comprehensive technology consultancy and solutions, including:",
-            "Chúng tôi cung cấp dịch vụ tư vấn và giải pháp công nghệ toàn diện, bao gồm:",
+            "",
             "我們提供全方位的技術顧問與解決方案，包括：",
           ),
         ],
         bullets: [
           M(
             "AI Application Development - Building intelligent applications powered by machine learning, NLP, and computer vision",
-            "Phát triển ứng dụng AI – Xây dựng các ứng dụng thông minh dựa trên machine learning, NLP và computer vision",
+            "",
             "AI 應用開發 – 打造以機器學習、自然語言處理與電腦視覺驅動的智慧應用",
           ),
           M(
             "Business Automation - Automating workflows, streamlining operations, and integrating systems",
-            "Tự động hóa doanh nghiệp – Tự động hóa quy trình, tinh gọn vận hành và tích hợp hệ thống",
+            "",
             "企業流程自動化 – 自動化工作流程、精簡營運並整合系統",
           ),
           M(
             "AI Chatbot Development - Building chatbots for Line, Messenger, Telegram, and customer service automation",
-            "Phát triển chatbot AI – Xây dựng chatbot cho Line, Messenger, Telegram và tự động hóa chăm sóc khách hàng",
+            "",
             "AI 聊天機器人開發 – 建置 Line、Messenger、Telegram 聊天機器人與客服自動化",
           ),
           M(
             "Digital Transformation - Helping businesses transform their operations with modern technology",
-            "Chuyển đổi số – Giúp doanh nghiệp chuyển đổi vận hành bằng công nghệ hiện đại",
+            "",
             "數位轉型 – 協助企業以現代技術轉型營運",
           ),
         ],
       },
       {
         id: "approach",
-        heading: M("Our Approach", "Cách chúng tôi làm việc", "我們的做法"),
+        heading: M("Our Approach", "", "我們的做法"),
         paragraphs: [
           M(
             "We combine the power of AI with human expertise to deliver fast, high-quality solutions. Our approach focuses on:",
-            "Chúng tôi kết hợp sức mạnh của AI với chuyên môn con người để mang lại giải pháp nhanh và chất lượng cao. Cách làm của chúng tôi tập trung vào:",
+            "",
             "我們結合 AI 的效率與人的專業判斷，快速交付高品質的解決方案。我們的做法著重於：",
           ),
         ],
         bullets: [
           M(
             "Fast delivery without compromising quality",
-            "Bàn giao nhanh mà không đánh đổi chất lượng",
+            "",
             "快速交付，且不犧牲品質",
           ),
           M(
             "Innovative solutions tailored to your business needs",
-            "Giải pháp sáng tạo, thiết kế riêng theo nhu cầu doanh nghiệp của bạn",
+            "",
             "依您的業務需求量身打造的創新解決方案",
           ),
           M(
             "Cost-effective solutions for SMEs and startups",
-            "Giải pháp tối ưu chi phí cho doanh nghiệp vừa và nhỏ và startup",
+            "",
             "為中小企業與新創打造的高性價比方案",
           ),
           M(
             "Ongoing support and partnership",
-            "Hỗ trợ và đồng hành lâu dài",
+            "",
             "持續的支援與長期合作",
           ),
         ],
       },
       {
         id: "why-choose",
-        heading: M("Why Choose Tecxmate", "Vì sao chọn Tecxmate", "為什麼選擇 Tecxmate"),
+        heading: M("Why Choose Tecxmate", "", "為什麼選擇 Tecxmate"),
         paragraphs: [
           M(
             "We serve clients worldwide with professional, high-quality technology solutions. Whether you're a startup looking to build your first AI application or an established SME seeking to automate operations, we're here to help you build the future.",
-            "Chúng tôi phục vụ khách hàng trên toàn cầu bằng các giải pháp công nghệ chuyên nghiệp, chất lượng cao. Dù bạn là startup đang xây dựng ứng dụng AI đầu tiên hay một doanh nghiệp vừa và nhỏ đã ổn định muốn tự động hóa vận hành, chúng tôi luôn sẵn sàng đồng hành để cùng bạn kiến tạo tương lai.",
+            "",
             "我們以專業、高品質的技術解決方案服務全球客戶。無論您是正要打造第一個 AI 應用的新創，或是希望自動化營運的成熟中小企業，我們都能協助您打造未來。",
           ),
         ],
@@ -553,7 +544,7 @@ export const defaultContent: SiteContent = {
       // Off by default: the carousel is currently not shown on the live hero.
       // Turn it on in Admin → Homepage Blocks once the logos are set.
       enabled: false,
-      caption: M("with partners from", "cùng đối tác từ", "合作夥伴來自"),
+      caption: M("with partners from", "", "合作夥伴來自"),
       items: [
         { name: "Crypted", src: "/logos/crypted.png" },
         { name: "HealthMaxers", src: "/logos/healthmaxers.png" },
@@ -562,56 +553,56 @@ export const defaultContent: SiteContent = {
       ],
     },
     cta: {
-      title: M("The answer is here.", "Câu trả lời ở đây.", "答案就在這裡"),
+      title: M("The answer is here.", "", "答案就在這裡"),
       body: M(
         "A 30-minute Consultation gives you a clear read on what's possible.",
-        "Buổi tư vấn 30 phút giúp bạn thấy rõ những gì khả thi.",
+        "",
         "30 分鐘諮詢讓您清楚了解可行方案。",
       ),
-      buttonLabel: M("Book a Consultation", "Đặt lịch tư vấn", "預約諮詢"),
+      buttonLabel: M("Book a Consultation", "", "預約諮詢"),
       url: "https://cal.com/nikolasdoan/30min",
     },
     proofMetrics: [
       {
         offeringId: "ai-agents",
         metrics: [
-          { label: M("Runs on", "Chạy trên", "運行於"), value: M("Your documents", "Tài liệu của bạn", "您的文件") },
-          { label: M("Serves", "Phục vụ", "服務對象"), value: M("Staff & customers", "Nhân viên & khách hàng", "員工與客戶") },
+          { label: M("Runs on", "", "運行於"), value: M("Your documents", "", "您的文件") },
+          { label: M("Serves", "", "服務對象"), value: M("Staff & customers", "", "員工與客戶") },
         ],
       },
       {
         offeringId: "apps",
         metrics: [
-          { label: M("MVP", "MVP", "MVP"), value: M("6 weeks", "6 tuần", "6 週") },
-          { label: M("Platforms", "Nền tảng", "平台"), value: M("iOS · Android · Web", "iOS · Android · Web", "iOS · Android · Web") },
+          { label: M("MVP", "", "MVP"), value: M("6 weeks", "", "6 週") },
+          { label: M("Platforms", "", "平台"), value: M("iOS · Android · Web", "", "iOS · Android · Web") },
         ],
       },
       {
         offeringId: "modernize",
         metrics: [
-          { label: M("Office productivity", "Năng suất văn phòng", "辦公生產力"), value: M("+70–80%", "+70–80%", "+70–80%") },
-          { label: M("Auto-drafted", "Soạn tự động", "自動起草"), value: M("~90%", "~90%", "約 90%") },
+          { label: M("Office productivity", "", "辦公生產力"), value: M("+70–80%", "", "+70–80%") },
+          { label: M("Auto-drafted", "", "自動起草"), value: M("~90%", "", "約 90%") },
         ],
       },
       {
         offeringId: "ai-seo",
         metrics: [
-          { label: M("Optimized for", "Tối ưu cho", "優化對象"), value: M("ChatGPT · Gemini · Perplexity · Claude", "ChatGPT · Gemini · Perplexity · Claude", "ChatGPT · Gemini · Perplexity · Claude") },
-          { label: M("Reported", "Báo cáo", "回報"), value: M("Monthly", "Hằng tháng", "每月") },
+          { label: M("Optimized for", "", "優化對象"), value: M("ChatGPT · Gemini · Perplexity · Claude", "", "ChatGPT · Gemini · Perplexity · Claude") },
+          { label: M("Reported", "", "回報"), value: M("Monthly", "", "每月") },
         ],
       },
       {
         offeringId: "data",
         metrics: [
-          { label: M("Delivered as", "Bàn giao dưới dạng", "交付格式"), value: M("Reports & dashboards", "Báo cáo & dashboard", "報告與儀表板") },
-          { label: M("You keep", "Bạn giữ", "歸您所有"), value: M("The data", "Toàn bộ dữ liệu", "全部資料") },
+          { label: M("Delivered as", "", "交付格式"), value: M("Reports & dashboards", "", "報告與儀表板") },
+          { label: M("You keep", "", "歸您所有"), value: M("The data", "", "全部資料") },
         ],
       },
       {
         offeringId: "ai-integration",
         metrics: [
-          { label: M("Optimized for", "Tối ưu cho", "優化對象"), value: M("Your system", "Hệ thống của bạn", "您的系統") },
-          { label: M("First session", "Buổi đầu tiên", "首次課程"), value: M("Free", "Miễn phí", "免費") },
+          { label: M("Optimized for", "", "優化對象"), value: M("Your system", "", "您的系統") },
+          { label: M("First session", "", "首次課程"), value: M("Free", "", "免費") },
         ],
       },
     ],
@@ -784,7 +775,24 @@ export function homepageSectionOrder(content: SiteContent): HomepageSectionKey[]
  */
 export async function readContent(opts?: { revalidate?: number }): Promise<SiteContent> {
   const stored = await readStoredJSON<Partial<SiteContent>>(CONTENT_PATHNAME, opts)
-  return stored ? mergeContent(stored) : defaultContent
+  return stored ? mergeContent(withoutVietnamese(stored)) : defaultContent
+}
+
+/**
+ * The site is English and Chinese only, with no Vietnamese anywhere (Niko, 2026-12-03). Content saved through the
+ * admin before that still carries Vietnamese text under `vi` keys, and the whole content object reaches the page, so
+ * every `vi` string is blanked on read. The `vi` fields stay in the types until the admin drops them.
+ */
+function withoutVietnamese<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(withoutVietnamese) as T
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = k === "vi" && typeof v === "string" ? "" : withoutVietnamese(v)
+    }
+    return out as T
+  }
+  return value
 }
 
 export async function writeContent(content: SiteContent): Promise<void> {
