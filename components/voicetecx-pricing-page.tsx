@@ -67,6 +67,7 @@ export function VoiceTecxPricingPage() {
               <span className="text-5xl font-semibold tracking-tight tabular-nums text-white">NT$99</span>
               <span className="ml-1 text-white/70">{t("vtp_month")}</span>
             </p>
+            <p className="mt-1 text-lg font-medium tabular-nums text-white/85">{t("vtp_founder_year")}</p>
             <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
             <p className="mt-1 text-sm font-medium text-white">{t("vtp_founder_rule")}</p>
             <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>

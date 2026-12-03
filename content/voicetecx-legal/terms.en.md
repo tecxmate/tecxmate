@@ -13,8 +13,8 @@ and file transcription counted together). Some features, such as the writing mod
 - Paid plans are **subscriptions**. They renew automatically at the end of each month or year until you cancel. You
   can cancel at any time; your plan keeps working until the end of the period you have paid for, and then VoiceTecx
   returns to free use. Updates are included while your subscription is active.
-- **Founder price:** the first 200 people, in the first 3 months after launch, may subscribe to Personal monthly at
-  a lower price. It is one per person, does not combine with other discounts, and lasts for as long as that
+- **Founder price:** the first 200 people, in the first 3 months after launch, may subscribe to Personal, monthly or
+  yearly, at a lower price; the 200 places are shared by both. It is one per person, does not combine with other discounts, and lasts for as long as that
   subscription stays active. If it is cancelled, the founder price ends.
 - If we change the price of a plan, we will tell you before your next renewal, and the new price applies only from
   that renewal.
