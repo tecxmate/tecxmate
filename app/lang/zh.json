@@ -531,5 +531,19 @@
   "footer_tw_rep": "在台代表人",
   "footer_phone": "電話",
   "hero_prev": "上一個",
-  "hero_next": "下一個"
+  "hero_next": "下一個",
+  "vt_mt_t": "會議逐字稿，中文英文都可以",
+  "vt_preview": "預覽版",
+  "vt_mt_me": "我",
+  "vt_mt_speaker": "說話者 {n}",
+  "vt_mt_detected": "偵測到會議",
+  "vt_mt_record": "錄音",
+  "vt_mt_c1": "你的麥克風＋通話聲音",
+  "vt_mt_c2": "標示誰說的",
+  "vt_mt_c3": "長時間會議",
+  "vt_mt_c4": "有時間的文字 · .srt",
+  "vt_tb_t": "語音回覆",
+  "vt_coming": "即將推出",
+  "vt_tb_preview": "回覆好了 · 點一下聽",
+  "vt_tb_stop": "你一開口，它就停。"
 }
