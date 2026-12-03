@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Hash, Lock, Mail, MessageCircle, Mic, Subtitles, Users, X,
+  ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Hash, Lock, Mail, MessageCircle, Mic, Subtitles, Users, Volume2, X,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
@@ -470,6 +470,71 @@ function Tile({ title, className = "", children }: { title: Key; className?: str
   )
 }
 
+/**
+ * Meetings (Niko, 2026-12-03): record a meeting, your mic and the call's sound together, and get a transcript with
+ * times and who said what, in Chinese, English or both. From the app (tecxmate/voicetecx Sources/Dictation/Meeting.swift,
+ * MeetingDetection.swift, Speakers.swift): macOS 14.4+, saved to disk as it records so a long meeting is fine,
+ * meeting apps detected (Zoom, Teams, Meet in a browser, LINE…), "我 / Me" for your mic and 說話者 n / Speaker n for
+ * the others. Still a preview in the app, so the page says so.
+ */
+const MEETING_LINES: { at: string; who: Key | string; text: string; me?: boolean }[] = [
+  { at: "00:00:04", who: "vt_mt_me", text: "下週的 launch，我們先把 budget 確認好。", me: true },
+  { at: "00:00:11", who: "2", text: "Sounds good. I'll send the deck tonight." },
+  { at: "00:00:18", who: "3", text: "好，那 timeline 就照上次的版本。" },
+  { at: "00:00:26", who: "vt_mt_me", text: "OK，會議紀錄我等一下寄給大家。", me: true },
+]
+
+function MeetingArt() {
+  const { t } = useLanguage()
+  const who = (w: string) => (/^\d$/.test(w) ? t("vt_mt_speaker").replace("{n}", w) : t(w as Key))
+  return (
+    <div className="mx-auto max-w-3xl">
+      {/* the banner the app shows when a call takes the mic */}
+      <div className="mx-auto mb-5 flex w-max max-w-full items-center gap-3 rounded-full border border-white/10 bg-[#2a2833] py-2 pl-4 pr-2 text-white shadow-2xl">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden="true" />
+        <span className="text-sm font-semibold whitespace-nowrap">{t("vt_mt_detected")}</span>
+        <span className="text-sm text-white/60 whitespace-nowrap">Zoom</span>
+        <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold whitespace-nowrap">{t("vt_mt_record")}</span>
+      </div>
+      {/* the transcript: times, who said it, Chinese and English as spoken */}
+      <div className="rounded-3xl border border-white/10 bg-[#2a2833] p-5 sm:p-7 text-white shadow-2xl">
+        <ul className="space-y-4">
+          {MEETING_LINES.map((l) => (
+            <li key={l.at} className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 sm:grid-cols-[5.5rem_6.5rem_1fr] sm:items-baseline">
+              <span className="text-xs tabular-nums text-white/40 sm:text-sm">{l.at}</span>
+              <span className={`text-xs font-semibold sm:text-sm ${l.me ? "text-primary" : "text-white/70"}`}>{who(l.who)}</span>
+              <span className="col-span-2 text-base leading-relaxed sm:col-span-1 sm:text-lg">{l.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul className="mt-6 flex flex-wrap justify-center gap-2">
+        {(["vt_mt_c1", "vt_mt_c2", "vt_mt_c3", "vt_mt_c4"] as Key[]).map((k) => (
+          <li key={k} className="rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/75">{t(k)}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/**
+ * Talk back (Niko, 2026-12-03, tecxmate/voicetecx ROADMAP.md "Talking back"): VoiceTecx reads a reply aloud (an AI
+ * tool's answer, or selected text), or the pill glows with a one-line preview to tap; it stops the moment you speak.
+ * Planned for after the Mac launch, not in the app yet: shown as "Coming".
+ */
+function TalkBackArt() {
+  const { t } = useLanguage()
+  return (
+    <div className="flex flex-col items-start gap-4">
+      <div className="flex w-full items-center gap-3 rounded-full bg-[#141414] py-2.5 pl-3 pr-4 text-white shadow-[0_0_0_4px_hsl(var(--primary)/0.25),0_12px_30px_-8px_hsl(var(--primary)/0.6)]">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary"><Volume2 className="h-4 w-4" aria-hidden="true" /></span>
+        <span className="min-w-0 truncate text-sm text-white/85">{t("vt_tb_preview")}</span>
+      </div>
+      <p className="text-sm text-muted-foreground">{t("vt_tb_stop")}</p>
+    </div>
+  )
+}
+
 export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
@@ -502,6 +567,14 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
+      {/* Meetings: record, then a transcript with times and speakers, Chinese and English (Niko, 2026-12-03) */}
+      <Chapter id="meetings" title="vt_mt_t" dark>
+        <p className="-mt-6 mb-10 text-center md:-mt-10">
+          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_preview")}</span>
+        </p>
+        <MeetingArt />
+      </Chapter>
+
       {/* No Taiwan places tile here: "In the Taiwanese way" above already shows it (Niko, 2026-11-29) */}
       <Chapter title="vt_more_t">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -511,9 +584,13 @@ export function VoiceTecxIntro() {
           <Tile title="vt_s_file_title" className="lg:col-span-2">
             <FilesArt />
           </Tile>
-          <Tile title="vt_s_live_title" className="lg:col-span-3">
+          <Tile title="vt_s_live_title" className="lg:col-span-2">
             <LiveTakeTimeline />
             <p className="mt-5 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
+          </Tile>
+          <Tile title="vt_tb_t">
+            <span className="-mt-3 mb-5 inline-flex w-max items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{t("vt_coming")}</span>
+            <TalkBackArt />
           </Tile>
         </div>
       </Chapter>
