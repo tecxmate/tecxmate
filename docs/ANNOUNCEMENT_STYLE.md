@@ -13,7 +13,7 @@ lets a quote carry the praise. The copy itself stays calm and plain.
 1. **Headline.** At most about 55 characters in English (about 8 words) and 25 in Chinese, so a News card shows it
    whole; the deck carries the detail. Sentence case, present tense, an active verb, TECXMATE or the product first.
    It says what happened and why it matters.
-   - "TECXMATE joins Claude Startups"
+   - "TECXMATE joins Anthropic's Claude Startups Program"
    - "AlphaTecx brings Taiwan's market data to AI agents"
 2. **Date.** "December 1, 2026" / 「2026 年 12 月 1 日」. No city unless one is real and relevant.
 3. **Deck.** One sentence under the headline that names the partner, programme or product and the main benefit.
