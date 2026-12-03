@@ -4,15 +4,20 @@ Effective 29 November 2026 · between you and TECXMATE COMPANY LIMITED (Villa Pa
 
 ## 1. Free use
 VoiceTecx can be used free of charge: unlimited for the first 7 days, then 30 minutes of speech a month (dictation
-and file transcription counted together). Some features, such as the writing modes, may need a licence.
+and file transcription counted together). Some features, such as the writing modes, may need a paid plan.
 
-## 2. Licences
-- **Personal licence:** one person may use VoiceTecx on the Macs they own or personally use.
-- **Business licence:** one seat per person who uses VoiceTecx, on Macs owned or controlled by the organisation that
-  bought it. Seats may be reassigned when a person leaves.
-- A licence is **lifetime for its major version**: it covers version 1 (1.x) and all its updates. Later major
-  versions (2.0 and on) may be offered as a paid upgrade; you may keep using the version your licence covers.
-- Early-bird and student prices are personal licences sold at a lower price, on the conditions shown when buying.
+## 2. Plans and subscriptions
+- **Personal:** one person may use VoiceTecx on up to 2 Macs they own or personally use. Paid monthly or yearly.
+- **Team:** one seat per person who uses VoiceTecx, on Macs owned or controlled by the organisation that bought it,
+  from 5 seats, billed yearly. Seats may be reassigned when a person leaves.
+- Paid plans are **subscriptions**. They renew automatically at the end of each month or year until you cancel. You
+  can cancel at any time; your plan keeps working until the end of the period you have paid for, and then VoiceTecx
+  returns to free use. Updates are included while your subscription is active.
+- **Founder price:** the first 200 people, in the first 3 months after launch, may subscribe to Personal monthly at
+  a lower price. It is one per person, does not combine with other discounts, and lasts for as long as that
+  subscription stays active. If it is cancelled, the founder price ends.
+- If we change the price of a plan, we will tell you before your next renewal, and the new price applies only from
+  that renewal.
 - A licence key is personal to the buyer. Do not share, publish or resell it. We may block a key that is shared
   publicly, in a later update.
 
@@ -39,14 +44,15 @@ The app may offer updates; you choose whether to install them. We support the cu
 
 ## 8. Warranty and liability
 VoiceTecx is provided "as is". To the extent the law allows, we give no warranty that it is free of errors or fit
-for a particular purpose, and our total liability is limited to the amount you paid for your licence. Nothing here
+for a particular purpose, and our total liability is limited to the amount you paid for VoiceTecx in the 12 months before the claim. Nothing here
 limits rights you have as a consumer under Taiwan's Consumer Protection Act or other law that cannot be waived.
 
 ## 9. Buying, prices and refunds
-- **In Taiwan** you buy from us. Prices are in NT$ and include VAT (營業稅). Payment is provided by ECPay
-  (綠界科技股份有限公司), and we issue an electronic uniform invoice (電子發票).
-- **Outside Taiwan** our order process is conducted by our online reseller **Paddle.com**. Paddle.com is the Merchant
-  of Record for all those orders, and handles customer service enquiries about payment and returns.
+- Our order process is conducted by our online reseller **Paddle.com**. Paddle.com is the Merchant of Record for all
+  our orders, and handles customer service enquiries about payment and returns.
+- Prices in Taiwan are shown in NT$ and include VAT (營業稅); in other countries the price and tax are shown at
+  checkout. Paddle sends your receipt. Paddle cannot issue a Taiwan electronic uniform invoice (統一發票) with a
+  business ID (統一編號); if your company needs one, write to us before buying.
 - Refunds: see the Refund Policy (14 days, no questions asked).
 
 ## 10. Ending this agreement

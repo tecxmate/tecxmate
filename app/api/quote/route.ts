@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
 
   // Nothing kept and nobody told means the lead is gone: tell them so they can reach us another way rather than
   // assuming it arrived. A saved copy counts, since we read the saved requests even when no notice went out.
-  if (!result.stored && !result.email && !result.github) {
+  if (!result.stored && !result.telegram && !result.sheet) {
     return NextResponse.json(
       { error: "We could not record your request. Please contact us directly and we will pick it up." },
       { status: 502 },

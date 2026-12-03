@@ -6,10 +6,10 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 // `short`: a few words for the phone menu, where the name and its description share one line (Niko, 2026-11-30).
 export const NAV_PRODUCTS: { id: string; name: string; sub: Key; short: Key; href: string; external?: boolean }[] = [
   { id: "tecxmap", name: "TecxMap", sub: "ph_tecxmap_sub", short: "nav_short_tecxmap", href: "/products/tecxmap" },
-  { id: "coretecx", name: "CoreTecx", sub: "ph_coretecx_sub", short: "nav_short_coretecx", href: "/products/coretecx" },
-  { id: "alphatecx", name: "AlphaTecx", sub: "ph_alphatecx_sub", short: "nav_short_alphatecx", href: "/products/alphatecx" },
   { id: "voltecx", name: "Voltecx", sub: "ph_voltecx_sub", short: "nav_short_voltecx", href: "/products/voltecx" },
   { id: "voicetecx", name: "VoiceTecx", sub: "ph_voicetecx_sub", short: "nav_short_voicetecx", href: "/products/voicetecx" },
+  { id: "coretecx", name: "CoreTecx", sub: "ph_coretecx_sub", short: "nav_short_coretecx", href: "/products/coretecx" },
+  { id: "alphatecx", name: "AlphaTecx", sub: "ph_alphatecx_sub", short: "nav_short_alphatecx", href: "/products/alphatecx" },
   { id: "tecxwork", name: "TecxWork", sub: "ph_tecxwork_sub", short: "nav_short_tecxwork", href: "/products/tecxwork" },
 ]
 

@@ -623,7 +623,9 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 .hbg-flowbar-0 { fill: #8c52ff; }
 .hbg-flowbar-1 { fill: #b394ff; }
 .hbg-flowbar-2 { fill: rgb(var(--hero-fg) / 0.3); }
-.hbg-vt-bar { fill: rgb(var(--hero-fg) / 0.2); transform-box: fill-box; transform-origin: center; }
+/* purple waveform (Niko, 2026-12-03); every seventh bar brighter */
+.hbg-vt-bar { fill: #8c52ff; fill-opacity: 0.55; transform-box: fill-box; transform-origin: center; }
+.hbg-vt-bar.hbg-wbar-accent { fill-opacity: 1; opacity: 1; }
 .hbg-vt-group { transform-box: fill-box; transform-origin: center; }
 .hbg-vt-ring { opacity: 0; }
 /* CoreTecx: the AI system inside the company's wall, from inputs to outputs (components/hero-bg/coretecx.tsx) */

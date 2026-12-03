@@ -531,5 +531,19 @@
   "footer_tw_rep": "Taiwan representative",
   "footer_phone": "Phone",
   "hero_prev": "Previous",
-  "hero_next": "Next"
+  "hero_next": "Next",
+  "vt_mt_t": "Meetings, in Chinese and English",
+  "vt_preview": "Preview",
+  "vt_mt_me": "Me",
+  "vt_mt_speaker": "Speaker {n}",
+  "vt_mt_detected": "Meeting detected",
+  "vt_mt_record": "Record",
+  "vt_mt_c1": "Your mic + the call's sound",
+  "vt_mt_c2": "Who said what",
+  "vt_mt_c3": "Long meetings",
+  "vt_mt_c4": "Text with times · .srt",
+  "vt_tb_t": "Talk back",
+  "vt_coming": "Coming",
+  "vt_tb_preview": "Reply ready · tap to hear it",
+  "vt_tb_stop": "Stops the moment you speak."
 }
