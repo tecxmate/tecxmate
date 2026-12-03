@@ -189,7 +189,22 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           [b("Fund flows", "資金流向"), b("Institutional buying and selling", "三大法人買賣")],
           [b("Supply chain", "供應鏈"), b("Links between listed companies", "上市櫃公司之間的關聯")],
           [b("Risk alerts", "風險提醒"), b("Risk light and stop alerts; it never gives a buy signal", "風險燈號與停損提醒；從不給買進訊號")],
+          [b("News", "新聞"), b("Market news feeds checked every three minutes", "每三分鐘檢查一次市場新聞來源")],
         ],
+      },
+      {
+        // From "AlphaTecx brings Taiwan's market data to AI agents" (News), checked against tecxmate/alphatecx.
+        title: b("Built to run every trading day", "每個交易日穩定運作"),
+        rows: [
+          [b("Updates", "更新"), b("After the market closes, every weekday, on Taipei time", "每個交易日收盤後更新，以臺北時間為準")],
+          [b("Every answer", "每個回答"), b("Its source, as-of date and a freshness marker", "附來源、資料日期與新鮮度標記")],
+          [b("Testing", "測試"), b("819 automated tests", "819 項自動化測試")],
+          [b("Backups", "備份"), b("Nightly, with a written restore procedure", "每晚備份，並有書面還原程序")],
+        ],
+        note: b(
+          "Read the full story in News: AlphaTecx brings Taiwan's market data to AI agents.",
+          "完整介紹請見新聞：AlphaTecx 為 AI 代理接上臺灣市場資料。",
+        ),
       },
       {
         title: b("Privacy", "隱私"),
@@ -297,7 +312,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("Book a demo", "預約展示"), href: salesDeck.bookingUrl },
     ],
     summary: b(
-      "Built for hiring international talent in Taiwan, in English, 繁體中文 and Tiếng Việt. TECXMATE's own openings are posted on TecxWork too.",
+      "Built for hiring international talent in Taiwan, in English, 繁體中文 and Vietnamese. TECXMATE's own openings are posted on TecxWork too.",
       "為在臺灣招募國際人才打造，支援英文、繁體中文與越南文。TECXMATE 自己的職缺也刊登在 TecxWork。",
     ),
     groups: [
@@ -306,7 +321,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         rows: [
           [b("Product type", "產品類型"), b("Job board and applicant tracking system (ATS)", "職缺平台與應徵者追蹤系統（ATS）")],
           [b("Supported platforms", "支援平台"), b("Any web browser, desktop and phone", "任何網頁瀏覽器，電腦與手機皆可")],
-          [b("Languages", "語言"), b("English, 繁體中文, Tiếng Việt", "英文、繁體中文、越南文")],
+          [b("Languages", "語言"), b("English, 繁體中文, Vietnamese", "英文、繁體中文、越南文")],
           [b("Time zone", "時區"), b("Events run on Taipei time", "活動以臺北時間為準")],
         ],
       },
@@ -325,6 +340,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           [b("CV screening", "履歷篩選"), b("Search candidates and their CVs; an AI interviewer runs a first screening and writes a report", "搜尋候選人與履歷；AI 面試官進行初步篩選並寫出報告")],
           [b("Pipeline", "招募看板"), b("Move applicants from application to hire on a board, with stages you set", "在看板上把應徵者從投遞推進到錄用，階段可自訂")],
           [b("Scorecards and interviews", "評分與面試"), b("Score candidates and book interview slots", "為候選人評分並安排面試時段")],
+          [b("No double-booking", "不重複預約"), b("The scheduler checks across companies, so two employers never book a candidate for the same slot", "排程跨公司檢查，兩家雇主不會預約到同一位候選人的同一時段")],
+          [b("Offers", "錄用通知"), b("An approval path with seven states, from draft to accepted", "從草稿到接受，共七種狀態的審核流程")],
           [b("Notifications", "通知"), b("Push notifications for new activity", "新動態推播通知")],
         ],
       },
@@ -333,6 +350,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         rows: [
           [b("Clients", "客戶"), b("Clients, job orders, submissions and placements", "客戶、職缺委託、推薦與成功媒合")],
           [b("Compliance", "合規"), b("ARC and work-permit expiry alerts", "居留證與工作許可到期提醒")],
+          [b("Documents", "文件"), b("CV, ARC, work permit, passport, diploma and contract, tracked against what each role requires", "履歷、居留證、工作許可、護照、學歷與合約，依職缺需求逐項追蹤")],
+          [b("Billing", "請款"), b("Fee schedules, itemized invoices and credit notes", "收費標準、明細發票與折讓單")],
         ],
       },
       {
@@ -341,6 +360,17 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           [b("Event admin", "活動管理"), b("Companies, schedule and bookings in one admin panel", "在同一個後台管理公司、時程與預約")],
           [b("Your own site", "專屬網址"), b("Each organization can run on its own subdomain", "每個單位都能有自己的子網域")],
           [b("AI connector (MCP)", "AI 連接器（MCP）"), b("Connect an AI agent with OAuth 2.1 or an API key", "以 OAuth 2.1 或 API 金鑰連接 AI 代理")],
+          [b("Proven at", "實戰驗證"), b("V-GEN TRIDENT 2026, a one-day career fair at NTUT with 15-minute interview slots", "V-GEN TRIDENT 2026，在臺北科技大學舉辦、以 15 分鐘面試時段進行的一日徵才博覽會")],
+        ],
+      },
+      {
+        // From "TECXMATE launches TecxWork, its hiring system" (News).
+        title: b("Ready for audit day", "隨時經得起稽核"),
+        rows: [
+          [b("Roles", "角色"), b("Seven member roles; an interviewer sees the candidate and never the fee schedule", "七種成員角色；面試官看得到候選人，看不到收費標準")],
+          [b("Workspaces", "工作區"), b("Each organization's data kept separate", "每個單位的資料彼此隔離")],
+          [b("Audit log", "稽核紀錄"), b("Every change recorded", "每項變更都有紀錄")],
+          [b("Personal data", "個人資料"), b("CVs shared only with consent, and removed on a retention schedule", "履歷經同意才分享，並依保存期限定期清除")],
         ],
       },
     ],
