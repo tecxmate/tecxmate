@@ -74,16 +74,7 @@ function Hero({ spec, tx }: { spec: ProductSpec; tx: (v: Bi) => string }) {
             <span className="sr-only">{`${spec.name} – ${tx(line)}`}</span>
           </h1>
           <p className="mt-3 text-base md:text-lg text-[rgb(var(--hero-fg)/0.75)]">{tx(line)}</p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#8c52ff]/40 bg-[#8c52ff]/5 px-3 py-1 text-sm font-semibold text-[#8c52ff]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#8c52ff]" aria-hidden="true" />
-            {tx(spec.status)}
-            {spec.statusLink && (
-              <a href={spec.statusLink.href} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
-                {" · "}
-                {tx(spec.statusLink.label)}
-              </a>
-            )}
-          </p>
+          {/* No status pill (Niko, 2026-12-03: "2 pills are enough", the two buttons) */}
           <div className="mt-6 md:mt-8">
             <Buttons spec={spec} tx={tx} />
           </div>
