@@ -32,19 +32,6 @@ export const targetKeywords = {
     'China technology services',
   ],
   
-  // Vietnamese keywords
-  vi: [
-    'tư vấn công nghệ',
-    'phát triển AI',
-    'tự động hóa doanh nghiệp',
-    'phát triển web',
-    'chuyển đổi số',
-    'tư vấn công nghệ Việt Nam',
-    'tư vấn khởi nghiệp',
-    'giải pháp cho doanh nghiệp vừa và nhỏ',
-    'dịch vụ tư vấn công nghệ',
-    'công ty công nghệ Việt Nam',
-  ],
   
   // Chinese keywords
   zh: [
@@ -75,12 +62,6 @@ export function getAllTrackingKeywords(): Array<{
       countries: ['TW', 'VN', 'CN', 'US'] as const,
     })),
     
-    // Vietnamese keywords - target Vietnam
-    ...targetKeywords.vi.map(keyword => ({
-      keyword,
-      language: 'vi' as const,
-      countries: ['VN', 'US'] as const,
-    })),
     
     // Chinese keywords - target Taiwan and China
     ...targetKeywords.zh.map(keyword => ({

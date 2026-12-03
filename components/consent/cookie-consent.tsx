@@ -37,7 +37,7 @@ type Copy = {
 
 // Consent copy is kept here (not in the shared i18n dictionaries) so the whole
 // consent feature stays self-contained. Falls back to English for other locales.
-const COPY: Record<"en" | "vi" | "zh", Copy> = {
+const COPY: Record<"en" | "zh", Copy> = {
   en: {
     bannerTitle: "We value your privacy",
     bannerBody:
@@ -58,26 +58,7 @@ const COPY: Record<"en" | "vi" | "zh", Copy> = {
     marketingBody: "Google Tag Manager tags used to measure campaigns and personalize content.",
     alwaysOn: "Always on",
   },
-  vi: {
-    bannerTitle: "Chúng tôi tôn trọng quyền riêng tư của bạn",
-    bannerBody:
-      "Chúng tôi dùng cookie để vận hành trang web, phân tích lưu lượng và cải thiện trải nghiệm. Bạn có thể chấp nhận tất cả, từ chối cookie không thiết yếu, hoặc tự chọn.",
-    privacy: "Chính sách bảo mật",
-    acceptAll: "Chấp nhận tất cả",
-    rejectAll: "Từ chối",
-    customize: "Tùy chỉnh",
-    save: "Lưu lựa chọn",
-    settingsTitle: "Tùy chọn cookie",
-    settingsBody:
-      "Chọn loại cookie bạn cho phép. Cookie thiết yếu giúp trang hoạt động và luôn bật.",
-    necessaryTitle: "Thiết yếu",
-    necessaryBody: "Cần thiết để trang hoạt động. Không theo dõi bạn và không thể tắt.",
-    analyticsTitle: "Phân tích",
-    analyticsBody: "Google Analytics & Firebase — giúp hiểu cách khách truy cập sử dụng trang.",
-    marketingTitle: "Tiếp thị",
-    marketingBody: "Thẻ Google Tag Manager dùng để đo lường chiến dịch và cá nhân hóa nội dung.",
-    alwaysOn: "Luôn bật",
-  },
+
   zh: {
     bannerTitle: "我們重視您的隱私",
     bannerBody:
@@ -136,7 +117,7 @@ export function CookieConsent() {
   const { isReady, hasChosen, showSettings, openSettings, closeSettings, consent, save, acceptAll, rejectAll } =
     useConsent()
 
-  const copy = COPY[(language as "en" | "vi" | "zh") in COPY ? (language as "en" | "vi" | "zh") : "en"]
+  const copy = language === "zh" ? COPY.zh : COPY.en
 
   // Draft toggles for the settings dialog, seeded from the current choice.
   const [draft, setDraft] = useState<ConsentPreferences>({
