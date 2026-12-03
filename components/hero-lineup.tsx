@@ -17,8 +17,8 @@ const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
 const WORDMARK_INSET: Record<string, number> = { TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
-// The hero's order: what people can use today first (Niko, 2026-11-29). The Products menu keeps its own order.
-const HERO_ORDER = ["tecxmap", "tecxwork", "voicetecx", "coretecx", "alphatecx", "voltecx"]
+// The hero's order: TecxMap, Voltecx, VoiceTecx, CoreTecx, then the rest (Niko, 2026-12-02). The Products menu keeps its own order.
+const HERO_ORDER = ["tecxmap", "voltecx", "voicetecx", "coretecx", "alphatecx", "tecxwork"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
   (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
 )

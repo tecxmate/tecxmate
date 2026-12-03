@@ -39,7 +39,8 @@ export function Navbar() {
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
   const onVoiceTecx = pathname?.startsWith("/products/voicetecx") ?? false
-  // The News pages show the TecxNews wordmark in the bar, like VoiceTecx shows its own (Niko, 2026-12-01)
+  // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
+  // name (Niko, 2026-12-02)
   const onNews = pathname?.startsWith("/blog") ?? false
   const { language, setLanguage, t } = useLanguage()
 
@@ -107,10 +108,8 @@ export function Navbar() {
             </span>
           </Link>
         ) : onNews ? (
-          <Link href="/blog" className="flex items-baseline gap-2" aria-label="TecxNews">
-            <span className="text-2xl">
-              <ProductWordmark name="TecxNews" className="block h-[0.78em] w-auto text-foreground" />
-            </span>
+          <Link href="/blog" className="flex items-baseline gap-2">
+            <span className="font-accent text-2xl font-bold tracking-tight text-foreground">{t("nav_news")}</span>
           </Link>
         ) : (
           <Link href="/" className="flex items-baseline gap-2">
