@@ -267,9 +267,9 @@
   "vt_s_yes": "Yes",
   "vt_s_no": "No",
   "vt_eb_title": "Get the VoiceTecx founder offer",
-  "vt_eb_lead": "Leave your email. When buying opens, we will email you the founder price: NT$99 a month, for as long as you stay subscribed.",
-  "vt_eb_b1_t": "NT$99 a month, kept",
-  "vt_eb_b1_d": "Personal is NT$149 a month. The founder price stays NT$99 for as long as you stay subscribed. Personal monthly only, one per person; for the first 200 people, in the first 3 months after launch.",
+  "vt_eb_lead": "Leave your email. When buying opens, we will email you the founder price: NT$99 a month or NT$990 a year, for as long as you stay subscribed.",
+  "vt_eb_b1_t": "NT$99 a month or NT$990 a year, kept",
+  "vt_eb_b1_d": "Personal is NT$149 a month or NT$1,490 a year. The founder price stays NT$99 a month or NT$990 a year for as long as you stay subscribed. Personal only, one per person; for the first 200 people, in the first 3 months after launch.",
   "vt_eb_b2_t": "A few emails, no spam",
   "vt_eb_b2_d": "The founder offer and big releases only. Leave the list any time.",
   "vt_eb_b3_t": "Try it now",
@@ -501,7 +501,7 @@
   "vtp_personal_year": "or NT$1,490 a year (2 months free)",
   "vtp_founder": "Founder offer",
   "vtp_founder_d": "For as long as you stay subscribed.",
-  "vtp_founder_limit": "For the first 200 people, in the first 3 months after launch.",
+  "vtp_founder_limit": "For the first 200 people, monthly and yearly together, in the first 3 months after launch.",
   "vtp_f_macs": "Use it on up to 2 Macs",
   "vtp_f_cancel": "Cancel anytime",
   "vt_u1_t": "Meetings",
@@ -517,7 +517,7 @@
   "vte_who_meet": "Meetings, in any industry",
   "vte_who_meet_d": "Turn meeting recordings up to 3 hours long into text on your own server.",
   "vt_eb_cta": "Get the founder offer",
-  "vtp_founder_rule": "Personal monthly only, one per person.",
+  "vtp_founder_rule": "Personal only, monthly or yearly. One per person.",
   "hero_intro_cta": "Explore",
   "footer_add": "Add",
   "footer_tax": "Tax",
@@ -545,5 +545,6 @@
   "vt_tb_t": "Talk back",
   "vt_coming": "Coming",
   "vt_tb_preview": "Reply ready · tap to hear it",
-  "vt_tb_stop": "Stops the moment you speak."
+  "vt_tb_stop": "Stops the moment you speak.",
+  "vtp_founder_year": "or NT$990 a year"
 }
