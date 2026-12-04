@@ -25,7 +25,8 @@ export type ProductSpec = {
   /** Shown under the line: "<status> at <link>" or "<status> · <link>", or the status alone. */
   status: Bi
   statusLink?: { label: Bi; href: string; joiner: "at" | "dot" }
-  ctas: { label: Bi; href: string; primary?: boolean }[]
+  /** `link`: shown as a small text link under the buttons, where the page supports it (the VoiceTecx Windows beta). */
+  ctas: { label: Bi; href: string; primary?: boolean; link?: boolean }[]
   summary: Bi
   groups: SpecGroup[]
   metaDescription: string
@@ -34,6 +35,9 @@ export type ProductSpec = {
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
 export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
+// The Windows public beta (Niko, 2026-12-04: "Put the window link beta on the website"): speech to text on the PC,
+// built by voicetecx-win; the word lists are left out until they ship encrypted, as on the Mac.
+export const VOICETECX_WINDOWS = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx-Windows-Beta.zip"
 
 export const PRODUCT_SPECS: ProductSpec[] = [
   {
@@ -275,6 +279,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("Get the founder offer", "登記創始會員優惠"), href: "/products/voicetecx/early-bird" },
       { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
+      { label: b("Windows beta: download", "Windows 測試版：下載"), href: VOICETECX_WINDOWS, link: true },
     ],
     summary: b(
       "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded.",
@@ -286,7 +291,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         title: b("General specifications", "基本規格"),
         rows: [
           [b("Product type", "產品類型"), b("AI dictation and transcription, on your Mac", "AI 語音輸入與轉寫，在你的 Mac 上")],
-          [b("Supported platforms", "支援平台"), b("Exclusively for Mac with Apple silicon (M1 or later), macOS 14 or later", "專為搭載 Apple 晶片（M1 或更新）的 Mac 打造，macOS 14 或更新版本")],
+          [b("Supported platforms", "支援平台"), b("Mac with Apple silicon (M1 or later), macOS 14 or later. Windows 10 or 11, 64-bit (Intel or AMD): early beta", "搭載 Apple 晶片（M1 或更新）的 Mac，macOS 14 或更新版本。Windows 10 或 11，64 位元（Intel 或 AMD）：搶先測試版")],
           [b("Memory", "記憶體"), b("16 GB minimum · 24 GB good · 32 GB best", "最低 16 GB・24 GB 佳・32 GB 最佳")],
           [b("Languages", "語言"), b("Taiwan Mandarin, English, or both in one sentence", "臺灣華語、英文，或一句話裡中英夾雜")],
           [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB")],

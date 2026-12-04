@@ -12,7 +12,8 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
-  const ctas = spec.ctas.slice(0, 2)
+  const ctas = spec.ctas.filter((c) => !c.link).slice(0, 2)
+  const links = spec.ctas.filter((c) => c.link)
   return (
     <section id="top" className="scroll-mt-28 pt-4 md:pt-16 pb-16 md:pb-24 overflow-hidden">
       {/* Side by side on wider screens, the scene on the left so it is seen without scrolling (Niko, 2026-11-29);
@@ -42,6 +43,12 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
               </a>
             ))}
           </div>
+          {/* the Windows beta: a quiet link under the two buttons, so the Mac stays the first choice */}
+          {links.map((c) => (
+            <a key={c.href} href={c.href} className="mt-4 inline-block whitespace-nowrap text-sm font-semibold text-primary hover:underline">
+              {tx(c.label)} ›
+            </a>
+          ))}
         </div>
       </div>
     </section>

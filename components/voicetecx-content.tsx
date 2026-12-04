@@ -84,6 +84,7 @@ const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q1", a: "vt_q1_a" },
   { q: "vt_q2", a: "vt_q2_a" },
   { q: "vt_q3", a: "vt_q3_a" },
+  { q: "vt_q8", a: "vt_q8_a" },
   { q: "vt_q4", a: "vt_q4_a" },
   { q: "vt_q6", a: "vt_q6_a" },
   { q: "vt_q7", a: "vt_q7_a" },
@@ -623,7 +624,7 @@ export function VoiceTecxAudience() {
 }
 
 /** The closing call to action: the app icon, one line, the buttons. */
-export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string }; href: string; primary?: boolean }[] }) {
+export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string }; href: string; primary?: boolean; link?: boolean }[] }) {
   const { t, language } = useLanguage()
   return (
     <section className="py-20 md:py-28 bg-muted">
@@ -632,7 +633,7 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
         <h2 className="mt-8 text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{t("vt_cta_t")}</h2>
         <p className="mt-4 text-lg md:text-xl text-muted-foreground">{t("vt_cta_d")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          {ctas.map((c) => (
+          {ctas.filter((c) => !c.link).map((c) => (
             <a
               key={c.href}
               href={c.href}
@@ -646,6 +647,11 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
             </a>
           ))}
         </div>
+        {ctas.filter((c) => c.link).map((c) => (
+          <a key={c.href} href={c.href} className="mt-5 inline-block whitespace-nowrap text-sm font-semibold text-primary hover:underline">
+            {c.label[language === "zh" ? "zh" : "en"]} ›
+          </a>
+        ))}
       </div>
     </section>
   )
