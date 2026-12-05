@@ -34,6 +34,8 @@ export type ProductSpec = {
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
 export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx.dmg"
+// The Windows early preview (Niko, 2026-12-05: public now, called an early preview): an unsigned zip, on-device.
+export const VOICETECX_WIN_ZIP = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/VoiceTecx-Windows-Beta.zip"
 
 export const PRODUCT_SPECS: ProductSpec[] = [
   {

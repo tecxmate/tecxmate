@@ -546,5 +546,7 @@
   "vt_coming": "Coming",
   "vt_tb_preview": "Reply ready · tap to hear it",
   "vt_tb_stop": "Stops the moment you speak.",
-  "vtp_founder_year": "or NT$990 a year"
+  "vtp_founder_year": "or NT$990 a year",
+  "vt_win_link": "Windows early preview",
+  "vt_win_note": "Windows 10 or 11, 64-bit, Intel or AMD. Not signed yet, so Windows may warn you. Downloads about 2.5 GB the first time."
 }
