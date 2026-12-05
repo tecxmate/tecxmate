@@ -270,9 +270,11 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。完全離線，私密又安全。",
     ),
     // The notarized beta (#60): VoiceTecx.dmg is always the latest release.
-    status: b("Public beta · Mac with Apple silicon", "公開測試中 · 搭載 Apple 晶片的 Mac"),
+    status: b("Public beta · Mac and Windows", "公開測試中 · Mac 與 Windows"),
     ctas: [
       { label: b("Download Mac beta", "下載 Mac 測試版"), href: VOICETECX_DMG, primary: true },
+      // Same button as the Mac (Niko, 2026-12-05); what it needs is in the specifications below.
+      { label: b("Download Windows beta", "下載 Windows 測試版"), href: VOICETECX_WIN_ZIP, primary: true },
       // The sign-up for the founder offer (Niko, 2026-11-29: the early-bird list and the founder offer are one thing now).
       { label: b("Get the founder offer", "登記創始會員優惠"), href: "/products/voicetecx/early-bird" },
       { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
@@ -287,8 +289,9 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       {
         title: b("General specifications", "基本規格"),
         rows: [
-          [b("Product type", "產品類型"), b("AI dictation and transcription, on your Mac", "AI 語音輸入與轉寫，在你的 Mac 上")],
-          [b("Supported platforms", "支援平台"), b("Exclusively for Mac with Apple silicon (M1 or later), macOS 14 or later", "專為搭載 Apple 晶片（M1 或更新）的 Mac 打造，macOS 14 或更新版本")],
+          [b("Product type", "產品類型"), b("AI dictation and transcription, on your Mac or PC", "AI 語音輸入與轉寫，在你的 Mac 或 PC 上")],
+          [b("Supported platforms", "支援平台"), b("Mac with Apple silicon (M1 or later), macOS 14 or later", "搭載 Apple 晶片（M1 或更新）的 Mac，macOS 14 或更新版本")],
+          [b("Windows (beta)", "Windows（測試版）"), b("Windows 10 or 11, 64-bit, Intel or AMD. Early preview, not signed yet, so Windows may warn you: choose More info, then Run anyway", "Windows 10 或 11（64 位元，Intel 或 AMD）。搶先預覽版，尚未簽章，Windows 可能會跳出提醒：按「其他資訊」再按「仍要執行」")],
           [b("Memory", "記憶體"), b("8 GB minimum · 24 GB good · 32 GB best", "最低 8 GB・24 GB 佳・32 GB 最佳")],
           [b("Languages", "語言"), b("Taiwan Mandarin, English, or both in one sentence", "臺灣華語、英文，或一句話裡中英夾雜")],
           [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB")],
