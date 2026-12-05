@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { isShownProduct } from "@/lib/features"
 // The site is in English and Chinese only (Niko, 2026-11-30: no Vietnamese anywhere).
 type Locale = "en" | "zh"
 
@@ -183,7 +184,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
         <label>
           <Label>{c.service}</Label>
           <select name="service" defaultValue={product ?? "not-sure"} className={field}>
-            {SERVICES[locale].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {SERVICES[locale].filter(([v]) => isShownProduct(v)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
         <label>

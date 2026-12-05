@@ -21,6 +21,8 @@ export type NewsPost = {
   image: string
   imageDark?: string
   category: "Our Stories" | "Our Products" | "Industry News"
+  /** Left out of the News list and the sitemap; the post still opens at its URL (a hidden product's post). */
+  hidden?: boolean
   en: NewsText
   zh: NewsText
 }
@@ -68,7 +70,7 @@ function pickLang(lang?: string): Lang {
 
 export function newsPosts(lang?: string): BlogPost[] {
   const l = pickLang(lang)
-  return POSTS.map((p, i) => toPost(p, i, l))
+  return POSTS.flatMap((p, i) => (p.hidden ? [] : [toPost(p, i, l)]))
 }
 
 export function newsPost(slug: string, lang?: string): BlogPost | null {

@@ -14,7 +14,7 @@ lets a quote carry the praise. The copy itself stays calm and plain.
    whole; the deck carries the detail. Sentence case, present tense, an active verb, TECXMATE or the product first.
    It says what happened and why it matters.
    - "TECXMATE joins Anthropic's Claude Startups Program"
-   - "AlphaTecx brings Taiwan's market data to AI agents"
+   - "TECXMATE launches TecxWork, its hiring system"
 2. **Date.** "December 1, 2026" / 「2026 年 12 月 1 日」. No city unless one is real and relevant.
 3. **Deck.** One sentence under the headline that names the partner, programme or product and the main benefit.
 4. **Lead.** One or two sentences, 15 to 25 words each. Starts with "Today," when it is news. Who, what, and why it
@@ -60,7 +60,8 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 
 - Only verified facts. No amounts, dates or customer names we cannot show.
 - The legal name is TECXMATE COMPANY LIMITED; "TECXMATE" in running text. No ® or ™.
-- Product names: TecxMap, TecxWork, VoiceTecx, CoreTecx, AlphaTecx, Voltecx.
+- Product names: TecxMap, Voltecx, VoiceTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko,
+  2026-12-05): leave it out of new posts and the boilerplate.
 - Never say we work with 數位發展部. TecxMap: name sources, never methods.
 - No "X, not Y" constructions. English and Traditional Chinese, each written natively, not translated word for word.
   No Vietnamese.
@@ -68,12 +69,11 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 
 ## About TECXMATE (boilerplate)
 
-**EN.** TECXMATE builds AI products for businesses in Taiwan: TecxMap (Taiwan Atlas), TecxWork (job board and
-applicant tracking), VoiceTecx (on-device dictation for Mac), CoreTecx (enterprise AI on your own servers),
-AlphaTecx (Taiwan stock AI connector) and Voltecx (AI-driven power electronics and PCB simulator). Learn more at
-www.tecxmate.com.
+**EN.** TECXMATE builds AI products for businesses in Taiwan: TecxMap (Taiwan Atlas), Voltecx (AI-driven power
+electronics and PCB simulator), VoiceTecx (on-device dictation for Mac), CoreTecx (enterprise AI on your own servers)
+and TecxWork (job board and applicant tracking). Learn more at www.tecxmate.com.
 
-**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）、AlphaTecx（臺股 AI 連接器）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
+**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
 
 ## Publishing a post
 

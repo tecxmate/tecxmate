@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { salesDeck } from "@/lib/sales-deck"
 import { useSiteContent } from "@/lib/use-site-content"
-import { SHOW_PRODUCTS } from "@/lib/features"
+import { SHOW_PRODUCTS, isShownProduct } from "@/lib/features"
 import { HeroLineup } from "@/components/hero-lineup"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 
@@ -132,7 +132,7 @@ export function ProductsGrid() {
       <div className="container px-4 md:px-6 max-w-7xl">
         <h2 className="text-3xl font-semibold md:text-4xl tracking-tight text-foreground mb-10">{t("ph_products_title")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {PRODUCTS.map((product) => (
+          {PRODUCTS.filter((product) => isShownProduct(product.id)).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
