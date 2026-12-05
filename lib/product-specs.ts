@@ -11,7 +11,9 @@ import { salesDeck } from "@/lib/sales-deck"
 
 export type Bi = { en: string; zh: string }
 
-export type SpecGroup = { title: Bi; rows: [Bi, Bi][]; note?: Bi }
+/** `compare`: an optional side-by-side table after the rows, e.g. Mac and Windows (Niko, 2026-12-05). */
+export type SpecCompare = { cols: [Bi, Bi]; rows: [Bi, Bi, Bi][] }
+export type SpecGroup = { title: Bi; rows: [Bi, Bi][]; note?: Bi; compare?: SpecCompare }
 
 export type ProductSpec = {
   id: string
@@ -290,13 +292,25 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         title: b("General specifications", "基本規格"),
         rows: [
           [b("Product type", "產品類型"), b("AI dictation and transcription, on your Mac or PC", "AI 語音輸入與轉寫，在你的 Mac 或 PC 上")],
-          [b("Supported platforms", "支援平台"), b("Mac with Apple silicon (M1 or later), macOS 14 or later", "搭載 Apple 晶片（M1 或更新）的 Mac，macOS 14 或更新版本")],
-          [b("Windows (beta)", "Windows（測試版）"), b("Windows 10 or 11, 64-bit, Intel or AMD. Early preview, not signed yet, so Windows may warn you: choose More info, then Run anyway", "Windows 10 或 11（64 位元，Intel 或 AMD）。搶先預覽版，尚未簽章，Windows 可能會跳出提醒：按「其他資訊」再按「仍要執行」")],
-          [b("Memory", "記憶體"), b("8 GB minimum · 24 GB good · 32 GB best", "最低 8 GB・24 GB 佳・32 GB 最佳")],
           [b("Languages", "語言"), b("Taiwan Mandarin, English, or both in one sentence", "臺灣華語、英文，或一句話裡中英夾雜")],
-          [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB")],
           // put away for now (Niko, 2026-11-29): [b("Free use", "免費使用"), b("Unlimited for 7 days, then 30 minutes of speech a month", "前 7 天不限時，之後每月 30 分鐘")],
         ],
+        // Mac and Windows side by side (Niko, 2026-12-05). Windows facts are from the zip's README.txt (12-04).
+        compare: {
+          cols: [b("Mac", "Mac"), b("Windows", "Windows")],
+          rows: [
+            [b("Status", "狀態"), b("Public beta", "公開測試版"), b("Beta (early preview)", "測試版（搶先預覽）")],
+            [b("System", "系統"), b("macOS 14 or later", "macOS 14 或更新版本"), b("Windows 10 or 11, 64-bit", "Windows 10 或 11（64 位元）")],
+            [b("Processor", "處理器"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("Intel or AMD", "Intel 或 AMD")],
+            [b("Memory", "記憶體"), b("8 GB minimum · 24 GB good · 32 GB best", "最低 8 GB・24 GB 佳・32 GB 最佳"), b("To be confirmed", "待確認")],
+            [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB"), b("About 2.5 GB, the first time", "第一次約 2.5 GB")],
+            [b("Dictation in any app", "在任何 App 聽寫"), b("Yes", "有"), b("Yes", "有")],
+            [b("Audio and video files to text", "錄音檔、影片轉文字"), b("Yes", "有"), b("Yes, up to 3 hours", "有，最長 3 小時")],
+            [b("Place names, sound-alikes, industry words", "地名、同音字、專業詞庫"), b("Yes", "有"), b("Not yet", "尚未提供")],
+            [b("Meeting recording", "會議錄音"), b("Preview", "預覽版"), b("Not yet", "尚未提供")],
+            [b("Installing", "安裝"), b("Signed and notarized by Apple", "經 Apple 簽章與公證"), b("Not signed yet: Windows may warn you; choose More info, then Run anyway", "尚未簽章：Windows 可能會跳出提醒，按「其他資訊」再按「仍要執行」")],
+          ],
+        },
       },
     ],
     metaDescription:

@@ -136,6 +136,28 @@ export function ProductSpecPage({
                         </div>
                       ))}
                     </dl>
+                    {g.compare && (
+                      // Side by side on wider screens; on phones each row shows its two values under their names.
+                      <div className="mt-6" role="table" aria-label={`${tx(g.compare.cols[0])} / ${tx(g.compare.cols[1])}`}>
+                        <div role="row" className="hidden sm:grid sm:grid-cols-[2fr_1.5fr_1.5fr] sm:gap-x-6 border-b border-border pb-3">
+                          <span role="columnheader" />
+                          {g.compare.cols.map((c) => (
+                            <span key={c.en} role="columnheader" className="text-[15px] font-semibold text-foreground">{tx(c)}</span>
+                          ))}
+                        </div>
+                        {g.compare.rows.map(([k, a, b], r) => (
+                          <div key={k.en} role="row" className={`grid grid-cols-2 sm:grid-cols-[2fr_1.5fr_1.5fr] gap-x-6 py-3 ${r ? "border-t border-border" : ""}`}>
+                            <span role="rowheader" className="col-span-2 sm:col-span-1 pb-1 sm:pb-0 text-[15px] text-muted-foreground">{tx(k)}</span>
+                            {[a, b].map((v, j) => (
+                              <span key={j} role="cell" className="text-[15px] text-foreground min-w-0">
+                                <span className="sm:hidden block text-xs font-semibold text-muted-foreground">{tx(g.compare!.cols[j])}</span>
+                                {tx(v)}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {g.note && <p className="text-sm text-muted-foreground mt-1">{tx(g.note)}</p>}
                   </div>
                 )}
