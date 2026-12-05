@@ -3,7 +3,7 @@
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
-import { VOICETECX_WIN_ZIP, type Bi, type ProductSpec } from "@/lib/product-specs"
+import type { Bi, ProductSpec } from "@/lib/product-specs"
 
 /**
  * The VoiceTecx page in the Apple style (Niko, 2026-11-29): one menu bar only (the site's), then the hero: the
@@ -12,7 +12,8 @@ import { VOICETECX_WIN_ZIP, type Bi, type ProductSpec } from "@/lib/product-spec
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
-  const ctas = spec.ctas.slice(0, 2)
+  // Mac, Windows and the founder offer (Niko, 2026-12-05)
+  const ctas = spec.ctas.slice(0, 3)
   return (
     <section id="top" className="scroll-mt-28 pt-4 md:pt-16 pb-16 md:pb-24 overflow-hidden">
       {/* Side by side on wider screens, the scene on the left so it is seen without scrolling (Niko, 2026-11-29);
@@ -42,22 +43,9 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
               </a>
             ))}
           </div>
-          <WindowsPreview className="mt-4 md:text-left" />
         </div>
       </div>
     </section>
   )
 }
 
-/** The Windows early preview: a quiet link under the Mac buttons, with what it needs (Niko, 2026-12-05). */
-export function WindowsPreview({ className = "" }: { className?: string }) {
-  const { t } = useLanguage()
-  return (
-    <p className={`text-sm text-muted-foreground ${className}`}>
-      <a href={VOICETECX_WIN_ZIP} className="font-semibold text-foreground underline underline-offset-4 decoration-foreground/30 hover:decoration-foreground">
-        {t("vt_win_link")}
-      </a>
-      <span className="block mt-1 [text-wrap:balance]">{t("vt_win_note")}</span>
-    </p>
-  )
-}

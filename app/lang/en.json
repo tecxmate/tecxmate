@@ -454,7 +454,7 @@
   "vt_hl_note": "VoiceTecx Standard. One speaker, 25 sentences, on our tests.",
   "vt_hl_more": "See every mode and how we tested",
   "vt_cta_t": "Start VoiceTecx",
-  "vt_cta_d": "For Macs with Apple silicon (M1 or later).",
+  "vt_cta_d": "For Macs with Apple silicon (M1 or later), and Windows 10 or 11.",
   "vtp_title": "Pricing",
   "vtp_lead": "Start free. Pay yearly and save. Prices are in NT$ and include tax.",
   "vtp_best": "Best value",
@@ -546,7 +546,5 @@
   "vt_coming": "Coming",
   "vt_tb_preview": "Reply ready · tap to hear it",
   "vt_tb_stop": "Stops the moment you speak.",
-  "vtp_founder_year": "or NT$990 a year",
-  "vt_win_link": "Windows early preview",
-  "vt_win_note": "Windows 10 or 11, 64-bit, Intel or AMD. Not signed yet, so Windows may warn you. Downloads about 2.5 GB the first time."
+  "vtp_founder_year": "or NT$990 a year"
 }
