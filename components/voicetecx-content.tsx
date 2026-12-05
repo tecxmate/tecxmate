@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
+import { WindowsPreview } from "@/components/voicetecx-hero"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -646,6 +647,7 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
             </a>
           ))}
         </div>
+        <WindowsPreview className="mt-5" />
       </div>
     </section>
   )

@@ -546,5 +546,7 @@
   "vt_coming": "即將推出",
   "vt_tb_preview": "回覆好了 · 點一下聽",
   "vt_tb_stop": "你一開口，它就停。",
-  "vtp_founder_year": "或每年 NT$990"
+  "vtp_founder_year": "或每年 NT$990",
+  "vt_win_link": "Windows 搶先預覽版",
+  "vt_win_note": "Windows 10 或 11（64 位元，Intel 或 AMD）。尚未簽章，Windows 可能會跳出提醒。第一次需下載約 2.5 GB。"
 }
