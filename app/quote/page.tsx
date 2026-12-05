@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer"
 import { QuoteForm } from "@/components/quote-form"
 import { QuoteIntro, QuoteDirect } from "@/components/quote-intro"
 import { PRODUCT_OPTIONS } from "@/lib/quote"
+import { isShownProduct } from "@/lib/features"
 
 export const metadata: Metadata = {
   title: "Request a quote | Tecxmate",
@@ -21,7 +22,7 @@ export default async function QuotePage({
   // ?product=alphatecx preselects that product in the form; anything else is ignored.
   // links made before eTecx was renamed Voltecx (2026-12-01) still preselect it
   const wanted = product === "etecx" ? "voltecx" : product
-  const preselected = PRODUCT_OPTIONS.find((id) => id === wanted)
+  const preselected = PRODUCT_OPTIONS.find((id) => id === wanted && isShownProduct(id))
 
   return (
     <main className="min-h-screen bg-background">

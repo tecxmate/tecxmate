@@ -35,7 +35,8 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **"What this means" ties the news to customers** in two or three sentences.
 - **"Looking ahead" is one or two sentences** with a link or a call to book a call. Dates only when committed.
 - **Close with the About TECXMATE boilerplate and the media contact**, exactly as in the style guide, in the product
-  order TecxMap, Voltecx, VoiceTecx, CoreTecx, AlphaTecx, TecxWork.
+  order TecxMap, Voltecx, VoiceTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko, 2026-12-05):
+  leave it out.
 - **Length:** about 350 to 550 English words. Short paragraphs, two to four sentences each.
 - **Chinese is written natively**, in Traditional characters and Taiwan usage (臺灣, 程式, 資料, 專案), with
   full-width punctuation and 「」 for quotes. Same facts and structure as the English, not a word-for-word translation.
@@ -53,7 +54,7 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **Plain verbs.** joins, launches, brings, builds, opens, connects. Never "revolutionise", "unleash",
   "game-changing", "cutting-edge", "leverage", "seamless".
 - The legal name is TECXMATE COMPANY LIMITED; in running text, TECXMATE. No ® or ™.
-- Product names exactly: TecxMap, Voltecx, VoiceTecx, CoreTecx, AlphaTecx, TecxWork.
+- Product names exactly: TecxMap, Voltecx, VoiceTecx, CoreTecx, TecxWork.
 - Never say we work with 數位發展部. For TecxMap, name sources, never methods.
 - People join programmes "with" TECXMATE; never phrase it as if anyone left TECXMATE to join something else.
 - No Vietnamese anywhere. No partner logos.

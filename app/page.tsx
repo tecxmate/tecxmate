@@ -16,12 +16,11 @@ const StoriesSection = dynamic(() =>
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
 const HOME_TITLE = "TECXMATE — Frontier AI products"
 const HOME_DESCRIPTION =
-  "TECXMATE builds AI-native products: TecxMap (Taiwan business map), Voltecx (power electronics and PCB simulator), VoiceTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure), AlphaTecx (Taiwan stock AI) and TecxWork (hiring)."
+  "TECXMATE builds AI-native products: TecxMap (Taiwan business map), Voltecx (power electronics and PCB simulator), VoiceTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring)."
 
 const PRODUCTS_JSONLD = [
   { name: "TecxMap", url: "https://map.tecxmate.com", description: "A map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets." },
   { name: "CoreTecx", description: "Enterprise AI infrastructure that runs offline on a company's own servers: the DataTecx data layer, VoiceTecx Enterprise voice input and a small open AI model." },
-  { name: "AlphaTecx", description: "Taiwan Stock AI Connector: connects Claude to Taiwan stock-market open data for sourced answers." },
   { name: "Voltecx", description: "An AI-driven power electronics and PCB simulator, desktop and web, with built-in AI design help." },
 ]
 
