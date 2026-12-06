@@ -242,7 +242,11 @@ export function HeroLineup() {
   // product stands: Open the map (live), Download the beta, Talk about a pilot, Contact us.
   const action = (id: string, href: string) => {
     const c = PRODUCT_SPECS.find((p) => p.id === id)?.ctas.find((x) => x.primary)
-    return c ? { label: c.label[lang], href: c.href } : { label: t("ph_read_more"), href }
+    if (!c) return { label: t("ph_read_more"), href }
+    // A file download (VoiceTecx's .dmg) is useless on a phone, so the button says Download now and opens the
+    // product page, where Mac and Windows each have their own button (Niko, 2026-12-06).
+    if (/\.(dmg|zip|exe|msi)(\?|$)/i.test(c.href)) return { label: t("hero_download_now"), href }
+    return { label: c.label[lang], href: c.href }
   }
 
   // One slide's text: the intro's headline, or a product's name and line, and its one button.
