@@ -29,8 +29,17 @@ const AUDIENCE: { icon: LucideIcon; title: Key; body: Key }[] = [
 // these recordings (not flattered). Bars start at 0. pending = a mode still being measured on the same recordings.
 // The winner of each chart is highlighted, whoever it is (Niko, 2026-11-28): on speed that is Apple.
 // acc: the row's character accuracy, shown beside a speed so fast never reads as same quality (the lead, 2026-11-28).
-type Row = { label: Key | "VoiceTecx"; sub?: Key; value?: number; display?: string; acc?: number }
-type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boolean; rows: Row[] }
+// Who made each part of a bar (Niko, 2026-12-06): MediaTek orange, OpenAI black, tecxmate purple, Apple grey.
+// `parts` are cumulative end values, left to right; without them the bar is one colour by `by`.
+type Maker = "mtk" | "oai" | "tecx" | "apple"
+const MAKER_BG: Record<Maker, string> = {
+  mtk: "bg-[#F39800]",
+  oai: "bg-[#1C1C1E] dark:bg-[#E5E5EA]",
+  tecx: "bg-primary",
+  apple: "bg-[#AEAEB2] dark:bg-[#636366]",
+}
+type Row = { label: Key | "VoiceTecx"; sub?: Key; value?: number; display?: string; acc?: number; by?: Maker; parts?: { to: number; by: Maker }[] }
+type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boolean; rows: Row[]; legend?: Maker[] }
 // One table for all three comparison charts (Niko, 2026-11-28: every VoiceTecx mode, named; sorted best first).
 // VoiceTecx rows: tecxmate/voicetecx eval/results-modes-niko.md, one run on Niko's 25 recordings; accuracy and
 // punctuation from its "without the fitted fixes" table (the one to put next to Apple's), seconds on battery in Low
@@ -46,9 +55,32 @@ const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[
   { label: "vt_c_macos", acc: 87.2, punct: 34, sec: 0.08 },
   { label: "vt_c_apple_sa", acc: 84.5, punct: 70, sec: 0.05 },
 ]
+// Credit where it is due (Niko, 2026-12-06). Character accuracy: VoiceTecx's Chinese words are MediaTek Breeze's
+// (Standard, Speed first and Light score what Breeze alone scores), and Fast is Whisper's. Punctuation: the base
+// model's own score, then tecxmate's add-on (the merge and B2) as the purple end: Standard and Speed first start from
+// Whisper's 74, Light from Breeze's 9, Fast from Whisper's 74 (eval/results-modes-niko.md, results-latency-apple.md).
+const ACC_BY: Partial<Record<Row["label"], Maker>> = {
+  vt_m_std: "mtk", vt_m_speed: "mtk", vt_c_light_test: "mtk", vt_c_breeze: "mtk", vt_c_fast_test: "oai", vt_c_whisper: "oai",
+  vt_c_macos: "apple", vt_c_apple_sa: "apple",
+}
+const PUNCT_BASE: Partial<Record<Row["label"], [Maker, number]>> = {
+  vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
+}
 const CHARTS: Chart[] = [
-  { title: "vt_c1_title", scale: "vt_c_scale", max: 100, rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1) })) },
-  { title: "vt_c2_title", scale: "vt_c_scale", max: 100, rows: COMPARE.map((c) => ({ label: c.label, value: c.punct, display: String(c.punct) })) },
+  {
+    title: "vt_c1_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "apple"],
+    rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1), by: ACC_BY[c.label] })),
+  },
+  {
+    title: "vt_c2_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "tecx", "apple"],
+    rows: COMPARE.map((c) => {
+      const base = PUNCT_BASE[c.label]
+      return {
+        label: c.label, value: c.punct, display: String(c.punct), by: ACC_BY[c.label],
+        parts: base ? [{ to: base[1], by: base[0] }, { to: c.punct, by: "tecx" as Maker }] : undefined,
+      }
+    }),
+  },
   // The time-to-text chart was removed (Niko, 2026-11-29); the seconds stay in COMPARE and in the specs.
 ]
 const MODE_ROWS = (vals: (number | undefined)[], d: (v: number) => string = (v) => v.toFixed(1)): Row[] =>
@@ -92,7 +124,7 @@ const FAQ: { q: Key; a: Key }[] = [
 // Wide enough for "Best 92.8/100" and "Measuring", so every bar ends at the same place.
 const VALUE_COL = "w-[6.75rem] shrink-0"
 
-function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: Chart & { children?: ReactNode }) {
+function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, children }: Chart & { children?: ReactNode }) {
   const { t } = useLanguage()
   const name = (l: Row["label"]) => (l === "VoiceTecx" ? "VoiceTecx" : t(l))
   const values = rows.flatMap((r) => (r.value === undefined ? [] : [r.value]))
@@ -106,6 +138,16 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: C
       <figcaption className="mb-5">
         <span className="block text-lg font-semibold text-foreground">{t(title)}</span>
         <span className="block text-sm text-muted-foreground">{t(scale)}</span>
+        {legend && (
+          <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            {legend.map((m) => (
+              <span key={m} className="inline-flex items-center gap-1.5">
+                <span className={`h-2.5 w-2.5 rounded-sm ${MAKER_BG[m]}`} aria-hidden="true" />
+                {t(`vt_maker_${m}` as Key)}
+              </span>
+            ))}
+          </span>
+        )}
       </figcaption>
       <div className="space-y-4" role="list">
         {sorted.map((r) => {
@@ -121,7 +163,14 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: C
             <div className="flex items-center gap-3">
               {/* The track is the full scale, so the gap looks as large as it is, no larger. */}
               <div className={`h-3 flex-1 rounded-r-[4px] ${r.value === undefined ? "border border-dashed border-border" : "bg-muted"}`}>
-                {r.value !== undefined && (
+                {r.value !== undefined && (r.parts || r.by) ? (
+                  <div className="flex h-3 overflow-hidden rounded-r-[4px]" style={{ width: `${Math.max(1, (r.value / max) * 100)}%` }}>
+                    {(r.parts ?? [{ to: r.value, by: r.by! }]).map((part, k, all) => {
+                      const from = k ? all[k - 1].to : 0
+                      return <span key={k} className={`h-full ${MAKER_BG[part.by]}`} style={{ width: `${((part.to - from) / r.value!) * 100}%` }} />
+                    })}
+                  </div>
+                ) : r.value !== undefined && (
                   <div
                     className={`h-3 rounded-r-[4px] ${win ? "bg-primary" : "bg-[#AEAEB2] dark:bg-[#636366]"}`}
                     style={{ width: `${Math.max(1, (r.value / max) * 100)}%` }}

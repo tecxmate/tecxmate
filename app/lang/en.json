@@ -547,5 +547,9 @@
   "vt_tb_preview": "Reply ready · tap to hear it",
   "vt_tb_stop": "Stops the moment you speak.",
   "vtp_founder_year": "or NT$990 a year",
-  "hero_download_now": "Download now"
+  "hero_download_now": "Download now",
+  "vt_maker_mtk": "MediaTek Breeze",
+  "vt_maker_oai": "OpenAI Whisper",
+  "vt_maker_tecx": "tecxmate punctuation",
+  "vt_maker_apple": "Apple"
 }
