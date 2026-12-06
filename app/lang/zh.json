@@ -199,7 +199,7 @@
   "vt_c_breeze": "聯發科 Breeze-ASR-25（原版）",
   "vt_c_whisper": "OpenAI Whisper turbo（原版）",
   "vt_c_apple_sa": "Apple SpeechAnalyzer（macOS 26）",
-  "vt_c3_title": "說完到出字",
+  "vt_c3_title": "每分鐘字數",
   "vt_c_scale_s": "秒，越短越好",
   "vt_c_scale_s_acc": "秒，越短越好。灰色小字：字元正確率（滿分 100）",
   "vt_c_fast_test": "VoiceTecx 快速（測試中）",
@@ -551,5 +551,10 @@
   "vt_maker_mtk": "聯發科 Breeze",
   "vt_maker_oai": "OpenAI Whisper",
   "vt_maker_tecx": "tecxmate 標點",
-  "vt_maker_apple": "Apple"
+  "vt_maker_apple": "Apple",
+  "vt_c3_scale": "英文，估算值，越高越好",
+  "vt_w_speak": "用說的（語音輸入）",
+  "vt_w_fast": "打字很快的人",
+  "vt_w_avg": "一般人打字",
+  "vt_c3_src": "估算值，來自已發表的研究，不是我們的測試。說話：史丹佛大學 2017 年研究（每分鐘 153 字，含修正）。打字：2018 年一項 16.8 萬人的研究（平均 52 字，最快 120 字）。中文的話，用說的比在手機上打拼音快 2.9 倍。"
 }

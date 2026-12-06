@@ -83,6 +83,17 @@ const CHARTS: Chart[] = [
   },
   // The time-to-text chart was removed (Niko, 2026-11-29); the seconds stay in COMPARE and in the specs.
 ]
+// Speaking against typing, an estimate from published studies (Niko, 2026-12-06), not our own test: speaking 153 wpm
+// (Ruan et al., Stanford, PACM IMWUT 2017, English dictation incl. corrections); typing 52 wpm on average and 120 for
+// the fastest (Dhakal et al., CHI 2018, 136 million keystrokes from 168,000 people). The source line is under the chart.
+const WPM: Chart = {
+  title: "vt_c3_title", scale: "vt_c3_scale", max: 160, unit: "",
+  rows: [
+    { label: "vt_w_speak", value: 153, display: "153" },
+    { label: "vt_w_fast", value: 120, display: "120" },
+    { label: "vt_w_avg", value: 52, display: "52" },
+  ],
+}
 const MODE_ROWS = (vals: (number | undefined)[], d: (v: number) => string = (v) => v.toFixed(1)): Row[] =>
   (["vt_m_std", "vt_m_words", "vt_m_speed", "vt_m_light", "vt_m_compact", "vt_m_fast"] as const).map((label, i) => ({
     label, sub: `${label}_models` as Key, value: vals[i], display: vals[i] === undefined ? undefined : d(vals[i]!),
@@ -229,6 +240,11 @@ export function VoiceTecxResults() {
             <BarChart {...c} />
           </div>
         ))}
+        <div className={ITEM}>
+          <BarChart {...WPM}>
+            <p className="mt-4 text-xs text-muted-foreground">{t("vt_c3_src")}</p>
+          </BarChart>
+        </div>
       </div>
       <details className="group mt-10">
         <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1.5 text-base font-semibold text-primary hover:underline">
