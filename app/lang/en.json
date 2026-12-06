@@ -199,7 +199,7 @@
   "vt_c_breeze": "MediaTek Breeze-ASR-25 (original)",
   "vt_c_whisper": "OpenAI Whisper turbo (original)",
   "vt_c_apple_sa": "Apple SpeechAnalyzer (macOS 26)",
-  "vt_c3_title": "Time to text after you stop",
+  "vt_c3_title": "Words per minute",
   "vt_c_scale_s": "Seconds, shorter is better",
   "vt_c_scale_s_acc": "Seconds, shorter is better. Small grey number: character accuracy out of 100",
   "vt_c_fast_test": "VoiceTecx Fast (in testing)",
@@ -551,5 +551,10 @@
   "vt_maker_mtk": "MediaTek Breeze",
   "vt_maker_oai": "OpenAI Whisper",
   "vt_maker_tecx": "tecxmate punctuation",
-  "vt_maker_apple": "Apple"
+  "vt_maker_apple": "Apple",
+  "vt_c3_scale": "English, an estimate. Higher is better",
+  "vt_w_speak": "Speaking (dictation)",
+  "vt_w_fast": "Fast typist",
+  "vt_w_avg": "Average typist",
+  "vt_c3_src": "Estimate from published studies, not our test. Speaking: Stanford, 2017 (153 words a minute, corrections included). Typing: a 2018 study of 168,000 people (52 on average, 120 for the fastest). In Mandarin, speaking was 2.9 times faster than typing pinyin on a phone."
 }
