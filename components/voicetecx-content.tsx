@@ -89,7 +89,10 @@ const CHARTS: Chart[] = [
 const WPM: Chart = {
   title: "vt_c3_title", scale: "vt_c3_scale", max: 160, unit: "",
   rows: [
-    { label: "vt_w_speak", value: 153, display: "153" },
+    // VoiceTecx, an estimate (Niko, 2026-12-06: "add now"): a minute of speech at 153 wpm, then Standard's median
+    // 1.92 s from end of speech to text (eval/results-modes-niko.md): 153 × 60 / 61.92 ≈ 148. To be replaced by the
+    // full-sentence test's own timing.
+    { label: "vt_w_vtx", value: 148, display: "≈148" },
     { label: "vt_w_fast", value: 120, display: "120" },
     { label: "vt_w_avg", value: 52, display: "52" },
   ],

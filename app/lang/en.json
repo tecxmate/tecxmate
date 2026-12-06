@@ -553,8 +553,8 @@
   "vt_maker_tecx": "tecxmate punctuation",
   "vt_maker_apple": "Apple",
   "vt_c3_scale": "English, an estimate. Higher is better",
-  "vt_w_speak": "Speaking (dictation)",
   "vt_w_fast": "Fast typist",
   "vt_w_avg": "Average typist",
-  "vt_c3_src": "Estimate from published studies, not our test. Speaking: Stanford, 2017 (153 words a minute, corrections included). Typing: a 2018 study of 168,000 people (52 on average, 120 for the fastest). In Mandarin, speaking was 2.9 times faster than typing pinyin on a phone."
+  "vt_c3_src": "Estimate from published studies, not yet our own test. Speaking: Stanford, 2017 (153 words a minute, corrections included); for VoiceTecx we add its wait after you stop talking (1.9 s in Standard), giving about 148. Typing: a 2018 study of 168,000 people (52 on average, 120 for the fastest). In Mandarin, speaking was 2.9 times faster than typing pinyin on a phone.",
+  "vt_w_vtx": "VoiceTecx (estimate)"
 }
