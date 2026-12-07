@@ -153,6 +153,7 @@ const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q1", a: "vt_q1_a" },
   { q: "vt_q2", a: "vt_q2_a" },
   { q: "vt_q3", a: "vt_q3_a" },
+  { q: "vt_q8", a: "vt_q8_a" },
   { q: "vt_q4", a: "vt_q4_a" },
   { q: "vt_q6", a: "vt_q6_a" },
   { q: "vt_q7", a: "vt_q7_a" },

@@ -53,7 +53,7 @@ const voiceTecxJsonLd = {
   url: `${baseUrl}/products/voicetecx`,
   image: voiceTecxShareImage.url,
   applicationCategory: "UtilitiesApplication",
-  operatingSystem: "macOS 14 or later (Apple silicon)",
+  operatingSystem: "macOS 14 or later (Apple silicon); Windows 10 or 11, 64-bit (beta)",
   inLanguage: ["zh-TW", "en"],
   downloadUrl: VOICETECX_DMG,
   offers: {
