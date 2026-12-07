@@ -556,5 +556,12 @@
   "vt_w_fast": "Fast typist",
   "vt_w_avg": "Average typist",
   "vt_c3_src": "Estimate from published studies, not yet our own test. Speaking: Stanford, 2017 (153 words a minute, corrections included); for VoiceTecx we add its wait after you stop talking (1.9 s in Standard), giving about 148. Typing: a 2018 study of 168,000 people (52 on average, 120 for the fastest). In Mandarin, speaking was 2.9 times faster than typing pinyin on a phone.",
-  "vt_w_vtx": "VoiceTecx (estimate)"
+  "vt_w_vtx": "VoiceTecx (estimate)",
+  "vt_pub_title": "On public test sets",
+  "vt_pub_lead": "The same systems on two test sets anyone can use, so the numbers can be checked. VoiceTecx writes the same words as MediaTek Breeze here; what it adds is punctuation, which these sets don't score.",
+  "vt_pub_cszs": "Mandarin and English mixed (CSZS-zh-en)",
+  "vt_pub_cszs_scale": "Word accuracy, out of 100, higher is better",
+  "vt_pub_cv": "Taiwan Mandarin (Common Voice 16 zh-TW)",
+  "vt_pub_cv_scale": "Word accuracy, out of 100, higher is better",
+  "vt_pub_note": "Our test, December 2026. 500 utterances from each set (fixed random sample). CSZS-zh-en: Huang et al., ICASSP 2024, CC BY 4.0, synthetic voices. Common Voice 16 zh-TW: Mozilla, CC0, volunteers' voices. Accuracy = 100 minus errors per 100 characters and English words. VoiceTecx measured without its punctuation model B2; our word lists made no difference on these sets."
 }

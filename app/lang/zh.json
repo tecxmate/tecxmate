@@ -556,5 +556,12 @@
   "vt_w_fast": "打字很快的人",
   "vt_w_avg": "一般人打字",
   "vt_c3_src": "估算值，來自已發表的研究，還不是我們自己的測試。說話：史丹佛大學 2017 年研究（每分鐘 153 字，含修正）；VoiceTecx 再加上你說完後的等待時間（標準模式 1.9 秒），約 148 字。打字：2018 年一項 16.8 萬人的研究（平均 52 字，最快 120 字）。中文的話，用說的比在手機上打拼音快 2.9 倍。",
-  "vt_w_vtx": "VoiceTecx（估算）"
+  "vt_w_vtx": "VoiceTecx（估算）",
+  "vt_pub_title": "公開測試集",
+  "vt_pub_lead": "同樣的系統，跑在任何人都能用的兩個測試集上，數字可以自己驗證。在這裡 VoiceTecx 寫出的字和聯發科 Breeze 一樣；它多做的是標點，而這些測試集不計標點。",
+  "vt_pub_cszs": "中英夾雜（CSZS-zh-en）",
+  "vt_pub_cszs_scale": "字詞正確率，滿分 100，越高越好",
+  "vt_pub_cv": "臺灣華語（Common Voice 16 zh-TW）",
+  "vt_pub_cv_scale": "字詞正確率，滿分 100，越高越好",
+  "vt_pub_note": "我們的測試，2026 年 12 月。每個測試集取 500 句（固定隨機抽樣）。CSZS-zh-en：Huang 等人，ICASSP 2024，CC BY 4.0，合成語音。Common Voice 16 zh-TW：Mozilla，CC0，志工的聲音。正確率 = 100 減去每 100 個中文字與英文詞的錯誤數。VoiceTecx 未使用標點模型 B2；我們的詞庫在這些測試集上沒有差別。"
 }
