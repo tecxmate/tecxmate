@@ -165,11 +165,9 @@
   "vt_c_scale": "Out of 100, higher is better",
   "vt_n3_title": "Speed",
   "nav_all_products": "All products",
-  "vt_price_hint": "Pay once from NT$1,490 · early-bird price NT$499",
   "vt_num_lead": "We read the same 25 Taiwan Mandarin sentences into every VoiceTecx mode and four other systems. All of them run offline on a Mac. Best first.",
   "vt_c_macos": "Apple macOS Dictation",
   "vt_aud_title": "Made for meetings, messages and everything you write",
-  "vt_price_title": "Pay once. Keep it.",
   "vt_price_lead": "No subscription and no account. A licence covers VoiceTecx 1 and all its 1.x updates. Try it free first: unlimited for 7 days, then 30 minutes of speech a month.",
   "vt_req": "Made exclusively for Mac with Apple silicon (M1 or later), on macOS 14 or later, with 8 GB of memory or more.",
   "vt_p1_name": "Personal",
@@ -498,7 +496,7 @@
   "vtf_enterprise": "Enterprise",
   "vtf_support": "Support",
   "vtp_month": "a month",
-  "vtp_personal_year": "or NT$1,490 a year (2 months free)",
+  "vtp_personal_year": "NT$1,490 a year, 2 months free",
   "vtp_founder": "Founder offer",
   "vtp_founder_d": "For as long as you stay subscribed.",
   "vtp_founder_limit": "For the first 200 people, monthly and yearly together, in the first 3 months after launch.",
@@ -556,5 +554,7 @@
   "vt_w_fast": "Fast typist",
   "vt_w_avg": "Average typist",
   "vt_c3_src": "Estimate from published studies, not yet our own test. Speaking: Stanford, 2017 (153 words a minute, corrections included); for VoiceTecx we add its wait after you stop talking (1.9 s in Standard), giving about 148. Typing: a 2018 study of 168,000 people (52 on average, 120 for the fastest). In Mandarin, speaking was 2.9 times faster than typing pinyin on a phone.",
-  "vt_w_vtx": "VoiceTecx (estimate)"
+  "vt_w_vtx": "VoiceTecx (estimate)",
+  "vtp_month_yearly": "a month, billed yearly",
+  "vtp_personal_monthly": "or NT$149 monthly"
 }

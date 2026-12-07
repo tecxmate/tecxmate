@@ -165,11 +165,9 @@
   "vt_c_scale": "滿分 100，越高越好",
   "vt_n3_title": "速度",
   "nav_all_products": "所有產品",
-  "vt_price_hint": "一次買斷 NT$1,490 起 · 早鳥價 NT$499",
   "vt_num_lead": "同樣 25 句臺灣華語，放進 VoiceTecx 的各種模式和另外四套系統測試。全部在 Mac 上離線執行。最好的排在最上面。",
   "vt_c_macos": "Apple macOS 內建聽寫",
   "vt_aud_title": "開會、回信、寫報告，都用得上",
-  "vt_price_title": "一次買斷，永久使用。",
   "vt_price_lead": "不用訂閱，也不需帳號。授權包含 VoiceTecx 1 及所有 1.x 更新。購買前可免費試用：前 7 天不限時，之後每月 30 分鐘。",
   "vt_req": "專為搭載 Apple 晶片（M1 或更新）的 Mac 打造：macOS 14 或更新版本，8 GB 以上記憶體。",
   "vt_p1_name": "個人版",
@@ -498,7 +496,7 @@
   "vtf_enterprise": "企業版",
   "vtf_support": "客服",
   "vtp_month": "／月",
-  "vtp_personal_year": "或年繳 NT$1,490（送 2 個月）",
+  "vtp_personal_year": "年繳 NT$1,490，省 2 個月",
   "vtp_founder": "創始會員優惠",
   "vtp_founder_d": "只要持續訂閱，就一直是這個價格。",
   "vtp_founder_limit": "月繳與年繳合計限前 200 位，上市後前 3 個月。",
@@ -556,5 +554,7 @@
   "vt_w_fast": "打字很快的人",
   "vt_w_avg": "一般人打字",
   "vt_c3_src": "估算值，來自已發表的研究，還不是我們自己的測試。說話：史丹佛大學 2017 年研究（每分鐘 153 字，含修正）；VoiceTecx 再加上你說完後的等待時間（標準模式 1.9 秒），約 148 字。打字：2018 年一項 16.8 萬人的研究（平均 52 字，最快 120 字）。中文的話，用說的比在手機上打拼音快 2.9 倍。",
-  "vt_w_vtx": "VoiceTecx（估算）"
+  "vt_w_vtx": "VoiceTecx（估算）",
+  "vtp_month_yearly": "／月（年繳）",
+  "vtp_personal_monthly": "或月繳 NT$149"
 }
