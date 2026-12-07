@@ -188,6 +188,8 @@
   "vt_q2_a": "Any app with a text cursor: LINE, Word, Mail, Notes, Slack, your browser. Press your shortcut, speak, and the text appears where you are typing.",
   "vt_q3": "Which Mac do I need?",
   "vt_q3_a": "A Mac with Apple silicon (M1 or later) and macOS 14 or later. Memory: 8 GB minimum, 24 GB good, 32 GB best. Intel Macs are not supported. Speed was measured on an M5; older Macs are slower, and VoiceTecx shows its estimate for long files.",
+  "vt_q8": "Is there a Windows version?",
+  "vt_q8_a": "Yes, a beta (early preview) for Windows 10 and 11, 64-bit, with an Intel or AMD processor: use \"Download Windows beta\" at the top of this page. Like the Mac app, it works on the PC itself and nothing is uploaded. It does not yet fix place names, sound-alikes or industry words; the specifications above compare the two.",
   "vt_q4": "How is it better than the dictation built into macOS?",
   "vt_q4_a": "On our test it made about 44% fewer character mistakes in Taiwan Mandarin, writes punctuation as you speak, spells English names and your own words correctly, and learns from the fixes you make.",
   "vt_q6": "Can my company get an invoice?",
