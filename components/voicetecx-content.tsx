@@ -39,7 +39,8 @@ const MAKER_BG: Record<Maker, string> = {
   apple: "bg-[#AEAEB2] dark:bg-[#636366]",
 }
 type Row = { label: Key | "VoiceTecx"; sub?: Key; value?: number; display?: string; acc?: number; by?: Maker; parts?: { to: number; by: Maker }[] }
-type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boolean; rows: Row[]; legend?: Maker[] }
+type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boolean; rows: Row[]; legend?: Maker[]; tie?: number }
+// `tie`: rows within this many points of the best also count as best (a gap inside the margin of error is no win).
 // One table for all three comparison charts (Niko, 2026-11-28: every VoiceTecx mode, named; sorted best first).
 // VoiceTecx rows: tecxmate/voicetecx eval/results-modes-niko.md, one run on Niko's 25 recordings; accuracy and
 // punctuation from its "without the fitted fixes" table (the one to put next to Apple's), seconds on battery in Low
@@ -97,6 +98,28 @@ const WPM: Chart = {
     { label: "vt_w_avg", value: 52, display: "52" },
   ],
 }
+// Public test sets (Niko, 2026-12-07): tecxmate/voicetecx PR #67, eval/public/results.md. Accuracy = 100 − mixed error
+// rate (each Chinese character and each English word one token), 500-utterance subsets, seed 20261206. VoiceTecx as
+// shipped, without B2 (it only opens in the signed Mac app); with or without the word packs gives the same score here.
+// Its words are Breeze's, so its bar is MediaTek orange. Breeze reproduces MediaTek's card on CSZS (12.94 vs 13.01).
+const PUBLIC: Chart[] = [
+  {
+    title: "vt_pub_cszs", scale: "vt_pub_cszs_scale", max: 100, legend: ["mtk", "oai"], tie: 0.5, // 95 % intervals overlap
+    rows: [
+      { label: "vt_m_std", value: 87.4, display: "87.4", by: "mtk" },
+      { label: "vt_c_breeze", value: 87.1, display: "87.1", by: "mtk" },
+      { label: "vt_c_whisper", value: 78.8, display: "78.8", by: "oai" },
+    ],
+  },
+  {
+    title: "vt_pub_cv", scale: "vt_pub_cv_scale", max: 100, legend: ["mtk", "oai"], tie: 0.5,
+    rows: [
+      { label: "vt_m_std", value: 94.1, display: "94.1", by: "mtk" },
+      { label: "vt_c_breeze", value: 94.1, display: "94.1", by: "mtk" },
+      { label: "vt_c_whisper", value: 92.7, display: "92.7", by: "oai" },
+    ],
+  },
+]
 const MODE_ROWS = (vals: (number | undefined)[], d: (v: number) => string = (v) => v.toFixed(1)): Row[] =>
   (["vt_m_std", "vt_m_words", "vt_m_speed", "vt_m_light", "vt_m_compact", "vt_m_fast"] as const).map((label, i) => ({
     label, sub: `${label}_models` as Key, value: vals[i], display: vals[i] === undefined ? undefined : d(vals[i]!),
@@ -138,7 +161,7 @@ const FAQ: { q: Key; a: Key }[] = [
 // Wide enough for "Best 92.8/100" and "Measuring", so every bar ends at the same place.
 const VALUE_COL = "w-[6.75rem] shrink-0"
 
-function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, children }: Chart & { children?: ReactNode }) {
+function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, tie = 0, children }: Chart & { children?: ReactNode }) {
   const { t } = useLanguage()
   const name = (l: Row["label"]) => (l === "VoiceTecx" ? "VoiceTecx" : t(l))
   const values = rows.flatMap((r) => (r.value === undefined ? [] : [r.value]))
@@ -165,7 +188,7 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, child
       </figcaption>
       <div className="space-y-4" role="list">
         {sorted.map((r) => {
-          const win = r.value === best
+          const win = r.value !== undefined && Math.abs(r.value - best) <= tie
           return (
           // Phones get a minimal chart (Niko): rows still being measured, model lines and the axis show from md up.
           <div key={String(r.label)} role="listitem" className={r.value === undefined ? "hidden md:block" : undefined} title={`${name(r.label)}: ${r.display ?? t("vt_c_pending")}${r.display ? unit : ""}`}>
@@ -265,6 +288,16 @@ export function VoiceTecxResults() {
             ))}
           </div>
           <p className="mt-6 text-sm text-muted-foreground max-w-3xl">{t("vt_num_note")}</p>
+          <h3 className="mt-14 text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-3">{t("vt_pub_title")}</h3>
+          <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{t("vt_pub_lead")}</p>
+          <div className={`${SWIPE} md:grid-cols-2 md:gap-4`}>
+            {PUBLIC.map((c) => (
+              <div key={"p" + c.title} className={ITEM}>
+                <BarChart {...c} />
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground max-w-3xl">{t("vt_pub_note")}</p>
         </div>
       </details>
     </Chapter>
