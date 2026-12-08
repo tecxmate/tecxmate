@@ -68,10 +68,7 @@ const PUNCT_BASE: Partial<Record<Row["label"], [Maker, number]>> = {
   vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
 }
 const CHARTS: Chart[] = [
-  {
-    title: "vt_c1_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "apple"],
-    rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1), by: ACC_BY[c.label] })),
-  },
+  // Punctuation first (Niko, 2026-12-08): it is where VoiceTecx leads.
   {
     title: "vt_c2_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "tecx", "apple"],
     rows: COMPARE.map((c) => {
@@ -81,6 +78,10 @@ const CHARTS: Chart[] = [
         parts: base ? [{ to: base[1], by: base[0] }, { to: c.punct, by: "tecx" as Maker }] : undefined,
       }
     }),
+  },
+  {
+    title: "vt_c1_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "apple"],
+    rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1), by: ACC_BY[c.label] })),
   },
   // The time-to-text chart was removed (Niko, 2026-11-29); the seconds stay in COMPARE and in the specs.
 ]
@@ -247,8 +248,8 @@ export function VoiceTecxResults() {
   const std = COMPARE.find((c) => c.label === "vt_m_std")!
   const apple = COMPARE.find((c) => c.label === "vt_c_macos")!
   const HEAD: [string, Key, number][] = [
+    [String(std.punct), "vt_hl_punct", apple.punct], // punctuation first (Niko, 2026-12-08)
     [std.acc.toFixed(1), "vt_hl_acc", apple.acc],
-    [String(std.punct), "vt_hl_punct", apple.punct],
   ]
   return (
     <Chapter id="results" title="vt_num_title" muted>
