@@ -152,6 +152,7 @@ const ITEM = "shrink-0 w-[85%] snap-start md:w-auto"
 const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q1", a: "vt_q1_a" },
   { q: "vt_q2", a: "vt_q2_a" },
+  { q: "vt_q9", a: "vt_q9_a" },
   { q: "vt_q3", a: "vt_q3_a" },
   { q: "vt_q8", a: "vt_q8_a" },
   { q: "vt_q4", a: "vt_q4_a" },
