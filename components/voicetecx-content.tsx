@@ -70,7 +70,7 @@ const PUNCT_BASE: Partial<Record<Row["label"], [Maker, number]>> = {
 const CHARTS: Chart[] = [
   // Punctuation first (Niko, 2026-12-08): it is where VoiceTecx leads.
   {
-    title: "vt_c2_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "tecx", "apple"],
+    title: "vt_c2_title", scale: "vt_c_scale", max: 100,
     rows: COMPARE.map((c) => {
       const base = PUNCT_BASE[c.label]
       return {
@@ -80,7 +80,7 @@ const CHARTS: Chart[] = [
     }),
   },
   {
-    title: "vt_c1_title", scale: "vt_c_scale", max: 100, legend: ["mtk", "oai", "apple"],
+    title: "vt_c1_title", scale: "vt_c_scale", max: 100,
     rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1), by: ACC_BY[c.label] })),
   },
   // The time-to-text chart was removed (Niko, 2026-11-29); the seconds stay in COMPARE and in the specs.
@@ -161,10 +161,31 @@ const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q7", a: "vt_q7_a" },
 ]
 
-// Wide enough for "Best 92.8/100" and "Measuring", so every bar ends at the same place.
-const VALUE_COL = "w-[6.75rem] shrink-0"
+// Wide enough for "Best 92.8" and "Measuring", so every bar ends at the same place.
+const VALUE_COL = "w-[5.5rem] shrink-0"
+// Simpler charts (Niko, 2026-12-08: "less bounding box, align similar elements"): from md up no box around each chart,
+// thin dividers between them, and one legend above them all, so titles, first rows and axes line up across columns.
+// Phones keep the box, since there the charts are cards that swipe sideways.
+// Every column gets the same padding (so all charts are the same width); the grid's negative margin keeps the outer
+// edges in line with the rest of the page.
+const CHART_GRID = "md:gap-0 md:-mx-8 md:divide-x md:divide-border"
+const CHART_ITEM = `${ITEM} md:px-8`
 
-function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, tie = 0, children }: Chart & { children?: ReactNode }) {
+function Legend({ makers, className = "" }: { makers: Maker[]; className?: string }) {
+  const { t } = useLanguage()
+  return (
+    <span className={`flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground ${className}`}>
+      {makers.map((m) => (
+        <span key={m} className="inline-flex items-center gap-1.5">
+          <span className={`h-2.5 w-2.5 rounded-sm ${MAKER_BG[m]}`} aria-hidden="true" />
+          {t(`vt_maker_${m}` as Key)}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function BarChart({ title, scale, max, unit = "", lower, rows, legend, tie = 0, children }: Chart & { children?: ReactNode }) {
   const { t } = useLanguage()
   const name = (l: Row["label"]) => (l === "VoiceTecx" ? "VoiceTecx" : t(l))
   const values = rows.flatMap((r) => (r.value === undefined ? [] : [r.value]))
@@ -174,20 +195,11 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, tie =
   const best = lower ? Math.min(...values) : Math.max(...values)
   const pending = rows.length - values.length
   return (
-    <figure className="rounded-3xl border border-border bg-card p-6 m-0">
+    <figure className="m-0 h-full rounded-3xl border border-border bg-card p-6 md:rounded-none md:border-0 md:bg-transparent md:p-0">
       <figcaption className="mb-5">
         <span className="block text-lg font-semibold text-foreground">{t(title)}</span>
         <span className="block text-sm text-muted-foreground">{t(scale)}</span>
-        {legend && (
-          <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            {legend.map((m) => (
-              <span key={m} className="inline-flex items-center gap-1.5">
-                <span className={`h-2.5 w-2.5 rounded-sm ${MAKER_BG[m]}`} aria-hidden="true" />
-                {t(`vt_maker_${m}` as Key)}
-              </span>
-            ))}
-          </span>
-        )}
+        {legend && <Legend makers={legend} className="mt-3" />}
       </figcaption>
       <div className="space-y-4" role="list">
         {sorted.map((r) => {
@@ -202,7 +214,7 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, legend, tie =
             {r.sub && <p className="hidden md:block mb-1.5 truncate text-xs text-muted-foreground">{t(r.sub)}</p>}
             <div className="flex items-center gap-3">
               {/* The track is the full scale, so the gap looks as large as it is, no larger. */}
-              <div className={`h-3 flex-1 rounded-r-[4px] ${r.value === undefined ? "border border-dashed border-border" : "bg-muted"}`}>
+              <div className={`h-3 flex-1 rounded-r-[4px] ${r.value === undefined ? "border border-dashed border-border" : "bg-foreground/[0.07]"}`}>
                 {r.value !== undefined && (r.parts || r.by) ? (
                   <div className="flex h-3 overflow-hidden rounded-r-[4px]" style={{ width: `${Math.max(1, (r.value / max) * 100)}%` }}>
                     {(r.parts ?? [{ to: r.value, by: r.by! }]).map((part, k, all) => {
@@ -263,13 +275,14 @@ export function VoiceTecxResults() {
         ))}
       </div>
       <p className="text-center text-sm text-muted-foreground mb-12">{t("vt_hl_note")}</p>
-      <div className={`${SWIPE} md:grid-cols-3 md:gap-4`}>
+      <Legend makers={["mtk", "oai", "tecx", "apple"]} className="justify-center mb-8 text-sm" />
+      <div className={`${SWIPE} md:grid-cols-3 ${CHART_GRID}`}>
         {CHARTS.map((c) => (
-          <div key={c.title} className={ITEM}>
+          <div key={c.title} className={CHART_ITEM}>
             <BarChart {...c} />
           </div>
         ))}
-        <div className={ITEM}>
+        <div className={CHART_ITEM}>
           <BarChart {...WPM}>
             <p className="mt-4 text-xs text-muted-foreground">{t("vt_c3_src")}</p>
           </BarChart>
@@ -283,9 +296,9 @@ export function VoiceTecxResults() {
         <div className="mt-10">
           <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-3">{t("vt_modes_title")}</h3>
           <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{t("vt_modes_lead")}</p>
-          <div className={`${SWIPE} md:grid-cols-2 md:gap-4`}>
+          <div className={`${SWIPE} md:grid-cols-2 ${CHART_GRID}`}>
             {MODES.map((c) => (
-              <div key={"m" + c.title} className={ITEM}>
+              <div key={"m" + c.title} className={CHART_ITEM}>
                 <BarChart {...c} />
               </div>
             ))}
@@ -293,9 +306,9 @@ export function VoiceTecxResults() {
           <p className="mt-6 text-sm text-muted-foreground max-w-3xl">{t("vt_num_note")}</p>
           <h3 className="mt-14 text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-3">{t("vt_pub_title")}</h3>
           <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{t("vt_pub_lead")}</p>
-          <div className={`${SWIPE} md:grid-cols-2 md:gap-4`}>
+          <div className={`${SWIPE} md:grid-cols-2 ${CHART_GRID}`}>
             {PUBLIC.map((c) => (
-              <div key={"p" + c.title} className={ITEM}>
+              <div key={"p" + c.title} className={CHART_ITEM}>
                 <BarChart {...c} />
               </div>
             ))}
