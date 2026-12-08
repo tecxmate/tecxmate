@@ -217,11 +217,11 @@
   "vt_m_light": "VoiceTecx Light (in testing)",
   "vt_m_compact": "VoiceTecx Compact (in testing)",
   "vt_m_fast": "VoiceTecx Fast, 8 GB Macs (in testing)",
-  "vt_m_std_models": "Breeze q8_0 + Whisper turbo q8_0 + B2",
+  "vt_m_std_models": "Breeze q8_0 + Whisper turbo q8_0 + VoiceTecx Punctuation · zh-TW",
   "vt_m_words_models": "Standard + your own words (常用詞)",
   "vt_m_speed_models": "Standard, shorter Whisper window",
-  "vt_m_light_models": "Breeze q8_0 + B2, no Whisper",
-  "vt_m_compact_models": "Breeze q8_0 + Whisper turbo q4_k + B2, 2.42 GB",
+  "vt_m_light_models": "Breeze q8_0 + VoiceTecx Punctuation · zh-TW, no Whisper",
+  "vt_m_compact_models": "Breeze q8_0 + Whisper turbo q4_k + VoiceTecx Punctuation · zh-TW, 2.42 GB",
   "vt_m_fast_models": "Whisper turbo q4_k only",
   "vt_c_best": "Best",
   "vt_c_more": "{n} more modes are being measured.",
@@ -554,7 +554,7 @@
   "hero_download_now": "Download now",
   "vt_maker_mtk": "MediaTek Breeze",
   "vt_maker_oai": "OpenAI Whisper",
-  "vt_maker_tecx": "TECXMATE punctuation model",
+  "vt_maker_tecx": "VoiceTecx Punctuation · zh-TW",
   "vt_maker_apple": "Apple",
   "vt_c3_scale": "English, an estimate. Higher is better",
   "vt_w_fast": "Fast typist",
@@ -567,5 +567,5 @@
   "vt_pub_cszs_scale": "Word accuracy, out of 100, higher is better",
   "vt_pub_cv": "Taiwan Mandarin (Common Voice 16 zh-TW)",
   "vt_pub_cv_scale": "Word accuracy, out of 100, higher is better",
-  "vt_pub_note": "Our test, December 2026. 500 utterances from each set (fixed random sample). CSZS-zh-en: Huang et al., ICASSP 2024, CC BY 4.0, synthetic voices. Common Voice 16 zh-TW: Mozilla, CC0, volunteers' voices. Accuracy = 100 minus errors per 100 characters and English words. VoiceTecx measured without its punctuation model B2; our word lists made no difference on these sets."
+  "vt_pub_note": "Our test, December 2026. 500 utterances from each set (fixed random sample). CSZS-zh-en: Huang et al., ICASSP 2024, CC BY 4.0, synthetic voices. Common Voice 16 zh-TW: Mozilla, CC0, volunteers' voices. Accuracy = 100 minus errors per 100 characters and English words. VoiceTecx measured without its punctuation model, VoiceTecx Punctuation · zh-TW; our word lists made no difference on these sets."
 }

@@ -217,11 +217,11 @@
   "vt_m_light": "VoiceTecx 輕量（測試中）",
   "vt_m_compact": "VoiceTecx 精簡版（測試中）",
   "vt_m_fast": "VoiceTecx 快速，8 GB Mac（測試中）",
-  "vt_m_std_models": "Breeze q8_0 + Whisper turbo q8_0 + B2",
+  "vt_m_std_models": "Breeze q8_0 + Whisper turbo q8_0 + VoiceTecx 臺灣標點模型",
   "vt_m_words_models": "標準 + 你的常用詞",
   "vt_m_speed_models": "標準，Whisper 視窗較短",
-  "vt_m_light_models": "Breeze q8_0 + B2，不用 Whisper",
-  "vt_m_compact_models": "Breeze q8_0 + Whisper turbo q4_k + B2，2.42 GB",
+  "vt_m_light_models": "Breeze q8_0 + VoiceTecx 臺灣標點模型，不用 Whisper",
+  "vt_m_compact_models": "Breeze q8_0 + Whisper turbo q4_k + VoiceTecx 臺灣標點模型，2.42 GB",
   "vt_m_fast_models": "只用 Whisper turbo q4_k",
   "vt_c_best": "最好",
   "vt_c_more": "另外 {n} 個模式測量中。",
@@ -554,7 +554,7 @@
   "hero_download_now": "立即下載",
   "vt_maker_mtk": "聯發科 Breeze",
   "vt_maker_oai": "OpenAI Whisper",
-  "vt_maker_tecx": "TECXMATE 標點模型",
+  "vt_maker_tecx": "VoiceTecx 臺灣標點模型",
   "vt_maker_apple": "Apple",
   "vt_c3_scale": "英文，估算值，越高越好",
   "vt_w_fast": "打字很快的人",
@@ -567,5 +567,5 @@
   "vt_pub_cszs_scale": "字詞正確率，滿分 100，越高越好",
   "vt_pub_cv": "臺灣華語（Common Voice 16 zh-TW）",
   "vt_pub_cv_scale": "字詞正確率，滿分 100，越高越好",
-  "vt_pub_note": "我們的測試，2026 年 12 月。每個測試集取 500 句（固定隨機抽樣）。CSZS-zh-en：Huang 等人，ICASSP 2024，CC BY 4.0，合成語音。Common Voice 16 zh-TW：Mozilla，CC0，志工的聲音。正確率 = 100 減去每 100 個中文字與英文詞的錯誤數。VoiceTecx 未使用標點模型 B2；我們的詞庫在這些測試集上沒有差別。"
+  "vt_pub_note": "我們的測試，2026 年 12 月。每個測試集取 500 句（固定隨機抽樣）。CSZS-zh-en：Huang 等人，ICASSP 2024，CC BY 4.0，合成語音。Common Voice 16 zh-TW：Mozilla，CC0，志工的聲音。正確率 = 100 減去每 100 個中文字與英文詞的錯誤數。VoiceTecx 未使用 VoiceTecx 臺灣標點模型；我們的詞庫在這些測試集上沒有差別。"
 }
