@@ -165,11 +165,9 @@
   "vt_c_scale": "Out of 100, higher is better",
   "vt_n3_title": "Speed",
   "nav_all_products": "All products",
-  "vt_price_hint": "Pay once from NT$1,490 · early-bird price NT$499",
   "vt_num_lead": "We read the same 25 Taiwan Mandarin sentences into every VoiceTecx mode and four other systems. All of them run offline on a Mac. Best first.",
   "vt_c_macos": "Apple macOS Dictation",
   "vt_aud_title": "Made for meetings, messages and everything you write",
-  "vt_price_title": "Pay once. Keep it.",
   "vt_price_lead": "No subscription and no account. A licence covers VoiceTecx 1 and all its 1.x updates. Try it free first: unlimited for 7 days, then 30 minutes of speech a month.",
   "vt_req": "Made exclusively for Mac with Apple silicon (M1 or later), on macOS 14 or later, with 8 GB of memory or more.",
   "vt_p1_name": "Personal",
@@ -492,7 +490,7 @@
   "vtp_cta_download": "Download Mac beta",
   "vtp_cta_soon": "Coming soon",
   "vtp_cta_enterprise": "VoiceTecx Enterprise",
-  "vtp_note_tax": "Prices in NT$ include tax. Prices for other countries are shown in US$ at checkout.",
+  "vtp_note_tax": "Prices in NT$ include tax. Outside Taiwan, checkout shows a fixed price in your local currency (US$ where it isn't supported), with your country's tax.",
   "vtp_note_paddle": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders.",
   "vtp_note_refund": "Not right for you? Full refund within 14 days.",
   "vtf_pricing": "Pricing",
@@ -502,7 +500,7 @@
   "vtf_enterprise": "Enterprise",
   "vtf_support": "Support",
   "vtp_month": "a month",
-  "vtp_personal_year": "or NT$1,490 a year (2 months free)",
+  "vtp_personal_year": "NT$1,490 a year, 2 months free",
   "vtp_founder": "Founder offer",
   "vtp_founder_d": "For as long as you stay subscribed.",
   "vtp_founder_limit": "For the first 200 people, monthly and yearly together, in the first 3 months after launch.",
@@ -567,5 +565,7 @@
   "vt_pub_cszs_scale": "Word accuracy, out of 100, higher is better",
   "vt_pub_cv": "Taiwan Mandarin (Common Voice 16 zh-TW)",
   "vt_pub_cv_scale": "Word accuracy, out of 100, higher is better",
-  "vt_pub_note": "Our test, December 2026. 500 utterances from each set (fixed random sample). CSZS-zh-en: Huang et al., ICASSP 2024, CC BY 4.0, synthetic voices. Common Voice 16 zh-TW: Mozilla, CC0, volunteers' voices. Accuracy = 100 minus errors per 100 characters and English words. VoiceTecx measured without its punctuation model, VoiceTecx Punctuation · zh-TW; our word lists made no difference on these sets."
+  "vt_pub_note": "Our test, December 2026. 500 utterances from each set (fixed random sample). CSZS-zh-en: Huang et al., ICASSP 2024, CC BY 4.0, synthetic voices. Common Voice 16 zh-TW: Mozilla, CC0, volunteers' voices. Accuracy = 100 minus errors per 100 characters and English words. VoiceTecx measured without its punctuation model, VoiceTecx Punctuation · zh-TW; our word lists made no difference on these sets.",
+  "vtp_month_yearly": "a month, billed yearly",
+  "vtp_personal_monthly": "or NT$149 monthly"
 }

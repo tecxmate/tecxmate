@@ -23,6 +23,8 @@ type Plan = {
   features: Key[]
   cta: { label: Key; href?: string }
   best?: boolean
+  /** A second price, in normal text under `sub` (Personal: the monthly option). */
+  alt?: Key
 }
 
 const PLANS: Plan[] = [
@@ -32,7 +34,10 @@ const PLANS: Plan[] = [
     cta: { label: "vtp_cta_download", href: VOICETECX_DMG },
   },
   {
-    name: "vtp_personal", price: "NT$149", per: "vtp_month", sub: "vtp_personal_year", lead: "vtp_personal_d",
+    // Yearly first, shown per month (Niko, 2026-12-07; voicetecx business/PRICING-2026-12-07.md). Display only: the
+    // checkout prices stay NT$1,490 a year and NT$149 a month. 「年繳」, NT$1,490 and the monthly price are always
+    // shown in full beside it, never in small print (公平交易法).
+    name: "vtp_personal", price: "NT$124", per: "vtp_month_yearly", sub: "vtp_personal_year", alt: "vtp_personal_monthly", lead: "vtp_personal_d",
     features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_macs", "vtp_f_updates", "vtp_f_cancel"],
     cta: { label: "vtp_cta_soon" }, best: true,
   },
@@ -87,11 +92,13 @@ export function VoiceTecxPricingPage() {
                 <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">{t("vtp_best")}</span>
               )}
               <h2 className="text-lg font-semibold text-foreground">{t(p.name)}</h2>
-              <p className="mt-3 min-h-[3.25rem]">
+              <p className="mt-3 min-h-[3.25rem] flex flex-wrap items-baseline gap-x-1">
                 {p.price && <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums">{p.price}</span>}
-                <span className={p.price ? "ml-1 text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>
+                {/* the unit stays on one line, e.g. ／月（年繳） */}
+                <span className={p.price ? "whitespace-nowrap text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>
               </p>
               <p className="min-h-[1.25rem] text-sm font-medium text-primary">{p.sub ? t(p.sub) : ""}</p>
+              {p.alt && <p className="text-sm text-foreground tabular-nums">{t(p.alt)}</p>}
               <p className="mt-3 text-sm text-muted-foreground">{t(p.lead)}</p>
               <ul className="mt-5 mb-6 space-y-2.5 text-sm text-foreground">
                 {p.features.map((f) => (
