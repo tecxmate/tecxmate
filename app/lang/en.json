@@ -490,7 +490,7 @@
   "vtp_cta_download": "Download Mac beta",
   "vtp_cta_soon": "Coming soon",
   "vtp_cta_enterprise": "VoiceTecx Enterprise",
-  "vtp_note_tax": "Prices in NT$ include tax. Prices for other countries are shown in US$ at checkout.",
+  "vtp_note_tax": "Prices in NT$ include tax. Outside Taiwan, checkout shows a fixed price in your local currency (US$ where it isn't supported), with your country's tax.",
   "vtp_note_paddle": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders.",
   "vtp_note_refund": "Not right for you? Full refund within 14 days.",
   "vtf_pricing": "Pricing",

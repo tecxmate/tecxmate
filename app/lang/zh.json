@@ -490,7 +490,7 @@
   "vtp_cta_download": "下載 Mac 測試版",
   "vtp_cta_soon": "即將開放",
   "vtp_cta_enterprise": "VoiceTecx 企業版",
-  "vtp_note_tax": "新台幣價格已含稅。其他國家於結帳時以美元顯示。",
+  "vtp_note_tax": "新台幣價格已含稅。台灣以外，結帳時以當地貨幣顯示固定價格（不支援的貨幣以美元計），並加上當地稅金。",
   "vtp_note_paddle": "訂單由我們的線上經銷商 Paddle.com 處理。Paddle.com 是所有訂單的賣方（Merchant of Record）。",
   "vtp_note_refund": "不適合你？14 天內全額退款。",
   "vtf_pricing": "價格",
