@@ -32,7 +32,7 @@ lets a quote carry the praise. The copy itself stays calm and plain.
 ## Making it sound important, truthfully
 
 - **Borrow stature from facts.** Name the partner and what it is. State the scale we can verify (products, data
-  sources, the number of businesses TecxMap covers, programmes joined).
+  sources, the number of businesses BizMap covers, programmes joined).
 - **Tie it to the mission.** Every announcement ends up at the same place: AI products that Taiwan's businesses can
   use today.
 - **Let the quote carry the emotion.** Words like "proud" and "milestone" belong in Niko's quote, not the copy.
@@ -60,20 +60,20 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 
 - Only verified facts. No amounts, dates or customer names we cannot show.
 - The legal name is TECXMATE COMPANY LIMITED; "TECXMATE" in running text. No ® or ™.
-- Product names: TecxMap, Voltecx, VoiceTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko,
+- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, VoiceTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko,
   2026-12-05): leave it out of new posts and the boilerplate.
-- Never say we work with 數位發展部. TecxMap: name sources, never methods.
+- Never say we work with 數位發展部. BizMap: name sources, never methods.
 - No "X, not Y" constructions. English and Traditional Chinese, each written natively, not translated word for word.
   No Vietnamese.
 - No partner logo without the partner's written permission.
 
 ## About TECXMATE (boilerplate)
 
-**EN.** TECXMATE builds AI products for businesses in Taiwan: TecxMap (Taiwan Atlas), Voltecx (AI-driven power
+**EN.** TECXMATE builds AI products for businesses in Taiwan: BizMap (Taiwan Business Map), Voltecx (AI-driven power
 electronics and PCB simulator), VoiceTecx (on-device dictation for Mac), CoreTecx (enterprise AI on your own servers)
 and TecxWork (job board and applicant tracking). Learn more at www.tecxmate.com.
 
-**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 TecxMap（臺灣地圖集）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
+**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
 
 ## Publishing a post
 
