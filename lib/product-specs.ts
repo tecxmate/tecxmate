@@ -112,11 +112,12 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         ],
       },
       {
+        // Plain sentences, subject first (Niko, 2026-12-14: no reversed grammar such as "Honoured everywhere").
         title: b("Privacy", "隱私"),
         rows: [
-          [b("Sole proprietors (獨資/合夥)", "獨資與合夥"), b("Never named outside aggregates", "只以彙總數字呈現，不列名")],
-          [b("統一編號 and full addresses", "統一編號與完整地址"), b("Not available through the connector", "AI 連接器不提供")],
-          [b("Removal requests", "移除申請"), b("Honoured everywhere", "所有服務一律遵守")],
+          [b("Sole proprietors (獨資/合夥)", "獨資與合夥"), b("We never name them; they appear only in totals", "我們不列出名稱，只以彙總數字呈現")],
+          [b("統一編號 and full addresses", "統一編號與完整地址"), b("The AI connector does not give them out", "AI 連接器不提供")],
+          [b("Removal requests", "移除申請"), b("We honor every removal request", "我們受理每一件移除申請")],
         ],
       },
     ],
@@ -214,7 +215,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       {
         title: b("Privacy", "隱私"),
         rows: [
-          [b("Bank and brokerage accounts", "銀行與證券帳戶"), b("Never read", "從不讀取")],
+          [b("Bank and brokerage accounts", "銀行與證券帳戶"), b("AlphaTecx never reads them", "AlphaTecx 從不讀取")],
           [b("Access", "權限"), b("Read-only", "唯讀")],
         ],
       },
