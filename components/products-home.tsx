@@ -30,12 +30,12 @@ type ProductCardData = {
 const PRODUCTS: ProductCardData[] = [
   {
     id: "tecxmap",
-    name: "TecxMap",
+    name: "BizMap",
     sub: "ph_tecxmap_sub",
     status: "ph_status_live",
     line: "ph_tecxmap_line",
     points: ["ph_tecxmap_p1", "ph_tecxmap_p2", "ph_tecxmap_p3"],
-    link: { label: "ph_read_more", href: "/products/tecxmap", internal: true },
+    link: { label: "ph_read_more", href: "/products/bizmap", internal: true },
   },
   {
     id: "voltecx",

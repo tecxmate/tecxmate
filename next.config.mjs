@@ -34,6 +34,8 @@ const nextConfig = {
       { source: "/products/datatecx", destination: "/products/coretecx", permanent: true },
       // eTecx was renamed Voltecx (Niko, 2026-12-01)
       { source: "/products/etecx", destination: "/products/voltecx", permanent: true },
+      // TecxMap was renamed BizMap (Niko, 2026-12-15)
+      { source: "/products/tecxmap", destination: "/products/bizmap", permanent: true },
     ]
   },
   reactStrictMode: true,

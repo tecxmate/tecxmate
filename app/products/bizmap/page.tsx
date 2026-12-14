@@ -10,11 +10,11 @@ const spec = productSpec("tecxmap")!
 export const metadata: Metadata = {
   title: spec.name,
   description: spec.metaDescription,
-  alternates: { canonical: `${baseUrl}/products/tecxmap` },
+  alternates: { canonical: `${baseUrl}/products/bizmap` },
   openGraph: {
     title: `${spec.name} · ${spec.sub.en}`,
     description: spec.metaDescription,
-    url: `${baseUrl}/products/tecxmap`,
+    url: `${baseUrl}/products/bizmap`,
     siteName: "Tecxmate",
     type: "website",
     images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],

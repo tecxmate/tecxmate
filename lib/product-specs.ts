@@ -42,8 +42,9 @@ export const VOICETECX_WIN_ZIP = "https://huggingface.co/nikolas-doan/VoiceTecx-
 export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "tecxmap",
-    name: "TecxMap",
-    sub: b("臺灣地圖集 Taiwan Atlas", "臺灣地圖集 Taiwan Atlas"),
+    // Renamed from TecxMap (Niko, 2026-12-15, bizmap D475): BizMap · Taiwan Business Map / 商業地圖 · 台灣商業地圖.
+    name: "BizMap",
+    sub: b("Taiwan Business Map", "台灣商業地圖"),
     line: b(
       "A map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets.",
       "收錄臺灣約 170 萬筆營業登記的地圖，並結合政府開放資料的行政區資料。",
@@ -51,7 +52,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     status: b("Live", "已上線"),
     statusLink: { label: b("map.tecxmate.com", "map.tecxmate.com"), href: "https://map.tecxmate.com", joiner: "at" },
     ctas: [
-      { label: b("Open TecxMap", "開啟 TecxMap"), href: "https://map.tecxmate.com", primary: true },
+      { label: b("Open BizMap", "開啟商業地圖"), href: "https://map.tecxmate.com", primary: true },
       { label: b("Book a pilot", "預約試用"), href: salesDeck.bookingUrl },
     ],
     summary: b(
@@ -120,7 +121,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       },
     ],
     metaDescription:
-      "TecxMap (臺灣地圖集 Taiwan Atlas): a map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets.",
+      "BizMap (Taiwan Business Map, 台灣商業地圖): a map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets.",
   },
   {
     // CoreTecx (Niko, 2026-11-30): DataTecx reframed as enterprise AI infrastructure, with DataTecx kept as the data
