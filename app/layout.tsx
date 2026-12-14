@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
       { url: '/favicon-512.png?v=3', sizes: '512x512', type: 'image/png' },
     ],
     shortcut: '/favicon.ico?v=3',
-    apple: { url: '/apple-touch-icon.png?v=3', sizes: '180x180' },
+    apple: { url: '/apple-touch-icon.png?v=4', sizes: '180x180' },
   },
   alternates: {
     canonical: baseUrl,

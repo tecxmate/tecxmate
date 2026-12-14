@@ -28,7 +28,7 @@ export default function manifest(): MetadataRoute.Manifest {
         type: 'image/png',
       },
       {
-        src: '/apple-touch-icon.png?v=3',
+        src: '/apple-touch-icon.png?v=4',
         sizes: '180x180',
         type: 'image/png',
       }
