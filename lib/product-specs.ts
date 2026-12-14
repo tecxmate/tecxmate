@@ -56,8 +56,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("Book a pilot", "預約試用"), href: salesDeck.bookingUrl },
     ],
     summary: b(
-      "Free public map. Sales teams get lead lists, territories and visit routes through 臺灣商情 TBIS.",
-      "公開地圖免費使用。業務團隊可透過臺灣商情 TBIS 取得名單、業務轄區與拜訪路線。",
+      "Free public map. Sales teams get lead lists, territories and visit routes with a BizMap plan.",
+      "公開地圖免費使用。業務團隊可透過商業地圖方案取得名單、業務轄區與拜訪路線。",
     ),
     // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
@@ -77,7 +77,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
               "嘉義市、南投縣、宜蘭縣、連江縣（未公開門牌資料）",
             ),
           ],
-          [b("Price", "價格"), b("Free public map; TBIS plans for companies", "公開地圖免費；企業方案為臺灣商情 TBIS")],
+          [b("Price", "價格"), b("Free public map; BizMap plans for companies", "公開地圖免費；企業另有商業地圖方案")],
         ],
       },
       {
@@ -103,7 +103,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
             ),
           ],
           [
-            b("TBIS tools", "TBIS 工具"),
+            b("BizMap plan tools", "商業地圖方案工具"),
             b(
               "Visit plans, routes, 地段 place reports, weekly changes, grid headroom, house prices, regulatory penalties",
               "拜訪計畫、路線規劃、地段報告、每週變動、電網餘裕、房價比較、裁罰紀錄",
