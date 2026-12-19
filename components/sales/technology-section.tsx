@@ -132,7 +132,7 @@ function TechDemo({ icon }: { icon: string }) {
     return (
       <div className="h-28 flex flex-col items-stretch justify-center gap-1.5 w-40 mx-auto" aria-hidden>
         <ChatBubble label="中文" delay="0ms" />
-        <ChatBubble label="Tiếng Việt" delay="500ms" alignRight />
+        <ChatBubble label="Vietnamese" delay="500ms" alignRight />
         <ChatBubble label="English" delay="1000ms" />
       </div>
     )

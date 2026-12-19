@@ -29,19 +29,14 @@ type PublicChatbotConfig = Pick<
   "enabled" | "title" | "subtitle" | "greeting" | "placeholder" | "quickQuestions" | "escalation" | "limits"
 >
 
-const fallbackText: Record<Locale, { title: string; subtitle: string; greeting: string; placeholder: string }> = {
+const fallbackText: Record<"en" | "zh", { title: string; subtitle: string; greeting: string; placeholder: string }> = {
   en: {
     title: "Tecxmate Assistant",
     subtitle: "Online",
     greeting: "Hi! Tell me what you want to build, automate, or clarify.",
     placeholder: "Ask about Tecxmate services...",
   },
-  vi: {
-    title: "Trợ lý Tecxmate",
-    subtitle: "Trực tuyến",
-    greeting: "Chào bạn! Hãy cho tôi biết bạn muốn xây dựng, tự động hóa hoặc cần làm rõ điều gì.",
-    placeholder: "Hỏi về dịch vụ Tecxmate...",
-  },
+
   zh: {
     title: "Tecxmate 助理",
     subtitle: "線上",
@@ -59,22 +54,22 @@ const fallbackText: Record<Locale, { title: string; subtitle: string; greeting: 
 const SCRIPTED_ANSWERS: Record<string, Localized> = {
   services: {
     en: "Four things, mainly:\n\n1. **AI consulting and strategies** — we find where AI actually pays off, wire it into your systems, then train your team to run it.\n2. **iOS & Android apps** — designed, built, and published, with a web admin panel. MVP in about 6 weeks.\n3. **Modernizing legacy operations** — AI-drafted documents, one-tap approvals, answers over WhatsApp, LINE, and Telegram.\n4. **Getting you found in AI search** — so ChatGPT and Gemini name you when buyers ask.\n\nWhich one is closest to what you need?",
-    vi: "Chủ yếu là bốn việc:\n\n1. **Tư vấn và chiến lược AI** — tìm nơi AI thực sự sinh lời, gắn vào hệ thống của bạn, rồi đào tạo đội ngũ vận hành.\n2. **Ứng dụng iOS & Android** — thiết kế, xây dựng, phát hành, kèm trang quản trị web. MVP khoảng 6 tuần.\n3. **Hiện đại hóa vận hành cũ** — tài liệu do AI soạn, phê duyệt một chạm, trả lời qua WhatsApp, LINE và Telegram.\n4. **Giúp bạn xuất hiện trên AI search** — để ChatGPT và Gemini gọi tên bạn khi khách hỏi.\n\nViệc nào gần với nhu cầu của bạn nhất?",
+    vi: "",
     zh: "主要有四項：\n\n1. **AI 顧問與策略** — 找出 AI 真正划算的落點，接進您的系統，再培訓團隊自行運作。\n2. **iOS 與 Android 應用程式** — 設計、開發、上架，附網頁後台。MVP 約 6 週。\n3. **傳統營運現代化** — AI 起草文件、一鍵核准，並透過 WhatsApp、LINE、Telegram 回覆。\n4. **讓您被 AI 搜尋找到** — 買家詢問時，ChatGPT 與 Gemini 會說出您的名字。\n\n哪一項最接近您的需求？",
   },
   cost: {
     en: "It depends on scope, so I won't guess a number. What I can tell you: the first consultation is free, projects typically start in the low five figures USD, and you get a fixed price before any work begins.\n\nThe fastest way to a real number is a short call — [book 30 minutes](https://cal.com/nikolasdoan/30min) and we'll scope it with you.",
-    vi: "Chi phí phụ thuộc phạm vi nên tôi sẽ không đoán bừa. Điều tôi chắc chắn: buổi tư vấn đầu tiên miễn phí, dự án thường bắt đầu từ mức năm chữ số USD, và bạn sẽ có giá cố định trước khi bắt tay vào làm.\n\nCách nhanh nhất để có con số thật là một cuộc gọi ngắn — [đặt lịch 30 phút](https://cal.com/nikolasdoan/30min) và chúng tôi sẽ cùng bạn xác định phạm vi.",
+    vi: "",
     zh: "費用取決於專案範圍，所以我不會亂猜數字。可以確定的是：首次諮詢免費，專案通常從五位數美元起跳，並且在動工前就會給您固定報價。\n\n最快得到實際數字的方式是一通短短的通話 — [預約 30 分鐘](https://cal.com/nikolasdoan/30min)，我們一起把範圍談清楚。",
   },
   timeline: {
     en: "An MVP is usually about 6 weeks for a cross-platform app. Automation and AI integration often ship sooner, because they build on systems you already have.\n\nWe work in stages — Discover → Architect → Build & sync → Ship & support — so you see progress continuously rather than waiting for one big reveal.\n\nWant a date against your actual scope? [Book a 30-min call](https://cal.com/nikolasdoan/30min).",
-    vi: "MVP cho ứng dụng đa nền tảng thường khoảng 6 tuần. Phần tự động hóa và tích hợp AI thường xong sớm hơn, vì dựa trên hệ thống bạn đã có.\n\nChúng tôi làm theo từng giai đoạn — Tìm hiểu → Thiết kế → Xây dựng & đồng bộ → Bàn giao & hỗ trợ — nên bạn thấy tiến độ liên tục chứ không phải chờ đến phút cuối.\n\nMuốn có mốc thời gian cho đúng phạm vi của bạn? [Đặt lịch gọi 30 phút](https://cal.com/nikolasdoan/30min).",
+    vi: "",
     zh: "跨平台應用的 MVP 通常約 6 週。自動化與 AI 整合往往更快，因為是接在您既有的系統上。\n\n我們分階段進行 — 探索 → 架構 → 開發與同步 → 上線與維運 — 您會持續看到進度，而不是等最後一次揭曉。\n\n想針對您的實際範圍抓時程嗎？[預約 30 分鐘通話](https://cal.com/nikolasdoan/30min)。",
   },
   human: {
     en: "Of course. Here are the fastest ways to reach Nikolas directly:\n\n- [Book a 30-min call](https://cal.com/nikolasdoan/30min)\n- [Chat on LINE](https://lin.ee/PHAOtCo)\n- [Message on WhatsApp](https://wa.me/886966860602)\n- WeChat ID: **nikolasdoan**\n- [official@tecxmate.com](mailto:official@tecxmate.com)\n\nOr tell me what you're working on and I'll make sure it reaches the team.",
-    vi: "Tất nhiên rồi. Đây là những cách nhanh nhất để liên hệ trực tiếp với anh Nikolas:\n\n- [Đặt lịch gọi 30 phút](https://cal.com/nikolasdoan/30min)\n- [Nhắn tin qua LINE](https://lin.ee/PHAOtCo)\n- [Nhắn tin WhatsApp](https://wa.me/886966860602)\n- WeChat ID: **nikolasdoan**\n- [official@tecxmate.com](mailto:official@tecxmate.com)\n\nHoặc cứ kể tôi nghe bạn đang làm gì, tôi sẽ chuyển đến đội ngũ.",
+    vi: "",
     zh: "沒問題。以下是直接聯絡 Nikolas 最快的方式：\n\n- [預約 30 分鐘通話](https://cal.com/nikolasdoan/30min)\n- [透過 LINE 聯絡](https://lin.ee/PHAOtCo)\n- [WhatsApp 傳訊](https://wa.me/886966860602)\n- WeChat ID：**nikolasdoan**\n- [official@tecxmate.com](mailto:official@tecxmate.com)\n\n或者告訴我您正在規劃什麼，我會確保訊息送到團隊手上。",
   },
 }
@@ -231,7 +226,7 @@ export function FloatingContact() {
   const modelBusy = status === "submitted" || status === "streaming"
   const isBusy = modelBusy || scriptThinking || scriptStreaming
   const showTyping = modelBusy || scriptThinking
-  const copy = fallbackText[locale]
+  const copy = fallbackText[locale === "zh" ? "zh" : "en"]
   const enabled = config?.enabled !== false
   const title = t(config?.title, locale, copy.title)
   const subtitle = t(config?.subtitle, locale, copy.subtitle)

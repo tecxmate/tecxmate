@@ -1,12 +1,12 @@
 "use client"
 
 import { ArrowRight, Check } from "lucide-react"
-import ShaderBackground from "@/components/shader-background"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { salesDeck } from "@/lib/sales-deck"
 import { useSiteContent } from "@/lib/use-site-content"
-import { SHOW_PRODUCTS } from "@/lib/features"
+import { SHOW_PRODUCTS, isShownProduct } from "@/lib/features"
+import { HeroLineup } from "@/components/hero-lineup"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 
 /**
@@ -30,21 +30,39 @@ type ProductCardData = {
 const PRODUCTS: ProductCardData[] = [
   {
     id: "tecxmap",
-    name: "TecxMap",
+    name: "BizMap",
     sub: "ph_tecxmap_sub",
     status: "ph_status_live",
     line: "ph_tecxmap_line",
     points: ["ph_tecxmap_p1", "ph_tecxmap_p2", "ph_tecxmap_p3"],
-    link: { label: "ph_read_more", href: "/products/tecxmap", internal: true },
+    link: { label: "ph_read_more", href: "/products/bizmap", internal: true },
   },
   {
-    id: "datatecx",
-    name: "DataTecx",
-    sub: "ph_datatecx_sub",
+    id: "voltecx",
+    name: "Voltecx",
+    sub: "ph_voltecx_sub",
+    status: "ph_status_dev",
+    line: "ph_voltecx_line",
+    points: ["ph_voltecx_p1", "ph_voltecx_p2"],
+    link: { label: "ph_read_more", href: "/products/voltecx", internal: true },
+  },
+  {
+    id: "voicetecx",
+    name: "SkyTecx",
+    sub: "ph_voicetecx_sub",
+    status: "ph_status_preview",
+    line: "ph_voicetecx_line",
+    points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
+    link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
+  },
+  {
+    id: "coretecx",
+    name: "CoreTecx",
+    sub: "ph_coretecx_sub",
     status: "ph_status_pilot",
-    line: "ph_datatecx_line",
-    points: ["ph_datatecx_p1", "ph_datatecx_p3"],
-    link: { label: "ph_read_more", href: "/products/datatecx", internal: true },
+    line: "ph_coretecx_line",
+    points: ["ph_coretecx_p1", "ph_coretecx_p3"],
+    link: { label: "ph_read_more", href: "/products/coretecx", internal: true },
   },
   {
     id: "alphatecx",
@@ -56,62 +74,18 @@ const PRODUCTS: ProductCardData[] = [
     link: { label: "ph_read_more", href: "/products/alphatecx", internal: true },
   },
   {
-    id: "etecx",
-    name: "eTecx",
-    sub: "ph_etecx_sub",
-    status: "ph_status_dev",
-    line: "ph_etecx_line",
-    points: ["ph_etecx_p1", "ph_etecx_p2"],
-    link: { label: "ph_read_more", href: "/products/etecx", internal: true },
-  },
-  {
-    id: "voicetecx",
-    name: "VoiceTecx",
-    sub: "ph_voicetecx_sub",
-    status: "ph_status_preview",
-    line: "ph_voicetecx_line",
-    points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
-    link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
+    id: "tecxwork",
+    name: "TecxWork",
+    sub: "ph_tecxwork_sub",
+    status: "ph_status_live",
+    line: "ph_tecxwork_line",
+    points: ["ph_tecxwork_p1", "ph_tecxwork_p2"],
+    link: { label: "ph_read_more", href: "/products/tecxwork", internal: true },
   },
 ]
 
 export function ProductsHero() {
-  const { t } = useLanguage()
-  return (
-    <ShaderBackground>
-      <div className="absolute inset-0 flex flex-col items-start justify-center px-8 md:px-8 pt-20 pb-24 z-10">
-        <div className="max-w-xl text-left">
-          <h1
-            className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight text-gray-900 dark:text-white leading-[1.1] mb-8 [text-shadow:none] dark:[text-shadow:0_2px_18px_rgba(140,82,255,0.45)] md:[text-shadow:0_1px_2px_rgba(255,255,255,0.8)] dark:md:[text-shadow:0_2px_20px_rgba(140,82,255,0.5)]"
-            suppressHydrationWarning
-          >
-            {t("ph_hero_title")}
-          </h1>
-          <div className="flex flex-wrap gap-3">
-            {SHOW_PRODUCTS && (
-              <Button
-                size="lg"
-                className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 whitespace-nowrap"
-                asChild
-              >
-                <a href="#products">{t("ph_cta_products")}</a>
-              </Button>
-            )}
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-base px-8 py-6 rounded-full bg-white/70 dark:bg-white/5 whitespace-nowrap"
-              asChild
-            >
-              <a href={salesDeck.bookingUrl} target="_blank" rel="noopener noreferrer">
-                {t("ph_cta_call")}
-              </a>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </ShaderBackground>
-  )
+  return <HeroLineup />
 }
 
 function ProductCard({ product }: { product: ProductCardData }) {
@@ -158,7 +132,7 @@ export function ProductsGrid() {
       <div className="container px-4 md:px-6 max-w-7xl">
         <h2 className="text-3xl font-semibold md:text-4xl tracking-tight text-foreground mb-10">{t("ph_products_title")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {PRODUCTS.map((product) => (
+          {PRODUCTS.filter((product) => isShownProduct(product.id)).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -186,9 +160,8 @@ export function FinalCta() {
             className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg whitespace-nowrap"
             asChild
           >
-            <a href="https://map.tecxmate.com" target="_blank" rel="noopener noreferrer">
-              {t("ph_final_map")}
-            </a>
+            {/* About tecxmate as a whole, not one product (Niko, 2026-11-29) */}
+            <a href="/">{t("ph_cta_products")}</a>
           </Button>
           <Button
             size="lg"

@@ -65,11 +65,11 @@ const SECTION_LABELS: Record<SectionKey, { title: string; desc: string }> = {
   },
   stories: {
     title: "Our Stories",
-    desc: "Homepage row of posts categorised 'Our Stories' in WordPress.",
+    desc: "Homepage row of posts in the News section 'Our Stories'.",
   },
   products: {
     title: "Our Products",
-    desc: "Homepage row of posts tagged 'projects' or categorised 'Our Products' in WordPress.",
+    desc: "Homepage row of posts in the News section 'Our Products'.",
   },
   about: {
     title: "About",

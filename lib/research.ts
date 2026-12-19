@@ -5,7 +5,7 @@
  * public on its project's site, with the title and finding that site uses.
  */
 
-export type ResearchProject = "TecxMap" | "DataTecx" | "AlphaTecx" | "eTecx" | "VoiceTecx"
+export type ResearchProject = "BizMap" | "DataTecx" | "AlphaTecx" | "Voltecx" | "VoiceTecx"
 
 type Bi = { en: string; zh: string }
 
@@ -27,7 +27,7 @@ export type Study = {
 export const STUDIES: Study[] = [
   {
     id: "cafe-zhongxiao",
-    project: "TecxMap",
+    project: "BizMap",
     title: { zh: "忠孝東路二段咖啡店位置研究", en: "Café Positions on Zhongxiao East Road, Section 2" },
     finding: {
       zh: "辦公客人多，但咖啡店也特別密集",
@@ -41,7 +41,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "pharmacy-access",
-    project: "TecxMap",
+    project: "BizMap",
     title: { zh: "臺灣藥局可近性偏低鄉鎮研究", en: "Townships with Low Pharmacy Access in Taiwan" },
     finding: {
       zh: "47 個鄉鎮沒有健保藥局，約 28 萬人住在那裡",
@@ -54,8 +54,8 @@ export const STUDIES: Study[] = [
     public: true,
   },
   {
-    id: "etecx-accuracy",
-    project: "eTecx",
+    id: "voltecx-accuracy",
+    project: "Voltecx",
     title: { zh: "電力電子模擬器準確度報告", en: "Power Electronics Simulator Accuracy Report" },
     finding: {
       zh: "338 項比對中有 322 項落在容許誤差內，對照解析解、ngspice 與規格書數值",
@@ -63,10 +63,9 @@ export const STUDIES: Study[] = [
     },
     topic: { zh: "電力電子", en: "Power electronics" },
     month: "2026-11",
-    // The product's own site is not public yet: the study links to its product page here, and the image is a local copy.
-    url: "/products/etecx",
-    image: { en: "/research/etecx-accuracy-en.png", zh: "/research/etecx-accuracy-zh.png" },
-    public: true,
+    // Hidden (Niko, 2026-11-28) until the product's own site is public.
+    url: "/products/voltecx",
+    public: false,
   },
   // VoiceTecx: the study's home is the product page's results (tecxmate/voicetecx docs/BENCHMARK-REPORT.md, claims
   // marked "Ads OK" or "On the website" only); the images are screenshots of those charts.
@@ -100,4 +99,4 @@ export const STUDIES: Study[] = [
   },
 ]
 
-export const PROJECTS: ResearchProject[] = ["TecxMap", "DataTecx", "AlphaTecx", "eTecx", "VoiceTecx"]
+export const PROJECTS: ResearchProject[] = ["BizMap", "DataTecx", "AlphaTecx", "Voltecx", "VoiceTecx"]

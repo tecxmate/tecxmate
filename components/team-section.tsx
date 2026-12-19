@@ -11,10 +11,10 @@ const DEFAULT_TEAM: TeamMember[] = [
   {
     id: "nikolas",
     name: "Nikolas Doan 段皇方",
-    role: { en: "CEO", vi: "CEO", zh: "CEO" },
+    role: { en: "CEO", vi: "", zh: "CEO" },
     description: {
       en: "MSc AI/Robotics (NTU, exp. '26). Former Google Cloud Startups. CEO TECXMATE.COM",
-      vi: "Thạc sĩ AI/Robotics (NTU, dự kiến '26). Cựu Google Cloud Startups. CEO TECXMATE.COM",
+      vi: "",
       zh: "NTU 人工智慧／機器人碩士（預計 2026 年取得）。前 Google Cloud Startups。TECXMATE.COM 執行長",
     },
     photo: "/avatars/niko_ava_color.jpg",
@@ -26,10 +26,10 @@ const DEFAULT_TEAM: TeamMember[] = [
   {
     id: "brian",
     name: "Brian Nguyen 阮文貴",
-    role: { en: "CTO", vi: "CTO", zh: "CTO" },
+    role: { en: "CTO", vi: "", zh: "CTO" },
     description: {
       en: "MS Gamification Engineering (NTUST, exp. '27). Built 3+ apps on App Store. Specialist in game mechanics for learning.",
-      vi: "Thạc sĩ Kỹ thuật Game hóa (NTUST, dự kiến '27). Đã phát hành hơn 3 ứng dụng trên App Store. Chuyên gia về cơ chế game ứng dụng vào học tập.",
+      vi: "",
       zh: "NTUST 遊戲化工程碩士（預計 2027 年取得）。已在 App Store 推出 3 款以上應用程式。專長為學習導向的遊戲機制。",
     },
     photo: "/avatars/brian_avatar.png",
@@ -40,7 +40,7 @@ const DEFAULT_TEAM: TeamMember[] = [
   {
     id: "andrea",
     name: "Andrea Peretto",
-    role: { en: "Business Developer", vi: "Phát triển kinh doanh", zh: "業務開發" },
+    role: { en: "Business Developer", vi: "", zh: "業務開發" },
     description: { en: "", vi: "", zh: "" },
     photo: "/avatars/peretto_avatar.JPG",
     linkedin: "https://vn.linkedin.com/in/peretto-andrea-53624738",
@@ -57,8 +57,8 @@ const HIDDEN_TEAM_MEMBER_IDS = new Set(["jane", "lynn"])
  * matches it.
  */
 const ROLE_OVERRIDES: Record<string, TeamMember["role"]> = {
-  nikolas: { en: "CEO", vi: "CEO", zh: "CEO" },
-  brian: { en: "CTO", vi: "CTO", zh: "CTO" },
+  nikolas: { en: "CEO", vi: "", zh: "CEO" },
+  brian: { en: "CTO", vi: "", zh: "CTO" },
 }
 
 function visibleTeamMembers(teamMembers: TeamMember[]) {

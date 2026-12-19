@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'TECXMATE',
     short_name: 'Tecxmate',
-    description: 'Frontier AI-native products',
+    description: 'Frontier AI products',
     start_url: '/',
     display: 'standalone',
     background_color: '#F6F3F1',
@@ -28,7 +28,7 @@ export default function manifest(): MetadataRoute.Manifest {
         type: 'image/png',
       },
       {
-        src: '/apple-touch-icon.png?v=3',
+        src: '/apple-touch-icon.png?v=4',
         sizes: '180x180',
         type: 'image/png',
       }

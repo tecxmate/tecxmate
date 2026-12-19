@@ -2,17 +2,16 @@ import "server-only"
 
 import { createHash } from "crypto"
 import { Redis } from "@upstash/redis"
-import { Resend } from "resend"
 import { z } from "zod"
-import { company } from "./company"
+import { bucket, useR2 } from "./storage"
 
 /**
  * Quote requests: a short qualification form the assistant can hand people to
  * when they would rather fill something in than keep chatting.
  *
- * Every submission goes to two places on purpose — email for immediate
- * awareness, Jira for the pipeline. One failing must never lose the lead, so
- * both are attempted and only a total failure is an error.
+ * Every submission is saved to the site's own private storage, then sent on
+ * by email and as a GitHub issue in a private repository. One failing must
+ * never lose the lead, so all are attempted and only a total failure is an error.
  */
 
 export const SERVICE_OPTIONS = [
@@ -23,16 +22,16 @@ export const SERVICE_OPTIONS = [
   "data",
   "ai-integration",
   "tecxmap",
-  "datatecx",
-  "alphatecx",
-  "etecx",
+  "voltecx",
   "voicetecx",
   "voicetecx-enterprise",
+  "coretecx",
+  "alphatecx",
   "not-sure",
 ] as const
 
 /** Products a visitor can preselect on /quote with ?product=<id>. */
-export const PRODUCT_OPTIONS = ["tecxmap", "datatecx", "alphatecx", "etecx", "voicetecx", "voicetecx-enterprise"] as const
+export const PRODUCT_OPTIONS = ["tecxmap", "voltecx", "voicetecx", "voicetecx-enterprise", "coretecx", "alphatecx"] as const
 export type ProductOption = (typeof PRODUCT_OPTIONS)[number]
 
 export const BUDGET_OPTIONS = ["under-10k", "10-30k", "30-100k", "over-100k", "not-decided"] as const
@@ -50,7 +49,7 @@ export const quoteSchema = z
     budget: z.enum(BUDGET_OPTIONS).default("not-decided"),
     timeline: z.enum(TIMELINE_OPTIONS).default("exploring"),
     details: z.string().trim().min(1, "Tell us a little about the project").max(4000),
-    language: z.enum(["en", "vi", "zh"]).default("en"),
+    language: z.enum(["en", "zh"]).catch("en"),
     /** Carried over when the assistant hands the visitor to the form. */
     conversationId: z.string().trim().max(80).optional().or(z.literal("")),
     /**
@@ -87,22 +86,49 @@ export async function enforceQuoteRateLimit(input: {
   return { ok: true }
 }
 
-export type DeliveryResult = { email: boolean; jira: boolean }
+export type DeliveryResult = { stored: boolean; telegram: boolean; sheet: boolean }
 
+/**
+ * Every request is first saved to the site's own storage (R2, under private/, which the media route never serves;
+ * listed at /admin/leads), then announced on Telegram and sent to the leads Google Sheet, whose Apps Script adds a row
+ * and emails official@ (docs/quote-intake-setup.md). The saved copy needs no secret, so a lead survives even when both
+ * channels fail; a channel that is not configured is logged as an error, never skipped silently.
+ * Niko, 2026-12-02: our own form and our own channels; Resend, Jira and GitHub issues are gone.
+ */
 export async function deliverQuote(quote: QuoteRequest, meta: { receivedAt: string }): Promise<DeliveryResult> {
-  const [email, jira] = await Promise.allSettled([
-    sendQuoteEmail(quote, meta.receivedAt),
-    createJiraIssue(quote, meta.receivedAt),
+  const [stored, telegram, sheet] = await Promise.allSettled([
+    storeQuote(quote, meta.receivedAt),
+    sendTelegram(quote, meta.receivedAt),
+    sendToSheet(quote, meta.receivedAt),
   ])
 
-  if (email.status === "rejected") console.error("[quote] email delivery failed:", email.reason)
-  if (jira.status === "rejected") console.error("[quote] jira delivery failed:", jira.reason)
+  if (stored.status === "rejected") console.error("[quote] saving the request failed:", stored.reason)
+  if (telegram.status === "rejected") console.error("[quote] telegram delivery failed:", telegram.reason)
+  if (sheet.status === "rejected") console.error("[quote] sheet delivery failed:", sheet.reason)
+  if (telegram.status === "fulfilled" && !telegram.value) console.error("[quote] telegram is not configured: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is empty")
+  if (sheet.status === "fulfilled" && !sheet.value) console.error("[quote] sheet is not configured: LEADS_SHEET_URL or LEADS_SHEET_SECRET is empty")
 
-  return {
-    email: email.status === "fulfilled" && email.value,
-    jira: jira.status === "fulfilled" && jira.value,
+  const result = {
+    stored: stored.status === "fulfilled" && stored.value,
+    telegram: telegram.status === "fulfilled" && telegram.value,
+    sheet: sheet.status === "fulfilled" && sheet.value,
   }
+  if (!result.telegram && !result.sheet) console.error("[quote] NOBODY WAS NOTIFIED of this request; saved:", result.stored)
+  return result
 }
+
+async function storeQuote(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  if (!useR2()) return false
+  const day = receivedAt.slice(0, 10)
+  const key = `${LEADS_PREFIX}${day}/${receivedAt.replace(/[:.]/g, "-")}-${crypto.randomUUID().slice(0, 8)}.json`
+  await (await bucket()).put(key, JSON.stringify({ receivedAt, ...quote }, null, 2), {
+    httpMetadata: { contentType: "application/json" },
+  })
+  return true
+}
+
+/** Where saved requests live in R2; the media route refuses anything under private/. */
+export const LEADS_PREFIX = "private/leads/"
 
 function formatQuote(quote: QuoteRequest, receivedAt: string): string {
   return [
@@ -125,76 +151,49 @@ function formatQuote(quote: QuoteRequest, receivedAt: string): string {
   ].join("\n")
 }
 
-async function sendQuoteEmail(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) return false
-  const resend = new Resend(apiKey)
-  const to = process.env.QUOTE_NOTIFY_EMAIL || process.env.CHATBOT_TRANSCRIPT_EMAIL || company.contactEmail
-  const from = process.env.RESEND_FROM_EMAIL || "Tecxmate Website <onboarding@resend.dev>"
-  // Resend reports failures in the response body rather than throwing, so an
-  // unchecked call would report a delivered lead that never arrived.
-  const { error } = await resend.emails.send({
-    from,
-    to,
-    subject: `Quote request — ${quote.name}${quote.company ? ` (${quote.company})` : ""}`,
-    replyTo: quote.email || undefined,
-    text: formatQuote(quote, receivedAt),
+/**
+ * Announces the request in the team's Telegram chat, through a bot (TELEGRAM_BOT_TOKEN from @BotFather) posting to
+ * TELEGRAM_CHAT_ID (a group the bot was added to). Plain text, so nothing a visitor typed is read as formatting.
+ */
+async function sendTelegram(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim()
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim()
+  if (!token || !chatId) return false
+  const text = formatQuote(quote, receivedAt).slice(0, 4000) // Telegram's limit is 4096 characters
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(10_000),
   })
-  if (error) throw new Error(`Resend: ${error.name} — ${error.message}`)
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "")
+    throw new Error(`Telegram returned ${res.status}: ${detail.slice(0, 200)}`)
+  }
   return true
 }
 
 /**
- * Files the lead as a Jira issue. Uses REST v3, which requires the description
- * in Atlassian Document Format rather than a plain string — a raw string is
- * accepted by the API and then renders empty, so it is built explicitly here.
+ * Sends the request to the leads Google Sheet's Apps Script web app (LEADS_SHEET_URL), which appends a row and emails
+ * official@ from the company's own Google account. LEADS_SHEET_SECRET goes with it, so the script ignores anyone else
+ * who finds the URL. The script is in docs/quote-intake-setup.md.
  */
-async function createJiraIssue(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
-  const baseUrl = (process.env.JIRA_BASE_URL || "https://tecxmate.atlassian.net").replace(/\/$/, "")
-  const projectKey = process.env.JIRA_PROJECT_KEY
-  const email = process.env.JIRA_EMAIL
-  const token = process.env.JIRA_API_TOKEN
-  if (!projectKey || !email || !token) return false
-
-  const auth = Buffer.from(`${email}:${token}`).toString("base64")
-  const response = await fetch(`${baseUrl}/rest/api/3/issue`, {
+async function sendToSheet(quote: QuoteRequest, receivedAt: string): Promise<boolean> {
+  const url = process.env.LEADS_SHEET_URL?.trim()
+  const secret = process.env.LEADS_SHEET_SECRET?.trim()
+  if (!url || !secret) return false
+  const res = await fetch(url, {
     method: "POST",
-    headers: {
-      Authorization: `Basic ${auth}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      fields: {
-        project: { key: projectKey },
-        issuetype: { name: process.env.JIRA_ISSUE_TYPE || "Task" },
-        summary: `Lead: ${quote.name}${quote.company ? ` — ${quote.company}` : ""} (${quote.service})`,
-        description: toAdf(formatQuote(quote, receivedAt)),
-      },
-    }),
-    signal: AbortSignal.timeout(10_000),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret, receivedAt, ...quote, website: undefined }),
+    redirect: "follow",
+    signal: AbortSignal.timeout(15_000),
   })
-
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "")
-    throw new Error(`Jira returned ${response.status}: ${detail.slice(0, 300)}`)
+  const body = await res.text().catch(() => "")
+  if (!res.ok || !body.includes('"ok":true')) {
+    throw new Error(`Sheet script returned ${res.status}: ${body.slice(0, 200)}`)
   }
   return true
-}
-
-/** Minimal Atlassian Document Format: one paragraph per line, blanks skipped. */
-function toAdf(text: string) {
-  return {
-    type: "doc",
-    version: 1,
-    content: text
-      .split("\n")
-      .filter((line) => line.trim().length > 0)
-      .map((line) => ({
-        type: "paragraph",
-        content: [{ type: "text", text: line }],
-      })),
-  }
 }
 
 let redisClient: Redis | null | undefined

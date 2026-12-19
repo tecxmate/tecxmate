@@ -7,7 +7,7 @@ import type { Metadata } from "next"
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
 const title = "VoiceTecx Enterprise – Dictation on your own office server"
 const description =
-  "VoiceTecx Enterprise: your office server does the speech recognition for every Mac in the office. Speech and text stay in the building, nothing is kept. The voice input for DataTecx. Now looking for pilot firms."
+  "VoiceTecx Enterprise: your office server does the speech recognition for every Mac in the office. Speech and text stay in the building, nothing is kept. The voice input for CoreTecx. Now looking for pilot firms."
 // The address that serves the file directly (the site URL setting points at a host that redirects).
 const shareImage = {
   url: "https://www.tecxmate.com/products/voicetecx-share.png?v=2",

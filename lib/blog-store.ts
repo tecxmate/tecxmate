@@ -1,9 +1,9 @@
 import { putStored, readStoredJSON, storageConfigured } from "./storage"
-import type { WPBlogPost } from "./wordpress"
+import type { BlogPost } from "./blog"
 
 const BLOG_POSTS_PATHNAME = "blog/posts.json"
 
-export type StoredBlogPost = WPBlogPost & {
+export type StoredBlogPost = BlogPost & {
   id: number
   publishedAt: string
   updatedAt: string

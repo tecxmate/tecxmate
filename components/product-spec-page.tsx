@@ -18,6 +18,8 @@ export function ProductSpecPage({
   const ext = (href: string) => (href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })
   const [open, setOpen] = useState<boolean[]>(() => spec.groups.map((_, i) => i === 0))
   const allOpen = open.every(Boolean)
+  // A single group is shown open, with no toggle (VoiceTecx); products with several groups keep the drop-downs.
+  const single = spec.groups.length === 1 // no group heading and no summary line either (Niko, 2026-11-29)
   const L = lang === "zh"
     ? { products: "產品", specs: "規格", expand: "全部展開", collapse: "全部收合" }
     : { products: "Products", specs: "Specifications", expand: "Expand all", collapse: "Collapse all" }
@@ -27,7 +29,7 @@ export function ProductSpecPage({
     {customHero ?? (
     <div className="container px-4 md:px-6 max-w-6xl pt-6 md:pt-10">
       <p className="text-sm text-muted-foreground mb-6">
-        <a href="/#products" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
+        <a href="/" className="hover:underline">{L.products}</a> › <span className="font-semibold text-foreground">{spec.name}</span>
       </p>
 
       <section className={`grid grid-cols-1 ${heroArt ? "md:grid-cols-2" : "md:grid-cols-[5fr_7fr]"} gap-8 md:gap-14 items-center pb-12`}>
@@ -44,11 +46,12 @@ export function ProductSpecPage({
         ) : (
         <div className="relative aspect-square w-full max-w-[240px] md:max-w-none bg-[#1d1d1f] dark:bg-[#1c1c1e] border border-[#3a3a3c] grid place-items-center overflow-hidden">
           <div className="absolute inset-[9%] border border-[#3a3a3c]" aria-hidden="true" />
-          <div className="relative w-full text-center">
+          <div className="relative w-full min-w-0 text-center">
             <div className="px-[16%]">
               <ProductWordmark name={spec.name} className="block w-full h-auto text-white" />
             </div>
-            <p className="mt-3 px-[11%] whitespace-nowrap text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.04em] sm:tracking-[0.12em] text-[#a1a1a6]">{tx(spec.sub)}</p>
+            {/* wraps onto balanced lines when long (Voltecx's tagline), so it can never push the tile wider */}
+            <p className="mt-3 px-[11%] text-balance leading-snug text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.04em] sm:tracking-[0.12em] text-[#a1a1a6]">{tx(spec.sub)}</p>
           </div>
           <div className="absolute left-[9%] right-[9%] bottom-[4%] flex justify-between" aria-hidden="true">
             {Array.from({ length: 14 }, (_, i) => (
@@ -101,20 +104,20 @@ export function ProductSpecPage({
       <section id="specs" className={`grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14 scroll-mt-28 ${customHero ? "pt-20 md:pt-28" : ""}`}>
         <aside>
           <h2 className="text-2xl font-semibold text-foreground mb-2">{L.specs}</h2>
-          <p className="text-sm text-muted-foreground">{tx(spec.summary)}</p>
+          {!single && <p className="text-sm text-muted-foreground">{tx(spec.summary)}</p>}
         </aside>
         <div className="min-w-0">
-          <button
+          {!single && <button
             type="button"
             onClick={() => setOpen(spec.groups.map(() => !allOpen))}
             className={`mb-4 px-3 py-2 text-sm font-semibold border border-foreground text-foreground ${customHero ? "rounded-full px-4" : ""}`}
           >
             {allOpen ? L.collapse : L.expand}
-          </button>
+          </button>}
           <div className="border-b border-border">
             {spec.groups.map((g, i) => (
               <div key={g.title.en} className="border-t border-border">
-                <button
+                {single ? null : <button
                   type="button"
                   aria-expanded={open[i]}
                   onClick={() => setOpen(open.map((v, j) => (j === i ? !v : v)))}
@@ -122,8 +125,8 @@ export function ProductSpecPage({
                 >
                   {tx(g.title)}
                   <ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${open[i] ? "rotate-180" : ""}`} aria-hidden="true" />
-                </button>
-                {open[i] && (
+                </button>}
+                {(single || open[i]) && (
                   <div className="pb-5">
                     <dl className="grid grid-cols-1 sm:grid-cols-[2fr_3fr] sm:gap-x-6">
                       {g.rows.map(([k, v], r) => (
@@ -133,6 +136,28 @@ export function ProductSpecPage({
                         </div>
                       ))}
                     </dl>
+                    {g.compare && (
+                      // Side by side on wider screens; on phones each row shows its two values under their names.
+                      <div className="mt-6" role="table" aria-label={`${tx(g.compare.cols[0])} / ${tx(g.compare.cols[1])}`}>
+                        <div role="row" className="hidden sm:grid sm:grid-cols-[2fr_1.5fr_1.5fr] sm:gap-x-6 border-b border-border pb-3">
+                          <span role="columnheader" />
+                          {g.compare.cols.map((c) => (
+                            <span key={c.en} role="columnheader" className="text-[15px] font-semibold text-foreground">{tx(c)}</span>
+                          ))}
+                        </div>
+                        {g.compare.rows.map(([k, a, b], r) => (
+                          <div key={k.en} role="row" className={`grid grid-cols-2 sm:grid-cols-[2fr_1.5fr_1.5fr] gap-x-6 py-3 ${r ? "border-t border-border" : ""}`}>
+                            <span role="rowheader" className="col-span-2 sm:col-span-1 pb-1 sm:pb-0 text-[15px] text-muted-foreground">{tx(k)}</span>
+                            {[a, b].map((v, j) => (
+                              <span key={j} role="cell" className="text-[15px] text-foreground min-w-0">
+                                <span className="sm:hidden block text-xs font-semibold text-muted-foreground">{tx(g.compare!.cols[j])}</span>
+                                {tx(v)}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {g.note && <p className="text-sm text-muted-foreground mt-1">{tx(g.note)}</p>}
                   </div>
                 )}

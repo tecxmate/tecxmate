@@ -1,10 +1,8 @@
-import type { WPBlogPost } from "./wordpress"
+import type { BlogPost } from "./blog"
 
 /**
- * The three categories the homepage blog section is split into. A post is
- * shown under a tab only when its WordPress category matches that tab's
- * `wpCategory` name — so these strings must exist verbatim as categories in
- * WordPress. Posts in any other category are not surfaced on the homepage.
+ * The three sections News is split into. A post is shown under a tab when its
+ * category (content/news/posts.json) matches that tab's `wpCategory` name.
  */
 export const BLOG_CATEGORY_TABS = [
   {
@@ -27,7 +25,7 @@ export const BLOG_CATEGORY_TABS = [
     id: "industry-news",
     wpCategory: "Industry News",
     labelKey: "blog_tab_industry_news",
-    // "News" is the category the WordPress blog already files industry pieces
+    // "News" is the category older industry pieces were filed
     // under; "Automated News" is what the agent used before the rename.
     aliases: ["News", "Automated News"],
     tags: [],
@@ -49,7 +47,7 @@ function normalize(value: string): string {
   return value.trim().toLowerCase()
 }
 
-export function postsForTab(posts: readonly WPBlogPost[], tab: BlogCategoryTab): WPBlogPost[] {
+export function postsForTab(posts: readonly BlogPost[], tab: BlogCategoryTab): BlogPost[] {
   const categories = new Set([tab.wpCategory, ...tab.aliases].map(normalize))
   const tags = new Set(tab.tags.map(normalize))
 
@@ -58,4 +56,13 @@ export function postsForTab(posts: readonly WPBlogPost[], tab: BlogCategoryTab):
       categories.has(normalize(post.category || "")) ||
       (post.tags ?? []).some((tag) => tags.has(normalize(tag))),
   )
+}
+
+/** A post's category in the reader's language: the three News sections have labels; anything else shows as stored. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- t is typed by the site's key union
+export function categoryLabel(category: string, t: (key: any) => string): string {
+  const tab = BLOG_CATEGORY_TABS.find(
+    (tb) => normalize(tb.wpCategory) === normalize(category) || tb.aliases.some((a) => normalize(a) === normalize(category)),
+  )
+  return tab ? t(tab.labelKey) : category
 }

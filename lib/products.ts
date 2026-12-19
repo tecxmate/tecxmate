@@ -1,8 +1,8 @@
-import type { WPBlogPost } from "./wordpress"
+import type { BlogPost } from "./blog"
 
 /**
  * The fixed lineup shown in the homepage "Our Products" section. Each card is
- * backed by a WordPress post: the card links to it once a post with the given
+ * backed by a News post: the card links to it once a post with the given
  * slug — or tagged with the product id, which lets translated posts under other
  * slugs match too — is published. Until then the card shows "Coming soon".
  */
@@ -14,7 +14,7 @@ export const PRODUCTS = [
 
 export type Product = (typeof PRODUCTS)[number]
 
-export function postForProduct(posts: readonly WPBlogPost[], product: Product): WPBlogPost | undefined {
+export function postForProduct(posts: readonly BlogPost[], product: Product): BlogPost | undefined {
   return (
     posts.find((post) => post.slug === product.slug) ??
     posts.find((post) => (post.tags ?? []).some((tag) => tag.trim().toLowerCase() === product.id))

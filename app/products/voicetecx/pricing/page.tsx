@@ -5,9 +5,9 @@ import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import type { Metadata } from "next"
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const title = "VoiceTecx pricing"
+const title = "SkyTecx pricing"
 const description =
-  "VoiceTecx pricing: free to start, founder offer NT$99 a month, Personal NT$149 a month or NT$1,490 a year, Team per seat, Enterprise on your own server. Prices in NT$, tax included."
+  "SkyTecx pricing: free to start, founder offer NT$99 a month, Personal NT$149 a month or NT$1,490 a year, Team per seat, Enterprise on your own server. Prices in NT$, tax included."
 
 export const metadata: Metadata = {
   title,

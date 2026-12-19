@@ -12,19 +12,20 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
-  const ctas = spec.ctas.slice(0, 2)
+  // Mac, Windows and the founder offer (Niko, 2026-12-05)
+  const ctas = spec.ctas.slice(0, 3)
   return (
-    <section id="top" className="scroll-mt-28 pt-10 md:pt-16 pb-16 md:pb-24 overflow-hidden">
+    <section id="top" className="scroll-mt-28 pt-4 md:pt-16 pb-16 md:pb-24 overflow-hidden">
       {/* Side by side on wider screens, the scene on the left so it is seen without scrolling (Niko, 2026-11-29);
-          on phones the words come first, the scene below. */}
-      <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[7fr_5fr] gap-10 md:gap-12 items-center">
-        <div className="order-2 md:order-1 min-w-0">
+          on phones the scene comes first too, so it is seen at once (Niko, 2026-11-29). */}
+      <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[7fr_5fr] gap-6 md:gap-12 items-center">
+        <div className="min-w-0">
           <VoiceTecxHeroArt />
         </div>
-        <div className="order-1 md:order-2 text-center md:text-left">
+        <div className="text-center md:text-left">
           <h1 className="text-6xl lg:text-7xl">
-            <ProductWordmark name="VoiceTecx" className="mx-auto md:mx-0 block h-[0.78em] w-auto max-w-full text-foreground" />
-            <span className="sr-only">VoiceTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
+            <ProductWordmark name="SkyTecx" className="mx-auto md:mx-0 block h-[0.78em] w-auto max-w-full text-foreground" />
+            <span className="sr-only">SkyTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
           </h1>
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
           <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">
@@ -47,3 +48,4 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
     </section>
   )
 }
+

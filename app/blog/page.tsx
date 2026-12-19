@@ -1,9 +1,10 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogListing } from "@/components/blog-listing"
+import { NewsHeader } from "@/components/news-header"
 import type { Metadata } from "next"
 import Script from "next/script"
-import { wpGetAllPosts } from "@/lib/wordpress"
+import { getAllPosts } from "@/lib/blog"
 import { Suspense } from "react"
 import { generateCountryKeywords } from "@/lib/keywords"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
@@ -82,7 +83,7 @@ export default async function BlogPage() {
   const content = await readContent({ revalidate: 60 })
   if (!isSectionEnabled(content, "blog")) notFound()
 
-  const posts = await wpGetAllPosts()
+  const posts = await getAllPosts()
 
   // Generate structured data for blog listing page
   const blogStructuredData = {
@@ -143,19 +144,11 @@ export default async function BlogPage() {
       />
       <div className="min-h-screen bg-background overflow-x-hidden w-full">
         <Navbar />
-        <main className="overflow-x-hidden w-full">
-          <section className="bg-primary/5 dark:bg-primary/10 py-16 md:py-24">
-            <div className="container px-4 md:px-6">
-              <div className="mx-auto max-w-2xl text-center">
-                <h1 className="text-3xl font-semibold md:text-4xl lg:text-5xl mb-6 text-foreground">News & Insights</h1>
-                <p className="mt-4 text-muted-foreground md:text-xl/relaxed">
-                  Stay updated with the latest trends and insights
-                </p>
-              </div>
-            </div>
-          </section>
+        <main className="overflow-x-hidden w-full pt-16">
+          {/* No banner: the bar already says News (Niko, 2026-12-01). The heading stays for screen readers and search. */}
+          <NewsHeader />
 
-          <section className="py-12 md:py-16">
+          <section>
             <div className="container px-4 md:px-6">
               <Suspense fallback={
                 <div className="flex justify-center py-12">

@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { ThemedImage } from "@/components/themed-image"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight, Search, X, Eye, Star } from "lucide-react"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
-import type { WPBlogPost as BlogPost } from "@/lib/wordpress"
-import { BLOG_CATEGORY_TABS, postsForTab } from "@/lib/blog-categories"
+import type { BlogPost } from "@/lib/blog"
+import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
 export function BlogListing() {
@@ -163,13 +164,14 @@ export function BlogListing() {
   }
 
   return (
-    <section className="py-12 md:py-16 overflow-x-hidden w-full">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-hidden w-full">
       <div className="container px-4 md:px-6 w-full max-w-full">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-3">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
             <div className="mb-8 flex flex-wrap items-center gap-1 border-b border-border">
-              {BLOG_CATEGORY_TABS.map((tab) => {
+              {/* a section with no posts gets no tab */}
+              {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
                 return (
                   <Link
@@ -213,7 +215,7 @@ export function BlogListing() {
               <>
                 {(selectedCategory || selectedTag || searchParam) && (
                   <div className="mb-6">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-muted-foreground">
                       Found {displayPosts.length} post{displayPosts.length !== 1 ? "s" : ""}
                       {selectedTag && ` tagged with "${selectedTag}"`}
                       {selectedCategory && selectedCategory !== "All" && ` in category "${selectedCategory}"`}
@@ -229,7 +231,7 @@ export function BlogListing() {
                     className="block"
                   >
                     <div className="aspect-video w-full overflow-hidden relative">
-                      <Image
+                      <ThemedImage srcDark={post.coverImageDark}
                         src={post.coverImage || "/placeholder.svg?height=200&width=400"}
                         alt={post.title}
                         fill
@@ -243,7 +245,7 @@ export function BlogListing() {
                   <CardContent className="p-6">
                     <div className="mb-2">
                       <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-                        {post.category}
+                        {categoryLabel(post.category, t)}
                       </span>
                     </div>
                       <div className="mb-4 flex items-center gap-4 text-sm text-muted-foreground">
@@ -281,7 +283,7 @@ export function BlogListing() {
                           <Link
                             key={tag}
                             href={`/blog?tag=${encodeURIComponent(tag)}`}
-                            className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors"
+                            className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-foreground/80 hover:bg-primary/10 hover:text-primary transition-colors"
                           >
                             {tag}
                           </Link>
@@ -294,7 +296,7 @@ export function BlogListing() {
                       href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
                       className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                     >
-                      <span>Read More</span>
+                      <span>{t("news_read_more")}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </CardFooter>
@@ -326,7 +328,7 @@ export function BlogListing() {
               {(selectedCategory || selectedTag || searchParam) && (
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-semibold text-gray-700">Active Filters</h3>
+                    <h3 className="text-sm font-semibold text-foreground/80">Active Filters</h3>
                     <button
                       onClick={clearFilters}
                       className="text-xs text-primary hover:underline"
@@ -382,7 +384,7 @@ export function BlogListing() {
                     <li key={post.id}>
                       <Link href={`/blog/${post.slug}`} className="group flex gap-3">
                         <div className="h-16 w-16 shrink-0 overflow-hidden relative">
-                          <Image
+                          <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill

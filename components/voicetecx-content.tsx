@@ -1,8 +1,7 @@
 "use client"
 
 import {
-  ArrowDown, ArrowRight, Briefcase, Check, CloudOff, Feather, FileAudio, FileText, Hash, Mail, MessageCircle, Mic, Scale,
-  Stethoscope, Subtitles, X,
+  ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Hash, Lock, Mail, MessageCircle, Mic, Subtitles, Users, Volume2, X,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
@@ -15,11 +14,14 @@ type Key = Parameters<T>[0]
 // Every claim here comes from the voicetecx repo (README.md, FINDINGS.md, eval/) as of 2026-11-26.
 // The page sells the result, not the parts: model names appear only in the FAQ's credits (Niko: users see the
 // language, not the model; the licences require the credit somewhere).
+// What people do with it, not who they are (Niko, 2026-11-29): many jobs share the same work, and meetings come first.
+// Meetings are transcribed from the recording (audio files), not live.
 const AUDIENCE: { icon: LucideIcon; title: Key; body: Key }[] = [
-  { icon: Scale, title: "vt_a1_t", body: "vt_a1_d" },
-  { icon: Stethoscope, title: "vt_a2_t", body: "vt_a2_d" },
-  { icon: Briefcase, title: "vt_a3_t", body: "vt_a3_d" },
-  { icon: Feather, title: "vt_a4_t", body: "vt_a4_d" },
+  { icon: Users, title: "vt_u1_t", body: "vt_u1_d" },
+  { icon: MessageCircle, title: "vt_u2_t", body: "vt_u2_d" },
+  { icon: FileText, title: "vt_u3_t", body: "vt_u3_d" },
+  { icon: Lock, title: "vt_u4_t", body: "vt_u4_d" },
+  { icon: Subtitles, title: "vt_u5_t", body: "vt_u5_d" },
 ]
 // tecxmate/voicetecx eval/results-latency-apple.md and eval/results-apple-niko.md: the same 25 Taiwan Mandarin
 // recordings (one speaker) through every system on one M5 MacBook Pro. MediaTek and OpenAI are the original models
@@ -27,8 +29,18 @@ const AUDIENCE: { icon: LucideIcon; title: Key; body: Key }[] = [
 // these recordings (not flattered). Bars start at 0. pending = a mode still being measured on the same recordings.
 // The winner of each chart is highlighted, whoever it is (Niko, 2026-11-28): on speed that is Apple.
 // acc: the row's character accuracy, shown beside a speed so fast never reads as same quality (the lead, 2026-11-28).
-type Row = { label: Key | "VoiceTecx"; sub?: Key; value?: number; display?: string; acc?: number }
-type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boolean; rows: Row[] }
+// Who made each part of a bar (Niko, 2026-12-06): MediaTek orange, OpenAI black, tecxmate purple, Apple grey.
+// `parts` are cumulative end values, left to right; without them the bar is one colour by `by`.
+type Maker = "mtk" | "oai" | "tecx" | "apple"
+const MAKER_BG: Record<Maker, string> = {
+  mtk: "bg-[#F39800]",
+  oai: "bg-[#1C1C1E] dark:bg-[#E5E5EA]",
+  tecx: "bg-primary",
+  apple: "bg-[#AEAEB2] dark:bg-[#636366]",
+}
+type Row = { label: Key | "VoiceTecx"; sub?: Key; value?: number; display?: string; acc?: number; by?: Maker; parts?: { to: number; by: Maker }[] }
+type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boolean; rows: Row[]; legend?: Maker[]; tie?: number }
+// `tie`: rows within this many points of the best also count as best (a gap inside the margin of error is no win).
 // One table for all three comparison charts (Niko, 2026-11-28: every VoiceTecx mode, named; sorted best first).
 // VoiceTecx rows: tecxmate/voicetecx eval/results-modes-niko.md, one run on Niko's 25 recordings; accuracy and
 // punctuation from its "without the fitted fixes" table (the one to put next to Apple's), seconds on battery in Low
@@ -44,12 +56,69 @@ const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[
   { label: "vt_c_macos", acc: 87.2, punct: 34, sec: 0.08 },
   { label: "vt_c_apple_sa", acc: 84.5, punct: 70, sec: 0.05 },
 ]
+// Credit where it is due (Niko, 2026-12-06). Character accuracy: VoiceTecx's Chinese words are MediaTek Breeze's
+// (Standard, Speed first and Light score what Breeze alone scores), and Fast is Whisper's. Punctuation: the base
+// model's own score, then tecxmate's add-on (the merge and B2) as the purple end: Standard and Speed first start from
+// Whisper's 74, Light from Breeze's 9, Fast from Whisper's 74 (eval/results-modes-niko.md, results-latency-apple.md).
+const ACC_BY: Partial<Record<Row["label"], Maker>> = {
+  vt_m_std: "mtk", vt_m_speed: "mtk", vt_c_light_test: "mtk", vt_c_breeze: "mtk", vt_c_fast_test: "oai", vt_c_whisper: "oai",
+  vt_c_macos: "apple", vt_c_apple_sa: "apple",
+}
+const PUNCT_BASE: Partial<Record<Row["label"], [Maker, number]>> = {
+  vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
+}
 const CHARTS: Chart[] = [
-  { title: "vt_c1_title", scale: "vt_c_scale", max: 100, rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1) })) },
-  { title: "vt_c2_title", scale: "vt_c_scale", max: 100, rows: COMPARE.map((c) => ({ label: c.label, value: c.punct, display: String(c.punct) })) },
+  // Punctuation first (Niko, 2026-12-08): it is where VoiceTecx leads.
   {
-    title: "vt_c3_title", scale: "vt_c_scale_s_acc", max: 2, unit: " s", lower: true,
-    rows: COMPARE.map((c) => ({ label: c.label, value: c.sec, display: c.sec.toFixed(2), acc: c.acc })),
+    title: "vt_c2_title", scale: "vt_c_scale", max: 100,
+    rows: COMPARE.map((c) => {
+      const base = PUNCT_BASE[c.label]
+      return {
+        label: c.label, value: c.punct, display: String(c.punct), by: ACC_BY[c.label],
+        parts: base ? [{ to: base[1], by: base[0] }, { to: c.punct, by: "tecx" as Maker }] : undefined,
+      }
+    }),
+  },
+  {
+    title: "vt_c1_title", scale: "vt_c_scale", max: 100,
+    rows: COMPARE.map((c) => ({ label: c.label, value: c.acc, display: c.acc.toFixed(1), by: ACC_BY[c.label] })),
+  },
+  // The time-to-text chart was removed (Niko, 2026-11-29); the seconds stay in COMPARE and in the specs.
+]
+// Speaking against typing, an estimate from published studies (Niko, 2026-12-06), not our own test: speaking 153 wpm
+// (Ruan et al., Stanford, PACM IMWUT 2017, English dictation incl. corrections); typing 52 wpm on average and 120 for
+// the fastest (Dhakal et al., CHI 2018, 136 million keystrokes from 168,000 people). The source line is under the chart.
+const WPM: Chart = {
+  title: "vt_c3_title", scale: "vt_c3_scale", max: 160, unit: "",
+  rows: [
+    // VoiceTecx, an estimate (Niko, 2026-12-06: "add now"): a minute of speech at 153 wpm, then Standard's median
+    // 1.92 s from end of speech to text (eval/results-modes-niko.md): 153 × 60 / 61.92 ≈ 148. To be replaced by the
+    // full-sentence test's own timing.
+    { label: "vt_w_vtx", value: 148, display: "≈148" },
+    { label: "vt_w_fast", value: 120, display: "120" },
+    { label: "vt_w_avg", value: 52, display: "52" },
+  ],
+}
+// Public test sets (Niko, 2026-12-07): tecxmate/voicetecx PR #67, eval/public/results.md. Accuracy = 100 − mixed error
+// rate (each Chinese character and each English word one token), 500-utterance subsets, seed 20261206. VoiceTecx as
+// shipped, without B2 (it only opens in the signed Mac app); with or without the word packs gives the same score here.
+// Its words are Breeze's, so its bar is MediaTek orange. Breeze reproduces MediaTek's card on CSZS (12.94 vs 13.01).
+const PUBLIC: Chart[] = [
+  {
+    title: "vt_pub_cszs", scale: "vt_pub_cszs_scale", max: 100, legend: ["mtk", "oai"], tie: 0.5, // 95 % intervals overlap
+    rows: [
+      { label: "vt_m_std", value: 87.4, display: "87.4", by: "mtk" },
+      { label: "vt_c_breeze", value: 87.1, display: "87.1", by: "mtk" },
+      { label: "vt_c_whisper", value: 78.8, display: "78.8", by: "oai" },
+    ],
+  },
+  {
+    title: "vt_pub_cv", scale: "vt_pub_cv_scale", max: 100, legend: ["mtk", "oai"], tie: 0.5,
+    rows: [
+      { label: "vt_m_std", value: 94.1, display: "94.1", by: "mtk" },
+      { label: "vt_c_breeze", value: 94.1, display: "94.1", by: "mtk" },
+      { label: "vt_c_whisper", value: 92.7, display: "92.7", by: "oai" },
+    ],
   },
 ]
 const MODE_ROWS = (vals: (number | undefined)[], d: (v: number) => string = (v) => v.toFixed(1)): Row[] =>
@@ -71,13 +140,6 @@ const BEFORE_AFTER: { kind: Key; why: Key; heard: string; wrote: string; mark: s
   // Spoken amounts (3 萬 5 千), law articles (第一百八十四條) and spoken times (11 點 45 分) are written as heard by
   // default now; turning them into digits waits for the team's review (Niko, 2026-11-29). Keep them off the page.
 ]
-// eval/results-vocab-gate.md: list sizes, and false changes on correct text at each version ("How it got to zero").
-const SCALE: { n: string; label: Key }[] = [
-  { n: "368", label: "vt_s_n_districts" },
-  { n: "35,798", label: "vt_s_n_roads" },
-  { n: "367", label: "vt_s_n_stations" },
-  { n: "117", label: "vt_s_n_agencies" },
-]
 const MODES: Chart[] = [
   // tecxmate/voicetecx eval/results-modes-niko.md, "without the fitted fixes" table: every mode in one run on Niko's 25
   // recordings (accuracy = 100 − CER). With your Vocabulary is not in that run, so it waits for the next one.
@@ -91,16 +153,39 @@ const ITEM = "shrink-0 w-[85%] snap-start md:w-auto"
 const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q1", a: "vt_q1_a" },
   { q: "vt_q2", a: "vt_q2_a" },
+  { q: "vt_q9", a: "vt_q9_a" },
   { q: "vt_q3", a: "vt_q3_a" },
+  { q: "vt_q8", a: "vt_q8_a" },
   { q: "vt_q4", a: "vt_q4_a" },
   { q: "vt_q6", a: "vt_q6_a" },
   { q: "vt_q7", a: "vt_q7_a" },
 ]
 
-// Wide enough for "Best 92.8/100" and "Measuring", so every bar ends at the same place.
-const VALUE_COL = "w-[6.75rem] shrink-0"
+// Wide enough for "Best 92.8" and "Measuring", so every bar ends at the same place.
+const VALUE_COL = "w-[5.5rem] shrink-0"
+// Simpler charts (Niko, 2026-12-08: "less bounding box, align similar elements"): from md up no box around each chart,
+// thin dividers between them, and one legend above them all, so titles, first rows and axes line up across columns.
+// Phones keep the box, since there the charts are cards that swipe sideways.
+// Every column gets the same padding (so all charts are the same width); the grid's negative margin keeps the outer
+// edges in line with the rest of the page.
+const CHART_GRID = "md:gap-0 md:-mx-8 md:divide-x md:divide-border"
+const CHART_ITEM = `${ITEM} md:px-8`
 
-function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: Chart & { children?: ReactNode }) {
+function Legend({ makers, className = "" }: { makers: Maker[]; className?: string }) {
+  const { t } = useLanguage()
+  return (
+    <span className={`flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground ${className}`}>
+      {makers.map((m) => (
+        <span key={m} className="inline-flex items-center gap-1.5">
+          <span className={`h-2.5 w-2.5 rounded-sm ${MAKER_BG[m]}`} aria-hidden="true" />
+          {t(`vt_maker_${m}` as Key)}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function BarChart({ title, scale, max, unit = "", lower, rows, legend, tie = 0, children }: Chart & { children?: ReactNode }) {
   const { t } = useLanguage()
   const name = (l: Row["label"]) => (l === "VoiceTecx" ? "VoiceTecx" : t(l))
   const values = rows.flatMap((r) => (r.value === undefined ? [] : [r.value]))
@@ -110,14 +195,15 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: C
   const best = lower ? Math.min(...values) : Math.max(...values)
   const pending = rows.length - values.length
   return (
-    <figure className="rounded-3xl border border-border bg-card p-6 m-0">
+    <figure className="m-0 h-full rounded-3xl border border-border bg-card p-6 md:rounded-none md:border-0 md:bg-transparent md:p-0">
       <figcaption className="mb-5">
         <span className="block text-lg font-semibold text-foreground">{t(title)}</span>
         <span className="block text-sm text-muted-foreground">{t(scale)}</span>
+        {legend && <Legend makers={legend} className="mt-3" />}
       </figcaption>
       <div className="space-y-4" role="list">
         {sorted.map((r) => {
-          const win = r.value === best
+          const win = r.value !== undefined && Math.abs(r.value - best) <= tie
           return (
           // Phones get a minimal chart (Niko): rows still being measured, model lines and the axis show from md up.
           <div key={String(r.label)} role="listitem" className={r.value === undefined ? "hidden md:block" : undefined} title={`${name(r.label)}: ${r.display ?? t("vt_c_pending")}${r.display ? unit : ""}`}>
@@ -128,8 +214,15 @@ function BarChart({ title, scale, max, unit = "/100", lower, rows, children }: C
             {r.sub && <p className="hidden md:block mb-1.5 truncate text-xs text-muted-foreground">{t(r.sub)}</p>}
             <div className="flex items-center gap-3">
               {/* The track is the full scale, so the gap looks as large as it is, no larger. */}
-              <div className={`h-3 flex-1 rounded-r-[4px] ${r.value === undefined ? "border border-dashed border-border" : "bg-muted"}`}>
-                {r.value !== undefined && (
+              <div className={`h-3 flex-1 rounded-r-[4px] ${r.value === undefined ? "border border-dashed border-border" : "bg-foreground/[0.07]"}`}>
+                {r.value !== undefined && (r.parts || r.by) ? (
+                  <div className="flex h-3 overflow-hidden rounded-r-[4px]" style={{ width: `${Math.max(1, (r.value / max) * 100)}%` }}>
+                    {(r.parts ?? [{ to: r.value, by: r.by! }]).map((part, k, all) => {
+                      const from = k ? all[k - 1].to : 0
+                      return <span key={k} className={`h-full ${MAKER_BG[part.by]}`} style={{ width: `${((part.to - from) / r.value!) * 100}%` }} />
+                    })}
+                  </div>
+                ) : r.value !== undefined && (
                   <div
                     className={`h-3 rounded-r-[4px] ${win ? "bg-primary" : "bg-[#AEAEB2] dark:bg-[#636366]"}`}
                     style={{ width: `${Math.max(1, (r.value / max) * 100)}%` }}
@@ -167,11 +260,11 @@ export function VoiceTecxResults() {
   const std = COMPARE.find((c) => c.label === "vt_m_std")!
   const apple = COMPARE.find((c) => c.label === "vt_c_macos")!
   const HEAD: [string, Key, number][] = [
+    [String(std.punct), "vt_hl_punct", apple.punct], // punctuation first (Niko, 2026-12-08)
     [std.acc.toFixed(1), "vt_hl_acc", apple.acc],
-    [String(std.punct), "vt_hl_punct", apple.punct],
   ]
   return (
-    <Chapter id="results" title="vt_num_title" lead="vt_num_lead" muted>
+    <Chapter id="results" title="vt_num_title" muted>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-4">
         {HEAD.map(([n, label, vs]) => (
           <div key={label} className="rounded-3xl bg-card border border-border p-8 text-center">
@@ -182,12 +275,18 @@ export function VoiceTecxResults() {
         ))}
       </div>
       <p className="text-center text-sm text-muted-foreground mb-12">{t("vt_hl_note")}</p>
-      <div className={`${SWIPE} md:grid-cols-3 md:gap-4`}>
+      <Legend makers={["mtk", "oai", "tecx", "apple"]} className="justify-center mb-8 text-sm" />
+      <div className={`${SWIPE} md:grid-cols-3 ${CHART_GRID}`}>
         {CHARTS.map((c) => (
-          <div key={c.title} className={ITEM}>
+          <div key={c.title} className={CHART_ITEM}>
             <BarChart {...c} />
           </div>
         ))}
+        <div className={CHART_ITEM}>
+          <BarChart {...WPM}>
+            <p className="mt-4 text-xs text-muted-foreground">{t("vt_c3_src")}</p>
+          </BarChart>
+        </div>
       </div>
       <details className="group mt-10">
         <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1.5 text-base font-semibold text-primary hover:underline">
@@ -197,14 +296,24 @@ export function VoiceTecxResults() {
         <div className="mt-10">
           <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-3">{t("vt_modes_title")}</h3>
           <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{t("vt_modes_lead")}</p>
-          <div className={`${SWIPE} md:grid-cols-2 md:gap-4`}>
+          <div className={`${SWIPE} md:grid-cols-2 ${CHART_GRID}`}>
             {MODES.map((c) => (
-              <div key={"m" + c.title} className={ITEM}>
+              <div key={"m" + c.title} className={CHART_ITEM}>
                 <BarChart {...c} />
               </div>
             ))}
           </div>
           <p className="mt-6 text-sm text-muted-foreground max-w-3xl">{t("vt_num_note")}</p>
+          <h3 className="mt-14 text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-3">{t("vt_pub_title")}</h3>
+          <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{t("vt_pub_lead")}</p>
+          <div className={`${SWIPE} md:grid-cols-2 ${CHART_GRID}`}>
+            {PUBLIC.map((c) => (
+              <div key={"p" + c.title} className={CHART_ITEM}>
+                <BarChart {...c} />
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground max-w-3xl">{t("vt_pub_note")}</p>
         </div>
       </details>
     </Chapter>
@@ -218,14 +327,13 @@ function around(text: string, part: string): [string, string, string] {
   return i < 0 ? [text, "", ""] : [text.slice(0, i), part, text.slice(i + part.length)]
 }
 
-function BeforeAfter({ kind, why, heard, wrote, mark, wrong }: (typeof BEFORE_AFTER)[number]) {
+function BeforeAfter({ kind, heard, wrote, mark, wrong }: (typeof BEFORE_AFTER)[number]) {
   const { t } = useLanguage()
   const [pre, , post] = around(wrote, mark)
   const [hPre, hWrong, hPost] = wrong ? around(heard, wrong) : [heard, "", ""]
   return (
     <article className="w-full rounded-2xl bg-card border border-border p-5 flex flex-col">
       <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">{t(kind)}</p>
-      <p className="text-xs text-muted-foreground mb-3">{t(why)}</p>
       <p className="text-xs text-muted-foreground mb-1">{t("vt_s_heard")}</p>
       <p className="text-base text-muted-foreground line-through decoration-[#AEAEB2] break-words">
         {hPre}
@@ -298,7 +406,7 @@ function FilesArt() {
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="w-12 h-12 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/voicetecx-mark.svg" alt="VoiceTecx" className="block w-full h-full" />
+          <img src="/products/voicetecx-mark.svg" alt="SkyTecx" className="block w-full h-full" />
         </div>
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-2">
@@ -318,7 +426,7 @@ function FilesArt() {
         <p className="text-sm font-semibold text-foreground mb-3">{t("vt_s_file_cap")}</p>
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-foreground">VoiceTecx</span>
+            <span className="font-semibold text-foreground">SkyTecx</span>
             <span className="inline-flex items-center gap-1 font-semibold text-primary">
               <Check className="h-4 w-4" aria-hidden="true" />{t("vt_s_yes")}
             </span>
@@ -331,31 +439,7 @@ function FilesArt() {
           </div>
         </div>
       </div>
-      <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t("vt_s_file_note")}</p>
     </figure>
-  )
-}
-
-/** One function, one section: a number, a short title, one plain sentence, and a picture (Niko, 2026-11-29). */
-/**
- * One function, one section: a number, a short big headline, one plain sentence, and a picture (Niko, 2026-11-29).
- * Light, grey and dark sections alternate, with purple as the only accent (after the store graphics Niko shared).
- */
-/** What you said, as a dark VoiceTecx pill with a moving voice. */
-function SpokenPill({ text }: { text: string }) {
-  return (
-    <div className="flex items-center gap-3 rounded-full bg-[#141414] px-4 py-3 text-white shadow-xl">
-      <span className="flex shrink-0 items-center gap-[3px]" aria-hidden="true">
-        {[8, 14, 20, 12, 18, 10, 16].map((h, i) => (
-          <span
-            key={i}
-            className="w-[3px] rounded-full bg-primary motion-safe:animate-[vt-bar_0.9s_ease-in-out_infinite]"
-            style={{ height: h, animationDelay: `${i * 90}ms` }}
-          />
-        ))}
-      </span>
-      <span className="min-w-0 text-sm sm:text-base text-white/75">{text}</span>
-    </div>
   )
 }
 
@@ -388,17 +472,13 @@ function AnyAppArt() {
   )
 }
 
-/** 02: what you say, and what VoiceTecx writes: Chinese and English in one sentence, written properly. */
+/** 02: what VoiceTecx writes: Chinese and English in one sentence, written properly. */
 function MixedArt() {
-  const { t } = useLanguage()
   const parts: [string, boolean][] = [
     ["這個 ", false], ["project", true], [" 的 ", false], ["budget", true], ["，我下午再 ", false], ["check", true], [" 一下。", false],
   ]
   return (
-    <div className="space-y-3">
-      <p className="text-xs font-semibold text-muted-foreground">{t("vt_fn_you_say")}</p>
-      <SpokenPill text="這個 project 的 budget 我下午再 check 一下" />
-      <p className="pt-3 text-xs font-semibold text-muted-foreground">{t("vt_s_wrote")}</p>
+    <div>
       <div className="rounded-3xl bg-primary px-6 py-5 text-xl md:text-2xl leading-relaxed text-white shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.55)]">
         {parts.map(([w, en], i) =>
           en ? (
@@ -420,7 +500,7 @@ function WordsArt() {
       <figure className="rounded-2xl bg-muted p-5 m-0">
         <figcaption className="text-sm font-semibold text-foreground mb-3">{t("vt_fn_words_list")}</figcaption>
         <div className="flex flex-wrap gap-2">
-          {["TECXMATE", "VoiceTecx", "PowerPoint", "臺灣商情", "王雅婷"].map((w) => (
+          {["TECXMATE", "SkyTecx", "PowerPoint", "臺灣商情", "王雅婷"].map((w) => (
             <span key={w} className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-foreground">{w}</span>
           ))}
         </div>
@@ -453,10 +533,6 @@ function PrivateArt() {
           <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
           <FileText className="h-7 w-7 text-white" strokeWidth={1.75} />
         </div>
-        <p className="mt-6 text-center">
-          <span className="text-3xl font-semibold text-white tabular-nums">0 GB</span>{" "}
-          <span className="text-sm text-white/60">{t("vt_fn_priv_idle")}</span>
-        </p>
       </div>
       <div className="text-center shrink-0">
         <CloudOff className="h-10 w-10 text-white/40 mx-auto" strokeWidth={1.5} />
@@ -500,15 +576,79 @@ function Chapter({
   )
 }
 
-/** A rounded feature tile: title, one line, and its picture. */
-function Tile({ title, lead, className = "", children }: { title: Key; lead: Key; className?: string; children: ReactNode }) {
+/** A rounded feature tile: a title and its picture, no explanation line (Niko, 2026-11-29). */
+function Tile({ title, className = "", children }: { title: Key; className?: string; children: ReactNode }) {
   const { t } = useLanguage()
   return (
     <article className={`rounded-3xl bg-card border border-border p-6 md:p-8 flex flex-col overflow-hidden ${className}`}>
-      <h3 className="text-2xl font-semibold tracking-tight text-foreground">{t(title)}</h3>
-      <p className="mt-2 mb-6 text-base text-muted-foreground leading-relaxed">{t(lead)}</p>
+      <h3 className="mb-6 text-2xl font-semibold tracking-tight text-foreground">{t(title)}</h3>
       <div className="min-w-0">{children}</div>
     </article>
+  )
+}
+
+/**
+ * Meetings (Niko, 2026-12-03): record a meeting, your mic and the call's sound together, and get a transcript with
+ * times and who said what, in Chinese, English or both. From the app (tecxmate/voicetecx Sources/Dictation/Meeting.swift,
+ * MeetingDetection.swift, Speakers.swift): macOS 14.4+, saved to disk as it records so a long meeting is fine,
+ * meeting apps detected (Zoom, Teams, Meet in a browser, LINE…), "我 / Me" for your mic and 說話者 n / Speaker n for
+ * the others. Still a preview in the app, so the page says so.
+ */
+const MEETING_LINES: { at: string; who: Key | string; text: string; me?: boolean }[] = [
+  { at: "00:00:04", who: "vt_mt_me", text: "下週的 launch，我們先把 budget 確認好。", me: true },
+  { at: "00:00:11", who: "2", text: "Sounds good. I'll send the deck tonight." },
+  { at: "00:00:18", who: "3", text: "好，那 timeline 就照上次的版本。" },
+  { at: "00:00:26", who: "vt_mt_me", text: "OK，會議紀錄我等一下寄給大家。", me: true },
+]
+
+function MeetingArt() {
+  const { t } = useLanguage()
+  const who = (w: string) => (/^\d$/.test(w) ? t("vt_mt_speaker").replace("{n}", w) : t(w as Key))
+  return (
+    <div className="mx-auto max-w-3xl">
+      {/* the banner the app shows when a call takes the mic */}
+      <div className="mx-auto mb-5 flex w-max max-w-full items-center gap-3 rounded-full border border-white/10 bg-[#2a2833] py-2 pl-4 pr-2 text-white shadow-2xl">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden="true" />
+        <span className="text-sm font-semibold whitespace-nowrap">{t("vt_mt_detected")}</span>
+        <span className="text-sm text-white/60 whitespace-nowrap">Zoom</span>
+        <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold whitespace-nowrap">{t("vt_mt_record")}</span>
+      </div>
+      {/* the transcript: times, who said it, Chinese and English as spoken */}
+      <div className="rounded-3xl border border-white/10 bg-[#2a2833] p-5 sm:p-7 text-white shadow-2xl">
+        <ul className="space-y-4">
+          {MEETING_LINES.map((l) => (
+            <li key={l.at} className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 sm:grid-cols-[5.5rem_6.5rem_1fr] sm:items-baseline">
+              <span className="text-xs tabular-nums text-white/40 sm:text-sm">{l.at}</span>
+              <span className={`text-xs font-semibold sm:text-sm ${l.me ? "text-primary" : "text-white/70"}`}>{who(l.who)}</span>
+              <span className="col-span-2 text-base leading-relaxed sm:col-span-1 sm:text-lg">{l.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul className="mt-6 flex flex-wrap justify-center gap-2">
+        {(["vt_mt_c1", "vt_mt_c2", "vt_mt_c3", "vt_mt_c4"] as Key[]).map((k) => (
+          <li key={k} className="rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/75">{t(k)}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/**
+ * Talk back (Niko, 2026-12-03, tecxmate/voicetecx ROADMAP.md "Talking back"): VoiceTecx reads a reply aloud (an AI
+ * tool's answer, or selected text), or the pill glows with a one-line preview to tap; it stops the moment you speak.
+ * Planned for after the Mac launch, not in the app yet: shown as "Coming".
+ */
+function TalkBackArt() {
+  const { t } = useLanguage()
+  return (
+    <div className="flex flex-col items-start gap-4">
+      <div className="flex w-full items-center gap-3 rounded-full bg-[#141414] py-2.5 pl-3 pr-4 text-white shadow-[0_0_0_4px_hsl(var(--primary)/0.25),0_12px_30px_-8px_hsl(var(--primary)/0.6)]">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary"><Volume2 className="h-4 w-4" aria-hidden="true" /></span>
+        <span className="min-w-0 truncate text-sm text-white/85">{t("vt_tb_preview")}</span>
+      </div>
+      <p className="text-sm text-muted-foreground">{t("vt_tb_stop")}</p>
+    </div>
   )
 }
 
@@ -516,19 +656,20 @@ export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
     <>
-      <Chapter id="overview" title="vt_fn_any_t" lead="vt_fn_any_d" dark>
+      <Chapter id="overview" title="vt_fn_any_t" dark>
         <div className="mx-auto max-w-4xl md:pb-8">
           <AnyAppArt />
         </div>
       </Chapter>
 
-      <Chapter title="vt_fn_mixed_t" lead="vt_fn_mixed_d">
+      {/* Just the headline and the result (Niko, 2026-11-29: no lead, no "you say" line) */}
+      <Chapter title="vt_fn_mixed_t">
         <div className="mx-auto max-w-2xl">
           <MixedArt />
         </div>
       </Chapter>
 
-      <Chapter id="taiwan" title="vt_fn_format_t" lead="vt_fn_format_d" muted>
+      <Chapter id="taiwan" title="vt_fn_format_t" muted>
         <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-3`}>
           {BEFORE_AFTER.map((b) => (
             <div key={b.kind} className={`${ITEM} !w-[70%] md:!w-auto flex`}>
@@ -543,39 +684,35 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      <Chapter title="vt_more_t" lead="vt_more_d">
+      {/* Meetings: record, then a transcript with times and speakers, Chinese and English (Niko, 2026-12-03) */}
+      <Chapter id="meetings" title="vt_mt_t" dark>
+        <p className="-mt-6 mb-10 text-center md:-mt-10">
+          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_preview")}</span>
+        </p>
+        <MeetingArt />
+      </Chapter>
+
+      {/* No Taiwan places tile here: "In the Taiwanese way" above already shows it (Niko, 2026-11-29) */}
+      <Chapter title="vt_more_t">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <Tile title="vt_fn_names_t" lead="vt_fn_names_d" className="lg:col-span-2">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {SCALE.map(({ n, label }) => (
-                <div key={label}>
-                  <p className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground tabular-nums">{n}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{t(label)}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex items-baseline gap-3 border-t border-border pt-5">
-              <p className="text-4xl font-semibold tracking-tight text-primary tabular-nums whitespace-nowrap">99 %</p>
-              <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">{t("vt_s_fix_t")}. </span>
-                {t("vt_s_fix_d")}
-              </p>
-            </div>
-          </Tile>
-          <Tile title="vt_f4_t" lead="vt_f4_d">
+          <Tile title="vt_f4_t">
             <WordsArt />
           </Tile>
-          <Tile title="vt_s_file_title" lead="vt_s_file_lead" className="lg:col-span-2">
+          <Tile title="vt_s_file_title" className="lg:col-span-2">
             <FilesArt />
           </Tile>
-          <Tile title="vt_s_live_title" lead="vt_s_live_lead">
+          <Tile title="vt_s_live_title" className="lg:col-span-2">
             <LiveTakeTimeline />
             <p className="mt-5 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
+          </Tile>
+          <Tile title="vt_tb_t">
+            <span className="-mt-3 mb-5 inline-flex w-max items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{t("vt_coming")}</span>
+            <TalkBackArt />
           </Tile>
         </div>
       </Chapter>
 
-      <Chapter title="vt_fn_priv_t" lead="vt_fn_priv_d" dark>
+      <Chapter title="vt_fn_priv_t" dark>
         <div className="mx-auto max-w-2xl">
           <PrivateArt />
         </div>
@@ -584,14 +721,14 @@ export function VoiceTecxIntro() {
   )
 }
 
-/** Who it is for, as four tiles. */
+/** What it is for, as five tiles; meetings first and wider. */
 export function VoiceTecxAudience() {
   const { t } = useLanguage()
   return (
     <Chapter title="vt_aud_title">
-      <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-4 md:gap-4`}>
-        {AUDIENCE.map(({ icon: Icon, title, body }) => (
-          <article key={title} className={`${ITEM} rounded-3xl bg-muted p-6`}>
+      <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-3 md:gap-4`}>
+        {AUDIENCE.map(({ icon: Icon, title, body }, i) => (
+          <article key={title} className={`${ITEM} rounded-3xl bg-muted p-6 ${i === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
             <Icon className="h-7 w-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
             <h3 className="text-lg font-semibold text-foreground mb-2">{t(title)}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">{t(body)}</p>
@@ -628,39 +765,6 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
         </div>
       </div>
     </section>
-  )
-}
-
-/** Prices are put away for now (Niko, 2026-11-29); kept here, unused, to bring back as they are. */
-export function VoiceTecxPricing() {
-  const { t } = useLanguage()
-  return (
-    <section className="bg-muted py-14 md:py-24" id="pricing">
-        <div className="container px-4 md:px-6 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">{t("vt_price_title")}</h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-3xl">{t("vt_price_lead")}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
-            <article className="bg-card border-2 border-primary shadow-sm p-8">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-2">{t("vt_p1_name")}</p>
-              <p className="text-4xl font-semibold tracking-tight text-foreground mb-1">
-                NT$1,490<span className="text-base font-medium text-muted-foreground"> {t("vt_p_once")}</span>
-              </p>
-              <a href="/products/voicetecx/early-bird" className="block text-sm font-medium text-primary mb-5 hover:underline">{t("vt_p1_early")} ›</a>
-              <p className="text-sm text-muted-foreground leading-relaxed">{t("vt_p1_d")}</p>
-            </article>
-            <article className="bg-card border border-border shadow-sm p-8">
-              <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-2">{t("vt_p2_name")}</p>
-              <p className="text-4xl font-semibold tracking-tight text-foreground mb-1">
-                NT$2,990<span className="text-base font-medium text-muted-foreground"> {t("vt_p_seat")}</span>
-              </p>
-              <p className="text-sm font-medium text-muted-foreground mb-5">{t("vt_p2_inv")}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{t("vt_p2_d")}</p>
-            </article>
-          </div>
-          <p className="mt-6 text-sm font-medium text-foreground max-w-3xl">{t("vt_req")}</p>
-          <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{t("vt_price_cmp")}</p>
-        </div>
-      </section>
   )
 }
 

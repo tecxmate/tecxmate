@@ -11,23 +11,11 @@ const nextConfig = {
     unoptimized: process.env.NEXT_BUILD_TARGET === 'cloudflare',
     // Enable Next.js image optimization for better performance
     formats: ['image/avif', 'image/webp'],
-    // Allow images from WordPress domains
+    // Remote images allowed; News images are our own (public/news), WordPress is gone (Niko, 2026-12-01)
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'v0-exocar-experience.vercel.app',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wp.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.org',
       },
     ],
     // Optimize image caching and sizes
@@ -40,7 +28,15 @@ const nextConfig = {
   poweredByHeader: false,
   // Careers lives on TECXWORK itself; the old /careers page is retired.
   async redirects() {
-    return [{ source: "/careers", destination: "https://work.tecxmate.com", permanent: false }]
+    return [
+      { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
+      // DataTecx became CoreTecx's data layer (Niko, 2026-11-30); its old page now lives at CoreTecx's
+      { source: "/products/datatecx", destination: "/products/coretecx", permanent: true },
+      // eTecx was renamed Voltecx (Niko, 2026-12-01)
+      { source: "/products/etecx", destination: "/products/voltecx", permanent: true },
+      // TecxMap was renamed BizMap (Niko, 2026-12-15)
+      { source: "/products/tecxmap", destination: "/products/bizmap", permanent: true },
+    ]
   },
   reactStrictMode: true,
   // NOTE: no `webpack()` hook here. `npm run dev` uses `next dev --turbo`, and

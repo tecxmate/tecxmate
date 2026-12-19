@@ -12,7 +12,7 @@ The homepage at `/` now frames TECXMATE as a product company. Approved by Niko (
 - Words: hero, product cards, "why" line, CTA (en / zh-Hant / vi in `app/lang/*.json`, keys `ph_*`)
 - Order: Hero → Products (4) → Sources first → Team → We also build for clients (with the client logo row) → Our stories → CTA
 - Navbar: Services → Products (`/#products`)
-- AlphaTecx and eTecx cards link to `/quote?product=…`, which preselects the product
+- AlphaTecx and Voltecx cards link to `/quote?product=…`, which preselects the product
 - DATATECX test scores and AlphaTecx "no buy or sell signals" left off (repo evidence: no TAIDE score on file; AlphaTecx has buy/watch/sell labels)
 - Left out: the six-service rail, economics, problem, technology, process, old product cards (Tecxwork, Tecxbot)
 
@@ -43,10 +43,10 @@ The homepage at `/` now frames TECXMATE as a product company. Approved by Niko (
 | `ph_alphatecx_line` | Connects Claude to Taiwan stock-market open data (TWSE, TPEx, MOPS). Ask in plain language, get sourced answers. | 將 Claude 連上臺股開放資料（證交所、櫃買中心、公開資訊觀測站）。用白話提問，取得附來源的回答。 |
 | `ph_alphatecx_p1` | Fund flows, supply chain, risk alerts | 資金流向、供應鏈、風險提醒 |
 | `ph_alphatecx_p2` | Never reads bank or brokerage accounts | 不讀取任何銀行或券商帳戶 |
-| `ph_etecx_sub` | Power-electronics simulator | 電力電子模擬器 |
-| `ph_etecx_line` | A circuit simulator, desktop and web, for engineers who design power converters. | 電路模擬器（桌面版與網頁版），為設計電源轉換器的工程師打造。 |
-| `ph_etecx_p1` | Built-in AI design help | 內建 AI 設計協助 |
-| `ph_etecx_p2` | Desktop and web | 桌面版與網頁版 |
+| `ph_voltecx_sub` | Power-electronics simulator | 電力電子模擬器 |
+| `ph_voltecx_line` | A circuit simulator, desktop and web, for engineers who design power converters. | 電路模擬器（桌面版與網頁版），為設計電源轉換器的工程師打造。 |
+| `ph_voltecx_p1` | Built-in AI design help | 內建 AI 設計協助 |
+| `ph_voltecx_p2` | Desktop and web | 桌面版與網頁版 |
 | `ph_why_title` | Sources first. | 來源優先。 |
 | `ph_why_body` | Our data products answer from named public records and show the date, so you can check every answer. | 我們的資料產品依具名的公開紀錄回答並標示日期，每個答案都能查證。 |
 | `ph_clients_title` | We also build for clients | 我們也為客戶開發 |

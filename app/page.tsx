@@ -4,8 +4,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import dynamic from "next/dynamic"
 import { AnimationPauser } from "@/components/animation-pauser"
-import { FinalCta, ProductsGrid, ProductsHero } from "@/components/products-home"
-import { SHOW_PRODUCTS } from "@/lib/features"
+import { FinalCta, ProductsHero } from "@/components/products-home"
 
 // The homepage frames TECXMATE as a product company. The order is fixed here;
 // the admin "homepage order" setting only applied to the old sales sections.
@@ -15,15 +14,14 @@ const StoriesSection = dynamic(() =>
 )
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const HOME_TITLE = "TECXMATE — Frontier AI-native products"
+const HOME_TITLE = "TECXMATE — Frontier AI products"
 const HOME_DESCRIPTION =
-  "TECXMATE builds AI-native products: TecxMap (Taiwan business map), DataTecx (sovereign AI for Taiwan data), AlphaTecx (Taiwan stock AI) and eTecx."
+  "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring)."
 
 const PRODUCTS_JSONLD = [
-  { name: "TecxMap", url: "https://map.tecxmate.com", description: "A map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets." },
-  { name: "DataTecx", description: "Sovereign AI for Taiwan data: a data layer and a small open AI model, built to run offline on an agency's own servers." },
-  { name: "AlphaTecx", description: "Taiwan Stock AI Connector: connects Claude to Taiwan stock-market open data for sourced answers." },
-  { name: "eTecx", description: "A power-electronics circuit simulator, desktop and web, with built-in AI design help." },
+  { name: "BizMap", alternateName: "Taiwan Business Map", url: "https://map.tecxmate.com", description: "A map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets." },
+  { name: "CoreTecx", description: "Enterprise AI infrastructure that runs offline on a company's own servers: the DataTecx data layer, VoiceTecx Enterprise voice input and a small open AI model." },
+  { name: "Voltecx", description: "An AI-driven power electronics and PCB simulator, desktop and web, with built-in AI design help." },
 ]
 
 export default function Home() {
@@ -52,35 +50,20 @@ export default function Home() {
               "addressLocality": "Ho Chi Minh City",
               "addressCountry": "VN"
             },
+            // Email only: no phone numbers on the site (Niko, 2026-11-30)
             "contactPoint": [
               {
                 "@type": "ContactPoint",
                 "email": "official@tecxmate.com",
-                "telephone": "+1-617-272-9992",
                 "contactType": "Customer Service",
-                "areaServed": "US",
+                "areaServed": ["TW", "VN", "US"],
                 "availableLanguage": ["English", "Chinese"]
-              },
-              {
-                "@type": "ContactPoint",
-                "telephone": "+886-966-860-2602",
-                "contactType": "Customer Service",
-                "areaServed": "TW",
-                "availableLanguage": ["English", "Chinese"]
-              },
-              {
-                "@type": "ContactPoint",
-                "telephone": "+84-33-746-0602",
-                "contactType": "Customer Service",
-                "areaServed": "VN",
-                "availableLanguage": ["English", "Vietnamese"]
               }
             ],
             "sameAs": [
-              "https://www.facebook.com/tecxmate",
-              "https://x.com/tecxmate",
-              "https://www.instagram.com/tecxmate",
-              "https://tw.linkedin.com/company/tecxmate"
+              // Facebook, Instagram and X are left out until we are on them (Niko, 2026-11-30)
+              "https://tw.linkedin.com/company/tecxmate",
+              "https://huggingface.co/tecxmate"
             ],
             "makesOffer": PRODUCTS_JSONLD.map((product) => ({
               "@type": "Offer",
@@ -109,7 +92,7 @@ export default function Home() {
       />
       <ProductsHero />
       <StoriesSection />
-      {SHOW_PRODUCTS && <ProductsGrid />}
+      {/* The product cards section is off (Niko, 2026-11-30): the hero's lineup already shows every product. */}
       <TeamSection />
       <FinalCta />
       <Footer />

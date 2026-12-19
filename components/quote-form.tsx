@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import type { Locale } from "@/lib/site-content"
+import { isShownProduct } from "@/lib/features"
+// The site is in English and Chinese only (Niko, 2026-11-30: no Vietnamese anywhere).
+type Locale = "en" | "zh"
 
 type Copy = {
   name: string
@@ -39,18 +41,6 @@ const COPY: Record<Locale, Copy> = {
     required: "required", optional: "optional",
     genericError: "Something went wrong. Please try again, or email us directly.",
   },
-  vi: {
-    name: "Tên của bạn", company: "Công ty", email: "Email", phone: "Số điện thoại",
-    contactHint: "Để lại email hoặc số điện thoại — cái nào cũng được.",
-    preferred: "Cách liên hệ thuận tiện nhất", service: "Bạn cần gì?",
-    budget: "Ngân sách", timeline: "Thời gian", details: "Kể cho chúng tôi về dự án",
-    detailsPlaceholder: "Bạn muốn xây, sửa, hay tìm hiểu điều gì? Vài dòng là đủ.",
-    submit: "Gửi yêu cầu", sending: "Đang gửi…",
-    doneTitle: "Đã nhận — cảm ơn bạn.",
-    doneBody: "Chúng tôi đọc từng yêu cầu. Bạn sẽ nhận phản hồi trong vòng một ngày làm việc.",
-    required: "bắt buộc", optional: "không bắt buộc",
-    genericError: "Có lỗi xảy ra. Vui lòng thử lại hoặc email trực tiếp cho chúng tôi.",
-  },
   zh: {
     name: "您的姓名", company: "公司", email: "電子郵件", phone: "電話",
     contactHint: "留下 email 或電話都可以。",
@@ -70,40 +60,30 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-agents", "AI agents, chatbots and knowledge"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"], ["ai-integration", "AI consulting and strategy"],
-    ["tecxmap", "TecxMap (Taiwan Atlas)"], ["datatecx", "DataTecx (sovereign AI)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"], ["etecx", "eTecx (circuit simulator)"], ["voicetecx", "VoiceTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"],
+    ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["voicetecx", "SkyTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
     ["not-sure", "Not sure yet — help me work it out"],
-  ],
-  vi: [
-    ["ai-agents", "AI agent, chatbot và tri thức"], ["apps", "Ứng dụng iOS & Android"],
-    ["modernize", "Hiện đại hóa vận hành cũ"], ["ai-seo", "Xuất hiện trên AI search"],
-    ["data", "Phân tích và xử lý dữ liệu"], ["ai-integration", "Tư vấn và chiến lược AI"],
-    ["tecxmap", "TecxMap (Taiwan Atlas)"], ["datatecx", "DataTecx (AI chủ quyền)"], ["alphatecx", "AlphaTecx (kết nối AI chứng khoán Đài Loan)"], ["etecx", "eTecx (mô phỏng mạch)"], ["voicetecx", "VoiceTecx (đọc chính tả cho Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (máy chủ riêng)"],
-    ["not-sure", "Chưa rõ — cần tư vấn thêm"],
   ],
   zh: [
     ["ai-agents", "AI 代理、聊天機器人與知識庫"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"], ["ai-integration", "AI 顧問與策略"],
-    ["tecxmap", "TecxMap（臺灣地圖集）"], ["datatecx", "DataTecx（主權 AI）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"], ["etecx", "eTecx（電路模擬器）"], ["voicetecx", "VoiceTecx（Mac 語音輸入）"], ["voicetecx-enterprise", "VoiceTecx 企業版（自有伺服器）"],
+    ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["voicetecx", "SkyTecx（Mac 語音輸入）"], ["voicetecx-enterprise", "VoiceTecx 企業版（自有伺服器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
     ["not-sure", "還不確定——希望有人幫我釐清"],
   ],
 }
 
 const BUDGETS: Record<Locale, [string, string][]> = {
   en: [["not-decided", "Not decided yet"], ["under-10k", "Under $10k"], ["10-30k", "$10k – $30k"], ["30-100k", "$30k – $100k"], ["over-100k", "Over $100k"]],
-  vi: [["not-decided", "Chưa quyết định"], ["under-10k", "Dưới $10k"], ["10-30k", "$10k – $30k"], ["30-100k", "$30k – $100k"], ["over-100k", "Trên $100k"]],
   zh: [["not-decided", "尚未決定"], ["under-10k", "$10k 以下"], ["10-30k", "$10k – $30k"], ["30-100k", "$30k – $100k"], ["over-100k", "$100k 以上"]],
 }
 
 const TIMELINES: Record<Locale, [string, string][]> = {
   en: [["exploring", "Just exploring"], ["asap", "As soon as possible"], ["1-3-months", "1 – 3 months"], ["3-6-months", "3 – 6 months"]],
-  vi: [["exploring", "Đang tìm hiểu"], ["asap", "Càng sớm càng tốt"], ["1-3-months", "1 – 3 tháng"], ["3-6-months", "3 – 6 tháng"]],
   zh: [["exploring", "先了解看看"], ["asap", "越快越好"], ["1-3-months", "1 – 3 個月"], ["3-6-months", "3 – 6 個月"]],
 }
 
 const CONTACTS: Record<Locale, [string, string][]> = {
   en: [["email", "Email"], ["phone", "Phone"], ["line", "LINE"], ["whatsapp", "WhatsApp"], ["wechat", "WeChat"]],
-  vi: [["email", "Email"], ["phone", "Điện thoại"], ["line", "LINE"], ["whatsapp", "WhatsApp"], ["wechat", "WeChat"]],
   zh: [["email", "電子郵件"], ["phone", "電話"], ["line", "LINE"], ["whatsapp", "WhatsApp"], ["wechat", "WeChat"]],
 }
 
@@ -204,7 +184,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
         <label>
           <Label>{c.service}</Label>
           <select name="service" defaultValue={product ?? "not-sure"} className={field}>
-            {SERVICES[locale].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {SERVICES[locale].filter(([v]) => isShownProduct(v)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
         <label>

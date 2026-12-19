@@ -9,7 +9,7 @@ type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
 /**
- * VoiceTecx pricing (draft for Paddle's domain review, Niko 2026-11-29: tecxmate/voicetecx business/PADDLE-FIRST.md).
+ * VoiceTecx pricing. The one price list is tecxmate/voicetecx business/PRICES.md (Niko, 2026-11-29); it wins over this file.
  * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
  * on request. Founder offer (Niko, 2026-11-29, decided; voicetecx NOTES-FOR-CLOUD "prices are final"): NT$99 a month
  * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
@@ -23,6 +23,8 @@ type Plan = {
   features: Key[]
   cta: { label: Key; href?: string }
   best?: boolean
+  /** A second price, in normal text under `sub` (Personal: the monthly option). */
+  alt?: Key
 }
 
 const PLANS: Plan[] = [
@@ -32,18 +34,21 @@ const PLANS: Plan[] = [
     cta: { label: "vtp_cta_download", href: VOICETECX_DMG },
   },
   {
-    name: "vtp_personal", price: "NT$149", per: "vtp_month", sub: "vtp_personal_year", lead: "vtp_personal_d",
+    // Yearly first, shown per month (Niko, 2026-12-07; voicetecx business/PRICING-2026-12-07.md). Display only: the
+    // checkout prices stay NT$1,490 a year and NT$149 a month. 「年繳」, NT$1,490 and the monthly price are always
+    // shown in full beside it, never in small print (公平交易法).
+    name: "vtp_personal", price: "NT$124", per: "vtp_month_yearly", sub: "vtp_personal_year", alt: "vtp_personal_monthly", lead: "vtp_personal_d",
     features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_macs", "vtp_f_updates", "vtp_f_cancel"],
     cta: { label: "vtp_cta_soon" }, best: true,
   },
   {
-    name: "vtp_team", price: "NT$90", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
+    name: "vtp_team", price: "NT$149", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
     features: ["vtp_f_all_personal", "vtp_f_shared", "vtp_f_admin", "vtp_f_onebill"],
     cta: { label: "vtp_cta_soon" },
   },
   {
     name: "vtp_enterprise", price: "", per: "vtp_contact", lead: "vtp_enterprise_d",
-    features: ["vtp_f_server", "vtp_f_datatecx", "vtp_f_pilot"],
+    features: ["vtp_f_server", "vtp_f_coretecx", "vtp_f_pilot"],
     cta: { label: "vtp_cta_enterprise", href: "/products/voicetecx/enterprise" },
   },
 ]
@@ -54,7 +59,7 @@ export function VoiceTecxPricingPage() {
     <section className="pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="container px-4 md:px-6 max-w-6xl">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
-          <Link href="/products/voicetecx" className="hover:underline">VoiceTecx</Link>
+          <Link href="/products/voicetecx" className="hover:underline">SkyTecx</Link>
         </p>
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">{t("vtp_title")}</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mb-10">{t("vtp_lead")}</p>
@@ -67,12 +72,14 @@ export function VoiceTecxPricingPage() {
               <span className="text-5xl font-semibold tracking-tight tabular-nums text-white">NT$99</span>
               <span className="ml-1 text-white/70">{t("vtp_month")}</span>
             </p>
+            <p className="mt-1 text-lg font-medium tabular-nums text-white/85">{t("vtp_founder_year")}</p>
             <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
+            <p className="mt-1 text-sm font-medium text-white">{t("vtp_founder_rule")}</p>
             <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
           </div>
-          <button type="button" disabled className="shrink-0 cursor-not-allowed rounded-full bg-primary/60 px-6 py-3 text-sm font-semibold text-white">
-            {t("vtp_cta_soon")}
-          </button>
+          <Link href="/products/voicetecx/early-bird" className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
+            {t("vt_eb_cta")}
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -85,11 +92,13 @@ export function VoiceTecxPricingPage() {
                 <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">{t("vtp_best")}</span>
               )}
               <h2 className="text-lg font-semibold text-foreground">{t(p.name)}</h2>
-              <p className="mt-3 min-h-[3.25rem]">
+              <p className="mt-3 min-h-[3.25rem] flex flex-wrap items-baseline gap-x-1">
                 {p.price && <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums">{p.price}</span>}
-                <span className={p.price ? "ml-1 text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>
+                {/* the unit stays on one line, e.g. ／月（年繳） */}
+                <span className={p.price ? "whitespace-nowrap text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>
               </p>
               <p className="min-h-[1.25rem] text-sm font-medium text-primary">{p.sub ? t(p.sub) : ""}</p>
+              {p.alt && <p className="text-sm text-foreground tabular-nums">{t(p.alt)}</p>}
               <p className="mt-3 text-sm text-muted-foreground">{t(p.lead)}</p>
               <ul className="mt-5 mb-6 space-y-2.5 text-sm text-foreground">
                 {p.features.map((f) => (

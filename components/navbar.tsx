@@ -3,15 +3,16 @@
 import { useState, useCallback, useEffect } from "react"
 import Link from "next/link"
 import { Wordmark } from "@/components/brand/logo"
+import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { Menu, X, Globe, ChevronDown, ArrowUpRight } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
-import { AVAILABLE_LANGUAGES, useLanguage, type Language } from "@/components/language-provider"
+import { useLanguage, type Language } from "@/components/language-provider"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
 import { SHOW_PRODUCTS } from "@/lib/features"
-import { CAREERS_URL, NAV_PRODUCTS } from "@/lib/products-nav"
+import { NAV_PRODUCTS } from "@/lib/products-nav"
 
 const DEFAULT_SECTIONS: SectionVisibility = {
   hero: true,
@@ -37,6 +38,10 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
+  const onVoiceTecx = pathname?.startsWith("/products/voicetecx") ?? false
+  // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
+  // name (Niko, 2026-12-02)
+  const onNews = pathname?.startsWith("/blog") ?? false
   const { language, setLanguage, t } = useLanguage()
 
   useEffect(() => {
@@ -57,11 +62,11 @@ export function Navbar() {
 
   const languageLabels: Record<Language, string> = {
     en: "English",
-    zh: "中文",
+    zh: "繁體中文",
   }
   const shortLabels: Record<Language, string> = {
     en: "EN",
-    zh: "中",
+    zh: "繁體",
   }
 
   const isActive = useCallback((path: string) => {
@@ -94,11 +99,25 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border/40 bg-background/95 md:bg-background/80 md:backdrop-blur-2xl shadow-sm"
       >
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="text-2xl text-primary dark:text-white">
-            <Wordmark className="block h-[0.78em] w-auto" />
-          </span>
-        </Link>
+        {/* On the VoiceTecx pages the bar shows the product's name, so it reads with the section titles below
+            (Niko, 2026-11-29); everywhere else, the company wordmark. */}
+        {onVoiceTecx ? (
+          <Link href="/products/voicetecx" className="flex items-baseline gap-2" aria-label="SkyTecx">
+            <span className="text-2xl">
+              <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
+            </span>
+          </Link>
+        ) : onNews ? (
+          <Link href="/blog" className="flex items-baseline gap-2">
+            <span className="font-accent text-2xl font-bold tracking-tight text-foreground">{t("nav_news")}</span>
+          </Link>
+        ) : (
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="text-2xl text-primary dark:text-white">
+              <Wordmark className="block h-[0.78em] w-auto" />
+            </span>
+          </Link>
+        )}
         <nav className="hidden md:flex gap-6">
           <Link
             href="/"
@@ -135,11 +154,6 @@ export function Navbar() {
                     </a>
                   </DropdownMenuItem>
                 ))}
-                <DropdownMenuItem asChild className="cursor-pointer border-t border-border mt-1 rounded-none px-2.5 py-2 font-medium text-primary">
-                  <a href="/#products">
-                    {t("nav_all_products")}
-                  </a>
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
@@ -151,6 +165,12 @@ export function Navbar() {
               {t("team")}
             </Link>
           )}
+          <Link
+            href="/research"
+            className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+          >
+            {t("nav_research")}
+          </Link>
           {sections.about && (
             <Link
               href="/about"
@@ -159,41 +179,24 @@ export function Navbar() {
               {t("about")}
             </Link>
           )}
-          <Link
-            href="/research"
-            className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
-          >
-            {t("nav_research")}
-          </Link>
-          <a href={CAREERS_URL} className="text-sm font-medium transition-colors hover:text-primary">
-            {t("nav_careers")}
-          </a>
         </nav>
-        {/* Theme and language sit in the bar on phones too, beside the menu button (Niko, 2026-11-29) */}
+        {/* Language, then theme, in the bar on phones too, beside the menu button (Niko, 2026-11-29). With only two
+            languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
+            size in both languages, so nothing beside it moves. */}
         <div className="flex items-center gap-1 md:gap-2">
+          <Button
+            variant="ghost"
+            className="flex items-center justify-center gap-1.5 h-8 min-w-[5.25rem] rounded-full border border-border px-3 text-sm md:h-10 md:min-w-[8.5rem] md:gap-2 md:rounded-md md:border-0 md:px-4"
+            onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
+            aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
+          >
+            <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
+            <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
+          </Button>
           <div className="flex">
             <ThemeToggle />
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center gap-1.5 h-8 rounded-full border border-border px-3 text-sm md:h-10 md:gap-2 md:rounded-md md:border-0 md:px-4" aria-label="Language">
-                <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
-                <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {AVAILABLE_LANGUAGES.map((code) => (
-                <DropdownMenuItem
-                  key={code}
-                  onClick={() => handleLanguageSelect(code as Language)}
-                  className={mounted && code === language ? "bg-muted/50" : undefined}
-                >
-                  {languageLabels[code]}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
           <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleMenu}>
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             <span className="sr-only">Toggle menu</span>
@@ -221,19 +224,19 @@ export function Navbar() {
             )}
             {SHOW_PRODUCTS && sections.products && (
               <div className="flex flex-col gap-3">
-                <Link href="/#products" className="text-sm font-medium transition-colors hover:text-primary" onClick={closeMenu}>
-                  {t("nav_products")}
-                </Link>
+                <span className="text-sm font-medium">{t("nav_products")}</span>
                 <div className="flex flex-col gap-3 pl-4 border-l border-border">
                   {NAV_PRODUCTS.map((p) => (
                     <a
                       key={p.id}
                       href={p.href}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                      // name in bold, a few words on what it is in a light weight on the right (Niko, 2026-11-30)
+                      className="group flex items-baseline justify-between gap-4 text-sm transition-colors"
                       onClick={closeMenu}
                     >
-                      {p.name}
+                      <span className="shrink-0 font-semibold text-foreground group-hover:text-primary">{p.name}</span>
+                      <span className="min-w-0 text-right font-light text-muted-foreground">{t(p.short)}</span>
                     </a>
                   ))}
                 </div>
@@ -248,6 +251,13 @@ export function Navbar() {
                 {t("team")}
               </Link>
             )}
+            <Link
+              href="/research"
+              className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+              onClick={closeMenu}
+            >
+              {t("nav_research")}
+            </Link>
             {sections.about && (
               <Link
                 href="/about"
@@ -257,16 +267,6 @@ export function Navbar() {
                 {t("about")}
               </Link>
             )}
-            <Link
-              href="/research"
-              className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
-              onClick={closeMenu}
-            >
-              {t("nav_research")}
-            </Link>
-            <a href={CAREERS_URL} className="text-sm font-medium transition-colors hover:text-primary" onClick={closeMenu}>
-              {t("nav_careers")}
-            </a>
           </nav>
         </div>
       )}
