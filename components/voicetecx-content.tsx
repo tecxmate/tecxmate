@@ -406,7 +406,7 @@ function FilesArt() {
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="w-12 h-12 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/voicetecx-mark.svg" alt="VoiceTecx" className="block w-full h-full" />
+          <img src="/products/voicetecx-mark.svg" alt="SkyTecx" className="block w-full h-full" />
         </div>
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-2">
@@ -426,7 +426,7 @@ function FilesArt() {
         <p className="text-sm font-semibold text-foreground mb-3">{t("vt_s_file_cap")}</p>
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-foreground">VoiceTecx</span>
+            <span className="font-semibold text-foreground">SkyTecx</span>
             <span className="inline-flex items-center gap-1 font-semibold text-primary">
               <Check className="h-4 w-4" aria-hidden="true" />{t("vt_s_yes")}
             </span>
@@ -500,7 +500,7 @@ function WordsArt() {
       <figure className="rounded-2xl bg-muted p-5 m-0">
         <figcaption className="text-sm font-semibold text-foreground mb-3">{t("vt_fn_words_list")}</figcaption>
         <div className="flex flex-wrap gap-2">
-          {["TECXMATE", "VoiceTecx", "PowerPoint", "臺灣商情", "王雅婷"].map((w) => (
+          {["TECXMATE", "SkyTecx", "PowerPoint", "臺灣商情", "王雅婷"].map((w) => (
             <span key={w} className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-foreground">{w}</span>
           ))}
         </div>

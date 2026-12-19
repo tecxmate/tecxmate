@@ -24,8 +24,8 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
         </div>
         <div className="text-center md:text-left">
           <h1 className="text-6xl lg:text-7xl">
-            <ProductWordmark name="VoiceTecx" className="mx-auto md:mx-0 block h-[0.78em] w-auto max-w-full text-foreground" />
-            <span className="sr-only">VoiceTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
+            <ProductWordmark name="SkyTecx" className="mx-auto md:mx-0 block h-[0.78em] w-auto max-w-full text-foreground" />
+            <span className="sr-only">SkyTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
           </h1>
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
           <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">

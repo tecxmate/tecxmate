@@ -59,7 +59,7 @@ export function VoiceTecxPricingPage() {
     <section className="pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="container px-4 md:px-6 max-w-6xl">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
-          <Link href="/products/voicetecx" className="hover:underline">VoiceTecx</Link>
+          <Link href="/products/voicetecx" className="hover:underline">SkyTecx</Link>
         </p>
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">{t("vtp_title")}</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mb-10">{t("vtp_lead")}</p>
