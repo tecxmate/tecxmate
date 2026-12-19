@@ -13,7 +13,7 @@ const shareImage = {
   url: "https://www.tecxmate.com/products/voicetecx-share.png?v=2",
   width: 1200,
   height: 630,
-  alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
+  alt: "SkyTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
 }
 
 export const metadata: Metadata = {

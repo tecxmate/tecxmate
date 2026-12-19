@@ -48,7 +48,7 @@ const PRODUCTS: ProductCardData[] = [
   },
   {
     id: "voicetecx",
-    name: "VoiceTecx",
+    name: "SkyTecx",
     sub: "ph_voicetecx_sub",
     status: "ph_status_preview",
     line: "ph_voicetecx_line",

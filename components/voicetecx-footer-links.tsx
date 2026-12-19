@@ -22,10 +22,10 @@ export function VoiceTecxFooterLinks() {
     ["/products/voicetecx/enterprise", "vtf_enterprise"],
   ]
   return (
-    <nav aria-label="VoiceTecx" className="border-t border-border bg-muted">
+    <nav aria-label="SkyTecx" className="border-t border-border bg-muted">
       <div className="container px-4 md:px-6 max-w-6xl py-6 flex flex-col gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/products/voicetecx" className="font-semibold text-foreground">VoiceTecx</Link>
+          <Link href="/products/voicetecx" className="font-semibold text-foreground">SkyTecx</Link>
           {links.map(([href, key]) => (
             <Link key={href} href={href} className="whitespace-nowrap text-muted-foreground hover:text-primary">{t(key)}</Link>
           ))}

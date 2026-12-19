@@ -102,9 +102,9 @@ export function Navbar() {
         {/* On the VoiceTecx pages the bar shows the product's name, so it reads with the section titles below
             (Niko, 2026-11-29); everywhere else, the company wordmark. */}
         {onVoiceTecx ? (
-          <Link href="/products/voicetecx" className="flex items-baseline gap-2" aria-label="VoiceTecx">
+          <Link href="/products/voicetecx" className="flex items-baseline gap-2" aria-label="SkyTecx">
             <span className="text-2xl">
-              <ProductWordmark name="VoiceTecx" className="block h-[0.78em] w-auto text-foreground" />
+              <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
             </span>
           </Link>
         ) : onNews ? (
