@@ -567,5 +567,18 @@
   "vt_pub_cv_scale": "字詞正確率，滿分 100，越高越好",
   "vt_pub_note": "我們的測試，2026 年 12 月。每個測試集取 500 句（固定隨機抽樣）。CSZS-zh-en：Huang 等人，ICASSP 2024，CC BY 4.0，合成語音。Common Voice 16 zh-TW：Mozilla，CC0，志工的聲音。正確率 = 100 減去每 100 個中文字與英文詞的錯誤數。VoiceTecx 未使用 VoiceTecx 臺灣標點模型；我們的詞庫在這些測試集上沒有差別。",
   "vtp_month_yearly": "／月（年繳）",
-  "vtp_personal_monthly": "或月繳 NT$149"
+  "vtp_personal_monthly": "或月繳 NT$149",
+  "vt_ag_t": "跟你的 AI 說話",
+  "vt_ag_lead": "AI 助理在電腦上替你做事，SkyTecx 給它們聲音：把回覆念給你聽，再把你說的話送回去，你不必守在鍵盤前。",
+  "vt_ag_from": "Claude Code · 你的專案",
+  "vt_ag_says": "測試都過了，要推上去嗎？",
+  "vt_ag_you": "好，推上去。",
+  "vt_ag_sent": "你一停頓就送出",
+  "vt_ag_1_t": "它會說話",
+  "vt_ag_1_d": "Claude Code 和 Codex 的回覆，用自然的聲音念出來，聲音在你的 Mac 上產生。你一開口，它就停。",
+  "vt_ag_2_t": "你回答",
+  "vt_ag_2_d": "回覆念完，麥克風還開著。說完停一下就送出；你面向螢幕時，它會等你說完。",
+  "vt_ag_3_t": "不用動手",
+  "vt_ag_3_d": "面向螢幕說「電腦」就開始。用說的打開 App，或戴 AirPods 點頭表示同意。",
+  "vt_ag_note": "下一版推出。聲音、鏡頭和麥克風都在你的 Mac 上處理，不錄存、不傳出。"
 }

@@ -639,18 +639,28 @@ function MeetingArt() {
  * tool's answer, or selected text), or the pill glows with a one-line preview to tap; it stops the moment you speak.
  * Planned for after the Mac launch, not in the app yet: shown as "Coming".
  */
-function TalkBackArt() {
+/** An agent's reply in the notch, read aloud, and the spoken answer going back (the face is the app's own, •‿•). */
+function AgentArt() {
   const { t } = useLanguage()
   return (
-    <div className="flex flex-col items-start gap-4">
-      <div className="flex w-full items-center gap-3 rounded-full bg-[#141414] py-2.5 pl-3 pr-4 text-white shadow-[0_0_0_4px_hsl(var(--primary)/0.25),0_12px_30px_-8px_hsl(var(--primary)/0.6)]">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary"><Volume2 className="h-4 w-4" aria-hidden="true" /></span>
-        <span className="min-w-0 truncate text-sm text-white/85">{t("vt_tb_preview")}</span>
+    <div className="mx-auto flex max-w-xl flex-col gap-4">
+      <div className="rounded-3xl bg-black px-5 pb-4 pt-3 shadow-[0_0_0_4px_hsl(var(--primary)/0.25),0_16px_40px_-10px_hsl(var(--primary)/0.6)]">
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-3xl font-black tracking-tighter text-primary" aria-hidden="true">•▽•</span>
+          <Volume2 className="h-4 w-4 text-primary" aria-hidden="true" />
+        </div>
+        <p className="mt-2 text-xs font-semibold text-white/50">{t("vt_ag_from")}</p>
+        <p className="mt-1 text-base text-white">{t("vt_ag_says")}</p>
       </div>
-      <p className="text-sm text-muted-foreground">{t("vt_tb_stop")}</p>
+      <div className="ml-auto flex items-center gap-3 rounded-2xl bg-primary px-4 py-3 text-white">
+        <span className="font-mono text-xl font-black tracking-tighter" aria-hidden="true">•‿•</span>
+        <span className="text-base font-medium">“{t("vt_ag_you")}”</span>
+      </div>
+      <p className="text-right text-xs text-white/50">{t("vt_ag_sent")} ↵</p>
     </div>
   )
 }
+
 
 export function VoiceTecxIntro() {
   const { t } = useLanguage()
@@ -660,6 +670,24 @@ export function VoiceTecxIntro() {
         <div className="mx-auto max-w-4xl md:pb-8">
           <AnyAppArt />
         </div>
+      </Chapter>
+
+      {/* SkyTecx is the voice of the agents that do the work (Niko, 2026-12-20: "you're doing much more than that") */}
+      <Chapter id="agents" title="vt_ag_t" dark>
+        <p className="-mt-6 mb-4 text-center md:-mt-10">
+          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_coming")}</span>
+        </p>
+        <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-white/75 [text-wrap:balance]">{t("vt_ag_lead")}</p>
+        <AgentArt />
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {(["1", "2", "3"] as const).map((n) => (
+            <article key={n} className="rounded-2xl bg-white/[0.06] p-6">
+              <h3 className="mb-2 text-lg font-semibold text-white">{t(`vt_ag_${n}_t` as Key)}</h3>
+              <p className="text-sm leading-relaxed text-white/70">{t(`vt_ag_${n}_d` as Key)}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-xs text-white/50">{t("vt_ag_note")}</p>
       </Chapter>
 
       {/* Just the headline and the result (Niko, 2026-11-29: no lead, no "you say" line) */}
@@ -701,13 +729,9 @@ export function VoiceTecxIntro() {
           <Tile title="vt_s_file_title" className="lg:col-span-2">
             <FilesArt />
           </Tile>
-          <Tile title="vt_s_live_title" className="lg:col-span-2">
+          <Tile title="vt_s_live_title" className="lg:col-span-3">
             <LiveTakeTimeline />
             <p className="mt-5 text-xs text-muted-foreground leading-relaxed">{t("vt_s_live_note")}</p>
-          </Tile>
-          <Tile title="vt_tb_t">
-            <span className="-mt-3 mb-5 inline-flex w-max items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{t("vt_coming")}</span>
-            <TalkBackArt />
           </Tile>
         </div>
       </Chapter>
