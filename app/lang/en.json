@@ -567,5 +567,18 @@
   "vt_pub_cv_scale": "Word accuracy, out of 100, higher is better",
   "vt_pub_note": "Our test, December 2026. 500 utterances from each set (fixed random sample). CSZS-zh-en: Huang et al., ICASSP 2024, CC BY 4.0, synthetic voices. Common Voice 16 zh-TW: Mozilla, CC0, volunteers' voices. Accuracy = 100 minus errors per 100 characters and English words. VoiceTecx measured without its punctuation model, VoiceTecx Punctuation · zh-TW; our word lists made no difference on these sets.",
   "vtp_month_yearly": "a month, billed yearly",
-  "vtp_personal_monthly": "or NT$149 monthly"
+  "vtp_personal_monthly": "or NT$149 monthly",
+  "vt_ag_t": "Talk to your AI",
+  "vt_ag_lead": "Your AI agents do the work on your computer. SkyTecx gives them a voice: it reads their answers aloud and sends yours back, so you can step away from the keyboard.",
+  "vt_ag_from": "Claude Code · your project",
+  "vt_ag_says": "Tests pass. Shall I push it?",
+  "vt_ag_you": "Yes, push it.",
+  "vt_ag_sent": "Sent when you pause",
+  "vt_ag_1_t": "It speaks",
+  "vt_ag_1_d": "Answers from Claude Code and Codex are read aloud in a natural voice, made on your Mac. Start talking and it stops.",
+  "vt_ag_2_t": "You answer",
+  "vt_ag_2_d": "After a reply the mic stays open. Answer, pause, and it is sent. While you face the screen it waits for you to finish.",
+  "vt_ag_3_t": "Hands free",
+  "vt_ag_3_d": "Say “computer” while facing the screen to start. Open apps by voice, or nod with AirPods to say yes.",
+  "vt_ag_note": "In the next update. Voice, camera and microphone are handled on your Mac; nothing is recorded or sent."
 }
