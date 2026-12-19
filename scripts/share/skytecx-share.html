@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Sora;src:local("Sora");font-weight:100 800}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;font-family:-apple-system,"PingFang TC",sans-serif;color:#fff;
+ background:radial-gradient(ellipse 520px 330px at 600px 190px,rgba(124,58,237,.42),transparent 70%),
+ radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/16px 16px,#17151c;position:relative}
+.mac{position:absolute;left:340px;top:34px;width:520px;height:340px;border-radius:22px;background:#0d0d10;padding:6px;
+ box-shadow:0 0 0 2px #2a2830,0 30px 80px rgba(0,0,0,.5)}
+.scr{width:100%;height:100%;border-radius:16px;background:#f3f3f5;position:relative;overflow:hidden}
+.mb{height:20px;background:#fff;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-right:12px}
+.mb i{width:48px;height:3px;border-radius:2px;background:#d6d6da}
+.mbf{font:900 12px ui-monospace,Menlo,monospace;color:#1d1d1f;letter-spacing:-.5px}
+.pill{position:absolute;left:182px;top:30px;height:34px;padding:0 16px 0 14px;border-radius:17px;background:#232227;
+ display:flex;align-items:center;gap:12px;font-size:13px;color:#e8e8ea;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.face{font:900 20px ui-monospace,Menlo,monospace;color:#ff3b30;letter-spacing:-1px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff3b30}
+.win{position:absolute;left:41px;top:79px;width:426px;height:222px;border-radius:9px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bar{height:33px;border-bottom:1px solid #e8e8ea;display:flex;align-items:center;gap:6px;padding-left:14px;font-size:12px;color:#7a7a80}
+.bar b{width:8px;height:8px;border-radius:50%}
+.txt{padding:20px 18px;font-size:17px;color:#1d1d1f}
+.caret{display:inline-block;width:2px;height:20px;background:#7c3aed;vertical-align:-4px;margin-left:2px}
+.bubble{position:absolute;left:820px;top:150px;padding:14px 16px;border-radius:12px;background:#2a2930;font-size:18px;color:#f2f2f4;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.person{position:absolute;left:886px;top:258px}
+.keys{position:absolute;top:400px;left:481px;display:flex;gap:10px}
+.k{height:44px;border-radius:8px;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 24px rgba(124,58,237,.55)}
+.brand{position:absolute;top:470px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px}
+.brand img{width:76px;height:76px}
+.word{font:600 64px Sora;letter-spacing:-1.5px}.word span{color:#8b5cf6}
+.tag{position:absolute;top:563px;left:0;right:0;text-align:center;font-size:23px;color:#c9c8ce;letter-spacing:.2px}
+</style></head><body>
+<div class="mac"><div class="scr">
+ <div class="mb"><i></i><span class="mbf">•‿•</span></div>
+ <div class="pill"><span class="face">•‿•</span><span>聆聽中</span><span class="dot"></span></div>
+ <div class="win"><div class="bar"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b>&nbsp;備忘錄</div>
+  <div class="txt">明天跟 David 開 meeting，記得帶報告。<span class="caret"></span></div></div>
+</div></div>
+<div class="bubble">“明天跟 David 開 meeting 記得帶報告”</div>
+<svg class="person" width="164" height="152" viewBox="-40 0 164 152">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55535b"/><stop offset="1" stop-color="#55535b" stop-opacity="0"/></linearGradient></defs>
+ <circle cx="62" cy="33" r="32" fill="#55535b"/><path d="M0 152 Q0 82 62 82 Q124 82 124 152Z" fill="url(#g)"/>
+ <path d="M-22 0 Q-40 33 -22 66" stroke="#6d28d9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+ <path d="M-10 6 Q-24 33 -10 60" stroke="#7c3aed" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+ <path d="M8 18 Q0 33 8 48" stroke="#8b5cf6" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="keys"><div class="k" style="width:56px">⌥</div><div class="k" style="width:170px">空白鍵 Space</div></div>
+<!-- made for tecxmate.com/products/voicetecx (2026-12-20): open in Chrome at 1200×630 and screenshot; icon.png is the app icon from the SkyTecx build, the font is Sora --><div class="brand"><img src="icon.png"><div class="word">SkyTec<span>x</span></div></div>
+<div class="tag">Private Voice Typing and Transcription&nbsp;&nbsp;私密語音輸入・逐字稿</div>
+</body></html>
