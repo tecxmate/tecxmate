@@ -13,8 +13,8 @@ const baseUrl = siteUrl()
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "About TECXMATE | AI-native products",
-  description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
+  title: "About TECXMATE | Frontier AI products",
+  description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
   keywords: [
     "About TECXMATE",
     "technology consultancy team",
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     canonical: `${baseUrl}/about`,
   },
   openGraph: {
-    title: "About TECXMATE | AI-native products",
-    description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
+    title: "About TECXMATE | Frontier AI products",
+    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
     url: `${baseUrl}/about`,
     siteName: "Tecxmate",
     locale: "en_US",
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About TECXMATE | AI-native products",
-    description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
+    title: "About TECXMATE | Frontier AI products",
+    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
     images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
 }
@@ -73,7 +73,7 @@ export default async function AboutPage() {
         "addressLocality": company.address.locality,
         "addressCountry": company.address.countryCode
       },
-      "description": "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
+      "description": "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
       "url": baseUrl,
     }
   }

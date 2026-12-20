@@ -521,9 +521,9 @@ export const defaultContent: SiteContent = {
     // Kept under ~60 characters so Google does not truncate it in results.
     title: "TECXMATE — Frontier AI products",
     description:
-      "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
+      "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
     keywords: [
-      "AI-native products",
+      "Frontier AI products",
       "Taiwan business map",
       "Taiwan open data",
       "Taiwan local AI",
@@ -535,8 +535,8 @@ export const defaultContent: SiteContent = {
       "app development",
     ],
     ogTitle: "TECXMATE — Frontier AI products",
-    ogDescription: "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
-    twitterDescription: "AI-native products for Taiwan data, stock markets and circuit design.",
+    ogDescription: "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
+    twitterDescription: "Frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
     twitterCreator: "@tecxmate",
   },
   homepage: {
