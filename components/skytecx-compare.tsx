@@ -121,10 +121,18 @@ export function SkyTecxCompare() {
             : "SkyTecx is the voice between you and the AI you already use, with your speech handled on your Mac. Most others are one AI's own feature."}
         </p>
         <div className="mt-12 overflow-x-auto rounded-3xl border border-border bg-card">
-          <table className="w-full min-w-[56rem] text-sm">
+          <table className="w-full min-w-[56rem] table-fixed text-sm">
+            {/* equal columns, so the makers line up and no one column takes the room (Niko, 2026-12-20: "table
+                alignment not the best") */}
+            <colgroup>
+              <col className="w-[16%]" />
+              {TOOLS.map((t) => (
+                <col key={t.name} className="w-[16.8%]" />
+              ))}
+            </colgroup>
             <thead>
               <tr className="border-b border-border">
-                <th scope="col" className="w-44 p-4 text-left align-top font-medium text-muted-foreground" />
+                <th scope="col" className="p-4 text-left align-top font-medium text-muted-foreground" />
                 {TOOLS.map((t) => (
                   // names on one line and makers on the next, all from the top (Niko, 2026-12-20: "align the top app name and
                   // company names"); a bar in the maker's colour above each
