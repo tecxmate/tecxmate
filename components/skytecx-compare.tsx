@@ -36,7 +36,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     label: b("Talk with your coding agents", "用聲音和程式助理對話"),
     cells: [
-      b("Claude Code, OpenAI Codex and Google Antigravity (next update): replies read aloud, answer by voice", "Claude Code、OpenAI Codex、Google Antigravity（下次更新）：朗讀回覆、用聲音回答"),
+      b("Claude Code, OpenAI Codex and Google Antigravity: replies read aloud, answer by voice", "Claude Code、OpenAI Codex、Google Antigravity：朗讀回覆、用聲音回答"),
       b("ChatGPT and Codex", "ChatGPT 與 Codex"),
       b("Claude apps; not in Claude Code", "Claude App；Claude Code 不支援"),
       NS,
