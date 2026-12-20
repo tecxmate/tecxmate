@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Research at TECXMATE",
     description,
     url: `${baseUrl}/research`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
     images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630, alt: "TECXMATE" }],
   },

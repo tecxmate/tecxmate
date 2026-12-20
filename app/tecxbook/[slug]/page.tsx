@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: entry.title,
       description: entry.description,
       url: `${baseUrl}/tecxbook/${entry.slug}`,
-      siteName: "Tecxmate",
+      siteName: "TECXMATE",
       type: "article",
     },
   }

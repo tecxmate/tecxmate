@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       ] : [],
       "author": {
         "@type": "Organization",
-        "name": "Tecxmate",
+        "name": "TECXMATE",
         "url": baseUrl,
         "logo": {
           "@type": "ImageObject",
@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Tecxmate",
+        "name": "TECXMATE",
         "logo": {
           "@type": "ImageObject",
           "url": `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
@@ -126,11 +126,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       "image": post.coverImage,
       "author": {
         "@type": "Organization",
-        "name": "Tecxmate"
+        "name": "TECXMATE"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Tecxmate",
+        "name": "TECXMATE",
         "logo": {
           "@type": "ImageObject",
           "url": `${baseUrl}/graphics/tecxmate-logo-cropped.png`
@@ -157,7 +157,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Tecxmate",
+      "name": "TECXMATE",
       "url": baseUrl,
       "logo": {
         "@type": "ImageObject",
@@ -245,13 +245,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   ]
   
   return {
-    title: `${post.title} | Tecxmate Blog`,
+    title: `${post.title} | TECXMATE Blog`,
     description,
     keywords: generateCountryKeywords(baseKeywords),
-    creator: 'Tecxmate',
-    publisher: 'Tecxmate',
-    authors: [{ name: 'Tecxmate', url: baseUrl }],
-    applicationName: 'Tecxmate',
+    creator: 'TECXMATE',
+    publisher: 'TECXMATE',
+    authors: [{ name: 'TECXMATE', url: baseUrl }],
+    applicationName: 'TECXMATE',
     category: post.category,
     classification: 'Technology Blog',
     formatDetection: {
@@ -282,13 +282,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: post.title,
       description,
       url: canonicalUrl,
-      siteName: 'Tecxmate',
+      siteName: 'TECXMATE',
       locale: 'en_US',
       alternateLocale: ['en_TW', 'en_VN', 'en_CN', 'zh_TW', 'zh_CN'],
       type: 'article',
       publishedTime: publishedDate,
       modifiedTime: modifiedDate || publishedDate,
-      authors: ['Tecxmate'],
+      authors: ['TECXMATE'],
       section: post.category,
       tags: post.tags && post.tags.length > 0 
         ? [post.category, ...post.tags, 'technology', 'business', 'consulting']

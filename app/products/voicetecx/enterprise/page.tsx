@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${baseUrl}/products/voicetecx/enterprise`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
     images: [shareImage],
   },

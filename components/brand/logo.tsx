@@ -1,5 +1,5 @@
 /**
- * The Tecxmate logo, drawn as fixed outlines (no font needed).
+ * The TECXMATE logo, drawn as fixed outlines (no font needed).
  *
  * - <Wordmark>: "tecxmate" in Sora Bold, with the x replaced by the
  *   brand mark (the ⟩⟨ X at 58°, drawn at Sora's stroke weight, about 18%

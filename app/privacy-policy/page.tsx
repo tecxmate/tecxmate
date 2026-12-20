@@ -14,13 +14,13 @@ export const revalidate = 3600
 const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Tecxmate',
+  title: 'Privacy Policy | TECXMATE',
   description: 'Read our privacy policy to understand how tecxmate collects, uses, and protects your personal information.',
   alternates: {
     canonical: `${baseUrl}/privacy-policy`,
   },
   openGraph: {
-    title: 'Privacy Policy | Tecxmate',
+    title: 'Privacy Policy | TECXMATE',
     description: 'Read our privacy policy to understand how tecxmate collects, uses, and protects your personal information.',
     url: `${baseUrl}/privacy-policy`,
     type: 'website',

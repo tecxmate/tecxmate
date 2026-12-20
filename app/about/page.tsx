@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "About TECXMATE | Frontier AI products",
     description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
     url: `${baseUrl}/about`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     locale: "en_US",
     type: "website",
     images: [

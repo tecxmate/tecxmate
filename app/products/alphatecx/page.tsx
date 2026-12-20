@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: `${spec.name} · ${spec.sub.en}`,
     description: spec.metaDescription,
     url: `${baseUrl}/products/alphatecx`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
     images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630, alt: "TECXMATE" }],
   },

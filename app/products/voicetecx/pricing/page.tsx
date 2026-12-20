@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${baseUrl}/products/voicetecx/pricing` },
-  openGraph: { title, description, url: `${baseUrl}/products/voicetecx/pricing`, siteName: "Tecxmate", type: "website" },
+  openGraph: { title, description, url: `${baseUrl}/products/voicetecx/pricing`, siteName: "TECXMATE", type: "website" },
 }
 
 export default function VoiceTecxPricing() {

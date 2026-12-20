@@ -14,7 +14,7 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Tecxmate Blog</title>
+    <title>TECXMATE Blog</title>
     <description>Insights, tutorials, and updates from our team of technology consultancy experts</description>
     <link>${baseUrl}/blog</link>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -24,7 +24,7 @@ export async function GET() {
     <ttl>60</ttl>
     <image>
       <url>${baseUrl}/tecxmate-logo-cropped.png</url>
-      <title>Tecxmate Blog</title>
+      <title>TECXMATE Blog</title>
       <link>${baseUrl}/blog</link>
     </image>
     ${posts.map((post) => `

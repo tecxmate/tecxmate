@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language-provider"
 import { salesDeck, pickLocale } from "@/lib/sales-deck"
 
 // Neutral ramp for the in-house stack (identity carried by the legend + tooltips),
-// brand purple reserved for the Tecxmate bar. Order: baseline (largest) → top.
+// brand purple reserved for the TECXMATE bar. Order: baseline (largest) → top.
 const SEGMENT_CLASSES = [
   "bg-zinc-700 dark:bg-zinc-300",
   "bg-zinc-500 dark:bg-zinc-400",
@@ -229,7 +229,7 @@ export function EconomicsSection() {
                 </div>
               </div>
 
-              {/* Tecxmate bar */}
+              {/* TECXMATE bar */}
               <div className="flex flex-col items-center h-full justify-end w-24 md:w-28">
                 <span className="text-sm font-semibold text-foreground tabular-nums mb-2">
                   {fmt.format(tecxmate)}

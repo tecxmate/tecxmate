@@ -1,12 +1,12 @@
 import { siteUrl } from "@/lib/site-url"
 /**
- * Centralized company information for Tecxmate
+ * Centralized company information for TECXMATE
  * Update this file when company details change.
  */
 
 export const company = {
   /** Brand/trading name */
-  name: "Tecxmate",
+  name: "TECXMATE",
   /** Legal names by locale */
   legalName: {
     en: "TECXMATE COMPANY LIMITED",

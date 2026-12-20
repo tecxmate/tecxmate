@@ -14,13 +14,13 @@ export const revalidate = 3600
 const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Tecxmate',
+  title: 'Terms of Service | TECXMATE',
   description: 'Read our terms of service to understand the terms and conditions for using tecxmate services.',
   alternates: {
     canonical: `${baseUrl}/terms-of-service`,
   },
   openGraph: {
-    title: 'Terms of Service | Tecxmate',
+    title: 'Terms of Service | TECXMATE',
     description: 'Read our terms of service to understand the terms and conditions for using tecxmate services.',
     url: `${baseUrl}/terms-of-service`,
     type: 'website',

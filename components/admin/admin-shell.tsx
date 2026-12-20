@@ -52,7 +52,7 @@ function LoginGate({ onLogin }: { onLogin: (pw: string) => Promise<{ ok: boolean
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
       <form onSubmit={submit} className="w-full max-w-sm rounded-lg border bg-card p-6 shadow-sm space-y-4">
         <div>
-          <h1 className="text-lg font-semibold">Tecxmate Admin</h1>
+          <h1 className="text-lg font-semibold">TECXMATE Admin</h1>
           <p className="text-sm text-muted-foreground">Enter the admin password to continue.</p>
         </div>
         <div className="flex gap-2">
@@ -102,7 +102,7 @@ export function AdminShell({ title, children }: { title: string; children: React
       <aside className="w-56 shrink-0 border-r bg-card p-4 flex flex-col">
         <div className="px-2 pb-4">
           <Link href="/admin" className="font-semibold">
-            Tecxmate Admin
+            TECXMATE Admin
           </Link>
         </div>
         <nav className="space-y-1 text-sm">

@@ -27,14 +27,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: {
     default: seo.title,
-    template: "%s | Tecxmate"
+    template: "%s | TECXMATE"
   },
   description: seo.description,
   generator: 'Next.js',
   keywords: generateCountryKeywords(seo.keywords),
-  authors: [{ name: 'Tecxmate', url: baseUrl }],
-  creator: 'Tecxmate',
-  publisher: 'Tecxmate',
+  authors: [{ name: 'TECXMATE', url: baseUrl }],
+  creator: 'TECXMATE',
+  publisher: 'TECXMATE',
   metadataBase: new URL(baseUrl),
   // New file names (not /icon.png) so browsers that cached the old X fetch the new mark.
   icons: {
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.ogTitle,
     description: seo.ogDescription,
     url: baseUrl,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     locale: "en_US",
     alternateLocale: ["en_TW", "en_VN", "en_CN", "zh_TW", "zh_CN"],
     type: "website",
@@ -143,7 +143,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.googleapis.com" />
         <link rel="dns-prefetch" href="https://www.gstatic.com" />
         <link rel="preload" as="image" href="/graphics/tecxmate-logo-cropped.png" />
-        <link rel="alternate" type="application/rss+xml" title="Tecxmate Blog RSS Feed" href={`${baseUrl}/feed.xml`} />
+        <link rel="alternate" type="application/rss+xml" title="TECXMATE Blog RSS Feed" href={`${baseUrl}/feed.xml`} />
         <link rel="manifest" href="/manifest.webmanifest" />
       </head>
       <body>

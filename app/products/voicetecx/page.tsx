@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${baseUrl}/products/voicetecx`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
     images: [voiceTecxShareImage],
   },
@@ -51,7 +51,7 @@ const voiceTecxJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "SkyTecx",
-  alternateName: ["Sky Tecx", "SkyTecx by Tecxmate", "VoiceTecx"],   // the old name, so searches for it still find the app
+  alternateName: ["Sky Tecx", "SkyTecx by TECXMATE", "VoiceTecx"],   // the old name, so searches for it still find the app
   description,
   url: `${baseUrl}/products/voicetecx`,
   image: voiceTecxShareImage.url,
@@ -68,7 +68,7 @@ const voiceTecxJsonLd = {
   },
   publisher: {
     "@type": "Organization",
-    name: "Tecxmate",
+    name: "TECXMATE",
     legalName: "TECXMATE COMPANY LIMITED",
     alternateName: "特科盟",
     url: baseUrl,

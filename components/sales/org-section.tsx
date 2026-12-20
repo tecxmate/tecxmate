@@ -65,7 +65,7 @@ export function OrgSection() {
             </div>
           </div>
 
-          {/* Tecxmate: two thirds — the force propelling you toward product & revenue */}
+          {/* TECXMATE: two thirds — the force propelling you toward product & revenue */}
           <div className="lg:col-span-2 rounded-2xl border border-primary/40 bg-card p-5 md:p-6 shadow-[0_0_40px_rgba(139,92,246,0.10)]">
             <p className="text-xs font-medium uppercase tracking-wider text-primary">
               {pickLocale(org.toggleAfter, language)}

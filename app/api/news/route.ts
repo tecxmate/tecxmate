@@ -50,7 +50,7 @@ function getThumbnailForUrl(url: string): string {
 async function fetchArsTechinica(): Promise<NewsItem[]> {
   const res = await fetch("https://feeds.arstechnica.com/arstechnica/index", {
     next: { revalidate: 1800 },
-    headers: { "User-Agent": "Tecxmate/1.0 (news aggregator)" },
+    headers: { "User-Agent": "TECXMATE/1.0 (news aggregator)" },
   })
   if (!res.ok) return []
 
@@ -82,7 +82,7 @@ async function fetchArsTechinica(): Promise<NewsItem[]> {
 async function fetchTheVerge(): Promise<NewsItem[]> {
   const res = await fetch("https://www.theverge.com/rss/index.xml", {
     next: { revalidate: 1800 },
-    headers: { "User-Agent": "Tecxmate/1.0 (news aggregator)" },
+    headers: { "User-Agent": "TECXMATE/1.0 (news aggregator)" },
   })
   if (!res.ok) return []
 
