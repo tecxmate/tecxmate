@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro } from "@/components/voicetecx-content"
 import { VoiceTecxCrossLink } from "@/components/voicetecx-research"
+import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
 import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
@@ -92,6 +93,7 @@ export default function VoiceTecxPage() {
             <>
               <VoiceTecxIntro />
               <VoiceTecxAudience />
+              <SkyTecxCompare />
             </>
           }
         />
