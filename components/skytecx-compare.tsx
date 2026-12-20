@@ -10,12 +10,14 @@ import { useLanguage } from "@/components/language-provider"
 type Bi = { en: string; zh: string }
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-const TOOLS: { name: string; by: Bi; us?: boolean }[] = [
-  { name: "SkyTecx", by: b("TECXMATE", "TECXMATE"), us: true },
-  { name: "Skydive", by: b("OpenAI, in ChatGPT for Mac", "OpenAI，ChatGPT Mac 版"), },
-  { name: "Claude", by: b("Anthropic: voice mode, quick write, computer use", "Anthropic：語音模式、quick write、電腦操作") },
-  { name: "Freefall", by: b("Open source (MIT)", "開源（MIT）") },
-  { name: "NOCA", by: b("NVIDIA, open source (Apache 2.0)", "NVIDIA，開源（Apache 2.0）") },
+// Each maker's own colour on its column's head (Niko, 2026-12-20: "color code this table with company theme colors"):
+// TECXMATE purple (#8c52ff, the site primary), OpenAI green, Anthropic clay, NVIDIA green; Freefall has no published colour, so neutral.
+const TOOLS: { name: string; by: Bi; color: string; us?: boolean }[] = [
+  { name: "SkyTecx", by: b("TECXMATE", "TECXMATE"), color: "hsl(var(--primary))", us: true },
+  { name: "Skydive", by: b("OpenAI, in ChatGPT for Mac", "OpenAI，ChatGPT Mac 版"), color: "#10a37f" },
+  { name: "Claude", by: b("Anthropic: voice mode, quick write, computer use", "Anthropic：語音模式、quick write、電腦操作"), color: "#d97757" },
+  { name: "Freefall", by: b("Open source (MIT)", "開源（MIT）"), color: "#64748b" },
+  { name: "NOCA", by: b("NVIDIA, open source (Apache 2.0)", "NVIDIA，開源（Apache 2.0）"), color: "#76b900" },
 ]
 
 const YES = b("Yes", "有")
@@ -110,10 +112,13 @@ export function SkyTecxCompare() {
           <table className="w-full min-w-[56rem] text-sm">
             <thead>
               <tr className="border-b border-border">
-                <th scope="col" className="w-44 p-4 text-left font-medium text-muted-foreground" />
+                <th scope="col" className="w-44 p-4 text-left align-top font-medium text-muted-foreground" />
                 {TOOLS.map((t) => (
-                  <th key={t.name} scope="col" className={`p-4 text-left align-bottom ${t.us ? "bg-primary/5" : ""}`}>
-                    <span className={`block text-base font-semibold ${t.us ? "text-primary" : "text-foreground"}`}>{t.name}</span>
+                  // names on one line and makers on the next, all from the top (Niko, 2026-12-20: "align the top app name and
+                  // company names"); a bar in the maker's colour above each
+                  <th key={t.name} scope="col" className={`p-4 pt-0 text-left align-top ${t.us ? "bg-primary/5" : ""}`}>
+                    <span className="block h-1 -mx-4 mb-4 rounded-b" style={{ backgroundColor: t.color }} aria-hidden="true" />
+                    <span className="block text-base font-semibold" style={{ color: t.color }}>{t.name}</span>
                     <span className="block mt-0.5 text-xs font-normal text-muted-foreground">{t.by[l]}</span>
                   </th>
                 ))}
