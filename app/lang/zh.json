@@ -580,5 +580,16 @@
   "vt_ag_2_d": "回覆念完，麥克風還開著。說完停一下就送出；你面向螢幕時，它會等你說完。",
   "vt_ag_3_t": "不用動手",
   "vt_ag_3_d": "面向螢幕說「電腦」就開始。用說的打開 App，或戴 AirPods 點頭表示同意。",
-  "vt_ag_note": "下一版推出。聲音、鏡頭和麥克風都在你的 Mac 上處理，不錄存、不傳出。"
+  "vt_ag_note": "下一版推出。聲音、鏡頭和麥克風都在你的 Mac 上處理，不錄存、不傳出。",
+  "vr_kicker": "TECXMATE 研究",
+  "vr_lead": "我們針對臺灣華語的語音辨識研究：VoiceTecx 模型、測試方法與結果。我們的 Mac 應用程式 SkyTecx 就是用它們做的。",
+  "vr_p1": "為臺灣華語與繁體中文調校的語音辨識，中英夾雜也行。",
+  "vr_p2": "由模型自己加上標點：VoiceTecx 臺灣標點模型。",
+  "vr_p3": "在裝置上執行：已在 Mac、Windows 與 Linux 電腦上測試。",
+  "vr_app_t": "在 SkyTecx 裡使用",
+  "vr_app_b": "SkyTecx 是以 VoiceTecx 打造的 Mac 應用程式：任何 App 都能語音輸入、錄音與會議逐字稿，也能用聲音和 AI 助理對話。",
+  "vr_app_cta": "認識 SkyTecx",
+  "vt_rs_t": "背後的研究",
+  "vt_rs_b": "SkyTecx 使用 VoiceTecx，我們為臺灣華語打造的語音模型。評測與方法都在研究頁。",
+  "vt_rs_cta": "VoiceTecx 研究"
 }

@@ -67,7 +67,7 @@ export const STUDIES: Study[] = [
     url: "/products/voltecx",
     public: false,
   },
-  // VoiceTecx: the study's home is the product page's results (tecxmate/voicetecx docs/BENCHMARK-REPORT.md, claims
+  // VoiceTecx: the study's home is the VoiceTecx research page (/research/voicetecx) (tecxmate/voicetecx docs/BENCHMARK-REPORT.md, claims
   // marked "Ads OK" or "On the website" only); the images are screenshots of those charts.
   {
     id: "voicetecx-benchmark",
@@ -79,7 +79,7 @@ export const STUDIES: Study[] = [
     },
     topic: { zh: "語音辨識", en: "Speech recognition" },
     month: "2026-11",
-    url: "/products/voicetecx#results",
+    url: "/research/voicetecx",
     image: { en: "/research/voicetecx-benchmark-en.png", zh: "/research/voicetecx-benchmark-zh.png" },
     public: true,
   },
