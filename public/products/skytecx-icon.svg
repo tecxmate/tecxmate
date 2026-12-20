@@ -9,7 +9,9 @@
     </linearGradient>
   </defs>
   <rect width="1024" height="1024" fill="url(#sky)"/>
-  <circle cx="322" cy="468" r="72" fill="#ffffff"/>
-  <circle cx="702" cy="468" r="72" fill="#ffffff"/>
-  <path d="M 412 540 Q 512 668 612 540" fill="none" stroke="#ffffff" stroke-width="64" stroke-linecap="round"/>
+  <!-- drawn to the shape of the characters •‿• (Niko, 2026-12-20: "its this one •‿•"): two round eyes and a shallow
+       smile hanging below and between them -->
+  <circle cx="194" cy="421" r="73" fill="#ffffff"/>
+  <circle cx="830" cy="421" r="73" fill="#ffffff"/>
+  <path d="M 348 594 Q 512 708 676 594" fill="none" stroke="#ffffff" stroke-width="47" stroke-linecap="round"/>
 </svg>
