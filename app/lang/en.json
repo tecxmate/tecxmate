@@ -592,5 +592,16 @@
   "vt_ag_2_d": "After a reply the mic stays open. Answer, pause, and it is sent. While you face the screen it waits for you to finish.",
   "vt_ag_3_t": "Hands free",
   "vt_ag_3_d": "Say “computer” while facing the screen to start. Open apps by voice, or nod with AirPods to say yes.",
-  "vt_ag_note": "In the next update. Voice, camera and microphone are handled on your Mac; nothing is recorded or sent."
+  "vt_ag_note": "In the next update. Voice, camera and microphone are handled on your Mac; nothing is recorded or sent.",
+  "vr_kicker": "TECXMATE Research",
+  "vr_lead": "Our speech recognition research for Taiwan Mandarin: the VoiceTecx models, how we test them, and the results. SkyTecx, our Mac app, runs on them.",
+  "vr_p1": "Speech recognition tuned for Taiwan Mandarin and Traditional Chinese, mixed with English.",
+  "vr_p2": "Punctuation written by the model itself: VoiceTecx Punctuation · zh-TW.",
+  "vr_p3": "Runs on the device: tested on Mac, Windows and Linux machines.",
+  "vr_app_t": "Use it in SkyTecx",
+  "vr_app_b": "SkyTecx is the Mac app built on VoiceTecx: dictation in any app, transcripts of recordings and meetings, and a voice for your AI agents.",
+  "vr_app_cta": "See SkyTecx",
+  "vt_rs_t": "The research behind it",
+  "vt_rs_b": "SkyTecx runs on VoiceTecx, our speech models for Taiwan Mandarin. The benchmarks and methods are on the research page.",
+  "vt_rs_cta": "VoiceTecx research"
 }

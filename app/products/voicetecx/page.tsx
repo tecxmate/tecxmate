@@ -1,7 +1,8 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
-import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
+import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro } from "@/components/voicetecx-content"
+import { VoiceTecxCrossLink } from "@/components/voicetecx-research"
 import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
 import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
@@ -90,12 +91,13 @@ export default function VoiceTecxPage() {
           afterHero={
             <>
               <VoiceTecxIntro />
-              <VoiceTecxResults />
               <VoiceTecxAudience />
             </>
           }
         />
         <VoiceTecxContent />
+        {/* The benchmarks live on the VoiceTecx research page (Niko, 2026-12-20: research and product separate). */}
+        <VoiceTecxCrossLink to="research" />
         <VoiceTecxCta ctas={spec.ctas} />
       </main>
       <VoiceTecxFooterLinks />
