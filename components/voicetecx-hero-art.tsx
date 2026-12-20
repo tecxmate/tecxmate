@@ -40,7 +40,7 @@ function Mark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-block rounded-[22.5%] bg-[#141414] overflow-hidden ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/products/voicetecx-mark.svg" alt="" className="block w-full h-full" />
+      <img src="/products/skytecx-icon.svg" alt="" className="block w-full h-full" />
     </span>
   )
 }
