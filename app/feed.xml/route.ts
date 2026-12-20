@@ -1,8 +1,9 @@
+import { siteUrl } from "@/lib/site-url"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   const content = await readContent({ revalidate: 60 })
   if (!isSectionEnabled(content, "blog")) {
     return new Response("Blog feed is disabled.", { status: 404 })

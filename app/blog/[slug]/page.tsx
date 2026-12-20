@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogPostContent } from "@/components/blog-post-content"
@@ -19,7 +20,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound()
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   
   // The post's own date; posts live in the repository (lib/news.ts)
   const postDate = new Date(post.date).toISOString()
@@ -219,7 +220,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   const canonicalUrl = `${baseUrl}/blog/${slug}`
   const description = post.excerpt.slice(0, 160)
 

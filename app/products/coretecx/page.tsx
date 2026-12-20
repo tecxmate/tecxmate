@@ -1,10 +1,11 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ProductStoryPage } from "@/components/product-story-page"
 import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 const spec = productSpec("coretecx")!
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     url: `${baseUrl}/products/coretecx`,
     siteName: "Tecxmate",
     type: "website",
-    images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],
+    images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630, alt: "TECXMATE" }],
   },
 }
 

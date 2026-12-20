@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogListing } from "@/components/blog-listing"
@@ -10,7 +11,7 @@ import { generateCountryKeywords } from "@/lib/keywords"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import { notFound } from "next/navigation"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
   title: "Blog - Technology Insights & Expert Articles | Tecxmate",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+        url: `${baseUrl}/graphics/tecxmate-share.png`,
         width: 1200,
         height: 630,
         alt: "Tecxmate Blog",
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blog - Technology Insights & Expert Articles | Tecxmate",
     description: "Product news, AI and technology notes from the TECXMATE team.",
-    images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+    images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
   robots: {
     index: true,

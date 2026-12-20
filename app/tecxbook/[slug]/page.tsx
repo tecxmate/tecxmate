@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
@@ -8,7 +9,7 @@ import { TecxbookViewer } from "@/components/tecxbook-viewer"
 import { getEntry } from "@/lib/tecxbook"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 
 export const revalidate = 60
 

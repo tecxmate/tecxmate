@@ -1,10 +1,11 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxEarlyBird } from "@/components/voicetecx-early-bird"
 import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 const title = "SkyTecx founder offer"
 const shareImage = {
   // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,

@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import type { Metadata } from "next"
@@ -13,7 +14,7 @@ const StoriesSection = dynamic(() =>
   import("@/components/campaigns-section").then((mod) => ({ default: mod.StoriesSection })),
 )
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const SITE_URL = siteUrl()
 const HOME_TITLE = "TECXMATE — Frontier AI products"
 const HOME_DESCRIPTION =
   "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring)."
@@ -136,7 +137,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+          url: `${baseUrl}/graphics/tecxmate-share.png`,
           width: 1200,
           height: 630,
           alt: HOME_TITLE,
@@ -148,7 +149,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
-      images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+      images: [`${baseUrl}/graphics/tecxmate-share.png`],
       creator: seo.twitterCreator,
     },
   }

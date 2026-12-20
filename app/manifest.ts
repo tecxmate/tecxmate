@@ -1,7 +1,8 @@
+import { siteUrl } from "@/lib/site-url"
 import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   
   return {
     name: 'TECXMATE',

@@ -1,3 +1,4 @@
+import { siteUrl as getSiteUrl } from "@/lib/site-url"
 import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 import { assembleDailyPost, generatedPostSchema, type AiNewsLanguage } from "@/lib/ai-news-agent"
@@ -118,7 +119,7 @@ export async function POST(request: NextRequest) {
     socialShareResults = [{ target: "social", ok: false, error: error instanceof Error ? error.message : "share failed" }]
   }
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tecxmate.com").replace(/\/$/, "")
+  const siteUrl = getSiteUrl()
 
   return NextResponse.json({
     ok: true,

@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 /**
  * Centralized company information for Tecxmate
  * Update this file when company details change.
@@ -49,5 +50,5 @@ export const company = {
     booking: "https://cal.com/nikolasdoan/30min",
   },
   /** Website URL */
-  website: process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com",
+  website: siteUrl(),
 } as const

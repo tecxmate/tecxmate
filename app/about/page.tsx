@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { AboutContent } from "@/components/about-content"
@@ -6,7 +7,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { notFound } from "next/navigation"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 
 // Read the latest editable content on each request so admin edits go live.
 export const dynamic = "force-dynamic"
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+        url: `${baseUrl}/graphics/tecxmate-share.png`,
         width: 1200,
         height: 630,
         alt: "About TECXMATE",
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About TECXMATE | AI-native products",
     description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
-    images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+    images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
 }
 

@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
@@ -17,7 +18,7 @@ import { Sora } from "next/font/google"
 // The tecxmate wordmark. Only weight 700 is used; the rest of the site uses the system font.
 const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora", display: "swap" })
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 
 export async function generateMetadata(): Promise<Metadata> {
   // ISR-cached read so editable SEO doesn't force every page to render dynamically.
@@ -70,7 +71,7 @@ export async function generateMetadata(): Promise<Metadata> {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+        url: `${baseUrl}/graphics/tecxmate-share.png`,
         width: 1200,
         height: 630,
         alt: seo.ogTitle,
@@ -82,7 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
     card: "summary_large_image",
     title: seo.ogTitle,
     description: seo.twitterDescription,
-    images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+    images: [`${baseUrl}/graphics/tecxmate-share.png`],
     creator: seo.twitterCreator,
   },
   verification: {
