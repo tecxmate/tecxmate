@@ -24,10 +24,14 @@ const YES = b("Yes", "有")
 const NO = b("No", "沒有")
 const NS = b("Not stated", "未公開")
 
-const ROWS: { label: Bi; cells: Bi[] }[] = [
+// rank: 2 better (bold, in the maker's colour), 1 in between, 0 worse or not public (faint) (Niko, 2026-12-20:
+// "color bold means better, faint means worse")
+type Rank = 0 | 1 | 2
+const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     label: b("Voice typing in any app", "任何 App 都能語音輸入"),
     cells: [YES, NS, b("Yes (beta)", "有（測試版）"), NS, NO],
+    rank: [2, 0, 2, 0, 0],
   },
   {
     label: b("Talk with your coding agents", "用聲音和程式助理對話"),
@@ -38,10 +42,12 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
       NS,
       NO,
     ],
+    rank: [2, 2, 1, 0, 0],
   },
   {
     label: b("Several sessions at once", "同時多個工作階段"),
     cells: [b("Yes: each says its project's name", "有：每個都會先說專案名稱"), NS, NS, NS, NS],
+    rank: [2, 0, 0, 0, 0],
   },
   {
     label: b("Operates your computer (clicks, types)", "操作你的電腦（點擊、輸入）"),
@@ -52,14 +58,17 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
       YES,
       b("Yes, on a separate machine", "有，在另一台機器上"),
     ],
+    rank: [0, 2, 1, 2, 1],
   },
   {
     label: b("Speech recognized on your Mac", "語音在你的 Mac 上辨識"),
     cells: [YES, b("No, streamed to OpenAI", "沒有，傳送到 OpenAI"), b("No, reported", "沒有（據報導）"), b("Depends on the model you pick", "依你選的模型而定"), NS],
+    rank: [2, 0, 0, 1, 0],
   },
   {
     label: b("Model made for Taiwan Mandarin", "專為臺灣華語打造的模型"),
     cells: [b("Yes: VoiceTecx", "有：VoiceTecx"), NO, NO, NO, NO],
+    rank: [2, 0, 0, 0, 0],
   },
   {
     label: b("Which AI", "使用哪個 AI"),
@@ -70,6 +79,7 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
       b("OpenAI, Anthropic, Gemini, OpenRouter or a local model", "OpenAI、Anthropic、Gemini、OpenRouter 或本機模型"),
       b("A toolkit for developers", "給開發者的工具組"),
     ],
+    rank: [2, 0, 0, 2, 1],
   },
   {
     label: b("Mac needed", "Mac 需求"),
@@ -80,6 +90,7 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
       b("macOS 14+, Apple silicon; Windows and Linux in preview", "macOS 14 以上，Apple 晶片；Windows、Linux 預覽版"),
       b("Not a Mac app", "不是 Mac App"),
     ],
+    rank: [2, 0, 2, 2, 0],
   },
   {
     label: b("Price", "價格"),
@@ -90,6 +101,7 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
       b("Free; you pay your AI provider", "免費；AI 費用另計"),
       b("Free", "免費"),
     ],
+    rank: [2, 0, 1, 1, 2],
   },
 ]
 
@@ -131,7 +143,10 @@ export function SkyTecxCompare() {
                   {r.cells.map((c, i) => (
                     <td
                       key={TOOLS[i].name}
-                      className={`p-4 align-top ${TOOLS[i].us ? "bg-primary/5 text-foreground font-medium" : c === NS ? "text-muted-foreground/70" : "text-muted-foreground"}`}
+                      className={`p-4 align-top ${TOOLS[i].us ? "bg-primary/5" : ""} ${
+                        r.rank[i] === 2 ? "font-semibold" : r.rank[i] === 1 ? "text-foreground/80" : "text-muted-foreground/50"
+                      }`}
+                      style={r.rank[i] === 2 ? { color: TOOLS[i].color } : undefined}
                     >
                       {c[l]}
                     </td>
@@ -143,8 +158,8 @@ export function SkyTecxCompare() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground max-w-4xl">
           {l === "zh"
-            ? "截至 2026 年 12 月 20 日，依各公司公告與媒體報導整理；未公開的項目標為「未公開」。各名稱為其所有者的商標，TECXMATE 與它們沒有合作或背書關係。"
-            : "As of 20 December 2026, from each maker's announcements and press coverage; what isn't public is marked “Not stated”. Names are trademarks of their owners; TECXMATE is not affiliated with or endorsed by them."}
+            ? "粗體彩色表示較好，淡色表示較弱或未公開。截至 2026 年 12 月 20 日，依各公司公告與媒體報導整理；未公開的項目標為「未公開」。各名稱為其所有者的商標，TECXMATE 與它們沒有合作或背書關係。"
+            : "Bold and coloured: better; faint: weaker or not public. As of 20 December 2026, from each maker's announcements and press coverage; what isn't public is marked “Not stated”. Names are trademarks of their owners; TECXMATE is not affiliated with or endorsed by them."}
         </p>
       </div>
     </section>
