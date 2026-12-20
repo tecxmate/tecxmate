@@ -672,6 +672,24 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
+      {/* Why SkyTecx beside a chat app's own voice mode (Niko, 2026-12-20, release session's brief). Only what the app
+          does: the multi-session tile is in the next update, so it carries the Coming label like the chapter below. */}
+      <Chapter id="why" title="vt_why_t" muted>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {(["1", "2", "3", "4", "5"] as const).map((n) => (
+            <article key={n} className="rounded-2xl bg-card border border-border p-6">
+              <h3 className="mb-2 flex flex-wrap items-center gap-2 text-lg font-semibold text-foreground">
+                {t(`vt_why_${n}_t` as Key)}
+                {n === "2" && (
+                  <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">{t("vt_coming")}</span>
+                )}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{t(`vt_why_${n}_d` as Key)}</p>
+            </article>
+          ))}
+        </div>
+      </Chapter>
+
       {/* SkyTecx is the voice of the agents that do the work (Niko, 2026-12-20: "you're doing much more than that") */}
       <Chapter id="agents" title="vt_ag_t" dark>
         <p className="-mt-6 mb-4 text-center md:-mt-10">

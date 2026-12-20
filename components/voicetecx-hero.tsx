@@ -10,7 +10,7 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
  * dictation scene beside the name, the tagline and two buttons; nothing else (Niko, 2026-11-29: fewer levels of text).
  */
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
   // Mac, Windows and the founder offer (Niko, 2026-12-05)
   const ctas = spec.ctas.slice(0, 3)
@@ -28,6 +28,9 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
             <span className="sr-only">SkyTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
           </h1>
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
+          {/* Claude now has its own voice mode; SkyTecx works with it and everywhere else (Niko, 2026-12-20, from the
+              release session's brief). Names Claude as a fact only: no endorsement, no Claude UI or logo. */}
+          <p className="mt-3 text-base lg:text-lg text-muted-foreground [text-wrap:balance]">{t("vt_with")}</p>
           <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">
             {ctas.map((c) => (
               <a
