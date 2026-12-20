@@ -500,7 +500,7 @@ function WordsArt() {
       <figure className="rounded-2xl bg-muted p-5 m-0">
         <figcaption className="text-sm font-semibold text-foreground mb-3">{t("vt_fn_words_list")}</figcaption>
         <div className="flex flex-wrap gap-2">
-          {["TECXMATE", "SkyTecx", "PowerPoint", "臺灣商情", "王雅婷"].map((w) => (
+          {["TECXMATE", "SkyTecx", "PowerPoint", "商業地圖", "王雅婷"].map((w) => (
             <span key={w} className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-foreground">{w}</span>
           ))}
         </div>
