@@ -264,7 +264,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     id: "voicetecx",
     name: "SkyTecx",
     // The white mark on the app's dark tile (Niko, 2026-11-29: the Liquid Glass PNG showed a box in Safari).
-    icon: "/products/voicetecx-mark.svg",
+    icon: "/products/skytecx-icon.svg",
     // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
     // "Meeting" comes back only when the app records and transcribes meetings itself.
     tagline: b("Talk to your Mac. It talks back.", "跟 Mac 說話，它會回你"),   // 2026-12-20 draft: more than dictation now

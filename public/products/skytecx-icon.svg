@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- SkyTecx's app icon (tecxmate/voicetecx feat/rename-skytecx 272bf11, Niko 2026-12-20): the •‿• face on a night
+       sky, the gradient and face from Resources/AppIcon.icon (icon.json + Assets/mark.svg). Corners come from the
+       element that shows it. -->
+  <defs>
+    <linearGradient id="sky" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#1b2a5c"/>
+      <stop offset="1" stop-color="#7fb2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="322" cy="468" r="72" fill="#ffffff"/>
+  <circle cx="702" cy="468" r="72" fill="#ffffff"/>
+  <path d="M 412 540 Q 512 668 612 540" fill="none" stroke="#ffffff" stroke-width="64" stroke-linecap="round"/>
+</svg>

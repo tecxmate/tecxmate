@@ -406,7 +406,7 @@ function FilesArt() {
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="w-12 h-12 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/voicetecx-mark.svg" alt="SkyTecx" className="block w-full h-full" />
+          <img src="/products/skytecx-icon.svg" alt="SkyTecx" className="block w-full h-full" />
         </div>
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-2">
@@ -546,7 +546,7 @@ function Mark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-block rounded-[22.5%] bg-[#141414] overflow-hidden ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/products/voicetecx-mark.svg" alt="" className="block w-full h-full" />
+      <img src="/products/skytecx-icon.svg" alt="" className="block w-full h-full" />
     </span>
   )
 }
