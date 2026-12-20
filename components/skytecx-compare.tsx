@@ -36,7 +36,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     label: b("Talk with your coding agents", "用聲音和程式助理對話"),
     cells: [
-      b("Claude Code and Codex: replies read aloud, answer by voice", "Claude Code、Codex：朗讀回覆、用聲音回答"),
+      b("Claude Code, OpenAI Codex and Google Antigravity (next update): replies read aloud, answer by voice", "Claude Code、OpenAI Codex、Google Antigravity（下次更新）：朗讀回覆、用聲音回答"),
       b("ChatGPT and Codex", "ChatGPT 與 Codex"),
       b("Claude apps; not in Claude Code", "Claude App；Claude Code 不支援"),
       NS,
@@ -66,14 +66,14 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
     rank: [2, 0, 0, 1, 0],
   },
   {
-    label: b("Model made for Taiwan Mandarin", "專為臺灣華語打造的模型"),
-    cells: [b("Yes: VoiceTecx", "有：VoiceTecx"), NO, NO, NO, NO],
+    label: b("Speech model made for Traditional Chinese", "專為繁體中文打造的語音模型"),
+    cells: [b("Yes: VoiceTecx, our own proprietary voice-to-text model for Traditional Chinese", "有：VoiceTecx，我們自有的繁體中文語音轉文字模型"), NO, NO, NO, NO],
     rank: [2, 0, 0, 0, 0],
   },
   {
     label: b("Which AI", "使用哪個 AI"),
     cells: [
-      b("Yours: Claude Code, Codex, or any app", "你自己的：Claude Code、Codex 或任何 App"),
+      b("Yours: Claude Code, OpenAI Codex, or Google Antigravity", "你自己的：Claude Code、OpenAI Codex 或 Google Antigravity"),
       b("OpenAI only", "只有 OpenAI"),
       b("Claude only", "只有 Claude"),
       b("OpenAI, Anthropic, Gemini, OpenRouter or a local model", "OpenAI、Anthropic、Gemini、OpenRouter 或本機模型"),
