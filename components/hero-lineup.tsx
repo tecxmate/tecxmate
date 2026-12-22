@@ -244,7 +244,7 @@ export function HeroLineup() {
     const a = p ? { label: t("ph_read_more"), href: p.href } : { label: t("hero_intro_cta"), href: "#" }
     return (
       <div
-        className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']"
+        className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-20 before:-inset-y-20 md:before:-inset-x-32 md:before:-inset-y-28 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.92)_0%,rgb(var(--hero-bg)/0.86)_45%,rgb(var(--hero-bg)/0.5)_72%,rgb(var(--hero-bg)/0)_100%)] before:content-['']"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
         onFocus={(e) => (e.target as HTMLElement).matches(":focus-visible") && setHeld(true)}
@@ -267,7 +267,7 @@ export function HeroLineup() {
                 />
               </span>
               <span
-                className="mt-2 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)] [--wm-h:2.5rem] md:[--wm-h:3.5rem]"
+                className="mt-3 md:mt-4 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)] [--wm-h:2.5rem] md:[--wm-h:3.5rem]"
                 // starts under the logo's first letter, not under the drawing's margin (Niko, 2026-11-30)
                 style={{ paddingLeft: `calc(${WORDMARK_INSET[p.name] ?? 0} * var(--wm-h))` }}
               >
@@ -357,7 +357,7 @@ export function HeroLineup() {
         className="absolute inset-0 flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {Array.from({ length: slides }, (_, i) => (
-          <div key={i} inert={i !== active} className="h-full w-full shrink-0 snap-start [scroll-snap-stop:always]">
+          <div key={i} inert={i !== active} className="h-full w-full shrink-0 overflow-hidden snap-start [scroll-snap-stop:always]">
             <div className="container h-full px-5 md:px-8 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
               {pane(i)}
             </div>
@@ -371,7 +371,9 @@ export function HeroLineup() {
               screens level with the button, on phones just under it, in the bottom margin, since a phone's row is too
               narrow for both. */}
           <div
-            className="absolute z-10 right-5 bottom-3 md:right-[max(2rem,calc((100%-80rem)/2+2rem))] md:bottom-[66px] flex items-center gap-2"
+            // the buttons are 44px tall (and the pause 44px wide) around smaller drawings, so the offsets are 8px less
+            // than where the drawings sit
+            className="absolute z-10 right-3 bottom-1 md:right-[max(1.5rem,calc((100%-80rem)/2+1.5rem))] md:bottom-[58px] flex items-center"
             role="group"
             aria-label={t("products")}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
@@ -390,19 +392,22 @@ export function HeroLineup() {
                     setStopped(true)
                   }}
                   onPointerEnter={(e) => e.pointerType === "mouse" && feature(i)}
-                  className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] ${
-                    on ? "w-10 bg-[rgb(var(--hero-fg)/0.2)]" : "w-1.5 bg-[rgb(var(--hero-fg)/0.35)] hover:bg-[rgb(var(--hero-fg)/0.6)]"
-                  }`}
+                  // each button has its own 44px-tall slot, so neighbouring tap targets never overlap
+                  className={`group grid h-11 shrink-0 place-items-center outline-none transition-all duration-300 ${on ? "w-11" : "w-5"}`}
                 >
-                  {on && (
-                    <span
-                      key={active}
-                      className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
-                      style={{ ["--hero-ms" as string]: `${slideMs}ms` }}
-                    />
-                  )}
-                  {/* a bigger, invisible tap target */}
-                  <span className="absolute -inset-3" aria-hidden="true" />
+                  <span
+                    className={`relative block h-1.5 rounded-full overflow-hidden transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#8c52ff] ${
+                      on ? "w-10 bg-[rgb(var(--hero-fg)/0.2)]" : "w-1.5 bg-[rgb(var(--hero-fg)/0.35)] group-hover:bg-[rgb(var(--hero-fg)/0.6)]"
+                    }`}
+                  >
+                    {on && (
+                      <span
+                        key={active}
+                        className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
+                        style={{ ["--hero-ms" as string]: `${slideMs}ms` }}
+                      />
+                    )}
+                  </span>
                 </button>
               )
             })}
@@ -411,13 +416,15 @@ export function HeroLineup() {
                 type="button"
                 onClick={() => setUserPaused((v) => !v)}
                 aria-label={userPaused ? t("hero_play") : t("hero_pause")}
-                className="ml-2 grid h-7 w-7 place-items-center rounded-full border border-[rgb(var(--hero-fg)/0.25)] text-[rgb(var(--hero-fg)/0.8)] hover:border-[rgb(var(--hero-fg)/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] [text-shadow:none]"
+                className="group grid h-11 w-11 shrink-0 place-items-center outline-none [text-shadow:none]"
               >
-                {userPaused ? (
-                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
-                ) : (
-                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" /></svg>
-                )}
+                <span className="grid h-7 w-7 place-items-center rounded-full border border-[rgb(var(--hero-fg)/0.25)] text-[rgb(var(--hero-fg)/0.8)] group-hover:border-[rgb(var(--hero-fg)/0.6)] group-focus-visible:ring-2 group-focus-visible:ring-[#8c52ff]">
+                  {userPaused ? (
+                    <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" /></svg>
+                  )}
+                </span>
               </button>
             )}
           </div>

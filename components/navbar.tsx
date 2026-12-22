@@ -101,7 +101,9 @@ export function Navbar() {
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border/40 bg-background/95 md:bg-background/80 md:backdrop-blur-2xl shadow-sm"
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border/40 md:bg-background/80 md:backdrop-blur-2xl shadow-sm ${
+          isMenuOpen ? "bg-background" : "bg-background/95"
+        }`}
       >
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
         {/* On the VoiceTecx pages the bar shows the product's name, so it reads with the section titles below
@@ -140,7 +142,7 @@ export function Navbar() {
           )}
           {SHOW_PRODUCTS && sections.products && (
             <DropdownMenu>
-              <DropdownMenuTrigger className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary outline-none">
+              <DropdownMenuTrigger className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
                 {t("nav_products")}
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </DropdownMenuTrigger>
@@ -188,11 +190,12 @@ export function Navbar() {
         {/* Language, then theme, in the bar on phones too, beside the menu button (Niko, 2026-11-29). With only two
             languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
             size in both languages, so nothing beside it moves. */}
-        <div className="flex items-center gap-1 md:gap-2">
+        {/* the SkyTecx bar holds four controls, so below 380px they sit closer and lose the globe */}
+        <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[380px]:gap-1" : "gap-1"}`}>
           {onVoiceTecx && (
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
-              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#8c52ff] px-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] md:h-10 md:gap-1.5 md:text-sm lg:px-5"
+              className="inline-flex h-11 items-center gap-1 rounded-full bg-[#8c52ff] px-2 min-[380px]:px-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] md:h-10 md:gap-1.5 md:text-sm lg:px-5"
             >
               <Download className="hidden h-3.5 w-3.5 min-[380px]:block md:h-4 md:w-4" />
               {t("sky_nav_download")}
@@ -200,29 +203,29 @@ export function Navbar() {
           )}
           <Button
             variant="ghost"
-            className={`flex items-center justify-center gap-1.5 h-8 rounded-full border border-border text-sm md:h-10 ${onVoiceTecx ? "min-w-0 px-2.5 lg:min-w-[8.5rem]" : "min-w-[5.25rem] px-3 md:min-w-[8.5rem]"} md:gap-2 md:rounded-md md:border-0 md:px-4`}
+            className={`flex items-center justify-center gap-1.5 h-11 text-sm md:h-10 ${onVoiceTecx ? "min-w-0 px-1 min-[380px]:px-2.5 lg:min-w-[8.5rem]" : "min-w-[5.25rem] px-3 md:min-w-[8.5rem]"} md:gap-2 md:px-4`}
             onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
             aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
           >
-            <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
+            <Globe className={`h-3.5 w-3.5 md:h-4 md:w-4 ${onVoiceTecx ? "hidden min-[380px]:block" : ""}`} />
             <span className={onVoiceTecx ? "lg:hidden" : "md:hidden"}>{mounted ? shortLabels[language] : shortLabels.en}</span>
             <span className={onVoiceTecx ? "hidden lg:inline" : "hidden md:inline"}>{mounted ? languageLabels[language] : languageLabels.en}</span>
           </Button>
           <div className="flex">
             <ThemeToggle />
           </div>
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleMenu}>
+          <Button variant="ghost" size="icon" className="h-11 w-11 md:hidden" onClick={toggleMenu}>
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             <span className="sr-only">Toggle menu</span>
           </Button>
         </div>
       </div>
       {isMenuOpen && (
-        <div className="container md:hidden">
-          <nav className="flex flex-col gap-4 p-4">
+        <div className="container max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 md:hidden">
+          <nav className="flex flex-col px-0 py-2">
             <Link
               href="/"
-              className={`text-sm font-medium transition-colors ${isActive("/") ? "text-primary" : "hover:text-primary"}`}
+              className={`py-3 text-base font-medium transition-colors ${isActive("/") ? "text-primary" : "hover:text-primary"}`}
               onClick={closeMenu}
             >
               {t("home")}
@@ -230,27 +233,27 @@ export function Navbar() {
             {sections.projects && (
               <Link
                 href="/#portfolio"
-                className={`text-sm font-medium transition-colors ${isActive("/#portfolio") ? "text-primary" : "hover:text-primary"}`}
+                className={`py-3 text-base font-medium transition-colors ${isActive("/#portfolio") ? "text-primary" : "hover:text-primary"}`}
                 onClick={closeMenu}
               >
                 {t("projects")}
               </Link>
             )}
             {SHOW_PRODUCTS && sections.products && (
-              <div className="flex flex-col gap-3">
-                <span className="text-sm font-medium">{t("nav_products")}</span>
-                <div className="flex flex-col gap-3 pl-4 border-l border-border">
+              <div className="flex flex-col">
+                <span className="py-3 text-base font-medium">{t("nav_products")}</span>
+                <div className="flex flex-col pl-4 border-l border-border">
                   {NAV_PRODUCTS.map((p) => (
                     <a
                       key={p.id}
                       href={p.href}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      // name in bold, a few words on what it is in a light weight on the right (Niko, 2026-11-30)
-                      className="group flex items-baseline justify-between gap-4 text-sm transition-colors"
+                      // name in bold, what it is under it: the same line the desktop menu shows
+                      className="group flex min-h-11 flex-col justify-center gap-0.5 py-2 transition-colors"
                       onClick={closeMenu}
                     >
-                      <span className="shrink-0 font-semibold text-foreground group-hover:text-primary">{p.name}</span>
-                      <span className="min-w-0 text-right font-light text-muted-foreground">{t(p.short)}</span>
+                      <span className="text-base font-semibold text-foreground group-hover:text-primary">{p.name}</span>
+                      <span className="text-xs text-muted-foreground">{t(p.sub)}</span>
                     </a>
                   ))}
                 </div>
@@ -259,7 +262,7 @@ export function Navbar() {
             {sections.team && (
               <Link
                 href="/#team"
-                className={`text-sm font-medium transition-colors ${isActive("/#team") ? "text-primary" : "hover:text-primary"}`}
+                className={`py-3 text-base font-medium transition-colors ${isActive("/#team") ? "text-primary" : "hover:text-primary"}`}
                 onClick={closeMenu}
               >
                 {t("team")}
@@ -267,7 +270,7 @@ export function Navbar() {
             )}
             <Link
               href="/research"
-              className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+              className={`py-3 text-base font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
               onClick={closeMenu}
             >
               {t("nav_research")}
@@ -275,7 +278,7 @@ export function Navbar() {
             {sections.about && (
               <Link
                 href="/about"
-                className={`text-sm font-medium transition-colors ${isActive("/about") ? "text-primary" : "hover:text-primary"}`}
+                className={`py-3 text-base font-medium transition-colors ${isActive("/about") ? "text-primary" : "hover:text-primary"}`}
                 onClick={closeMenu}
               >
                 {t("about")}
