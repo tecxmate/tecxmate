@@ -155,14 +155,7 @@ const ITEM = "shrink-0 w-[85%] snap-start md:w-auto"
 // claims table, no accuracy numbers, no payment text while nothing is for sale (the invoice question is put away).
 const FAQ: { q: Key; a: Key }[] = [
   { q: "vt_q10", a: "vt_q10_a" },
-  { q: "vt_q11", a: "vt_q11_a" },
-  { q: "vt_q1", a: "vt_q1_a" },
-  { q: "vt_q2", a: "vt_q2_a" },
   { q: "vt_q9", a: "vt_q9_a" },
-  { q: "vt_q3", a: "vt_q3_a" },
-  { q: "vt_q8", a: "vt_q8_a" },
-  { q: "vt_q4", a: "vt_q4_a" },
-  { q: "vt_q7", a: "vt_q7_a" },
 ]
 
 // Wide enough for "Best 92.8" and "Measuring", so every bar ends at the same place.
@@ -547,7 +540,7 @@ function PrivateFacts() {
   const { t } = useLanguage()
   return (
     <ul className="mt-8 flex flex-wrap justify-center gap-2">
-      {(["vt_pv_f1", "vt_pv_f2", "vt_pv_f3", "vt_pv_f4"] as Key[]).map((k) => (
+      {(["vt_pv_f3", "vt_pv_f4"] as Key[]).map((k) => (
         <li key={k} className="flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
           <Check className="h-4 w-4 text-primary" aria-hidden="true" />
           {t(k)}
@@ -778,7 +771,6 @@ export function VoiceTecxIntro() {
             </article>
           ))}
         </div>
-        <p className="mt-8 text-center text-xs text-white/50">{t("vt_ag_note")}</p>
       </Chapter>
     </>
   )
@@ -791,7 +783,6 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
       <div className="container px-4 md:px-6 max-w-3xl text-center">
         <SkyFace className="text-4xl shadow-xl" label="SkyTecx" />
         <h2 className="mt-8 text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{t("vt_cta_t")}</h2>
-        <p className="mt-4 text-lg md:text-xl text-muted-foreground">{t("vt_cta_d")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           {ctas.map((c) => (
             <a
