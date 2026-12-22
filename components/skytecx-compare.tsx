@@ -67,7 +67,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   },
   {
     label: b("Speech model made for Traditional Chinese", "專為繁體中文打造的語音模型"),
-    cells: [b("Yes: VoiceTecx, our own proprietary voice-to-text model for Traditional Chinese", "有：VoiceTecx，我們自有的繁體中文語音轉文字模型"), NO, NO, NO, NO],
+    cells: [b("Yes: VoiceTecx-zh-TW, our own Traditional Chinese model, fine-tuned from MediaTek's Breeze-ASR-25", "有：VoiceTecx-zh-TW，我們自己的繁體中文模型，以聯發科 Breeze-ASR-25 微調而成"), NO, NO, NO, NO],
     rank: [2, 0, 0, 0, 0],
   },
   {

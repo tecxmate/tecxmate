@@ -270,23 +270,24 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     tagline: b("A brand new Human-AI interface", "全新的人與 AI 介面"),   // Niko, 2026-12-22
     sub: b("Talk with your AI, right on your computer", "在你的電腦上，用說的跟 AI 溝通"),
     line: b(
-      "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Fully offline, private and secure.",
-      "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。完全離線，私密又安全。",
+      "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Voice typing works offline; your audio is not uploaded.",
+      "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。",
     ),
-    // The notarized beta (#60): VoiceTecx.dmg is always the latest release.
-    status: b("Public beta · Mac and Windows", "公開測試中 · Mac 與 Windows"),
+    // Launch shape A (docs/launch/LAUNCH-PLAN.md, 2026-12-22): SkyTecx 1.0, free during launch; Windows stays a beta.
+    status: b("Free during launch · Mac · Windows beta", "上線期間免費 · Mac · Windows 測試版"),
     ctas: [
-      { label: b("Download Mac beta", "下載 Mac 測試版"), href: VOICETECX_DMG, primary: true },
-      // Same button as the Mac (Niko, 2026-12-05); what it needs is in the specifications below.
+      // Our own download address, which sends people on to the current file (app/products/skytecx/download).
+      { label: b("Download for Mac", "下載 Mac 版"), href: "/products/skytecx/download", primary: true },
+      // Same button as the Mac (Niko, 2026-12-05); "beta, needs a dedicated graphics card" (Niko, 2026-12-22) is in the
+      // specifications and the FAQ. Whether Windows shows at launch is Niko's open decision.
       { label: b("Download Windows beta", "下載 Windows 測試版"), href: VOICETECX_WIN_ZIP, primary: true },
-      // The sign-up for the founder offer (Niko, 2026-11-29: the early-bird list and the founder offer are one thing now).
-      { label: b("Get the founder offer", "登記創始會員優惠"), href: "/products/voicetecx/early-bird" },
-      { label: b("Pricing", "價格"), href: "/products/voicetecx/pricing" },
+      // No payment at launch: the list for when Premium opens (its founder price) replaces the founder-offer sign-up.
+      { label: b("Tell me when Premium opens", "Premium 開放時通知我"), href: "/products/skytecx#pricing" },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
-      "Talk with your computer and your AI, built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and nothing ever uploaded.",
-      "為臺灣打造，用說的跟電腦和 AI 溝通：繁體中文標點一次到位、英文名稱拼得正確，什麼都不上傳。",
+      "Talk with your computer and your AI, built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and your voice never uploaded.",
+      "為臺灣打造，用說的跟電腦和 AI 溝通：繁體中文標點一次到位、英文名稱拼得正確，錄音不會上傳。",
     ),
     // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
@@ -301,7 +302,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         compare: {
           cols: [b("Mac", "Mac"), b("Windows", "Windows")],
           rows: [
-            [b("Status", "狀態"), b("Public beta", "公開測試版"), b("Beta (early preview)", "測試版（搶先預覽）")],
+            [b("Status", "狀態"), b("Free during launch", "上線期間免費"), b("Beta, needs an NVIDIA or AMD graphics card, or a recent Intel chip", "測試版，需要 NVIDIA 或 AMD 獨立顯示卡，或較新的 Intel 晶片")],
             [b("System", "系統"), b("macOS 14 or later", "macOS 14 或更新版本"), b("Windows 10 or 11, 64-bit", "Windows 10 或 11（64 位元）")],
             // One row for the chip that does the work (Niko, 2026-12-22: "should be GPU/CPU needed")
             [b("CPU / GPU", "CPU / GPU"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)", "NVIDIA 或 AMD 獨立顯示卡（GPU），或較新的 Intel Core Ultra（CPU）")],

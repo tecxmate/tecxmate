@@ -1,146 +1,105 @@
 "use client"
 
 import Link from "next/link"
-import { Check } from "lucide-react"
+import { useState, type FormEvent } from "react"
+import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { VOICETECX_DMG } from "@/lib/product-specs"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
 /**
- * VoiceTecx pricing. The one price list is tecxmate/voicetecx business/PRICES.md (Niko, 2026-11-29); it wins over this file.
- * Personal NT$149 a month or NT$1,490 a year; the smaller number is the big one (Niko, 2026-11-29); Team from business/2026-11-29-SUBSCRIPTION.md; Enterprise
- * on request. Founder offer (Niko, 2026-11-29, decided; voicetecx NOTES-FOR-CLOUD "prices are final"): NT$99 a month
- * for as long as they stay subscribed, the first 200 people, in the first 3 months after launch. Buying opens when the Paddle account is approved, so the buttons say "Coming soon".
+ * SkyTecx pricing for a launch without payment (launch shape A, tecxmate/voicetecx docs/launch/LAUNCH-PLAN.md §8,
+ * 2026-12-22): free during launch; the planned price in one line; no buy button until payment is live. Never "free
+ * forever": "Free during launch. We tell you 30 days before Premium opens, and a free plan stays."
  */
-type Plan = {
-  name: Key
-  price: string
-  per: Key
-  sub?: Key
-  lead: Key
-  features: Key[]
-  cta: { label: Key; href?: string }
-  best?: boolean
-  /** A second price, in normal text under `sub` (Personal: the monthly option). */
-  alt?: Key
+/** One email box: "Tell me when Premium opens". It uses the founder-list sign-up that already exists. */
+function NotifyBox() {
+  const { t, language } = useLanguage()
+  const [state, setState] = useState<"idle" | "sending" | "done">("idle")
+  const [error, setError] = useState<string>()
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    setState("sending")
+    setError(undefined)
+    try {
+      const res = await fetch("/api/voicetecx/early-bird", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.get("email"),
+          language: language === "zh" ? "zh" : "en",
+          consent: form.get("consent") === "on",
+          website: form.get("website") || undefined,
+        }),
+      })
+      if (res.ok) return setState("done")
+      setError(res.status === 429 ? t("vt_eb_err_rate") : res.status === 400 ? t("vt_eb_err_form") : t("vt_eb_err"))
+    } catch {
+      setError(t("vt_eb_err"))
+    }
+    setState("idle")
+  }
+
+  return (
+    <div id="notify" className="scroll-mt-28 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white">
+      <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("skp_notify_kicker")}</p>
+      <h2 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-white">{t("skp_notify_t")}</h2>
+      <p className="mt-2 max-w-2xl text-white/80">{t("skp_notify_d")}</p>
+      {state === "done" ? (
+        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
+          <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
+          {t("skp_notify_done")}
+        </p>
+      ) : (
+        <form onSubmit={onSubmit} className="mt-6 max-w-xl">
+          <div className="flex flex-col gap-2.5 sm:flex-row">
+            <label className="sr-only" htmlFor="notify-email">{t("vt_eb_email")}</label>
+            <input
+              id="notify-email" name="email" type="email" required autoComplete="email" placeholder={t("skp_notify_ph")}
+              className="min-w-0 flex-1 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:border-primary"
+            />
+            <button
+              type="submit" disabled={state === "sending"}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-[#6b3fcc] disabled:opacity-60 transition-colors"
+            >
+              {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {t("skp_notify_btn")}
+            </button>
+          </div>
+          {/* Honeypot: hidden from people, filled by bots. */}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          <label className="mt-3 flex items-start gap-2 text-sm text-white/70">
+            <input type="checkbox" name="consent" required className="mt-1 accent-[#8c52ff]" />
+            <span>
+              {t("skp_notify_consent")}{" "}
+              <Link href="/products/skytecx/privacy" className="underline underline-offset-2 hover:text-white">{t("vt_eb_privacy")}</Link>
+            </span>
+          </label>
+          {error && <p className="mt-2 text-sm text-red-300" role="alert">{error}</p>}
+        </form>
+      )}
+    </div>
+  )
 }
 
-const PLANS: Plan[] = [
-  {
-    name: "vtp_free", price: "NT$0", per: "vtp_free_per", lead: "vtp_free_d",
-    features: ["vtp_f_dictate", "vtp_f_lang", "vtp_f_offline"],
-    cta: { label: "vtp_cta_download", href: VOICETECX_DMG },
-  },
-  {
-    // Yearly first, shown per month (Niko, 2026-12-07; voicetecx business/PRICING-2026-12-07.md). Display only: the
-    // checkout prices stay NT$1,490 a year and NT$149 a month. 「年繳」, NT$1,490 and the monthly price are always
-    // shown in full beside it, never in small print (公平交易法).
-    name: "vtp_personal", price: "NT$124", per: "vtp_month_yearly", sub: "vtp_personal_year", alt: "vtp_personal_monthly", lead: "vtp_personal_d",
-    features: ["vtp_f_nolimit", "vtp_f_files", "vtp_f_modes", "vtp_f_words", "vtp_f_macs", "vtp_f_updates", "vtp_f_cancel"],
-    cta: { label: "vtp_cta_soon" }, best: true,
-  },
-  {
-    name: "vtp_team", price: "NT$149", per: "vtp_seat_month", sub: "vtp_team_min", lead: "vtp_team_d",
-    features: ["vtp_f_all_personal", "vtp_f_shared", "vtp_f_admin", "vtp_f_onebill"],
-    cta: { label: "vtp_cta_soon" },
-  },
-  {
-    name: "vtp_enterprise", price: "", per: "vtp_contact", lead: "vtp_enterprise_d",
-    features: ["vtp_f_server", "vtp_f_coretecx", "vtp_f_pilot"],
-    cta: { label: "vtp_cta_enterprise", href: "/products/voicetecx/enterprise" },
-  },
-]
-
-export function VoiceTecxPricingPage() {
+/**
+ * The pricing section on the SkyTecx page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
+ * page"): free during launch, the planned price in one line, and the email box. No table, no separate page.
+ */
+export function SkyTecxPricing() {
   const { t } = useLanguage()
   return (
-    <section className="pt-28 pb-16 md:pt-32 md:pb-24">
-      <div className="container px-4 md:px-6 max-w-6xl">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
-          <Link href="/products/voicetecx" className="hover:underline">SkyTecx</Link>
-        </p>
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">{t("vtp_title")}</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mb-10">{t("vtp_lead")}</p>
-
-        {/* The founder offer, first: the smallest number on the page */}
-        <div className="mb-8 flex flex-col gap-5 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("vtp_founder")}</p>
-            <p className="mt-2">
-              <span className="text-5xl font-semibold tracking-tight tabular-nums text-white">NT$99</span>
-              <span className="ml-1 text-white/70">{t("vtp_month")}</span>
-            </p>
-            <p className="mt-1 text-lg font-medium tabular-nums text-white/85">{t("vtp_founder_year")}</p>
-            <p className="mt-2 text-white/80">{t("vtp_founder_d")}</p>
-            <p className="mt-1 text-sm font-medium text-white">{t("vtp_founder_rule")}</p>
-            <p className="mt-1 text-sm text-white/60">{t("vtp_founder_limit")}</p>
-          </div>
-          <Link href="/products/voicetecx/early-bird" className="shrink-0 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
-            {t("vt_eb_cta")}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PLANS.map((p) => (
-            <article
-              key={p.name}
-              className={`relative flex flex-col rounded-3xl bg-card p-6 ${p.best ? "border-2 border-primary shadow-md" : "border border-border"}`}
-            >
-              {p.best && (
-                <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">{t("vtp_best")}</span>
-              )}
-              <h2 className="text-lg font-semibold text-foreground">{t(p.name)}</h2>
-              <p className="mt-3 min-h-[3.25rem] flex flex-wrap items-baseline gap-x-1">
-                {p.price && <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums">{p.price}</span>}
-                {/* the unit stays on one line, e.g. ／月（年繳） */}
-                <span className={p.price ? "whitespace-nowrap text-sm text-muted-foreground" : "text-2xl font-semibold text-foreground"}>{t(p.per)}</span>
-              </p>
-              <p className="min-h-[1.25rem] text-sm font-medium text-primary">{p.sub ? t(p.sub) : ""}</p>
-              {p.alt && <p className="text-sm text-foreground tabular-nums">{t(p.alt)}</p>}
-              <p className="mt-3 text-sm text-muted-foreground">{t(p.lead)}</p>
-              <ul className="mt-5 mb-6 space-y-2.5 text-sm text-foreground">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-primary mt-0.5" strokeWidth={2.5} aria-hidden="true" />
-                    {t(f)}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto">
-                {p.cta.href ? (
-                  <a
-                    href={p.cta.href}
-                    className={`block rounded-full text-center px-4 py-3 text-sm font-semibold border-[1.5px] transition-colors ${
-                      p.best ? "border-primary bg-primary text-white hover:bg-[#6b3fcc]" : "border-foreground text-foreground hover:bg-foreground hover:text-background"
-                    }`}
-                  >
-                    {t(p.cta.label)}
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    className={`block w-full rounded-full px-4 py-3 text-sm font-semibold border-[1.5px] cursor-not-allowed ${
-                      p.best ? "border-primary/50 bg-primary/50 text-white" : "border-border text-muted-foreground"
-                    }`}
-                  >
-                    {t(p.cta.label)}
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 max-w-3xl space-y-2 text-sm text-muted-foreground">
-          <p>{t("vtp_note_tax")}</p>
-          <p>{t("vtp_note_paddle")}</p>
-          <p>
-            {t("vtp_note_refund")}{" "}
-            <Link href="/products/voicetecx/refund" className="text-primary hover:underline">{t("vtf_refund")}</Link>
-          </p>
+    <section id="pricing" className="scroll-mt-24 py-14 md:py-24">
+      <div className="container px-4 md:px-6 max-w-3xl">
+        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground">{t("skp_title")}</h2>
+        <p className="mt-4 text-lg text-muted-foreground">{t("skp_lead")}</p>
+        {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together (公平交易法). */}
+        <p className="mt-3 text-sm text-muted-foreground">{t("skp_price_line")}</p>
+        <div className="mt-8">
+          <NotifyBox />
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 const ALL_NAV_PRODUCTS: { id: string; name: string; sub: Key; short: Key; href: string; external?: boolean }[] = [
   { id: "tecxmap", name: "BizMap", sub: "ph_tecxmap_sub", short: "nav_short_tecxmap", href: "/products/bizmap" },
   { id: "voltecx", name: "Voltecx", sub: "ph_voltecx_sub", short: "nav_short_voltecx", href: "/products/voltecx" },
-  { id: "voicetecx", name: "SkyTecx", sub: "ph_voicetecx_sub", short: "nav_short_voicetecx", href: "/products/voicetecx" },
+  { id: "voicetecx", name: "SkyTecx", sub: "ph_voicetecx_sub", short: "nav_short_voicetecx", href: "/products/skytecx" },
   { id: "coretecx", name: "CoreTecx", sub: "ph_coretecx_sub", short: "nav_short_coretecx", href: "/products/coretecx" },
   { id: "alphatecx", name: "AlphaTecx", sub: "ph_alphatecx_sub", short: "nav_short_alphatecx", href: "/products/alphatecx" },
   { id: "tecxwork", name: "TecxWork", sub: "ph_tecxwork_sub", short: "nav_short_tecxwork", href: "/products/tecxwork" },

@@ -53,7 +53,7 @@ const PRODUCTS: ProductCardData[] = [
     status: "ph_status_preview",
     line: "ph_voicetecx_line",
     points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
-    link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
+    link: { label: "ph_voicetecx_link", href: "/products/skytecx", internal: true },
   },
   {
     id: "coretecx",

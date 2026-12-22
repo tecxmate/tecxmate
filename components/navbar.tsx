@@ -38,7 +38,7 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
-  const onVoiceTecx = pathname?.startsWith("/products/voicetecx") ?? false
+  const onVoiceTecx = pathname?.startsWith("/products/skytecx") ?? false
   // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
   // name (Niko, 2026-12-02)
   const onNews = pathname?.startsWith("/blog") ?? false
@@ -102,7 +102,7 @@ export function Navbar() {
         {/* On the VoiceTecx pages the bar shows the product's name, so it reads with the section titles below
             (Niko, 2026-11-29); everywhere else, the company wordmark. */}
         {onVoiceTecx ? (
-          <Link href="/products/voicetecx" className="flex items-baseline gap-2" aria-label="SkyTecx">
+          <Link href="/products/skytecx" className="flex items-baseline gap-2" aria-label="SkyTecx">
             <span className="text-2xl">
               <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
             </span>

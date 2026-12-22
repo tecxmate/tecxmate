@@ -93,7 +93,7 @@ export const STUDIES: Study[] = [
     },
     topic: { zh: "語音辨識", en: "Speech recognition" },
     month: "2026-11",
-    url: "/products/voicetecx#taiwan",
+    url: "/products/skytecx#taiwan",
     image: { en: "/research/voicetecx-taiwan-en.png", zh: "/research/voicetecx-taiwan-zh.png" },
     public: true,
   },
