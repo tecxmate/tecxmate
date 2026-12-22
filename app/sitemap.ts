@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import { siteUrl } from "@/lib/site-url"
+import { publicStudies } from "@/lib/research"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await readContent({ revalidate: 60 })
@@ -38,6 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    // One page per public study (lib/research.ts).
+    ...publicStudies().map((s) => ({
+      url: `${rootUrl}/research/${s.id}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...(aboutEnabled
       ? [{
           url: `${rootUrl}/about`,
