@@ -1,3 +1,4 @@
+import { isAdminPassword, matchesCronSecret } from "@/lib/admin-auth"
 import { siteUrl as getSiteUrl } from "@/lib/site-url"
 import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
@@ -13,34 +14,20 @@ export const maxDuration = 300
  * Authenticated endpoint for publishing an externally-authored daily brief
  * (e.g. from the Cowork scheduled task) into the Vercel Blob blog store.
  *
- * Auth: provide the secret as `Authorization: Bearer <secret>`, an
- * `x-admin-password: <password>` header, or a `?secret=<secret>` query param.
+ * Auth: provide the secret as `Authorization: Bearer <secret>` or an
+ * `x-admin-password: <password>` header. Never in the address, which ends up in logs.
  * Accepted secrets are CRON_SECRET (if set) and any value in ADMIN_PASSWORD.
  *
  * Body: the same structured shape the news agent produces, plus `language`:
  *   { language, title, excerpt, keyTakeaways, sections, tags, citations, force? }
  */
 
-function allowedSecrets(): string[] {
-  const secrets: string[] = []
-  const cron = process.env.CRON_SECRET?.trim()
-  if (cron) secrets.push(cron)
-  for (const pwd of (process.env.ADMIN_PASSWORD ?? "").split(",").map((s) => s.trim()).filter(Boolean)) {
-    secrets.push(pwd)
-  }
-  return secrets
-}
-
-function isAuthorized(request: NextRequest): boolean {
-  const secrets = allowedSecrets()
-  if (secrets.length === 0) return false
-
+async function isAuthorized(request: NextRequest): Promise<boolean> {
   const authHeader = request.headers.get("authorization") || ""
   const bearer = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : ""
-  const adminHeader = request.headers.get("x-admin-password")?.trim() || ""
-  const querySecret = request.nextUrl.searchParams.get("secret")?.trim() || ""
-
-  return [bearer, adminHeader, querySecret].some((value) => value.length > 0 && secrets.includes(value))
+  if (matchesCronSecret(bearer)) return true
+  // The admin password goes through the shared check, so wrong guesses here count towards the lockout too.
+  return isAdminPassword(request, request.headers.get("x-admin-password")?.trim() || bearer || null)
 }
 
 function normalizeLanguage(value: string): AiNewsLanguage | null {
@@ -57,7 +44,7 @@ const publishSchema = generatedPostSchema.extend({
 })
 
 export async function POST(request: NextRequest) {
-  if (!isAuthorized(request)) {
+  if (!(await isAuthorized(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 

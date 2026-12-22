@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "crypto"
 import { Redis } from "@upstash/redis"
 import type { NextRequest } from "next/server"
+import { clientIp } from "./rate-limit"
 
 function getAllowlist(): string[] {
   const raw = process.env.ADMIN_PASSWORD ?? ""
@@ -23,17 +24,15 @@ function matchesPassword(candidate: string, provided: string): boolean {
   return timingSafeEqual(candidateHash, providedHash)
 }
 
+/** CRON_SECRET, compared in constant time. False when it is not set. */
+export function matchesCronSecret(provided: string): boolean {
+  const secret = process.env.CRON_SECRET?.trim()
+  return Boolean(secret && provided && matchesPassword(secret, provided))
+}
+
 function getRedis(): Redis | null {
   if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return null
   return Redis.fromEnv()
-}
-
-function clientIp(request: NextRequest): string {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  )
 }
 
 const MAX_FAILED_ATTEMPTS = 10
@@ -74,9 +73,13 @@ async function recordFailedAttempt(request: NextRequest): Promise<void> {
 }
 
 export async function isAdmin(request: NextRequest): Promise<boolean> {
+  return isAdminPassword(request, request.headers.get("x-admin-password"))
+}
+
+/** Every place that accepts the admin password goes through here, so the lockout covers all of them. */
+export async function isAdminPassword(request: NextRequest, provided: string | null): Promise<boolean> {
   const allow = getAllowlist()
   if (allow.length === 0) return false
-  const provided = request.headers.get("x-admin-password")
   if (!provided) return false
 
   // Denied the same way as a wrong password (plain 401) rather than a
