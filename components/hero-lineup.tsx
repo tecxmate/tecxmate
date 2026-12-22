@@ -5,7 +5,6 @@ import { Component, useCallback, useEffect, useRef, useState, type ComponentType
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
-import { PRODUCT_SPECS } from "@/lib/product-specs"
 
 /**
  * The home page hero (Niko, 2026-11-29): the product lineup. One product is featured at a time, its own picture
@@ -74,8 +73,7 @@ function usePrefersReducedMotion() {
 }
 
 export function HeroLineup() {
-  const { t, language } = useLanguage()
-  const lang = language === "zh" ? "zh" : "en"
+  const { t } = useLanguage()
   const products = HERO_PRODUCTS
   // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
   // its name, so the headline never repeats (Niko, 2026-11-29).
@@ -238,25 +236,12 @@ export function HeroLineup() {
     return () => window.removeEventListener("keydown", onKey)
   }, [step])
 
-  // The button is the product's own main action from its page (lib/product-specs.ts), so it also says where the
-  // product stands: Open the map (live), Download the beta, Talk about a pilot, Contact us.
-  const action = (id: string, href: string) => {
-    const c = PRODUCT_SPECS.find((p) => p.id === id)?.ctas.find((x) => x.primary)
-    if (!c) return { label: t("ph_read_more"), href }
-    // SkyTecx: the home slide opens the product page first; the download button is on that page and in its top bar
-    // (Niko, 2026-12-22).
-    if (id === "voicetecx") return { label: t("ph_read_more"), href }
-    // A file download (VoiceTecx's .dmg) is useless on a phone, so the button says Download now and opens the
-    // product page, where Mac and Windows each have their own button (Niko, 2026-12-06).
-    if (/\.(dmg|zip|exe|msi)(\?|$)/i.test(c.href)) return { label: t("hero_download_now"), href }
-    return { label: c.label[lang], href: c.href }
-  }
-
   // One slide's text: the intro's headline, or a product's name and line, and its one button.
   const pane = (i: number) => {
     const p = products[i - 1]
-    const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#" }
-    const external = !/^[/#]/.test(a.href)
+    // every product's button opens its own page first, never a form, a booking page or a download; those are on the
+    // product page (Niko, 2026-12-22)
+    const a = p ? { label: t("ph_read_more"), href: p.href } : { label: t("hero_intro_cta"), href: "#" }
     return (
       <div
         className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']"
@@ -301,11 +286,10 @@ export function HeroLineup() {
             href={a.href}
             // the intro's "Explore" shows the first product (the Products section below is off, Niko 2026-11-30)
             onClick={!p ? (e) => { e.preventDefault(); feature(1) } : undefined}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {a.label}
-            <span aria-hidden="true">{!p ? "→" : external ? "↗" : "→"}</span>
+            <span aria-hidden="true">→</span>
           </a>
           {/* One button per slide. A second "Contact us" beside it repeated on every slide and shifted as the main
               button's width changed; it was dropped (Niko, 2026-11-30). Contact stays at the bottom of the page. */}
