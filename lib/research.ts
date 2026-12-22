@@ -88,8 +88,8 @@ export const STUDIES: Study[] = [
     project: "VoiceTecx",
     title: { zh: "自動改對臺灣地名和機關名", en: "Fixing Taiwan Place and Office Names" },
     finding: {
-      zh: "368 個鄉鎮市區、35,798 條路名、367 個車站、117 個政府機關。在 172,221 段正確文字上，0 次改錯",
-      en: "368 districts, 35,798 roads, 367 stations, 117 government offices. 0 wrong changes on 172,221 passages of correct text",
+      zh: "368 個鄉鎮市區、35,798 條路名、367 個車站、117 個政府機關。0 個錯誤，測試了 172,221 段文字",
+      en: "368 districts, 35,798 roads, 367 stations, 117 government offices. 0 mistakes across 172,221 test passages",
     },
     topic: { zh: "語音辨識", en: "Speech recognition" },
     month: "2026-11",
