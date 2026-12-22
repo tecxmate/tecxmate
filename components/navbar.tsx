@@ -112,15 +112,12 @@ export function Navbar() {
             home. On a section (News, Research, SkyTecx) the section's name follows it after a thin rule and links to
             that section's front page, as on Apple Newsroom. */}
         <div className="flex min-w-0 items-baseline gap-2.5 md:gap-3">
-          <Link href="/" className={`flex shrink-0 items-baseline ${onVoiceTecx || onNews || onResearch ? "self-center xl:self-auto" : ""}`} aria-label="TECXMATE home">
+          <Link href="/" className={`flex shrink-0 items-baseline ${onVoiceTecx || onNews || onResearch ? "self-center" : ""}`} aria-label="TECXMATE home">
             {onVoiceTecx || onNews || onResearch ? (
               <>
-                {/* Below xl a section bar has room for the X mark only, so the section name and the links fit. */}
-                <span className="text-primary dark:text-white xl:hidden">
+                {/* A section bar shows the X mark, then the section's name (Niko, 2026-12-23). */}
+                <span className="text-primary dark:text-white">
                   <BrandMark className="block h-6 w-6" />
-                </span>
-                <span className="hidden translate-y-[2px] text-2xl text-primary dark:text-white xl:block">
-                  <Wordmark className="block h-[0.78em] w-auto" />
                 </span>
               </>
             ) : (
