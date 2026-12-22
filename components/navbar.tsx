@@ -219,6 +219,23 @@ export function Navbar() {
             size in both languages, so nothing beside it moves. */}
         {/* the SkyTecx bar holds four controls, so below 380px they sit closer and lose the globe */}
         <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[380px]:gap-1" : "gap-1"}`}>
+          {/* Language and theme as two icons beside Download, from the width where the links show; below it they are in
+              the phone menu (Niko, 2026-12-23). */}
+          {onVoiceTecx && (
+            <div className="hidden items-center lg:flex">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9"
+                onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
+                aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
+                title={mounted && language === "zh" ? "English" : "繁體中文"}
+              >
+                <Globe className="h-4 w-4" />
+              </Button>
+              <ThemeToggle />
+            </div>
+          )}
           {onVoiceTecx && (
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
@@ -229,8 +246,6 @@ export function Navbar() {
               <span className="hidden sm:inline">{t("sky_nav_download")}</span>
             </a>
           )}
-          {/* On the SkyTecx pages the Download button takes the place of the language and theme controls
-              (Niko, 2026-12-23); they move to the phone menu and the footer. */}
           {!onVoiceTecx && (
             <>
           <Button
