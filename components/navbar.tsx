@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react"
 import Link from "next/link"
-import { Wordmark } from "@/components/brand/logo"
+import { BrandMark, Wordmark } from "@/components/brand/logo"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { Menu, X, Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -107,29 +107,49 @@ export function Navbar() {
           isMenuOpen ? "bg-background" : "bg-background/95"
         }`}
       >
-        <div className="container flex h-16 items-center justify-between px-4 md:px-6">
-        {/* On the VoiceTecx pages the bar shows the product's name, so it reads with the section titles below
-            (Niko, 2026-11-29); everywhere else, the company wordmark. */}
-        {onVoiceTecx ? (
-          <Link href="/products/skytecx" className="flex items-baseline gap-2" aria-label="SkyTecx">
-            <span className="text-xl md:text-2xl">
-              <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
-            </span>
+        <div className="container relative flex h-16 items-center justify-between px-4 md:px-6">
+        {/* One rule on every page (Niko, 2026-12-23): the TECXMATE wordmark always sits top left and always goes
+            home. On a section (News, Research, SkyTecx) the section's name follows it after a thin rule and links to
+            that section's front page, as on Apple Newsroom. */}
+        <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
+          <Link href="/" className="flex shrink-0 items-baseline" aria-label="TECXMATE home">
+            {onVoiceTecx || onNews || onResearch ? (
+              <>
+                {/* Below xl a section bar has room for the X mark only, so the section name and the links fit. */}
+                <span className="text-primary dark:text-white xl:hidden">
+                  <BrandMark className="block h-6 w-6" />
+                </span>
+                <span className="hidden text-2xl text-primary dark:text-white xl:block">
+                  <Wordmark className="block h-[0.78em] w-auto" />
+                </span>
+              </>
+            ) : (
+              <span className="text-2xl text-primary dark:text-white">
+                <Wordmark className="block h-[0.78em] w-auto" />
+              </span>
+            )}
           </Link>
-        ) : onNews || onResearch ? (
-          <Link href={onNews ? "/blog" : "/research"} className="flex items-baseline gap-2">
-            <span className="font-accent text-2xl font-bold tracking-tight text-foreground">
-              {t(onNews ? "nav_news" : "nav_research")}
-            </span>
-          </Link>
-        ) : (
-          <Link href="/" className="flex items-baseline gap-2">
-            <span className="text-2xl text-primary dark:text-white">
-              <Wordmark className="block h-[0.78em] w-auto" />
-            </span>
-          </Link>
-        )}
-        <nav className="hidden md:flex gap-6">
+          {(onVoiceTecx || onNews || onResearch) && (
+            <>
+              <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />
+              {onVoiceTecx ? (
+                <Link href="/products/skytecx" className="flex min-w-0 items-baseline" aria-label="SkyTecx">
+                  <span className="text-lg md:text-xl">
+                    <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  href={onNews ? "/blog" : "/research"}
+                  className="truncate font-accent text-lg font-bold tracking-tight text-foreground md:text-xl"
+                >
+                  {t(onNews ? "nav_news" : "nav_research")}
+                </Link>
+              )}
+            </>
+          )}
+        </div>
+        <nav className="hidden md:flex gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
           <Link
             href="/"
             className={`text-sm font-medium transition-colors ${isActive("/") ? "text-primary" : "hover:text-primary"}`}
@@ -199,12 +219,17 @@ export function Navbar() {
           {onVoiceTecx && (
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
-              className="inline-flex h-11 items-center gap-1 rounded-full bg-[#8c52ff] px-2 min-[380px]:px-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] md:h-10 md:gap-1.5 md:text-sm lg:px-5"
+              aria-label={t("sky_nav_download")}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#8c52ff] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] sm:w-auto sm:px-4 md:h-10 lg:px-5"
             >
-              <Download className="hidden h-3.5 w-3.5 min-[380px]:block md:h-4 md:w-4" />
-              {t("sky_nav_download")}
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("sky_nav_download")}</span>
             </a>
           )}
+          {/* On the SkyTecx pages the Download button takes the place of the language and theme controls
+              (Niko, 2026-12-23); they move to the phone menu and the footer. */}
+          {!onVoiceTecx && (
+            <>
           <Button
             variant="ghost"
             className={`flex items-center justify-center gap-1.5 h-11 text-sm md:h-10 ${onVoiceTecx ? "min-w-0 px-1 min-[380px]:px-2.5 lg:min-w-[8.5rem]" : "min-w-[5.25rem] px-3 md:min-w-[8.5rem]"} md:gap-2 md:px-4`}
@@ -218,6 +243,8 @@ export function Navbar() {
           <div className="flex">
             <ThemeToggle />
           </div>
+            </>
+          )}
           <Button variant="ghost" size="icon" className="h-11 w-11 md:hidden" onClick={toggleMenu}>
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             <span className="sr-only">Toggle menu</span>
@@ -287,6 +314,19 @@ export function Navbar() {
               >
                 {t("about")}
               </Link>
+            )}
+            {onVoiceTecx && (
+              <div className="mt-2 flex items-center justify-between border-t border-border py-2">
+                <Button
+                  variant="ghost"
+                  className="h-11 gap-2 px-0 text-base font-medium"
+                  onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
+                >
+                  <Globe className="h-4 w-4" />
+                  {mounted ? languageLabels[language === "zh" ? "en" : "zh"] : languageLabels.zh}
+                </Button>
+                <ThemeToggle />
+              </div>
             )}
           </nav>
         </div>
