@@ -431,7 +431,7 @@ export const defaultContent: SiteContent = {
           M(
             "SkyTecx: a private voice and audio app for Mac. VoiceTecx Enterprise brings it to teams on their own server.",
             "",
-            "SkyTecx：Mac 上的私人語音與音訊應用程式。VoiceTecx 企業版讓團隊在自有伺服器上使用。",
+            "SkyTecx：Mac 上的私人語音與音訊應用程式。VoiceTecx Enterprise 讓團隊在自有伺服器上使用。",
           ),
           M("CoreTecx: enterprise AI that runs on your own servers.", "", "CoreTecx：在企業自有伺服器上運作的企業 AI。"),
           M(
