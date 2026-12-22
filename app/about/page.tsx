@@ -13,7 +13,7 @@ const baseUrl = siteUrl()
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "About TECXMATE | Frontier AI products",
+  title: { absolute: "About TECXMATE | Frontier AI products" },
   description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
   keywords: [
     "About TECXMATE",
