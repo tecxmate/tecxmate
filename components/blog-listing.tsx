@@ -13,6 +13,12 @@ import type { BlogPost } from "@/lib/blog"
 import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
+// sidebar strings that have no key in the site dictionaries
+const SIDEBAR_STRINGS = {
+  en: { all: "All", activeFilters: "Active filters", clearAll: "Clear all" },
+  zh: { all: "全部", activeFilters: "目前篩選", clearAll: "全部清除" },
+}
+
 export function BlogListing() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
@@ -28,6 +34,7 @@ export function BlogListing() {
   const selectedTag = searchParams.get("tag")
   const searchParam = searchParams.get("search")
   const { language, t } = useLanguage()
+  const s = SIDEBAR_STRINGS[language === "zh" ? "zh" : "en"]
 
   useEffect(() => {
     async function fetchPosts() {
@@ -225,7 +232,7 @@ export function BlogListing() {
                 )}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {displayPosts.map((post) => (
-                <Card key={post.id} className="h-full overflow-hidden border border-border bg-card shadow-sm hover:border-primary hover:shadow-md transition-all duration-300 group">
+                <Card key={post.id} className="flex h-full flex-col overflow-hidden border border-border bg-card shadow-sm hover:border-primary hover:shadow-md transition-all duration-300 group">
                   <Link
                     href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
                     className="block"
@@ -242,7 +249,7 @@ export function BlogListing() {
                       />
                     </div>
                   </Link>
-                  <CardContent className="p-6">
+                  <CardContent className="flex-1 p-6">
                     <div className="mb-2">
                       <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
                         {categoryLabel(post.category, t)}
@@ -310,13 +317,13 @@ export function BlogListing() {
           <div className="md:col-span-1">
             <div className="sticky top-24 space-y-6">
               <div>
-                <h3 className="mb-4 text-lg font-semibold">Search</h3>
+                <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
                 <form onSubmit={handleSearch}>
                   <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input 
                       type="search" 
-                      placeholder="Search articles..." 
+                      placeholder={t("news_search_ph")} 
                       className="w-full bg-background pl-9" 
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -328,18 +335,18 @@ export function BlogListing() {
               {(selectedCategory || selectedTag || searchParam) && (
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-semibold text-foreground/80">Active Filters</h3>
+                    <h3 className="text-sm font-semibold text-foreground/80">{s.activeFilters}</h3>
                     <button
                       onClick={clearFilters}
                       className="text-xs text-primary hover:underline"
                     >
-                      Clear all
+                      {s.clearAll}
                     </button>
                   </div>
                   <div className="space-y-2">
                     {selectedCategory && selectedCategory !== "All" && (
                       <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
-                        <span className="text-primary">{selectedCategory}</span>
+                        <span className="text-primary">{categoryLabel(selectedCategory, t)}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />
                         </Link>
@@ -358,7 +365,7 @@ export function BlogListing() {
               )}
 
               <div>
-                <h3 className="mb-4 text-lg font-semibold">Categories</h3>
+                <h3 className="mb-4 text-lg font-semibold">{t("news_categories")}</h3>
                 <ul className="space-y-2">
                   {categories.map((category, index) => (
                     <li key={index}>
@@ -369,7 +376,7 @@ export function BlogListing() {
                             selectedCategory === category ? "bg-primary/10 text-primary" : ""
                           }`}
                         >
-                          {category}
+                          {category === "All" ? s.all : categoryLabel(category, t)}
                         </Button>
                       </Link>
                     </li>
@@ -378,18 +385,18 @@ export function BlogListing() {
               </div>
 
               <div>
-                <h3 className="mb-4 text-lg font-semibold">Recent Posts</h3>
+                <h3 className="mb-4 text-lg font-semibold">{t("news_recent")}</h3>
                 <ul className="space-y-4">
                   {displayPosts.slice(0, 3).map((post) => (
                     <li key={post.id}>
-                      <Link href={`/blog/${post.slug}`} className="group flex gap-3">
-                        <div className="h-16 w-16 shrink-0 overflow-hidden relative">
+                      <Link href={`/blog/${post.slug}`} className="group flex gap-3 md:flex-col md:gap-2 lg:flex-row lg:gap-3">
+                        <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden rounded-md md:w-full lg:w-24">
                           <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
-                            sizes="64px"
+                            sizes="(min-width: 1024px) 96px, (min-width: 768px) 25vw, 96px"
                             quality={75}
                             loading="lazy"
                           />

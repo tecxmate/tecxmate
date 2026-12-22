@@ -253,7 +253,8 @@ export default function ETecxBg() {
           <Status x={16} y={-12} tx={46} ty={0} lang={lang} />
           <Meters x={0} y={92} width={380} gapX={0} gapY={90} lang={lang} />
         </g>
-        <Traces x0={-80} yGate={620} yRipple={750} period={W} hGate={72} aRipple={46} n={23} />
+        {/* kept above the name and buttons in the lower left */}
+        <Traces x0={-80} yGate={460} yRipple={520} period={W} hGate={60} aRipple={36} n={23} />
       </svg>
     </>
   )

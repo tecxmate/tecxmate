@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${baseUrl}/research/voicetecx` },
-  openGraph: { title, description, url: `${baseUrl}/research/voicetecx`, siteName: "TECXMATE", type: "website" },
+  openGraph: {
+    title,
+    description,
+    url: `${baseUrl}/research/voicetecx`,
+    siteName: "TECXMATE",
+    type: "website",
+    images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630 }],
+  },
 }
 
 // Niko, 2026-12-20: VoiceTecx is the research (the models, benchmarks, methods); SkyTecx is the product. The

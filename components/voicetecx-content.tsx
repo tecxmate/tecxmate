@@ -5,6 +5,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
+import { phrases } from "@/components/voicetecx-hero"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 import { SkyFace, SkyFaceMark } from "@/components/skytecx-face"
@@ -566,8 +567,8 @@ function Chapter({
     <section id={id} className={`py-20 md:py-28 scroll-mt-28 overflow-hidden ${dark ? "bg-[#16151c]" : muted ? "bg-muted" : ""}`}>
       <div className="container px-4 md:px-6 max-w-6xl">
         <div className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
-          <h2 className={`text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance] ${dark ? "text-white" : "text-foreground"}`}>{t(title)}</h2>
-          {lead && <p className={`mt-5 text-lg md:text-xl leading-relaxed [text-wrap:balance] ${dark ? "text-white/70" : "text-muted-foreground"}`}>{t(lead)}</p>}
+          <h2 className={`text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance] ${dark ? "text-white" : "text-foreground"}`}>{phrases(t(title))}</h2>
+          {lead && <p className={`mt-5 text-lg md:text-xl leading-relaxed [text-wrap:pretty] ${dark ? "text-white/70" : "text-muted-foreground"}`}>{t(lead)}</p>}
         </div>
         {children}
       </div>
@@ -760,7 +761,7 @@ export function VoiceTecxIntro() {
       {/* For developers, last (Niko, 2026-12-22): SkyTecx is the voice; it does not take over the computer. The coding agent
           does the work, so the pair is the assistant. Developer words are fine here. */}
       <Chapter id="agents" title="vt_ag_t" dark>
-        <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-white/75 [text-wrap:balance]">{t("vt_ag_lead")}</p>
+        <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-white/75 [text-wrap:pretty]">{t("vt_ag_lead")}</p>
         <AgentArt />
         {/* "Many sessions at once" moved here when the Why section went (Niko, 2026-12-22: it repeated "any app") */}
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">

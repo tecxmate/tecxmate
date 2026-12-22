@@ -87,7 +87,7 @@ const CONTACTS: Record<Locale, [string, string][]> = {
   zh: [["email", "電子郵件"], ["phone", "電話"], ["line", "LINE"], ["whatsapp", "WhatsApp"], ["wechat", "WeChat"]],
 }
 
-const field = "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+const field = "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base md:text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 
 function Label({ children, note }: { children: string; note?: string }) {

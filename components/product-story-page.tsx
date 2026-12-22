@@ -38,8 +38,8 @@ function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string;
             {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={
               primary
-                ? "inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 font-semibold text-white transition-colors"
-                : `inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-6 py-3 font-semibold transition-colors ${
+                ? "inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+                : `inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-6 py-3 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${
                     dark ? "border-white/30 text-white hover:border-white" : "border-foreground/30 text-foreground hover:border-foreground"
                   }`
             }
@@ -67,8 +67,8 @@ function Hero({ spec, tx }: { spec: ProductSpec; tx: (v: Bi) => string }) {
         </div>
       )}
       <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="container relative px-5 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
-        <div className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']">
+      <div className="container relative px-4 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+        <div className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-12 before:-inset-y-12 md:before:-inset-x-24 md:before:-inset-y-20 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.95)_0%,rgb(var(--hero-bg)/0.85)_60%,transparent_100%)] before:content-['']">
           <h1 className="text-5xl md:text-7xl">
             <ProductWordmark name={spec.name} className="block h-[0.78em] w-auto max-w-full" />
             <span className="sr-only">{`${spec.name} – ${tx(line)}`}</span>
@@ -88,7 +88,8 @@ function Hero({ spec, tx }: { spec: ProductSpec; tx: (v: Bi) => string }) {
 function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted" | "dark"; tx: (v: Bi) => string }) {
   const dark = tone === "dark"
   const n = group.rows.length
-  const cols = n === 1 ? "md:grid-cols-1 max-w-2xl" : n === 2 || n === 4 ? "md:grid-cols-2 max-w-4xl" : "md:grid-cols-2 lg:grid-cols-3 max-w-6xl"
+  // every grid fills the same max-w-6xl frame, so the chapters share one left edge
+  const cols = n === 1 ? "md:grid-cols-1" : n === 2 || n === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
   return (
     <section className={`py-20 md:py-28 ${dark ? "bg-[#16151c]" : tone === "muted" ? "bg-muted" : ""}`}>
       <div className="container px-4 md:px-6 max-w-6xl">
@@ -141,7 +142,7 @@ function Closing({ spec, tx }: { spec: ProductSpec; tx: (v: Bi) => string }) {
         <p className="text-5xl md:text-7xl">
           <ProductWordmark name={spec.name} className="block h-[0.78em] w-auto max-w-full text-foreground" />
         </p>
-        <p className="mt-5 text-lg md:text-xl text-muted-foreground [text-wrap:balance]">{tx(spec.summary)}</p>
+        <p className="mt-5 text-lg md:text-xl text-muted-foreground [text-wrap:pretty]">{tx(spec.summary)}</p>
         <div className="mt-8 flex justify-center">
           <Buttons spec={spec} tx={tx} />
         </div>
