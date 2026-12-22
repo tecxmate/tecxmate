@@ -96,7 +96,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     label: b("Price", "價格"),
     cells: [
-      b("Free during launch", "上線期間免費"),
+      b("Free: 300 minutes a month", "免費：每月 300 分鐘"),
       b("ChatGPT Pro or Business Premium", "ChatGPT Pro 或 Business Premium"),
       b("Dictation free; computer use on paid plans", "語音輸入免費；電腦操作需付費方案"),
       b("Free; you pay your AI provider", "免費；AI 費用另計"),
