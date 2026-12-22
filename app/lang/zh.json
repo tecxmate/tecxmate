@@ -604,11 +604,12 @@
   "vt_rs_t": "背後的研究",
   "vt_rs_b": "SkyTecx 使用 VoiceTecx，我們為臺灣華語打造的語音模型。評測與方法都在研究頁。",
   "vt_rs_cta": "VoiceTecx 研究",
-  "vt_ev_t": "要打字的地方，都能用說的",
   "vt_ev_1_t": "跟朋友聊天",
   "vt_ev_1_d": "中英夾雜一口氣說完，打出來就是你要的樣子。",
   "vt_ev_2_t": "在任何網站留言",
   "vt_ev_2_d": "貼文、評論、表單，任何網站的輸入框都可以。",
   "vt_ev_3_t": "指揮你的 coding agent",
-  "vt_ev_3_d": "PR、commit、tag、review 照你上班時的說法講，打出來就是正確的字，直接交給 agent。"
+  "vt_ev_3_d": "PR、commit、tag、review 照你上班時的說法講，打出來就是正確的字，直接交給 agent。",
+  "vt_ev_4_t": "寫 email",
+  "vt_ev_4_d": "整封信用說的，連同事間常用的英文詞一起打好，檢查一下就能寄出。"
 }
