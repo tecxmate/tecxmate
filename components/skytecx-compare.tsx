@@ -1,6 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/components/language-provider"
+import { StoryChapter } from "@/components/product-story-page"
 
 // Niko, 2026-12-20: "it shall compare features between all these computer use agentic tools between openai claude
 // nvidia freefall". Facts as of 20 December 2026 from each maker's announcement and press coverage (OpenAI Skydive,
@@ -111,17 +112,18 @@ export function SkyTecxCompare() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   return (
-    <section id="compare" className="py-20 md:py-28 scroll-mt-28">
-      <div className="container px-4 md:px-6 max-w-6xl">
-        <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground text-center">
-          {l === "zh" ? "和其他語音與電腦操作 AI 比較" : "How SkyTecx compares"}
-        </h2>
-        <p className="mt-4 text-lg text-muted-foreground text-center max-w-3xl mx-auto">
-          {l === "zh"
-            ? "SkyTecx 搭配你已經在用的 AI；其他工具多半是單一 AI 自己的功能。"
-            : "SkyTecx works with the AI you already use. Most others are one AI's own feature."}
-        </p>
-        <div className="mt-12 overflow-x-auto rounded-3xl border border-border bg-card">
+    // The family's chapter: the same heading size as every other chapter (it was one step smaller).
+    <StoryChapter
+      id="compare"
+      tone="muted"
+      title={l === "zh" ? "和其他語音與電腦操作 AI 比較" : "How SkyTecx compares"}
+      lead={
+        l === "zh"
+          ? "SkyTecx 搭配你已經在用的 AI；其他工具多半是單一 AI 自己的功能。"
+          : "SkyTecx works with the AI you already use. Most others are one AI's own feature."
+      }
+    >
+        <div className="overflow-x-auto rounded-3xl border border-border bg-card">
           <table className="w-full min-w-[56rem] table-fixed text-sm">
             {/* equal columns, so the makers line up and no one column takes the room (Niko, 2026-12-20: "table
                 alignment not the best") */}
@@ -170,7 +172,6 @@ export function SkyTecxCompare() {
             ? "粗體彩色表示較好，淡色表示較弱或未公開。截至 2026 年 12 月 20 日，依各公司公告與媒體報導整理；未公開的項目標為「未公開」。各名稱為其所有者的商標，TECXMATE 與它們沒有合作或背書關係。"
             : "Bold and coloured: better; faint: weaker or not public. As of 20 December 2026, from each maker's announcements and press coverage; what isn't public is marked “Not stated”. Names are trademarks of their owners; TECXMATE is not affiliated with or endorsed by them."}
         </p>
-      </div>
-    </section>
+    </StoryChapter>
   )
 }

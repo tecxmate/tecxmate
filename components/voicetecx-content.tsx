@@ -7,9 +7,12 @@ import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
 import type { ProductSpec } from "@/lib/product-specs"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 import { SkyFace, SkyFaceMark } from "@/components/skytecx-face"
+import { ProductStoryPage, StoryChapter, StoryFaq } from "@/components/product-story-page"
+import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
+import { SkyTecxCompare } from "@/components/skytecx-compare"
+import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -564,16 +567,11 @@ function Chapter({
   id, title, lead, dark, muted, children,
 }: { id?: string; title: Key; lead?: Key; dark?: boolean; muted?: boolean; children: ReactNode }) {
   const { t } = useLanguage()
+  // The family's chapter (components/product-story-page.tsx), so SkyTecx and the other product pages share one frame.
   return (
-    <section id={id} className={`py-20 md:py-28 scroll-mt-28 overflow-hidden ${dark ? "bg-[#16151c]" : muted ? "bg-muted" : ""}`}>
-      <div className="container px-4 md:px-6 max-w-6xl">
-        <div className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
-          <h2 className={`text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance] ${dark ? "text-white" : "text-foreground"}`}>{phrases(t(title))}</h2>
-          {lead && <p className={`mt-5 text-lg md:text-xl leading-relaxed [text-wrap:pretty] ${dark ? "text-white/70" : "text-muted-foreground"}`}>{t(lead)}</p>}
-        </div>
-        {children}
-      </div>
-    </section>
+    <StoryChapter id={id} title={phrases(t(title))} lead={lead ? t(lead) : undefined} tone={dark ? "dark" : muted ? "muted" : "plain"}>
+      {children}
+    </StoryChapter>
   )
 }
 
@@ -706,7 +704,8 @@ export function VoiceTecxIntro() {
   return (
     <>
       {/* Photos of real use under "Speak into any app" (Niko, 2026-12-22), in place of the three app cards */}
-      <Chapter id="overview" title="vt_fn_any_t">
+      {/* "You talk, it types in any app…" was the hero's second line; the family hero has one line, so it leads here. */}
+      <Chapter id="overview" title="vt_fn_any_t" lead="vt_with">
         <Scenes />
       </Chapter>
 
@@ -778,38 +777,59 @@ export function VoiceTecxIntro() {
   )
 }
 
-export function VoiceTecxCta({ ctas }: { ctas: ProductSpec["ctas"] }) {
-  const { t } = useLanguage()
-  return (
-    <section className="py-20 md:py-28 bg-muted">
-      <div className="container px-4 md:px-6 max-w-3xl text-center">
-        <SkyFace className="text-4xl shadow-xl" label="SkyTecx" />
-        <h2 className="mt-8 text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{t("vt_cta_t")}</h2>
-        <SkyTecxCtas ctas={ctas} className="mt-8 items-center" />
-      </div>
-    </section>
-  )
-}
-
-/** The questions, after the specifications. */
+/** The questions, after the specifications and pricing, as the family's hairline list. */
 export function VoiceTecxContent() {
   const { t } = useLanguage()
   return (
-    <>
-      <section className="py-14 md:py-24">
-        <div className="container px-4 md:px-6 max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-8">{t("vt_faq_title")}</h2>
-          <Accordion type="single" collapsible>
-            {FAQ.map(({ q, a }) => (
-              <AccordionItem key={q} value={q}>
-                <AccordionTrigger className="text-left text-base">{t(q)}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">{t(a)}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-          <a href="/products/skytecx/support" className="mt-8 inline-block font-semibold text-primary hover:underline">{t("vt_faq_more")}</a>
-        </div>
-      </section>
-    </>
+    <StoryFaq
+      id="faq"
+      title={t("vt_faq_title")}
+      items={FAQ.map(({ q, a }) => ({ q: t(q), a: t(a) }))}
+      after={<a href="/products/skytecx/support" className="inline-block py-1 font-semibold text-primary hover:underline">{t("vt_faq_more")}</a>}
+    />
+  )
+}
+
+/**
+ * The SkyTecx page on the family layout (Niko, 2026-12-23): BizMap's hero lock-up with SkyTecx's listening screen,
+ * its chapters, the comparison, the specifications with Mac and Windows side by side, pricing, questions, the research
+ * link, and the closing band with its face. Download still gives the Windows file on Windows (SkyTecxCtas).
+ */
+export function SkyTecxStoryPage({ spec }: { spec: ProductSpec }) {
+  const { t } = useLanguage()
+  return (
+    <ProductStoryPage
+      spec={spec}
+      hero={{
+        art: <VoiceTecxHeroArt />,
+        ctas: <SkyTecxCtas ctas={spec.ctas} className="items-start" rowClassName="justify-start" />,
+      }}
+      chapters={
+        <>
+          <VoiceTecxIntro />
+          <SkyTecxCompare />
+        </>
+      }
+      afterSpecs={
+        <>
+          <SkyTecxPricing />
+          <VoiceTecxContent />
+          {/* The benchmarks live on the VoiceTecx research page (Niko, 2026-12-20: research and product separate). */}
+          <StoryChapter title={t("vt_rs_t")} lead={t("vt_rs_b")} className="border-t border-border">
+            <p className="-mt-4 md:-mt-8 text-center">
+              <a href="/research/voicetecx" className="inline-flex items-center gap-1.5 text-base font-semibold text-primary hover:underline">
+                {t("vt_rs_cta")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </p>
+          </StoryChapter>
+        </>
+      }
+      closing={{
+        art: <SkyFace className="text-4xl shadow-xl" label="SkyTecx" />,
+        heading: t("vt_cta_t"),
+        ctas: <SkyTecxCtas ctas={spec.ctas} className="items-center" />,
+      }}
+    />
   )
 }
