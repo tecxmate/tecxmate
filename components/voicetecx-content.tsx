@@ -633,7 +633,7 @@ function MeetingArt() {
       </div>
       <ul className="mt-6 flex flex-wrap justify-center gap-2">
         {(["vt_mt_c1", "vt_mt_c2", "vt_mt_c3", "vt_mt_c4"] as Key[]).map((k) => (
-          <li key={k} className="rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/75">{t(k)}</li>
+          <li key={k} className="rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground">{t(k)}</li>
         ))}
       </ul>
     </div>
@@ -735,33 +735,9 @@ export function VoiceTecxIntro() {
       </Chapter>
 
 
-
       <Chapter title="vt_fn_priv_t" lead="vt_pv_lead" dark>
         <PrivateArt />
         <PrivateFacts />
-      </Chapter>
-
-      {/* Why SkyTecx beside a chat app's own voice mode (Niko, 2026-12-20, release session's brief). Only what the app
-          does: the multi-session tile is in the next update, so it carries the Coming label like the chapter below. */}
-      <Chapter id="why" title="vt_why_t" muted>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(["1", "2", "3", "4", "5"] as const).map((n) => (
-            <article key={n} className="rounded-2xl bg-card border border-border p-6">
-              <h3 className="mb-2 flex flex-wrap items-center gap-2 text-lg font-semibold text-foreground">
-                {t(`vt_why_${n}_t` as Key)}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{t(`vt_why_${n}_d` as Key)}</p>
-            </article>
-          ))}
-        </div>
-      </Chapter>
-
-      {/* Meetings: record, then a transcript with times and speakers, Chinese and English (Niko, 2026-12-03) */}
-      <Chapter id="meetings" title="vt_mt_t" dark>
-        <p className="-mt-6 mb-10 text-center md:-mt-10">
-          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_preview")}</span>
-        </p>
-        <MeetingArt />
       </Chapter>
 
       {/* No Taiwan places tile here: "In the Taiwanese way" above already shows it (Niko, 2026-11-29) */}
@@ -780,16 +756,25 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
+      {/* Meetings: record, then a transcript with times and speakers, Chinese and English (Niko, 2026-12-03) */}
+      <Chapter id="meetings" title="vt_mt_t" muted>
+        <p className="-mt-6 mb-10 text-center md:-mt-10">
+          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_preview")}</span>
+        </p>
+        <MeetingArt />
+      </Chapter>
+
       {/* For developers, last (Niko, 2026-12-22): SkyTecx is the voice; it does not take over the computer. The coding agent
           does the work, so the pair is the assistant. Developer words are fine here. */}
       <Chapter id="agents" title="vt_ag_t" dark>
         <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-white/75 [text-wrap:balance]">{t("vt_ag_lead")}</p>
         <AgentArt />
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {(["1", "2", "3"] as const).map((n) => (
-            <article key={n} className="rounded-2xl bg-white/[0.06] p-6">
-              <h3 className="mb-2 text-lg font-semibold text-white">{t(`vt_ag_${n}_t` as Key)}</h3>
-              <p className="text-sm leading-relaxed text-white/70">{t(`vt_ag_${n}_d` as Key)}</p>
+        {/* "Many sessions at once" moved here when the Why section went (Niko, 2026-12-22: it repeated "any app") */}
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {(["vt_ag_1", "vt_ag_2", "vt_why_2", "vt_ag_3"] as const).map((k) => (
+            <article key={k} className="rounded-2xl bg-white/[0.06] p-6">
+              <h3 className="mb-2 text-lg font-semibold text-white">{t(`${k}_t` as Key)}</h3>
+              <p className="text-sm leading-relaxed text-white/70">{t(`${k}_d` as Key)}</p>
             </article>
           ))}
         </div>
