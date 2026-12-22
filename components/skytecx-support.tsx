@@ -1,0 +1,156 @@
+"use client"
+
+import { Mail, MessageCircle } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { company } from "@/lib/company"
+
+// The facts come from the app itself (tecxmate/voicetecx Settings and permission screens, NOTES-FOR-CLOUD.md 2026-12-22)
+// and the Windows zip's README.txt. When the app changes, change them here.
+type Bi = { en: string; zh: string }
+type Item = { q: Bi; steps?: Bi[]; a?: Bi; link?: { href: string; label: Bi } }
+const b = (en: string, zh: string): Bi => ({ en, zh })
+
+const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
+  {
+    id: "start",
+    title: b("Getting started", "開始使用"),
+    items: [
+      {
+        q: b("Install on a Mac", "在 Mac 上安裝"),
+        steps: [
+          b("Download SkyTecx for Mac. You need Apple silicon (M1 or later) and macOS 14 or later.", "下載 Mac 版 SkyTecx。需要 Apple 晶片（M1 或更新）與 macOS 14 或更新版本。"),
+          b("Open the file you downloaded, drag the app to Applications, and open it.", "打開下載的檔案，把 App 拖到「應用程式」，再打開它。"),
+          b("Choose your language. The language files download once: about 2.5 GB for Chinese (English included), or about 0.9 GB for English only.", "選擇語言。語言檔只需下載一次：中文約 2.5 GB（含英文），只要英文約 0.9 GB。"),
+          b("Allow the two permissions it asks for: Microphone and Accessibility.", "允許 App 要求的兩個權限：「麥克風」與「輔助使用」。"),
+          b("Click in any text box, press your shortcut, speak, and press it again.", "點進任何文字框，按快捷鍵、說話，再按一次。"),
+        ],
+      },
+      {
+        q: b("Install on Windows (beta)", "在 Windows 上安裝（測試版）"),
+        steps: [
+          b("Download the Windows beta and unzip the whole folder. Keep its files together.", "下載 Windows 測試版，把整個資料夾解壓縮，裡面的檔案要放在一起。"),
+          b("Run SkyTecx.exe. Windows may warn that the app is not signed yet: choose More info, then Run anyway.", "執行 SkyTecx.exe。Windows 可能會提醒程式尚未簽章：按「其他資訊」，再按「仍要執行」。"),
+          b("Under “No office server?”, choose Dictate on this PC, then Download and start. About 2.5 GB downloads the first time.", "在「沒有辦公室伺服器？」下方，按「在這台電腦上聽寫」，再按「下載並開始」。第一次會下載約 2.5 GB。"),
+          b("If you can't find SkyTecx, look behind the ^ next to the clock.", "找不到 SkyTecx 時，看看時鐘旁邊的 ^ 裡面。"),
+          b("Tap Right Ctrl + Right Alt to start, and again to finish. Esc cancels.", "按一下「右 Ctrl + 右 Alt」開始，再按一下結束。Esc 取消。"),
+        ],
+      },
+      {
+        q: b("Why does it need Microphone and Accessibility?", "為什麼需要「麥克風」和「輔助使用」？"),
+        a: b("Microphone lets SkyTecx hear you. Accessibility lets it type the text where your cursor is, in any app.", "「麥克風」讓 SkyTecx 聽到你說話。「輔助使用」讓它把文字打在你游標的位置，在任何 App 都可以。"),
+      },
+    ],
+  },
+  {
+    id: "fix",
+    title: b("Fix a problem", "解決問題"),
+    items: [
+      {
+        q: b("The text doesn't appear in my app", "文字沒有出現在 App 裡"),
+        steps: [
+          b("On your Mac, open System Settings › Privacy & Security › Accessibility.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 輔助使用」。"),
+          b("Switch SkyTecx on.", "把 SkyTecx 打開。"),
+          b("If it is already on, select it, remove it with −, and add it again with +.", "如果已經打開，請選取它，按「−」移除，再按「＋」重新加入。"),
+        ],
+      },
+      {
+        q: b("SkyTecx doesn't hear me", "SkyTecx 聽不到我說話"),
+        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch SkyTecx on. Then check that the right microphone is chosen in System Settings › Sound.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 SkyTecx 打開。再到「系統設定 › 聲音」確認選對了麥克風。"),
+      },
+      {
+        q: b("The app says my 30 free minutes are used up", "App 說我的 30 分鐘免費時間用完了"),
+        a: b("The current Mac version still counts free use: unlimited for the first 7 days, then 30 minutes a month. Nothing is for sale yet, so if you reach the limit, write to us and we will help.", "目前的 Mac 版仍會計算免費用量：前 7 天不限，之後每月 30 分鐘。現在還沒有販售任何方案，如果你用完了，請寫信給我們，我們會協助你。"),
+      },
+      {
+        q: b("Report a problem", "回報問題"),
+        a: b("On your Mac, open SkyTecx Settings › General and choose Feedback. On Windows, write to us and say what happened. Please don't include private text or recordings.", "在 Mac 打開 SkyTecx 的「設定 › 一般」，按「回饋」。Windows 請寫信給我們，說明發生了什麼事。請不要附上私人的文字或錄音。"),
+      },
+    ],
+  },
+  {
+    id: "manage",
+    title: b("Update or remove", "更新與移除"),
+    items: [
+      {
+        q: b("Update SkyTecx", "更新 SkyTecx"),
+        a: b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. On Windows, download the beta again from the SkyTecx page.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 請從 SkyTecx 頁面重新下載測試版。"),
+      },
+      {
+        q: b("Remove SkyTecx and its data from a Mac", "從 Mac 移除 SkyTecx 和資料"),
+        steps: [
+          b("If you connected an AI agent, disconnect it in Settings.", "如果連接過 AI 助理，先在設定中中斷連接。"),
+          b("Open Settings › General › Advanced and choose Delete All Data…. This can't be undone.", "打開「設定 › 一般 › 進階」，按「刪除所有資料⋯」。刪除後無法復原。"),
+          b("Drag the app from Applications to the Trash.", "把 App 從「應用程式」拖到垃圾桶。"),
+        ],
+      },
+    ],
+  },
+  {
+    id: "billing",
+    title: b("Price, invoices and refunds", "價格、發票與退款"),
+    items: [
+      {
+        q: b("Do I have to pay?", "需要付費嗎？"),
+        a: b("Not now. Nothing is for sale yet. We will tell you 30 days before Premium opens, and a free plan stays.", "現在不用，目前還沒有販售任何方案。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
+        link: { href: "/products/skytecx#pricing", label: b("See the planned price", "看規劃中的價格") },
+      },
+      {
+        q: b("Can my company get a 統一發票?", "公司可以拿到統一發票嗎？"),
+        a: b("Our payment company, Paddle, will send a receipt, but it can't issue a Taiwan 統一發票 with your 統一編號. If your company needs one, write to us before you buy.", "我們的付款公司 Paddle 會寄送收據，但無法開立載有統一編號的統一發票。如果公司需要，請在購買前寫信給我們。"),
+      },
+      {
+        q: b("Can I get a refund?", "可以退款嗎？"),
+        a: b("When Premium opens, yes: a full refund within 14 days of buying, with no reason needed.", "Premium 開放後可以：購買後 14 天內，不需理由，全額退款。"),
+        link: { href: "/products/skytecx/refund", label: b("Refund policy", "退款政策") },
+      },
+      {
+        q: b("Can my whole office use it?", "整個辦公室都可以用嗎？"),
+        a: b("VoiceTecx Enterprise runs on your own office server and is in pilot.", "VoiceTecx 企業版在你們自己的辦公室伺服器上執行，目前為試行階段。"),
+        link: { href: "/products/voicetecx/enterprise", label: b("VoiceTecx Enterprise", "VoiceTecx 企業版") },
+      },
+    ],
+  },
+]
+
+/** SkyTecx help: installing, permissions, common problems, removing it, and money questions (Niko, 2026-12-23). */
+export function SkyTecxSupport() {
+  const { language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
+  return (
+    <div className="container px-4 md:px-6 max-w-3xl pt-28 pb-20 md:pt-32 md:pb-24">
+      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "SkyTecx 支援" : "SkyTecx support"}</h1>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${company.contactEmail}?subject=SkyTecx`} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-white hover:bg-primary/90">
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          {l === "zh" ? "寫信給我們" : "Email us"}
+        </a>
+        <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 font-semibold text-foreground hover:border-primary">
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          LINE
+        </a>
+      </div>
+      {GROUPS.map((g) => (
+        <section key={g.id} id={g.id} className="mt-14 scroll-mt-24">
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-3">{g.title[l]}</h2>
+          <Accordion type="multiple">
+            {g.items.map((it) => (
+              <AccordionItem key={it.q.en} value={it.q.en}>
+                <AccordionTrigger className="text-left text-base">{it.q[l]}</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                  {it.steps && (
+                    <ol className="list-decimal space-y-2 pl-5">
+                      {it.steps.map((s) => <li key={s.en}>{s[l]}</li>)}
+                    </ol>
+                  )}
+                  {it.a && <p>{it.a[l]}</p>}
+                  {it.link && <a href={it.link.href} className="mt-3 inline-block font-semibold text-primary hover:underline">{it.link.label[l]}</a>}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </section>
+      ))}
+    </div>
+  )
+}
