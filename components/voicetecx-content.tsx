@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
+import { SkyFace } from "@/components/skytecx-face"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -407,10 +408,7 @@ function FilesArt() {
           ))}
         </div>
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
-        <div className="w-12 h-12 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/skytecx-icon.svg" alt="SkyTecx" className="block w-full h-full" />
-        </div>
+        <SkyFace className="text-xl sm:text-3xl shadow-sm" label="SkyTecx" />
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-2">
           <div className="rounded-2xl border border-primary bg-card px-3 py-2">
@@ -494,36 +492,71 @@ function WordsArt() {
 }
 
 /** 08: everything happens inside the Mac; nothing goes to a cloud (shown on a dark section). */
+/**
+ * Privacy (Niko, 2026-12-22): every use shown above (chat, email, a comment, a coding agent) is turned into text on the
+ * computer itself, and nothing leaves it. The four photos sit inside a dashed "your computer" boundary with SkyTecx in
+ * the middle; the cloud stays outside, its arrow stopped at the line.
+ */
 function PrivateArt() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
   return (
-    <div className="flex items-center gap-4 sm:gap-6" aria-hidden="true">
-      <div className="flex-1 rounded-2xl border border-white/15 bg-[#2a2833] p-5 sm:p-7 shadow-2xl">
-        <p className="text-xs font-semibold text-white/50 mb-5">{t("vt_fn_priv_mac")}</p>
-        <div className="flex items-center justify-around gap-2">
-          <Mic className="h-7 w-7 text-white" strokeWidth={1.75} />
-          <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
-          <Mark className="h-11 w-11 ring-1 ring-white/20" />
-          <ArrowRight className="h-5 w-5 text-primary motion-safe:animate-pulse" />
-          <FileText className="h-7 w-7 text-white" strokeWidth={1.75} />
+    <div className="flex flex-col items-center gap-5 lg:flex-row lg:gap-0">
+      <div className="relative w-full flex-1 rounded-[2rem] border-2 border-dashed border-primary/50 bg-white/[0.03] p-5 pt-10 sm:p-8 sm:pt-12">
+        <p className="absolute -top-3.5 left-6 flex items-center gap-1.5 rounded-full bg-[#16151c] px-3 text-sm font-semibold text-primary">
+          <Lock className="h-4 w-4" aria-hidden="true" />
+          {t("vt_pv_computer")}
+        </p>
+        <div className="flex flex-col items-center gap-5 md:flex-row md:gap-6">
+          <ul className="grid w-full grid-cols-2 gap-3 md:w-auto md:flex-[1.3]">
+            {SCENES.map((s) => (
+              <li key={s.key} className="overflow-hidden rounded-xl bg-[#2a2833]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/products/skytecx/scene-${s.key}-${l}.webp`} alt="" width={2400} height={1600} loading="lazy" decoding="async" className="block aspect-[3/2] w-full object-cover" />
+                <p className="px-3 py-2 text-xs font-medium text-white/80">{t(s.title as Key)}</p>
+              </li>
+            ))}
+          </ul>
+          <ArrowRight className="h-6 w-6 shrink-0 rotate-90 text-primary motion-safe:animate-pulse md:rotate-0" aria-hidden="true" />
+          <div className="flex shrink-0 flex-col items-center text-center md:w-36">
+            <SkyFace className="text-3xl ring-1 ring-primary/40 shadow-[0_0_30px_-6px_hsl(var(--primary)/0.7)]" />
+            <p className="mt-3 text-sm font-semibold text-white [text-wrap:balance]">{t("vt_pv_local")}</p>
+          </div>
+          <ArrowRight className="h-6 w-6 shrink-0 rotate-90 text-primary motion-safe:animate-pulse md:rotate-0" aria-hidden="true" />
+          <div className="flex shrink-0 flex-col items-center text-center md:w-28">
+            <FileText className="h-10 w-10 text-white" strokeWidth={1.5} aria-hidden="true" />
+            <p className="mt-3 text-sm font-semibold text-white">{t("vt_pv_text")}</p>
+          </div>
         </div>
       </div>
-      <div className="text-center shrink-0">
-        <CloudOff className="h-10 w-10 text-white/40 mx-auto" strokeWidth={1.5} />
-        <p className="mt-2 text-xs text-white/50">{t("vt_fn_priv_cloud")}</p>
+      {/* the way out is blocked: the cloud stays outside the line */}
+      <div className="flex shrink-0 items-center gap-3 lg:flex-col lg:pl-6">
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-red-400/60 text-red-400" aria-hidden="true">
+          <X className="h-5 w-5" />
+        </span>
+        <div className="text-center">
+          <CloudOff className="mx-auto h-10 w-10 text-white/40" strokeWidth={1.5} aria-hidden="true" />
+          <p className="mt-2 text-sm text-white/60">{t("vt_fn_priv_cloud")}</p>
+        </div>
       </div>
     </div>
   )
 }
 
-function Mark({ className = "" }: { className?: string }) {
+function PrivateFacts() {
+  const { t } = useLanguage()
   return (
-    <span className={`inline-block rounded-[22.5%] bg-[#141414] overflow-hidden ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/products/skytecx-icon.svg" alt="" className="block w-full h-full" />
-    </span>
+    <ul className="mt-8 flex flex-wrap justify-center gap-2">
+      {(["vt_pv_f1", "vt_pv_f2", "vt_pv_f3", "vt_pv_f4"] as Key[]).map((k) => (
+        <li key={k} className="flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
+          <Check className="h-4 w-4 text-primary" aria-hidden="true" />
+          {t(k)}
+        </li>
+      ))}
+    </ul>
   )
 }
+
 
 /**
  * What VoiceTecx can do for you, right after the hero (Niko, 2026-11-29: what it is, what it can do, then the
@@ -708,10 +741,9 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      <Chapter title="vt_fn_priv_t" dark>
-        <div className="mx-auto max-w-2xl">
-          <PrivateArt />
-        </div>
+      <Chapter title="vt_fn_priv_t" lead="vt_pv_lead" dark>
+        <PrivateArt />
+        <PrivateFacts />
       </Chapter>
 
       <Chapter id="taiwan" title="vt_fn_format_t" muted>
@@ -799,7 +831,7 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
   return (
     <section className="py-20 md:py-28 bg-muted">
       <div className="container px-4 md:px-6 max-w-3xl text-center">
-        <Mark className="mx-auto h-20 w-20 shadow-xl" />
+        <SkyFace className="text-4xl shadow-xl" label="SkyTecx" />
         <h2 className="mt-8 text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{t("vt_cta_t")}</h2>
         <p className="mt-4 text-lg md:text-xl text-muted-foreground">{t("vt_cta_d")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">

@@ -36,14 +36,6 @@ type Phase = "idle" | "press" | "speak" | "write" | "hold"
 const TIMES: Record<Phase, number> = { idle: 900, press: 700, speak: 2400, write: 1300, hold: 2600 }
 const NEXT: Record<Phase, Phase> = { idle: "press", press: "speak", speak: "write", write: "hold", hold: "idle" }
 
-function Mark({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-block rounded-[22.5%] bg-[#141414] overflow-hidden ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/products/skytecx-icon.svg" alt="" className="block w-full h-full" />
-    </span>
-  )
-}
 
 export function VoiceTecxHeroArt() {
   const { language } = useLanguage()
@@ -104,7 +96,7 @@ export function VoiceTecxHeroArt() {
                   pill ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
                 }`}
               >
-                <Mark className="h-4 w-4" />
+                <span className="text-xs font-black leading-none tracking-tighter">•‿•</span>
                 {phase === "write" ? (
                   <span className="flex items-center gap-1 text-[10px] sm:text-xs">
                     <Check className="h-3 w-3 text-primary" strokeWidth={3} />

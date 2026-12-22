@@ -267,8 +267,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     icon: "/products/skytecx-icon.svg",
     // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
     // "Meeting" comes back only when the app records and transcribes meetings itself.
-    tagline: b("Talk to your Mac. It talks back.", "跟 Mac 說話，它會回你"),   // 2026-12-20 draft: more than dictation now
-    sub: b("On-device dictation for Mac", "Mac 裝置端語音輸入"),
+    tagline: b("A brand new Human-AI interface", "全新的人與 AI 介面"),   // Niko, 2026-12-22
+    sub: b("Talk with your AI, right on your computer", "在你的電腦上，用說的跟 AI 溝通"),
     line: b(
       "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Voice typing works offline; your audio is not uploaded.",
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。",
@@ -286,15 +286,15 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
-      "Dictation built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and your voice never uploaded.",
-      "為臺灣打造的語音輸入：繁體中文標點一次到位、英文名稱拼得正確，錄音不會上傳。",
+      "Talk with your computer and your AI, built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and your voice never uploaded.",
+      "為臺灣打造，用說的跟電腦和 AI 溝通：繁體中文標點一次到位、英文名稱拼得正確，錄音不會上傳。",
     ),
     // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
     groups: [
       {
         title: b("General specifications", "基本規格"),
         rows: [
-          [b("Product type", "產品類型"), b("AI dictation and transcription, on your Mac or PC", "AI 語音輸入與轉寫，在你的 Mac 或 PC 上")],
+          [b("Product type", "產品類型"), b("A private AI you talk with, on your Mac or PC", "在你的 Mac 或 PC 上、用說的溝通的私人 AI")],
           [b("Languages", "語言"), b("Taiwan Mandarin, English, or both in one sentence", "臺灣華語、英文，或一句話裡中英夾雜")],
           // put away for now (Niko, 2026-11-29): [b("Free use", "免費使用"), b("Unlimited for 7 days, then 30 minutes of speech a month", "前 7 天不限時，之後每月 30 分鐘")],
         ],
@@ -308,7 +308,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
             [b("CPU / GPU", "CPU / GPU"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)", "NVIDIA 或 AMD 獨立顯示卡（GPU），或較新的 Intel Core Ultra（CPU）")],
             [b("Memory", "記憶體"), b("8 GB minimum · 24 GB good · 32 GB best", "最低 8 GB・24 GB 佳・32 GB 最佳"), b("To be confirmed", "待確認")],
             [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB"), b("About 2.5 GB, the first time", "第一次約 2.5 GB")],
-            [b("Dictation in any app", "在任何 App 聽寫"), b("Yes", "有"), b("Yes", "有")],
+            [b("Talk in any app", "在任何 App 用說的"), b("Yes", "有"), b("Yes", "有")],
             [b("Audio and video files to text", "錄音檔、影片轉文字"), b("Yes", "有"), b("Yes, up to 3 hours", "有，最長 3 小時")],
             [b("Place names, sound-alikes, industry words", "地名、同音字、專業詞庫"), b("Yes", "有"), b("Not yet", "尚未提供")],
             [b("Meeting recording", "會議錄音"), b("Preview", "預覽版"), b("Not yet", "尚未提供")],
@@ -318,7 +318,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       },
     ],
     metaDescription:
-      "SkyTecx: on-device dictation for Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac.",
+      "SkyTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice and text never leave your computer.",
   },
   {
     id: "tecxwork",
