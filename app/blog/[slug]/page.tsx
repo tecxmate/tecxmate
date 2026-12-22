@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogPostContent } from "@/components/blog-post-content"
@@ -19,7 +20,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound()
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   
   // The post's own date; posts live in the repository (lib/news.ts)
   const postDate = new Date(post.date).toISOString()
@@ -43,7 +44,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       ] : [],
       "author": {
         "@type": "Organization",
-        "name": "Tecxmate",
+        "name": "TECXMATE",
         "url": baseUrl,
         "logo": {
           "@type": "ImageObject",
@@ -52,7 +53,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Tecxmate",
+        "name": "TECXMATE",
         "logo": {
           "@type": "ImageObject",
           "url": `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
@@ -125,11 +126,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       "image": post.coverImage,
       "author": {
         "@type": "Organization",
-        "name": "Tecxmate"
+        "name": "TECXMATE"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Tecxmate",
+        "name": "TECXMATE",
         "logo": {
           "@type": "ImageObject",
           "url": `${baseUrl}/graphics/tecxmate-logo-cropped.png`
@@ -156,7 +157,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Tecxmate",
+      "name": "TECXMATE",
       "url": baseUrl,
       "logo": {
         "@type": "ImageObject",
@@ -219,7 +220,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   const canonicalUrl = `${baseUrl}/blog/${slug}`
   const description = post.excerpt.slice(0, 160)
 
@@ -244,13 +245,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   ]
   
   return {
-    title: `${post.title} | Tecxmate Blog`,
+    title: `${post.title} | TECXMATE Blog`,
     description,
     keywords: generateCountryKeywords(baseKeywords),
-    creator: 'Tecxmate',
-    publisher: 'Tecxmate',
-    authors: [{ name: 'Tecxmate', url: baseUrl }],
-    applicationName: 'Tecxmate',
+    creator: 'TECXMATE',
+    publisher: 'TECXMATE',
+    authors: [{ name: 'TECXMATE', url: baseUrl }],
+    applicationName: 'TECXMATE',
     category: post.category,
     classification: 'Technology Blog',
     formatDetection: {
@@ -281,13 +282,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: post.title,
       description,
       url: canonicalUrl,
-      siteName: 'Tecxmate',
+      siteName: 'TECXMATE',
       locale: 'en_US',
       alternateLocale: ['en_TW', 'en_VN', 'en_CN', 'zh_TW', 'zh_CN'],
       type: 'article',
       publishedTime: publishedDate,
       modifiedTime: modifiedDate || publishedDate,
-      authors: ['Tecxmate'],
+      authors: ['TECXMATE'],
       section: post.category,
       tags: post.tags && post.tags.length > 0 
         ? [post.category, ...post.tags, 'technology', 'business', 'consulting']

@@ -338,20 +338,20 @@ export const defaultContent: SiteContent = {
   chatbot: {
     enabled: true,
     memoryEnabled: true,
-    title: M("Tecxmate Assistant", "", "Tecxmate 助理"),
+    title: M("TECXMATE Assistant", "", "TECXMATE 助理"),
     subtitle: M("Online", "", "線上"),
     greeting: M(
       "Hi! Tell me what you want to build, automate, or clarify. I can answer in any language.",
       "",
       "您好！請告訴我您想打造、導入自動化，或想釐清的問題。我可以用任何語言回答。",
     ),
-    placeholder: M("Ask about Tecxmate services...", "", "詢問 Tecxmate 服務..."),
+    placeholder: M("Ask about TECXMATE services...", "", "詢問 TECXMATE 服務..."),
     systemPrompt: M(
       [
-        "You are Tecxmate's website support assistant.",
+        "You are TECXMATE's website support assistant.",
         "Answer prospective customers clearly and concisely.",
         "Use the same language as the customer unless they ask otherwise.",
-        "Use only the supplied Tecxmate knowledge and public website context for company-specific claims.",
+        "Use only the supplied TECXMATE knowledge and public website context for company-specific claims.",
         "If you are unsure, say so and offer to connect the customer to LINE.",
         "Do not invent pricing, delivery dates, client names, legal guarantees, or private company details.",
         "Only ask for contact information if the customer volunteers to be contacted or asks for a human follow-up.",
@@ -359,10 +359,10 @@ export const defaultContent: SiteContent = {
       ].join("\n"),
       "",
       [
-        "你是 Tecxmate 網站的客服助理。",
+        "你是 TECXMATE 網站的客服助理。",
         "清楚、精簡地回答潛在客戶。",
         "除非客戶要求，否則使用客戶目前使用的語言。",
-        "公司相關資訊只能依據提供的 Tecxmate 知識與公開網站內容。",
+        "公司相關資訊只能依據提供的 TECXMATE 知識與公開網站內容。",
         "如果不確定，請坦白說明，並提供轉接 LINE 的選項。",
         "不要編造價格、交付日期、客戶名稱、法律保證或公司內部資訊。",
         "只有在客戶主動留下資料或要求真人跟進時，才詢問聯絡資訊。",
@@ -370,12 +370,12 @@ export const defaultContent: SiteContent = {
       ].join("\n"),
     ),
     knowledge: M(
-      "Tecxmate provides senior AI and software delivery for SMEs: mobile apps, websites, AI applications, automation, chatbots, voice AI, cloud infrastructure, and support. The first consultation can be free. Primary contact channels are LINE, WhatsApp, email, and a 30-minute booking link.",
+      "TECXMATE provides senior AI and software delivery for SMEs: mobile apps, websites, AI applications, automation, chatbots, voice AI, cloud infrastructure, and support. The first consultation can be free. Primary contact channels are LINE, WhatsApp, email, and a 30-minute booking link.",
       "",
-      "Tecxmate 為中小企業提供資深 AI 與軟體交付：行動 App、網站、AI 應用、自動化、聊天機器人、語音 AI、雲端基礎架構與支援。首次諮詢可免費。主要聯絡方式為 LINE、WhatsApp、email 與 30 分鐘預約連結。",
+      "TECXMATE 為中小企業提供資深 AI 與軟體交付：行動 App、網站、AI 應用、自動化、聊天機器人、語音 AI、雲端基礎架構與支援。首次諮詢可免費。主要聯絡方式為 LINE、WhatsApp、email 與 30 分鐘預約連結。",
     ),
     quickQuestions: [
-      { id: "services", label: M("What can Tecxmate build?", "", "Tecxmate 可以做什麼？") },
+      { id: "services", label: M("What can TECXMATE build?", "", "TECXMATE 可以做什麼？") },
       { id: "cost", label: M("How much does a project cost?", "", "專案費用大概多少？") },
       { id: "timeline", label: M("How long does delivery take?", "", "交付需要多久？") },
       { id: "human", label: M("Talk to a human", "", "找真人協助") },
@@ -386,9 +386,9 @@ export const defaultContent: SiteContent = {
       lineLabel: "LINE",
       lineUrl: "https://lin.ee/PHAOtCo",
       message: M(
-        "I may not be the best person to finish this. I can connect you with Tecxmate on LINE, or you can leave your email/phone if you want us to follow up.",
+        "I may not be the best person to finish this. I can connect you with TECXMATE on LINE, or you can leave your email/phone if you want us to follow up.",
         "",
-        "這個問題可能需要真人協助。您可以透過 LINE 聯絡 Tecxmate，或主動留下 email/電話讓我們回覆。",
+        "這個問題可能需要真人協助。您可以透過 LINE 聯絡 TECXMATE，或主動留下 email/電話讓我們回覆。",
       ),
     },
     limits: {
@@ -409,9 +409,9 @@ export const defaultContent: SiteContent = {
         heading: M("Our Mission", "", "我們的使命"),
         paragraphs: [
           M(
-            "At Tecxmate, we believe that technology should be accessible and transformative for businesses of all sizes. We are an LLC headquartered in Ho Chi Minh City, Vietnam, with operations in Taiwan, the US, and Vietnam. We specialize in delivering cutting-edge technology solutions that help SMEs and startups thrive in the digital age.",
+            "At TECXMATE, we believe that technology should be accessible and transformative for businesses of all sizes. We are an LLC headquartered in Ho Chi Minh City, Vietnam, with operations in Taiwan, the US, and Vietnam. We specialize in delivering cutting-edge technology solutions that help SMEs and startups thrive in the digital age.",
             "",
-            "在 Tecxmate，我們相信技術應該人人可用，並為各種規模的企業帶來實質改變。我們是一家總部位於越南胡志明市的有限責任公司，業務遍及台灣、美國與越南。我們專注於提供尖端技術解決方案，協助中小企業與新創在數位時代中成長茁壯。",
+            "在 TECXMATE，我們相信技術應該人人可用，並為各種規模的企業帶來實質改變。我們是一家總部位於越南胡志明市的有限責任公司，業務遍及台灣、美國與越南。我們專注於提供尖端技術解決方案，協助中小企業與新創在數位時代中成長茁壯。",
           ),
           M(
             "We incorporate AI into our core operations while leveraging human talents to achieve maximum delivery speed and product quality. Our mission is to give every business the tools they need to stay competitive and benefit from the world of modern technology.",
@@ -489,7 +489,7 @@ export const defaultContent: SiteContent = {
       },
       {
         id: "why-choose",
-        heading: M("Why Choose Tecxmate", "", "為什麼選擇 Tecxmate"),
+        heading: M("Why Choose TECXMATE", "", "為什麼選擇 TECXMATE"),
         paragraphs: [
           M(
             "We serve clients worldwide with professional, high-quality technology solutions. Whether you're a startup looking to build your first AI application or an established SME seeking to automate operations, we're here to help you build the future.",
@@ -521,9 +521,9 @@ export const defaultContent: SiteContent = {
     // Kept under ~60 characters so Google does not truncate it in results.
     title: "TECXMATE — Frontier AI products",
     description:
-      "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
+      "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
     keywords: [
-      "AI-native products",
+      "Frontier AI products",
       "Taiwan business map",
       "Taiwan open data",
       "Taiwan local AI",
@@ -535,8 +535,8 @@ export const defaultContent: SiteContent = {
       "app development",
     ],
     ogTitle: "TECXMATE — Frontier AI products",
-    ogDescription: "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
-    twitterDescription: "AI-native products for Taiwan data, stock markets and circuit design.",
+    ogDescription: "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
+    twitterDescription: "Frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
     twitterCreator: "@tecxmate",
   },
   homepage: {

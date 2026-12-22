@@ -1,10 +1,11 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxEnterprise } from "@/components/voicetecx-enterprise"
 import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 const title = "VoiceTecx Enterprise – Dictation on your own office server"
 const description =
   "VoiceTecx Enterprise: your office server does the speech recognition for every Mac in the office. Speech and text stay in the building, nothing is kept. The voice input for CoreTecx. Now looking for pilot firms."
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${baseUrl}/products/voicetecx/enterprise`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
     images: [shareImage],
   },

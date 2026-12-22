@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { readFile } from 'fs/promises'
 import { join } from 'path'
 import { Navbar } from '@/components/navbar'
@@ -10,16 +11,16 @@ import type { Metadata } from 'next'
 // Revalidate every hour (3600 seconds) - these pages rarely change
 export const revalidate = 3600
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tecxmate.com'
+const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Tecxmate',
+  title: 'Terms of Service | TECXMATE',
   description: 'Read our terms of service to understand the terms and conditions for using tecxmate services.',
   alternates: {
     canonical: `${baseUrl}/terms-of-service`,
   },
   openGraph: {
-    title: 'Terms of Service | Tecxmate',
+    title: 'Terms of Service | TECXMATE',
     description: 'Read our terms of service to understand the terms and conditions for using tecxmate services.',
     url: `${baseUrl}/terms-of-service`,
     type: 'website',

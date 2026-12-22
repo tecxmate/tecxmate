@@ -135,7 +135,7 @@ export const salesDeck = {
     ),
     columns: {
       inHouse: M("Hiring in-house", "", "在台自建團隊"),
-      tecxmate: M("With Tecxmate", "", "與 Tecxmate 合作"),
+      tecxmate: M("With TECXMATE", "", "與 TECXMATE 合作"),
     },
     rows: [
       {
@@ -203,9 +203,9 @@ export const salesDeck = {
         M("Hard to scale down or exit cleanly", "", "難以縮編或乾淨收尾"),
       ],
       rightTitle: M(
-        "Working with Tecxmate means:",
+        "Working with TECXMATE means:",
         "",
-        "與 Tecxmate 合作，代表：",
+        "與 TECXMATE 合作，代表：",
       ),
       rightItems: [
         M("A senior team ready now — no recruiting", "", "資深團隊即刻就位——無需招募"),
@@ -817,10 +817,10 @@ export const salesDeck = {
           label: M("Recruiting & ramp-up", "", "招募與磨合"),
         },
       ],
-      /** Tecxmate total as a share of the in-house total (illustrative, within the deck's 50–70% claim). */
+      /** TECXMATE total as a share of the in-house total (illustrative, within the deck's 50–70% claim). */
       tecxmateRatio: 0.4,
       inHouseLabel: M("Hiring in-house", "", "自建團隊"),
-      tecxmateLabel: M("With Tecxmate", "", "與 Tecxmate 合作"),
+      tecxmateLabel: M("With TECXMATE", "", "與 TECXMATE 合作"),
       perYear: M("per year", "", "每年"),
       savingsLabel: M("saved per year", "", "每年省下"),
       // Same underlying range ($2,000–$12,000/mo), converted per market:
@@ -835,7 +835,7 @@ export const salesDeck = {
     org: {
       title: M("A unique collaboration", "", "是服務，不是雇傭"),
       toggleBefore: M("Hiring in-house", "", "自行聘僱"),
-      toggleAfter: M("With Tecxmate", "", "與 Tecxmate 合作"),
+      toggleAfter: M("With TECXMATE", "", "與 TECXMATE 合作"),
       youLabel: M("You", "", "您"),
       productLabel: M("Product & revenue", "", "產品與營收"),
       burdens: [

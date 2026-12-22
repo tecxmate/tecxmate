@@ -106,7 +106,7 @@ async function notifyTeam(record: Record<string, unknown>): Promise<boolean> {
   if (!apiKey) return false
   const resend = new Resend(apiKey)
   const { error } = await resend.emails.send({
-    from: process.env.RESEND_FROM_EMAIL || "Tecxmate Website <onboarding@resend.dev>",
+    from: process.env.RESEND_FROM_EMAIL || "TECXMATE Website <onboarding@resend.dev>",
     to: process.env.VOICETECX_SIGNUP_EMAIL || process.env.QUOTE_NOTIFY_EMAIL || company.contactEmail,
     subject: "VoiceTecx early-bird sign-up",
     text: [

@@ -31,17 +31,17 @@ type PublicChatbotConfig = Pick<
 
 const fallbackText: Record<"en" | "zh", { title: string; subtitle: string; greeting: string; placeholder: string }> = {
   en: {
-    title: "Tecxmate Assistant",
+    title: "TECXMATE Assistant",
     subtitle: "Online",
     greeting: "Hi! Tell me what you want to build, automate, or clarify.",
-    placeholder: "Ask about Tecxmate services...",
+    placeholder: "Ask about TECXMATE services...",
   },
 
   zh: {
-    title: "Tecxmate 助理",
+    title: "TECXMATE 助理",
     subtitle: "線上",
     greeting: "您好！請告訴我您想打造、導入自動化，或想釐清的問題。",
-    placeholder: "詢問 Tecxmate 服務...",
+    placeholder: "詢問 TECXMATE 服務...",
   },
 }
 

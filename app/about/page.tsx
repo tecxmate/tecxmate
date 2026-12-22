@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { AboutContent } from "@/components/about-content"
@@ -6,14 +7,14 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { notFound } from "next/navigation"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 
 // Read the latest editable content on each request so admin edits go live.
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "About TECXMATE | AI-native products",
-  description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
+  title: "About TECXMATE | Frontier AI products",
+  description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
   keywords: [
     "About TECXMATE",
     "technology consultancy team",
@@ -28,15 +29,15 @@ export const metadata: Metadata = {
     canonical: `${baseUrl}/about`,
   },
   openGraph: {
-    title: "About TECXMATE | AI-native products",
-    description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
+    title: "About TECXMATE | Frontier AI products",
+    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
     url: `${baseUrl}/about`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+        url: `${baseUrl}/graphics/tecxmate-share.png`,
         width: 1200,
         height: 630,
         alt: "About TECXMATE",
@@ -46,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About TECXMATE | AI-native products",
-    description: "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
-    images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+    title: "About TECXMATE | Frontier AI products",
+    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
+    images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
 }
 
@@ -72,7 +73,7 @@ export default async function AboutPage() {
         "addressLocality": company.address.locality,
         "addressCountry": company.address.countryCode
       },
-      "description": "TECXMATE COMPANY LIMITED builds AI-native products for Taiwan data, stock markets and circuit design.",
+      "description": "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
       "url": baseUrl,
     }
   }

@@ -4,7 +4,7 @@
 
 ## 1. Introduction
 
-Welcome to Tecxmate. We are TECXMATE Corporation Ltd. (CÔNG TY TNHH TECXMATE), a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, providing technology consultancy and solutions to clients in Taiwan, the US, and Vietnam. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage our services.
+Welcome to TECXMATE. We are TECXMATE COMPANY LIMITED (CÔNG TY TNHH TECXMATE), a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, providing technology consultancy and solutions to clients in Taiwan, the US, and Vietnam. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage our services.
 
 By using our website or services, you consent to the data practices described in this policy.
 
@@ -124,7 +124,7 @@ We encourage you to review this Privacy Policy periodically.
 
 If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:
 
-**TECXMATE Corporation Ltd.** (CÔNG TY TNHH TECXMATE)  
+**TECXMATE COMPANY LIMITED** (CÔNG TY TNHH TECXMATE)  
 Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam  
 Email: official@tecxmate.com  
 Website: https://www.tecxmate.com

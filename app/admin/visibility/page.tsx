@@ -25,7 +25,7 @@ const SECTION_LABELS: Record<SectionKey, { title: string; desc: string }> = {
   },
   economics: {
     title: "Cost calculator",
-    desc: "Sales narrative: interactive in-house vs Tecxmate cost calculator.",
+    desc: "Sales narrative: interactive in-house vs TECXMATE cost calculator.",
   },
   proof: {
     title: "Proof",

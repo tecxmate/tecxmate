@@ -5,7 +5,7 @@ import { Check, Sparkles } from "lucide-react"
 /**
  * Slim animated illustration strips for the offering cards.
  * Same language as the other infographics: gray = the world before,
- * purple = what Tecxmate brings. Pure CSS loops, reduced-motion safe.
+ * purple = what TECXMATE brings. Pure CSS loops, reduced-motion safe.
  */
 export function OfferingArt({ id }: { id: string }) {
   if (id === "apps") return <AppsArt />

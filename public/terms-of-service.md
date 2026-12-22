@@ -4,13 +4,13 @@
 
 ## 1. Introduction
 
-Welcome to Tecxmate. We are TECXMATE Corporation Ltd. (CÔNG TY TNHH TECXMATE), a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, providing premier technology consultancy and solutions to clients in Taiwan, the US, and Vietnam. These Terms of Service ("Terms") govern your access to and use of our website, services, and any related agreements between you and tecxmate.
+Welcome to TECXMATE. We are TECXMATE COMPANY LIMITED (CÔNG TY TNHH TECXMATE), a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, providing premier technology consultancy and solutions to clients in Taiwan, the US, and Vietnam. These Terms of Service ("Terms") govern your access to and use of our website, services, and any related agreements between you and tecxmate.
 
 By accessing our website or engaging our services, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use our website or services.
 
 ## 2. About TECXMATE
 
-tecxmate is an independent development team specializing in:
+TECXMATE is an independent development team specializing in:
 
 - **AI Application Development**: Building intelligent applications powered by machine learning, natural language processing, and computer vision
 - **Business Automation**: Automating workflows, streamlining operations, and integrating systems
@@ -30,15 +30,15 @@ All services are provided pursuant to written agreements or contracts ("Service 
 - Other terms specific to your project
 
 ### 3.2 Payment Terms
-Payment terms, including deposits, milestones, and final payments, are defined in the Service Agreement between tecxmate and the client. All payments are subject to the terms specified in the applicable Service Agreement.
+Payment terms, including deposits, milestones, and final payments, are defined in the Service Agreement between TECXMATE and the client. All payments are subject to the terms specified in the applicable Service Agreement.
 
 ## 4. Intellectual Property Rights
 
 ### 4.1 Client Ownership
 **The client owns the final product and deliverables** created as part of the project. Upon full payment, the client receives ownership rights to the completed work product as specified in the Service Agreement.
 
-### 4.2 tecxmate Technology Rights
-**tecxmate retains ownership of the underlying technology, methodologies, tools, frameworks, and techniques** developed or utilized during the project work. This includes:
+### 4.2 TECXMATE Technology Rights
+**TECXMATE retains ownership of the underlying technology, methodologies, tools, frameworks, and techniques** developed or utilized during the project work. This includes:
 
 - Proprietary development frameworks and libraries
 - Reusable code components and modules
@@ -46,9 +46,9 @@ Payment terms, including deposits, milestones, and final payments, are defined i
 - Technical knowledge and expertise gained
 
 ### 4.3 Technology Reuse
-tecxmate may use the technology, tools, and methodologies we own for other development projects, subject to the following restrictions:
+TECXMATE may use the technology, tools, and methodologies we own for other development projects, subject to the following restrictions:
 
-- **No Direct Competition**: tecxmate will not create a direct competitor to the client's product or service
+- **No Direct Competition**: TECXMATE will not create a direct competitor to the client's product or service
 - **Confidentiality**: We maintain confidentiality of client-specific information and business logic
 - **Fair Use**: Technology reuse is limited to underlying technical components, not client-specific features or business logic
 
@@ -63,7 +63,7 @@ As a client, you agree to:
 - **Timely Feedback**: Provide feedback and approvals in a timely manner to avoid project delays
 - **Payment Obligations**: Make payments according to the terms specified in the Service Agreement
 - **Compliance**: Ensure that any content, materials, or requirements you provide comply with applicable laws and do not infringe third-party rights
-- **Cooperation**: Cooperate reasonably with tecxmate in the performance of services
+- **Cooperation**: Cooperate reasonably with TECXMATE in the performance of services
 
 ## 6. Service Standards
 
@@ -75,19 +75,19 @@ We strive to provide high-quality services. However, you acknowledge that:
 
 ## 7. Limitation of Liability
 
-**Important**: As of the date of these Terms, tecxmate's liability limitations are as follows:
+**Important**: As of the date of these Terms, TECXMATE's liability limitations are as follows:
 
-- **No Liability Accepted**: tecxmate does not assume liability for any damages, losses, or claims arising from the use of our services, except as may be explicitly agreed in writing in a Service Agreement
+- **No Liability Accepted**: TECXMATE does not assume liability for any damages, losses, or claims arising from the use of our services, except as may be explicitly agreed in writing in a Service Agreement
 - **Use at Your Own Risk**: You use our services at your own risk
 - **No Warranties**: Services are provided "as is" without warranties of any kind, express or implied
 
 Future Service Agreements may include specific liability provisions, which will be clearly stated in those agreements.
 
 ### 7.1 Limitation of Damages
-To the maximum extent permitted by law, tecxmate's total liability for any claims arising from or related to our services shall not exceed the total amount paid by the client to tecxmate for the specific project giving rise to the claim.
+To the maximum extent permitted by law, TECXMATE's total liability for any claims arising from or related to our services shall not exceed the total amount paid by the client to TECXMATE for the specific project giving rise to the claim.
 
 ### 7.2 Excluded Damages
-tecxmate shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or business opportunities.
+TECXMATE shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or business opportunities.
 
 ## 8. Confidentiality
 
@@ -110,7 +110,7 @@ Your privacy is important to us. Please review our [Privacy Policy](/privacy-pol
 ### 10.1 By Client
 You may terminate a Service Agreement according to the terms specified in that agreement. Termination may be subject to payment for work completed and cancellation fees as specified in the Service Agreement.
 
-### 10.2 By tecxmate
+### 10.2 By TECXMATE
 We may terminate a Service Agreement if:
 - You breach material terms of the agreement
 - Payment obligations are not met
@@ -139,7 +139,7 @@ You agree to use our website only for lawful purposes and in accordance with the
 - Use automated systems to access the website without permission
 
 ### 12.2 Content
-Content on our website, including text, graphics, logos, and software, is owned by tecxmate or its licensors and is protected by copyright and other intellectual property laws.
+Content on our website, including text, graphics, logos, and software, is owned by TECXMATE or its licensors and is protected by copyright and other intellectual property laws.
 
 ## 13. Modifications to Terms
 
@@ -157,13 +157,13 @@ If any provision of these Terms is found to be unenforceable or invalid, that pr
 
 ## 15. Entire Agreement
 
-These Terms, together with any Service Agreements, constitute the entire agreement between you and tecxmate regarding the subject matter herein and supersede all prior agreements and understandings.
+These Terms, together with any Service Agreements, constitute the entire agreement between you and TECXMATE regarding the subject matter herein and supersede all prior agreements and understandings.
 
 ## 16. Contact Information
 
 If you have any questions about these Terms of Service, please contact us:
 
-**TECXMATE Corporation Ltd.** (CÔNG TY TNHH TECXMATE)  
+**TECXMATE COMPANY LIMITED** (CÔNG TY TNHH TECXMATE)  
 Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam  
 Email: official@tecxmate.com  
 Website: https://www.tecxmate.com

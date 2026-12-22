@@ -1,9 +1,10 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ResearchContent } from "@/components/research-content"
 import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 const description =
   "Studies and findings from every TECXMATE project, each with its sources. Every study also lives on its own project's site."
 
@@ -15,9 +16,9 @@ export const metadata: Metadata = {
     title: "Research at TECXMATE",
     description,
     url: `${baseUrl}/research`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
-    images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],
+    images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630, alt: "TECXMATE" }],
   },
 }
 

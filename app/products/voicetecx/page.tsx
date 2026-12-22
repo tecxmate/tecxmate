@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
@@ -9,7 +10,7 @@ import { ProductSpecPage } from "@/components/product-spec-page"
 import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 const description =
   "SkyTecx: on-device dictation for Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac."
 
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${baseUrl}/products/voicetecx`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
     images: [voiceTecxShareImage],
   },
@@ -50,7 +51,7 @@ const voiceTecxJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "SkyTecx",
-  alternateName: ["Sky Tecx", "SkyTecx by Tecxmate", "VoiceTecx"],   // the old name, so searches for it still find the app
+  alternateName: ["Sky Tecx", "SkyTecx by TECXMATE", "VoiceTecx"],   // the old name, so searches for it still find the app
   description,
   url: `${baseUrl}/products/voicetecx`,
   image: voiceTecxShareImage.url,
@@ -67,7 +68,7 @@ const voiceTecxJsonLd = {
   },
   publisher: {
     "@type": "Organization",
-    name: "Tecxmate",
+    name: "TECXMATE",
     legalName: "TECXMATE COMPANY LIMITED",
     alternateName: "特科盟",
     url: baseUrl,

@@ -130,12 +130,12 @@ export async function buildSystemPrompt(input: {
     "",
     memory?.summary ? `Known returning-visitor memory:\n${memory.summary}` : "Known returning-visitor memory: none.",
     "",
-    "Tecxmate knowledge:",
+    "TECXMATE knowledge:",
     buildChatbotKnowledge(content, locale),
     ...(brief
       ? [
           "",
-          "Authoritative Tecxmate brief (ASSISTANT.md). Where this conflicts with anything above, this wins:",
+          "Authoritative TECXMATE brief (ASSISTANT.md). Where this conflicts with anything above, this wins:",
           brief,
         ]
       : []),
@@ -323,7 +323,7 @@ export async function notifyHuman(input: {
 }) {
   const transcript = formatTranscript(input.messages)
   const text = [
-    "Tecxmate chatbot escalation",
+    "TECXMATE chatbot escalation",
     `Reason: ${input.reason || "Customer requested support"}`,
     `Session: ${input.sessionId}`,
     `Visitor: ${input.visitorId}`,
@@ -351,11 +351,11 @@ async function sendTranscriptEmail(content: SiteContent, text: string) {
   if (!apiKey) return
   const resend = new Resend(apiKey)
   const to = process.env.CHATBOT_TRANSCRIPT_EMAIL || content.chatbot.escalation.contactEmail || company.contactEmail
-  const from = process.env.RESEND_FROM_EMAIL || "Tecxmate Chatbot <onboarding@resend.dev>"
+  const from = process.env.RESEND_FROM_EMAIL || "TECXMATE Chatbot <onboarding@resend.dev>"
   await resend.emails.send({
     from,
     to,
-    subject: "Tecxmate chatbot escalation",
+    subject: "TECXMATE chatbot escalation",
     text,
   })
 }
