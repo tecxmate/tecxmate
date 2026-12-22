@@ -71,8 +71,8 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 ## About TECXMATE (boilerplate)
 
 **EN.** TECXMATE builds AI products for businesses in Taiwan: BizMap (Taiwan Business Map), Voltecx (AI-driven power
-electronics and PCB simulator), SkyTecx (on-device dictation for Mac), and CoreTecx (enterprise AI on your own servers).
- Learn more at www.tecxmate.com.
+electronics and PCB simulator), SkyTecx (on-device dictation for Mac) and CoreTecx (enterprise AI on your own servers).
+Learn more at www.tecxmate.com.
 
 **中文.** TECXMATE 為臺灣企業開發 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、SkyTecx（Mac 裝置端語音輸入）與 CoreTecx（部署於自有伺服器的企業 AI）。了解更多：www.tecxmate.com。
 
