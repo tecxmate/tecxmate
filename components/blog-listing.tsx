@@ -22,7 +22,7 @@ const SIDEBAR_STRINGS = {
 export function BlogListing() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<"blog_load_failed" | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
   const [viewCounts, setViewCounts] = useState<Record<string, number>>({})
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
@@ -76,7 +76,7 @@ export function BlogListing() {
         }
       } catch (err) {
         console.error("Error fetching blog posts:", err)
-        setError("Failed to load blog posts. Please try again later.")
+        setError("blog_load_failed")
       } finally {
         setLoading(false)
       }
@@ -162,8 +162,8 @@ export function BlogListing() {
       <section className="py-12 md:py-16">
         <div className="container px-4 md:px-6">
           <div className="rounded-lg bg-red-50 p-6 text-center text-red-800">
-            <h3 className="mb-2 text-lg font-semibold">Error</h3>
-            <p>{error}</p>
+            <h3 className="mb-2 text-lg font-semibold">{t("news_error")}</h3>
+            <p>{t(error)}</p>
           </div>
         </div>
       </section>
@@ -171,12 +171,11 @@ export function BlogListing() {
   }
 
   return (
-    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-hidden w-full">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-clip w-full">
       <div className="container px-4 md:px-6 w-full max-w-full">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-3">
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
-            <div className="mb-8 flex flex-wrap items-center gap-1 border-b border-border">
+            <div className="flex flex-wrap items-center gap-1 border-b border-border md:col-span-3">
               {/* a section with no posts gets no tab */}
               {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
@@ -204,6 +203,7 @@ export function BlogListing() {
               </Link>
             </div>
 
+          <div className="md:col-span-3 md:col-start-1">
             {displayPosts.length === 0 ? (
               <div className="text-center py-12">
                 {unavailable ? (
@@ -211,9 +211,9 @@ export function BlogListing() {
                   <p className="text-muted-foreground">{t("blog_unavailable")}</p>
                 ) : (
                   <>
-                    <p className="text-muted-foreground mb-4">No posts found matching your criteria.</p>
+                    <p className="text-muted-foreground mb-4">{t("blog_no_match")}</p>
                     <Button onClick={clearFilters} variant="outline">
-                      Clear filters
+                      {t("blog_clear_filters")}
                     </Button>
                   </>
                 )}
@@ -223,10 +223,14 @@ export function BlogListing() {
                 {(selectedCategory || selectedTag || searchParam) && (
                   <div className="mb-6">
                     <p className="text-sm text-muted-foreground">
-                      Found {displayPosts.length} post{displayPosts.length !== 1 ? "s" : ""}
-                      {selectedTag && ` tagged with "${selectedTag}"`}
-                      {selectedCategory && selectedCategory !== "All" && ` in category "${selectedCategory}"`}
-                      {searchParam && ` matching "${searchParam}"`}
+                      {[
+                        t(displayPosts.length === 1 ? "blog_found_one" : "blog_found_many").replace("{n}", String(displayPosts.length)),
+                        selectedTag && t("blog_tagged").replace("{x}", () => selectedTag),
+                        selectedCategory && selectedCategory !== "All" && t("blog_in_category").replace("{x}", () => categoryLabel(selectedCategory, t)),
+                        searchParam && t("blog_matching").replace("{x}", () => searchParam),
+                      ]
+                        .filter(Boolean)
+                        .join(language === "zh" ? "，" : " ")}
                     </p>
                         </div>
                 )}
@@ -255,7 +259,7 @@ export function BlogListing() {
                         {categoryLabel(post.category, t)}
                       </span>
                     </div>
-                      <div className="mb-4 flex items-center gap-4 text-sm text-muted-foreground">
+                      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" />
                           <span>{post.date}</span>
@@ -314,7 +318,7 @@ export function BlogListing() {
             )}
           </div>
 
-          <div className="md:col-span-1">
+          <div className="md:col-span-1 md:col-start-4 md:row-start-2">
             <div className="sticky top-24 space-y-6">
               <div>
                 <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
