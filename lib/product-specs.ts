@@ -18,6 +18,8 @@ export type SpecGroup = { title: Bi; rows: [Bi, Bi][]; note?: Bi; compare?: Spec
 export type ProductSpec = {
   id: string
   name: ProductName
+  /** Words after the name graphic, as one product name: "VoiceTecx" + "Enterprise" (Niko, 2026-12-23). */
+  suffix?: string
   /** The product's own app icon mark (an SVG in /public), shown in the tile instead of the wordmark. */
   icon?: string
   /** A product's tagline, shown under its name in the hero. */
@@ -138,7 +140,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     statusLink: { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, joiner: "dot" },
     ctas: [
       { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, primary: true },
-      { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
+      { label: b("VoiceTecx Enterprise", "VoiceTecx Enterprise"), href: "/products/voicetecx/enterprise" },
       { label: b("Contact us", "聯絡我們"), href: "/quote?product=coretecx" },
     ],
     summary: b("Seeking first pilots with companies and agencies.", "正在尋找首批企業與機關試行單位。"),
@@ -148,7 +150,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         rows: [
           [b("Product type", "產品類型"), b("Enterprise AI infrastructure", "企業 AI 基礎設施")],
           [b("Runs on", "運作環境"), b("Your own servers, offline; no cloud", "自有伺服器，離線運作，不上雲")],
-          [b("Inside", "內含"), b("DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model", "DataTecx 資料層・VoiceTecx 企業版語音輸入・小型開放 AI 模型")],
+          [b("Inside", "內含"), b("DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model", "DataTecx 資料層・VoiceTecx Enterprise 語音輸入・小型開放 AI 模型")],
           [b("Tested on", "測試環境"), b("One laptop, fully offline", "一台筆電，完全離線")],
         ],
       },
@@ -286,7 +288,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       // "beta, needs a dedicated graphics card" (Niko, 2026-12-22) is in the specifications and the FAQ.
       // Whether Windows shows at launch is Niko's open decision.
       { label: b("Windows beta", "Windows 測試版"), href: VOICETECX_WIN_ZIP },
-      { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
+      // One name in both languages (Niko, 2026-12-23: "VoiceTecx Enterprise" everywhere on its page and its links).
+      { label: b("VoiceTecx Enterprise", "VoiceTecx Enterprise"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
       "Talk with your computer and your AI, built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and your voice never uploaded.",
@@ -320,6 +323,32 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     ],
     metaDescription:
       "SkyTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice never leaves your computer.",
+  },
+  {
+    // VoiceTecx Enterprise (Niko, 2026-12-23: that name everywhere on its page), on the family layout. Every string is
+    // the page's own (app/lang vte_*): the hero line is vte_title, the closing line vte_lead, the buttons vte_cta_*.
+    // Facts: tecxmate/voicetecx DESKTOP-ENTERPRISE-PLAN.md and docs/SERVER-API.md, as in components/voicetecx-enterprise.tsx.
+    id: "voicetecx-enterprise",
+    name: "VoiceTecx",
+    suffix: "Enterprise",
+    sub: b("Dictation for the whole office, on your own server", "整間辦公室的語音輸入，跑在你自己的伺服器上"),
+    line: b(
+      "Your office server does the speech recognition for every Mac in the office. Speech and text stay inside your building. Nothing goes to the cloud.",
+      "辦公室自己的伺服器，替每一台 Mac 做語音辨識。聲音和文字都留在公司裡，什麼都不上雲端。",
+    ),
+    status: b("Now looking for pilot firms", "現正招募試行機構"),
+    ctas: [
+      { label: b("Book a pilot", "申請試行"), href: "/quote?product=voicetecx-enterprise", primary: true },
+      { label: b("SkyTecx for Mac", "SkyTecx Mac 版"), href: "/products/skytecx" },
+    ],
+    summary: b(
+      "Your office server does the speech recognition for every Mac in the office. Speech and text stay inside your building. Nothing goes to the cloud.",
+      "辦公室自己的伺服器，替每一台 Mac 做語音辨識。聲音和文字都留在公司裡，什麼都不上雲端。",
+    ),
+    // No spec chapters: the page draws its own (components/voicetecx-enterprise.tsx); staff per server is its list.
+    groups: [],
+    metaDescription:
+      "VoiceTecx Enterprise: your office server does the speech recognition for every Mac in the office. Speech and text stay in the building, nothing is kept. The voice input for CoreTecx. Now looking for pilot firms.",
   },
   {
     id: "tecxwork",

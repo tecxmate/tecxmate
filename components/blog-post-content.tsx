@@ -176,19 +176,19 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
 
             {/* Post header */}
             <header className="mb-8 pb-8 border-b border-border">
-              {/* Category, date and read time on one row above the title, as on the News cards (Niko, 2026-12-23) */}
-              <div data-post-meta className="mb-4 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground">
+              {/* Title */}
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+                {post.title}
+              </h1>
+
+              {/* Category, date and read time on one row below the title (Niko, 2026-12-23) */}
+              <div data-post-meta className="mt-5 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground">
                 <span className="inline-block rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
                   {categoryLabel(post.category, t)}
                 </span>
                 <span>{formatPostDate(post.date, language)}</span>
                 <span>{post.readTime}</span>
               </div>
-
-              {/* Title */}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-                {post.title}
-              </h1>
             </header>
 
             {/* Hero cover image */}
