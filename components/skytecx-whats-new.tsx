@@ -11,7 +11,12 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
     version: "1.0.3",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
-    notes: [b("Model Settings added, and small fixes.", "新增「模型設定」，並修正小問題。")],
+    notes: [
+      b("Choose the Chinese model from Quick Settings in the menu: VoiceTecx-zh-TW, or the smaller Light.", "可在選單的「快速設定」選擇中文模型：VoiceTecx-zh-TW，或較小的 Light。"),
+      b("The •‿• face now always shows in the menu bar.", "選單列現在一直顯示 •‿• 表情。"),
+      b("If you say nothing after a reply, the conversation ends quietly, with no error message.", "回覆後如果你沒有說話，對話會安靜結束，不再顯示錯誤訊息。"),
+      b("Fixed: the Voice Typing shortcut shows correctly in the menu.", "修正：選單中的語音輸入快速鍵顯示正確。"),
+    ],
   },
   {
     version: "1.0.2",
@@ -19,6 +24,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     notes: [
       b("300 free minutes a month after your first week, up from 30.", "第一週之後，每月免費時間從 30 分鐘增加到 300 分鐘。"),
       b("See how many free minutes you have used, and when they reset.", "可以看到已用的免費時間，以及何時重新計算。"),
+      b("A smaller Chinese model, Light, for Macs with less space. Choose it in Settings › Voice Typing.", "新增較小的中文模型 Light，適合空間較少的 Mac。可在「設定 › 語音輸入」選擇。"),
       b("Search your clipboard history, and click an item to copy it again.", "可以搜尋剪貼簿紀錄，點一下就能再次複製。"),
     ],
   },
@@ -26,7 +32,6 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     version: "1.0.1",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [
-      b("A smaller Chinese model, Light, for Macs with less space. Choose it in Settings › Voice Typing.", "新增較小的中文模型 Light，適合空間較少的 Mac。可在「設定 › 語音輸入」選擇。"),
       b("The new •‿• icon.", "全新的 •‿• 圖示。"),
       b("Fixed: time marks no longer appear in your text.", "修正：文字裡不再出現時間標記。"),
     ],
