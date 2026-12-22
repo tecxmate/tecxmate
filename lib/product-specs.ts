@@ -53,7 +53,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     statusLink: { label: b("map.tecxmate.com", "map.tecxmate.com"), href: "https://map.tecxmate.com", joiner: "at" },
     ctas: [
       { label: b("Open BizMap", "開啟商業地圖"), href: "https://map.tecxmate.com", primary: true },
-      { label: b("Book a pilot", "預約試用"), href: salesDeck.bookingUrl },
+      { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl },
     ],
     summary: b(
       "Free public map. Sales teams get lead lists, territories and visit routes with a BizMap plan.",
@@ -135,9 +135,9 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "企業自己的 AI，在自己的伺服器上離線運作。資料與語音都留在公司內，不上雲。",
     ),
     status: b("Pilot wanted", "徵求試行"),
-    statusLink: { label: b("Talk with us", "與我們聊聊"), href: salesDeck.bookingUrl, joiner: "dot" },
+    statusLink: { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, joiner: "dot" },
     ctas: [
-      { label: b("Talk about a pilot", "洽談試行"), href: salesDeck.bookingUrl, primary: true },
+      { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, primary: true },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
       { label: b("Contact us", "聯絡我們"), href: "/quote?product=coretecx" },
     ],
@@ -172,7 +172,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "把 Claude 接上臺股開放資料（證交所、櫃買中心、公開資訊觀測站）。用口語提問，取得有來源的回答。",
     ),
     status: b("Live preview", "預覽中"),
-    statusLink: { label: b("Talk with us", "與我們聊聊"), href: salesDeck.bookingUrl, joiner: "dot" },
+    statusLink: { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, joiner: "dot" },
     ctas: [
       { label: b("Contact us", "聯絡我們"), href: "/quote?product=alphatecx", primary: true },
       { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl },
@@ -275,14 +275,17 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     ),
     // Launch shape A (docs/launch/LAUNCH-PLAN.md, 2026-12-22): SkyTecx 1.0, free during launch; Windows stays a beta.
     status: b("300 free minutes a month · Mac · Windows beta", "每月免費 300 分鐘 · Mac · Windows 測試版"),
+    // Drawn by SkyTecxCtas (components/voicetecx-hero.tsx): Download and the waitlist are buttons, the other two
+    // are text links under them.
     ctas: [
-      // Our own download address, which sends people on to the current file (app/products/skytecx/download).
-      { label: b("Download for Mac", "下載 Mac 版"), href: "/products/skytecx/download", primary: true },
-      // Same button as the Mac (Niko, 2026-12-05); "beta, needs a dedicated graphics card" (Niko, 2026-12-22) is in the
-      // specifications and the FAQ. Whether Windows shows at launch is Niko's open decision.
-      { label: b("Download Windows beta", "下載 Windows 測試版"), href: VOICETECX_WIN_ZIP, primary: true },
+      // Our own download address, which sends people on to the current file (app/products/skytecx/download);
+      // on Windows the same button gives the Windows zip, as in the top bar.
+      { label: b("Download", "下載"), href: "/products/skytecx/download", primary: true },
       // No payment at launch: the list for when Premium opens (its founder price) replaces the founder-offer sign-up.
       { label: b("Join the Premium waitlist", "加入 Premium 候補名單"), href: "/products/skytecx#pricing" },
+      // "beta, needs a dedicated graphics card" (Niko, 2026-12-22) is in the specifications and the FAQ.
+      // Whether Windows shows at launch is Niko's open decision.
+      { label: b("Windows beta", "Windows 測試版"), href: VOICETECX_WIN_ZIP },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(
@@ -330,7 +333,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     statusLink: { label: b("work.tecxmate.com", "work.tecxmate.com"), href: "https://work.tecxmate.com", joiner: "at" },
     ctas: [
       { label: b("Open TecxWork", "開啟 TecxWork"), href: "https://work.tecxmate.com", primary: true },
-      { label: b("Book a demo", "預約展示"), href: salesDeck.bookingUrl },
+      { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl },
     ],
     summary: b(
       "Built for hiring international talent in Taiwan, in English, 繁體中文 and Vietnamese. TECXMATE's own openings are posted on TecxWork too.",
