@@ -16,7 +16,7 @@ const description =
   "SkyTecx: on-device dictation for Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac."
 
 // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0).
-const title = "SkyTecx – Private Voice Typing and Transcription"
+const title = "SkyTecx – Talk with your AI, privately"
 
 // The link-preview picture (LINE, Facebook, X, Slack): the hero scene (MacBook screen, the person speaking,
 // ⌥ Space), then the app icon, wordmark and tagline in both languages.
@@ -27,7 +27,7 @@ const voiceTecxShareImage = {
   url: "https://www.tecxmate.com/products/skytecx-share.png",
   width: 1200,
   height: 630,
-  alt: "SkyTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
+  alt: "SkyTecx – Talk with your AI, privately / 用說的跟 AI 溝通，資料不離開你的電腦",
 }
 
 export const metadata: Metadata = {

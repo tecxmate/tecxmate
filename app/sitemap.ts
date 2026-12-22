@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
+import { siteUrl } from "@/lib/site-url"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await readContent({ revalidate: 60 })
   const blogEnabled = isSectionEnabled(content, "blog")
   const aboutEnabled = isSectionEnabled(content, "about")
 
-  // Use root domain (without www) for consistency with robots.txt
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecxmate.com"
-  // Remove www if present to ensure consistent canonical URL
-  const rootUrl = baseUrl.replace(/^https?:\/\/(www\.)?/, 'https://')
+  // The same address as the pages' canonical links: https://www.tecxmate.com, no trailing slash (lib/site-url.ts).
+  // It was the bare domain with a trailing slash, so every entry read "https://tecxmate.com//…" and redirected.
+  const rootUrl = siteUrl()
 
   const staticUrls: MetadataRoute.Sitemap = [
     { 
@@ -19,29 +19,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily", 
       priority: 1 
     },
-    { 
-      url: `${rootUrl}/services`, 
-      lastModified: new Date(), 
-      changeFrequency: "weekly", 
-      priority: 0.9 
-    },
-    { 
-      url: `${rootUrl}/services/ai-application-development`, 
-      lastModified: new Date(), 
-      changeFrequency: "monthly", 
-      priority: 0.8 
-    },
-    { 
-      url: `${rootUrl}/services/business-automation`, 
-      lastModified: new Date(), 
-      changeFrequency: "monthly", 
-      priority: 0.8 
-    },
-    { 
-      url: `${rootUrl}/services/ai-integration-consulting`, 
-      lastModified: new Date(), 
-      changeFrequency: "monthly", 
-      priority: 0.8 
+    // The product pages people should find (Niko, 2026-12-22: SkyTecx launched at /products/skytecx).
+    ...["skytecx", "voicetecx/enterprise", "tecxwork", "bizmap", "coretecx", "voltecx"].map((p) => ({
+      url: `${rootUrl}/products/${p}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: p === "skytecx" ? 0.9 : 0.8,
+    })),
+    {
+      url: `${rootUrl}/research/voicetecx`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${rootUrl}/research`,
