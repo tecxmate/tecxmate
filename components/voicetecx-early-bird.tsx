@@ -14,7 +14,7 @@ const MACS: { id: string; label: Key }[] = [
   { id: "no-mac", label: "vt_eb_mac_none" },
   { id: "not-sure", label: "vt_eb_mac_unsure" },
 ]
-const DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/SkyTecx.dmg"
+const DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
 
 const field =
   "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"

@@ -44,9 +44,9 @@ export type ProductSpec = {
   metaDescription: string
 }
 
-export const VOICETECX_DMG = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/SkyTecx.dmg"
+export const VOICETECX_DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
 // The Windows early preview (Niko, 2026-12-05: public now, called an early preview): an unsigned zip, on-device.
-export const VOICETECX_WIN_ZIP = "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/SkyTecx-Windows-Beta.zip"
+export const VOICETECX_WIN_ZIP = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx-Windows-Beta.zip"
 
 /** A product file as the editor saves it: rows are named fields, and optional parts may be missing or left empty. */
 type SpecFile = {
