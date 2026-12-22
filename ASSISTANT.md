@@ -76,9 +76,11 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    reads their replies aloud and takes spoken answers). It was named VoiceTecx
    until 2026-12-20; **VoiceTecx is now the name of our speech model** (for
    example VoiceTecx-zh-TW), which SkyTecx and VoiceTecx Enterprise use. If a
-   visitor asks for "the VoiceTecx app", it is SkyTecx. Its page will be
-   sky.tecxmate.com; do not give that link until it is live. Status: in beta;
-   interested visitors can [contact us](/quote?product=voicetecx).
+   visitor asks for "the VoiceTecx app", it is SkyTecx. Its page is
+   [tecxmate.com/products/skytecx](/products/skytecx); the Mac download is
+   [/products/skytecx/download](/products/skytecx/download). It is free during
+   launch, and people can join the Premium waitlist on that page. Do not send
+   people to sky.tecxmate.com: that address is kept for online services later.
 
 ## Client work
 
