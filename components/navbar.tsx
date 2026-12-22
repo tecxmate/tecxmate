@@ -111,8 +111,8 @@ export function Navbar() {
         {/* One rule on every page (Niko, 2026-12-23): the TECXMATE wordmark always sits top left and always goes
             home. On a section (News, Research, SkyTecx) the section's name follows it after a thin rule and links to
             that section's front page, as on Apple Newsroom. */}
-        <div className="flex min-w-0 items-baseline gap-2.5 md:gap-3">
-          <Link href="/" className={`flex shrink-0 items-baseline ${onVoiceTecx || onNews || onResearch ? "self-center" : ""}`} aria-label="TECXMATE home">
+        <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
+          <Link href="/" className={`flex shrink-0 items-baseline`} aria-label="TECXMATE home">
             {onVoiceTecx || onNews || onResearch ? (
               <>
                 {/* A section bar shows the X mark, then the section's name (Niko, 2026-12-23). */}
