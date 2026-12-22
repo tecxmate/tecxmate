@@ -219,7 +219,17 @@ export function Navbar() {
             size in both languages, so nothing beside it moves. */}
         {/* the SkyTecx bar holds four controls, so below 380px they sit closer and lose the globe */}
         <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[380px]:gap-1" : "gap-1"}`}>
-          {/* Language and theme as two icons beside Download, from the width where the links show; below it they are in
+          {onVoiceTecx && (
+            <a
+              href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
+              aria-label={t("sky_nav_download")}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#8c52ff] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] sm:w-auto sm:px-4 md:h-10 lg:px-5"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("sky_nav_download")}</span>
+            </a>
+          )}
+          {/* Language and theme as two icons to the right of Download, from the width where the links show; below it they are in
               the phone menu (Niko, 2026-12-23). */}
           {onVoiceTecx && (
             <div className="hidden items-center lg:flex">
@@ -235,16 +245,6 @@ export function Navbar() {
               </Button>
               <ThemeToggle />
             </div>
-          )}
-          {onVoiceTecx && (
-            <a
-              href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
-              aria-label={t("sky_nav_download")}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#8c52ff] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] sm:w-auto sm:px-4 md:h-10 lg:px-5"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{t("sky_nav_download")}</span>
-            </a>
           )}
           {!onVoiceTecx && (
             <>
