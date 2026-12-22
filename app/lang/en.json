@@ -603,5 +603,12 @@
   "vr_app_cta": "See SkyTecx",
   "vt_rs_t": "The research behind it",
   "vt_rs_b": "SkyTecx runs on VoiceTecx, our speech models for Taiwan Mandarin. The benchmarks and methods are on the research page.",
-  "vt_rs_cta": "VoiceTecx research"
+  "vt_rs_cta": "VoiceTecx research",
+  "vt_ev_t": "Talk wherever you would type",
+  "vt_ev_1_t": "Chat with friends",
+  "vt_ev_1_d": "Reply in Chinese and English in one breath, and it comes out written the way you meant it.",
+  "vt_ev_2_t": "Comment on any website",
+  "vt_ev_2_d": "A post, a review, a form: any text box on any site.",
+  "vt_ev_3_t": "Tell your coding agent",
+  "vt_ev_3_d": "Say PR, commit, tag and review the way you say them at work. They come out as the right words, ready for the agent."
 }
