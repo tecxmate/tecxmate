@@ -7,7 +7,7 @@ import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
-import { SkyFace } from "@/components/skytecx-face"
+import { SkyFace, SkyFaceMark } from "@/components/skytecx-face"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -652,7 +652,7 @@ function AgentArt() {
         <p className="mt-1 text-base text-white">{t("vt_ag_says")}</p>
       </div>
       <div className="ml-auto flex items-center gap-3 rounded-2xl bg-primary px-4 py-3 text-white">
-        <span className="font-mono text-xl font-black tracking-tighter" aria-hidden="true">•‿•</span>
+        <SkyFaceMark className="h-3.5 w-9 shrink-0" />
         <span className="text-base font-medium">“{t("vt_ag_you")}”</span>
       </div>
       <p className="text-right text-xs text-white/50">{t("vt_ag_sent")} ↵</p>

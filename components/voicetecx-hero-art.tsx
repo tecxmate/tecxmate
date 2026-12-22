@@ -1,5 +1,6 @@
 "use client"
 
+import { SkyFaceMark } from "@/components/skytecx-face"
 import { useEffect, useState } from "react"
 import { Check } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -96,7 +97,7 @@ export function VoiceTecxHeroArt() {
                   pill ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
                 }`}
               >
-                <span className="text-xs font-black leading-none tracking-tighter">•‿•</span>
+                <SkyFaceMark className="h-2.5 w-6" />
                 {phase === "write" ? (
                   <span className="flex items-center gap-1 text-[10px] sm:text-xs">
                     <Check className="h-3 w-3 text-primary" strokeWidth={3} />
