@@ -268,7 +268,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
     // "Meeting" comes back only when the app records and transcribes meetings itself.
     tagline: b("A brand new Human-AI interface", "全新的人與 AI 介面"),   // Niko, 2026-12-22
-    sub: b("Private Assistant and Audio Intelligence", "私密助理與語音智慧"),
+    sub: b("Private Assistant and Audio Intelligence", "私人助理・語音智慧"),
     line: b(
       "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Voice typing works offline; your audio is not uploaded.",
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。",
