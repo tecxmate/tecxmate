@@ -167,7 +167,8 @@ export function ResearchStudy({ study: s, base }: { study: Study; base: string }
             </Section>
           </article>
 
-          <aside className="flex w-full flex-col gap-6 lg:sticky lg:top-28 lg:w-80 lg:shrink-0 text-[15px]">
+          {/* Scrolls with the page: as a sticky panel it flickered and was cut off in Safari (Niko, 2026-12-23). */}
+          <aside className="flex w-full flex-col gap-6 lg:w-80 lg:shrink-0 text-[15px]">
             <div className="bg-card border border-border p-5">
               <PanelTitle>{t("rs_downloads")}</PanelTitle>
               {papers.length > 0 ? (
