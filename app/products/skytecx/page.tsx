@@ -1,13 +1,8 @@
 import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
-import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
-import { VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro } from "@/components/voicetecx-content"
-import { VoiceTecxCrossLink } from "@/components/voicetecx-research"
-import { SkyTecxCompare } from "@/components/skytecx-compare"
-import { VoiceTecxHero } from "@/components/voicetecx-hero"
-import { ProductSpecPage } from "@/components/product-spec-page"
+import { SkyTecxStoryPage } from "@/components/voicetecx-content"
 import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
@@ -86,23 +81,9 @@ export default function VoiceTecxPage() {
       />
       <Navbar />
       <main>
-        {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
-            features as tiles, the benchmarks with the details folded away, then the specs and questions. */}
-        <ProductSpecPage
-          spec={spec}
-          customHero={<VoiceTecxHero spec={spec} />}
-          afterHero={
-            <>
-              <VoiceTecxIntro />
-              <SkyTecxCompare />
-            </>
-          }
-        />
-        <SkyTecxPricing />
-        <VoiceTecxContent />
-        {/* The benchmarks live on the VoiceTecx research page (Niko, 2026-12-20: research and product separate). */}
-        <VoiceTecxCrossLink to="research" />
-        <VoiceTecxCta ctas={spec.ctas} />
+        {/* The family layout of the product pages (Niko, 2026-12-23: SkyTecx joins BizMap, Voltecx, CoreTecx and
+            TecxWork): hero lock-up, chapters, specifications, pricing, questions, closing band. */}
+        <SkyTecxStoryPage spec={spec} />
       </main>
       <VoiceTecxFooterLinks />
       <Footer />
