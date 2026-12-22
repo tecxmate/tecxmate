@@ -1,7 +1,7 @@
 import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { AboutContent } from "@/components/about-content"
+import { AboutCompany, AboutContent } from "@/components/about-content"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import type { Metadata } from "next"
 import Script from "next/script"
@@ -114,41 +114,7 @@ export default async function AboutPage() {
         <main>
           <AboutContent about={about} />
 
-          <section className="py-12 md:py-16 pt-0">
-            <div className="container px-4 md:px-6 max-w-4xl">
-              <div className="prose prose-lg max-w-none">
-                <div>
-                  <h2 className="text-2xl font-semibold mb-4">Company Information</h2>
-                  <dl className="grid gap-3 text-muted-foreground">
-                    <div>
-                      <dt className="font-medium text-foreground">Formation</dt>
-                      <dd>{company.formation}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-foreground">Headquarters</dt>
-                      <dd>{company.address.street}, {company.address.locality}, {company.address.country}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-foreground">Legal Name (EN)</dt>
-                      <dd>{company.legalName.en}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-foreground">Legal Name (VN)</dt>
-                      <dd>{company.legalName.vi}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-foreground">Operating Markets</dt>
-                      <dd>{company.operatingMarkets.join(", ")}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-foreground">Contact</dt>
-                      <dd><a href={`mailto:${company.contactEmail}`} className="text-primary hover:underline">{company.contactEmail}</a></dd>
-                    </div>
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </section>
+          <AboutCompany company={company} />
         </main>
         <Footer />
       </div>
