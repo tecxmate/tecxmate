@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Calendar, Clock, ArrowLeft, Facebook, Linkedin, Link as LinkIcon, Check } from "lucide-react"
+import { ArrowLeft, Facebook, Linkedin, Link as LinkIcon, Check } from "lucide-react"
 import Link from "next/link"
 import type { BlogPost } from "@/lib/blog"
 import React from "react"
@@ -176,29 +176,19 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
 
             {/* Post header */}
             <header className="mb-8 pb-8 border-b border-border">
-              {/* Category */}
-              <div className="mb-4">
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+              {/* Category, date and read time on one row above the title, as on the News cards (Niko, 2026-12-23) */}
+              <div data-post-meta className="mb-4 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground">
+                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
                   {categoryLabel(post.category, t)}
                 </span>
+                <span>{formatPostDate(post.date, language)}</span>
+                <span>{post.readTime}</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
                 {post.title}
               </h1>
-
-              {/* Meta Information */}
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <Calendar className="h-4 w-4" />
-                  <span>{formatPostDate(post.date, language)}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  <span>{post.readTime}</span>
-                </div>
-              </div>
             </header>
 
             {/* Hero cover image */}
