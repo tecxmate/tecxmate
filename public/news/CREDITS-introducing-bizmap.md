@@ -9,3 +9,5 @@ All photos are from Pexels, used under the Pexels licence (free for commercial u
 | introducing-bizmap-photo-3.jpg | https://www.pexels.com/photo/woman-standing-by-the-doorway-of-a-store-5413992/ | See Pexels page | Pexels licence |
 
 Edits: cropped to 3:2 and resized to 1600×1067. In photo-1, vehicle number plates and a small distant store sign were blurred.
+
+introducing-bizmap-photo-1.jpg and -1-zh.jpg: the Pexels street photo above with example BizMap tags drawn on by TECXMATE. The shop names and details in the tags are made up.
