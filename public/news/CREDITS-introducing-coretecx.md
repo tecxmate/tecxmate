@@ -1,6 +1,6 @@
 # Image credits: introducing-coretecx
 
-Photos from Pexels, used under the Pexels licence (free to use, commercial use allowed, no attribution required). Cropped to 3:2 and resized to 1600×1067.
+Photos from Pexels, used under the Pexels licence (free to use, commercial use allowed, no attribution required). Cropped to 3:2 and resized to 2400×1600.
 
 | Image | Pexels page | Photographer | Licence |
 | --- | --- | --- | --- |
@@ -14,4 +14,4 @@ Photos from Pexels, used under the Pexels licence (free to use, commercial use a
 | --- | --- | --- | --- | --- |
 | introducing-coretecx-light.jpg, introducing-coretecx-dark.jpg | https://www.pexels.com/photo/8533587/ | Pexels (no name in the image metadata) | Pexels licence (https://www.pexels.com/license/) | TECXMATE's own product, composited: the CoreTecx page on tecxmate.com (light and dark theme) |
 
-The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 1600×900.
+The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 2400×1350.
