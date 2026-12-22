@@ -102,12 +102,12 @@ export default async function AboutPage() {
       <Script
         id="about-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutStructuredData).replace(/</g, "\\u003c") }}
       />
       <Script
         id="about-breadcrumb-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData).replace(/</g, "\\u003c") }}
       />
       <div className="min-h-screen bg-background">
         <Navbar />

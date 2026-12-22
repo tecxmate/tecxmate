@@ -34,11 +34,16 @@ export async function checkRateLimit(input: {
   return { ok: true }
 }
 
+/**
+ * The visitor's address. Cloudflare sets cf-connecting-ip itself; x-forwarded-for starts with whatever the visitor
+ * sent, so trusting it first let anyone dodge the login lockout and the rate limits with a made-up value.
+ */
 export function clientIp(request: Request): string {
   const headers = request.headers
   return (
-    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headers.get("cf-connecting-ip")?.trim() ||
     headers.get("x-real-ip") ||
+    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "unknown"
   )
 }

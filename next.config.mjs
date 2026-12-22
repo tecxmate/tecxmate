@@ -76,12 +76,18 @@ const nextConfig = {
       '@radix-ui/react-dropdown-menu',
     ],
   },
-  // Baseline hardening headers. No CSP here: the site loads GTM, GA, and
+  // Baseline hardening headers. The CSP covers only what cannot break a page: no plugins, no <base> hijack, no
+  // framing by other sites. It has no script-src: the site loads GTM, GA, and
   // Firebase from third-party origins, and a wrong CSP silently breaks those
   // rather than failing loudly, so it needs to be authored and tested
   // against the real script/connect origins rather than guessed.
   async headers() {
     return [
+      {
+        // /media sets its own, stricter policy (app/media/[...path]/route.ts)
+        source: '/((?!media/).*)',
+        headers: [{ key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" }],
+      },
       {
         source: '/:path*',
         headers: [

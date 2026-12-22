@@ -140,12 +140,12 @@ export default async function BlogPage() {
       <Script
         id="blog-collection-structured-data"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData).replace(/</g, "\\u003c") }}
       />
       <Script
         id="blog-breadcrumb-structured-data"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData).replace(/</g, "\\u003c") }}
       />
       <div className="min-h-screen bg-background overflow-x-clip w-full">
         <Navbar />
