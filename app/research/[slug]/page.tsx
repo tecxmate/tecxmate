@@ -3,17 +3,14 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ResearchStudy } from "@/components/research-study"
-import { PAPER_PREFIX, findPublicStudy, publicStudies } from "@/lib/research"
+import { PAPER_PREFIX, findPublicStudy } from "@/lib/research"
 import { SHARE_IMAGE, siteUrl } from "@/lib/site-url"
 
 const baseUrl = siteUrl()
 
-// Only the public studies have a page; anything else is a 404 (dynamicParams off).
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return publicStudies().map((s) => ({ slug: s.id }))
-}
+// Rendered on request: this deploy has no incremental cache for OpenNext, so prerendered (SSG) pages are not
+// served and return 404. Unknown or non-public slugs still 404 through notFound() below.
+export const dynamic = "force-dynamic"
 
 /** Search engines show about 160 characters: whole sentences up to that, else a clean cut. */
 function shortDescription(text: string, max = 160): string {
