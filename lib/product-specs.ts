@@ -166,7 +166,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "alphatecx",
     name: "AlphaTecx",
-    sub: b("Taiwan Stock AI Connector", "臺股 AI 連接器"),
+    sub: b("Taiwan stock AI connector", "臺股 AI 連接器"),
     line: b(
       "Connects Claude to Taiwan stock-market open data (TWSE, TPEx, MOPS). Ask in plain language, get sourced answers.",
       "把 Claude 接上臺股開放資料（證交所、櫃買中心、公開資訊觀測站）。用口語提問，取得有來源的回答。",
@@ -226,7 +226,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "voltecx",
     name: "Voltecx",
-    sub: b("AI-Driven Power Electronics and PCB Simulator", "AI 驅動的電力電子與 PCB 模擬器"),
+    sub: b("Power electronics and PCB simulator", "電力電子與 PCB 模擬器"),
     line: b(
       "A circuit simulator, desktop and web, for engineers who design power converters.",
       "給設計電源轉換器的工程師使用的電路模擬器，有桌面版與網頁版。",

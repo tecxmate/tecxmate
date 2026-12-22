@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Calendar, Clock, ArrowLeft, Star, Facebook, Twitter, Linkedin, Link as LinkIcon, Check, Eye } from "lucide-react"
+import { Calendar, Clock, ArrowLeft, Star, Facebook, Linkedin, Link as LinkIcon, Check, Eye } from "lucide-react"
 import Link from "next/link"
 import type { BlogPost } from "@/lib/blog"
 import React from "react"
@@ -270,6 +270,8 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
         <div className="grid gap-10 md:grid-cols-4">
           {/* Main Content - Left side */}
           <div className="md:col-span-3">
+            {/* one reading column, so lines stay short and header, cover and text share their edges */}
+            <div className="mx-auto w-full max-w-[680px]">
             {/* Breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-6">
               <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
@@ -334,7 +336,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
             {/* Main Content */}
             <div className="overflow-x-hidden">
               <div
-                className="wp-content prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-2 prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:rounded-lg prose-img:shadow-md prose-img:mx-auto prose-img:w-full prose-img:max-w-[36rem] prose-img:max-h-[28rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal prose-blockquote:not-italic [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none"
+                className="wp-content prose prose-lg dark:prose-invert max-w-none text-[17px] leading-[1.65] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-2 prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:rounded-lg prose-img:shadow-md prose-img:mx-auto prose-img:w-full prose-img:max-w-[36rem] prose-img:max-h-[28rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal prose-blockquote:not-italic [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none"
                 dangerouslySetInnerHTML={{ __html: post.content || "" }} 
               />
             </div>
@@ -370,27 +372,29 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                   <div className="flex items-center gap-3">
                     <button
                       onClick={shareToFacebook}
-                      className="p-2 rounded-full hover:bg-muted transition-colors"
+                      className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                       aria-label="Share on Facebook"
                       title="Share on Facebook"
                     >
-                      <Facebook className="h-5 w-5 text-blue-600" />
+                      <Facebook className="h-5 w-5" />
                     </button>
                     <button
                       onClick={shareToTwitter}
-                      className="p-2 rounded-full hover:bg-muted transition-colors"
-                      aria-label="Share on Twitter"
-                      title="Share on Twitter"
+                      className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                      aria-label="Share on X"
+                      title="Share on X"
                     >
-                      <Twitter className="h-5 w-5 text-blue-400" />
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 p-0.5" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
                     </button>
                     <button
                       onClick={shareToLinkedIn}
-                      className="p-2 rounded-full hover:bg-muted transition-colors"
+                      className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                       aria-label="Share on LinkedIn"
                       title="Share on LinkedIn"
                     >
-                      <Linkedin className="h-5 w-5 text-blue-700" />
+                      <Linkedin className="h-5 w-5" />
                     </button>
                     <button
                       onClick={copyToClipboard}
@@ -423,10 +427,11 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
-          {/* Sidebar - Right side */}
-          <div className="md:col-span-1">
+          {/* Sidebar - Right side; on phones it would sit between the article and the related posts */}
+          <div className="hidden md:block md:col-span-1">
             <BlogSidebar currentPostSlug={post.slug} />
           </div>
         </div>

@@ -104,7 +104,7 @@ export function TeamSection() {
                 <div
                   className="rounded-none bg-card shadow-sm overflow-hidden h-full hover:shadow-xl md:hover:-translate-y-1 transition-[transform,box-shadow] duration-300 will-change-[transform]"
                 >
-                  <div className="w-full aspect-[3/4] bg-[#e3e3e3]">
+                  <div className="w-full aspect-[3/4] overflow-hidden bg-[#e3e3e3]">
                     <Image
                       src={member.photo}
                       alt={member.name}

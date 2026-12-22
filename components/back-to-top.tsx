@@ -31,14 +31,15 @@ export function BackToTop() {
     })
   }
 
-  if (!isVisible) {
-    return null
-  }
-
   return (
     <Button
       onClick={scrollToTop}
-      className="fixed bottom-8 right-8 z-50 h-12 w-12 rounded-full bg-primary text-white shadow-lg hover:bg-primary-dark transition-all duration-300 hover:scale-110"
+      // always mounted, so it can fade; the white ring keeps it visible on the purple sections
+      className={`fixed bottom-8 right-8 z-50 h-12 w-12 rounded-full bg-primary text-white shadow-xl ring-1 ring-white/70 hover:bg-primary-dark transition-[opacity,background-color] duration-300 ${
+        isVisible ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
       aria-label="Back to top"
     >
       <ArrowUp className="h-5 w-5" />

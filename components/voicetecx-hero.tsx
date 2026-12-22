@@ -1,5 +1,6 @@
 "use client"
 
+import { Fragment } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
@@ -9,6 +10,23 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
  * The VoiceTecx page in the Apple style (Niko, 2026-11-29): one menu bar only (the site's), then the hero: the
  * dictation scene beside the name, the tagline and two buttons; nothing else (Niko, 2026-11-29: fewer levels of text).
  */
+/**
+ * A line set as its phrases, so it breaks after a comma or a full stop and not inside one
+ * ("Your / AI talks back", "Meetings, in / Chinese and English"). A phrase longer than the line still wraps.
+ */
+export function phrases(text: string) {
+  return text
+    .replace(/([,.;]\s+|[，。；])/g, "$1\n")
+    .split("\n")
+    .filter(Boolean)
+    .map((part, i) => (
+      <Fragment key={i}>
+        <span className="inline-block">{part.trimEnd()}</span>
+        {part.endsWith(" ") ? " " : null}
+      </Fragment>
+    ))
+}
+
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language, t } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
@@ -29,7 +47,7 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
           </h1>
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
           {/* Under "A brand new Human-AI interface": what it does, in one line (Niko, 2026-12-22: talk back works now). */}
-          <p className="mt-3 text-base lg:text-lg text-muted-foreground [text-wrap:balance]">{t("vt_with")}</p>
+          <p className="mt-3 text-base lg:text-lg text-muted-foreground [text-wrap:pretty]">{phrases(t("vt_with"))}</p>
           <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">
             {ctas.map((c) => (
               <a
@@ -37,8 +55,8 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
                 href={c.href}
                 className={
                   c.primary
-                    ? "whitespace-nowrap rounded-full px-6 py-3 font-semibold bg-primary text-white hover:bg-[#6b3fcc] transition-colors"
-                    : "whitespace-nowrap rounded-full px-6 py-3 font-semibold border border-foreground/30 text-foreground hover:border-foreground transition-colors"
+                    ? "whitespace-nowrap rounded-full px-6 py-3 font-semibold bg-primary text-white hover:bg-[#6b3fcc] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+                    : "whitespace-nowrap rounded-full px-6 py-3 font-semibold border border-foreground/30 text-foreground hover:border-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
                 }
               >
                 {tx(c.label)}

@@ -51,14 +51,14 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-12 md:gap-6">
           {/* Brand & Social */}
           <div className="space-y-4 md:col-span-4">
-            <Link href="/" className="flex items-baseline gap-2">
+            <Link href="/" className="flex items-baseline gap-2 max-md:min-h-11 max-md:items-center">
               <span className="text-2xl text-white">
                 <Wordmark className="block h-[0.78em] w-auto" markClassName="text-primary" />
               </span>
             </Link>
             {/* Contact as icons (Niko, 2026-11-29): socials, chat apps and booking in one row; the email is spelled out
-                in the company block on the right, where the law asks for a contact method. Each target is 40px. */}
-            <ul className="-ml-2.5 flex flex-wrap items-center">
+                in the company block on the right, where the law asks for a contact method. Each target is 44px on phones, 40px above. */}
+            <ul className="-ml-3 md:-ml-2.5 flex flex-wrap items-center">
               {CONTACT_LINKS(co, t("book_discovery_call")).map((l) => (
                 <li key={l.label}>
                   <a
@@ -66,7 +66,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={l.label}
-                    className="grid h-10 w-10 place-items-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="grid h-11 w-11 md:h-10 md:w-10 place-items-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {l.icon}
                     <span className="sr-only">{l.label}</span>
@@ -78,34 +78,34 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="space-y-3 md:col-span-2">
-            <ul className="space-y-2 text-sm text-gray-300">
+            <ul className="md:space-y-2 text-sm text-gray-300">
               <li>
-                <Link href="/research" className="hover:text-white transition-colors duration-200">
+                <Link href="/research" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("nav_research")}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors duration-200">
+                <Link href="/about" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("about")}
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white transition-colors duration-200">
+                <Link href="/blog" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("news_insights")}
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-white transition-colors duration-200">
+                <Link href="/privacy-policy" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("privacy_policy")}
                 </Link>
               </li>
               <li>
-                <Link href="/terms-of-service" className="hover:text-white transition-colors duration-200">
+                <Link href="/terms-of-service" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("terms_of_service")}
                 </Link>
               </li>
               <li>
-                <button type="button" onClick={openSettings} className="hover:text-white transition-colors duration-200">
+                <button type="button" onClick={openSettings} className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {cookieSettingsLabel}
                 </button>
               </li>
@@ -132,7 +132,7 @@ export function Footer() {
                 </p>
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_mail")}{sep}
-                  <a href={`mailto:${co.contactEmail}`} className="text-white hover:text-primary transition-colors duration-200">
+                  <a href={`mailto:${co.contactEmail}`} className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">
                     {co.contactEmail}
                   </a>
                 </p>
@@ -142,11 +142,11 @@ export function Footer() {
                 <p className="text-gray-300 text-xs sm:text-sm">{t("footer_tw_rep")}{sep}Nikolas Doan 段皇方</p>
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_phone")}{sep}
-                  <a href="tel:+886966860602" className="text-white hover:text-primary transition-colors duration-200">0966860602</a>
+                  <a href={`tel:${company.phone.tw.tel}`} className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">{company.phone.tw.display}</a>
                 </p>
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_mail")}{sep}
-                  <a href="mailto:nikolas@tecxmate.com" className="text-white hover:text-primary transition-colors duration-200">nikolas@tecxmate.com</a>
+                  <a href="mailto:nikolas@tecxmate.com" className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">nikolas@tecxmate.com</a>
                 </p>
               </div>
             </div>

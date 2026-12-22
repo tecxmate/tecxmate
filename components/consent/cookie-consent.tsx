@@ -148,7 +148,7 @@ export function CookieConsent() {
           aria-label={copy.bannerTitle}
           className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-4"
         >
-          <div className="mx-auto max-w-4xl rounded-xl border border-border bg-background/95 backdrop-blur shadow-lg p-5 sm:p-6">
+          <div className="mx-auto max-w-4xl rounded-xl border border-border bg-background shadow-lg p-5 sm:p-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-1.5 md:max-w-xl">
                 <p className="font-semibold text-foreground">{copy.bannerTitle}</p>
@@ -160,13 +160,13 @@ export function CookieConsent() {
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row md:flex-col lg:flex-row shrink-0">
-                <Button variant="outline" size="sm" onClick={openSettings}>
+                <Button variant="outline" className="h-11 rounded-full px-5" onClick={openSettings}>
                   {copy.customize}
                 </Button>
-                <Button variant="outline" size="sm" onClick={rejectAll}>
+                <Button variant="outline" className="h-11 rounded-full px-5" onClick={rejectAll}>
                   {copy.rejectAll}
                 </Button>
-                <Button size="sm" onClick={acceptAll}>
+                <Button className="h-11 rounded-full px-5" onClick={acceptAll}>
                   {copy.acceptAll}
                 </Button>
               </div>
@@ -205,13 +205,13 @@ export function CookieConsent() {
           </div>
 
           <DialogFooter className="gap-2 sm:gap-2">
-            <Button variant="outline" size="sm" onClick={rejectAll}>
+            <Button variant="outline" className="h-11 rounded-full px-5" onClick={rejectAll}>
               {copy.rejectAll}
             </Button>
-            <Button variant="outline" size="sm" onClick={acceptAll}>
+            <Button variant="outline" className="h-11 rounded-full px-5" onClick={acceptAll}>
               {copy.acceptAll}
             </Button>
-            <Button size="sm" onClick={() => save(draft)}>
+            <Button className="h-11 rounded-full px-5" onClick={() => save(draft)}>
               {copy.save}
             </Button>
           </DialogFooter>

@@ -277,7 +277,8 @@
     color: hsl(var(--text-primary));
   }
 
-  p {
+  /* not inside a post body: there the article's own type size applies */
+  p:not(:where(.wp-content *)) {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.5;
@@ -369,7 +370,7 @@ html[data-idle] *::after {
 /* ...except the home hero's one-time entrances (text fading in, a scene drawing in). They end within a few seconds,
    and freezing one at its first frame leaves a slide invisible (2026-11-29). Only the hero's loops stop when idle. */
 html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, .hbg-xin-r, .hbg-draw, .hbg-rise,
-  .hbg-land, .hbg-candle, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
+  .hbg-land, .hbg-candle, .hbg-char, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
   .hbg-tw-move, .et-in, .et-gone, .et-say, .et-said, .et-check, .et-eff, .et-rip, .et-amp, .hbg-lock-shackle) {
   animation-play-state: running !important;
 }
@@ -566,6 +567,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 /* VoiceTecx Enterprise diagram: speech flowing along the office network (components/voicetecx-enterprise.tsx) */
 @keyframes vte-flow {
   to { stroke-dashoffset: -22; }
+}
+/* the office server's purple dots; the green status dot stays steady */
+@keyframes vte-dot {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 @keyframes vt-glow {
   0%, 100% { background-color: transparent; }
@@ -766,4 +772,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 
 /* WCAG 2.2.2: the visitor can pause everything in the hero that moves on its own */
 .hero-paused .hbg-svg, .hero-paused .hbg-svg *, .hero-paused .hbg-tm, .hero-paused .hbg-tm *, .hero-paused .hero-progress { animation-play-state: paused !important; }
+/* Pause stops the loops only. A one-time entrance frozen on its first frame leaves a slide picked while paused blank,
+   so the entrances (the same list as the idle rule above) still play out. */
+.hero-paused :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, .hbg-xin-r, .hbg-draw, .hbg-rise,
+  .hbg-land, .hbg-candle, .hbg-char, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
+  .hbg-tw-move, .et-in, .et-gone, .et-say, .et-said, .et-check, .et-eff, .et-rip, .et-amp, .hbg-lock-shackle) {
+  animation-play-state: running !important;
+}
 @keyframes hbg-rise { from { opacity: 0; transform: translateY(24px) scaleY(0.6); } to { opacity: 1; transform: none; } }

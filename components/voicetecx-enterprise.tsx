@@ -77,9 +77,9 @@ const FAQ: { q: Key; a: Key }[] = [
 ]
 
 const btnPrimary =
-  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-primary bg-primary text-white hover:bg-[#6b3fcc] hover:border-[#6b3fcc] transition-colors"
+  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-primary bg-primary text-white hover:bg-[#6b3fcc] hover:border-[#6b3fcc] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
 const btnSecondary =
-  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
+  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
 
 /** The office network: Macs talk to the office server; nothing goes out to the cloud. */
 function OfficeDiagram() {
@@ -122,12 +122,12 @@ function OfficeDiagram() {
 
       {/* the office server */}
       <g transform={`translate(${server.x - 70} ${server.y - 54})`}>
-        <rect width="140" height="108" rx="16" fill="#141414" stroke="rgba(255,255,255,0.14)" />
-        <rect x="50" y="12" width="40" height="40" rx="9" fill="#1f1f22" />
+        <rect width="140" height="108" rx="16" className="fill-[#141414] stroke-white/[0.14] dark:fill-[#1c1c22] dark:stroke-white/25" />
+        <rect x="50" y="12" width="40" height="40" rx="9" className="fill-[#1f1f22] dark:fill-[#2a2a31]" />
         <image href="/products/voicetecx-mark.svg" x="50" y="12" width="40" height="40" />
         <text x="70" y="76" textAnchor="middle" fontSize="16" fontWeight="600" fill="#fff">{t("vte_d_server")}</text>
         {[0, 1, 2].map((i) => (
-          <circle key={i} cx={50 + i * 20} cy="93" r="3.5" fill={i === 0 ? "#28c840" : "#8c52ff"} className="motion-safe:animate-[vt-wave_1.6s_ease-in-out_infinite]" style={{ animationDelay: `${i * 300}ms` }} />
+          <circle key={i} cx={50 + i * 20} cy="93" r="3.5" fill={i === 0 ? "#28c840" : "#8c52ff"} className={i === 0 ? undefined : "motion-safe:animate-[vte-dot_1.6s_ease-in-out_infinite]"} style={{ animationDelay: `${i * 300}ms` }} />
         ))}
       </g>
 
