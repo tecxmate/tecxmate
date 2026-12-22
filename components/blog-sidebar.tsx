@@ -70,7 +70,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
 
   if (loading) {
     return (
-      <div className="sticky top-24 space-y-6">
+      <div className="space-y-6">
         <div className="h-64 bg-muted animate-pulse rounded-lg"></div>
         <div className="h-64 bg-muted animate-pulse rounded-lg"></div>
       </div>
@@ -78,7 +78,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   }
 
   return (
-    <div className="sticky top-24 space-y-6">
+    <div className="space-y-6">
       {/* Search */}
       <div>
         <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>

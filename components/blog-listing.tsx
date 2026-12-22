@@ -258,7 +258,7 @@ export function BlogListingView({
           </div>
 
           <div className="lg:col-span-1 lg:col-start-4 lg:row-start-2">
-            <div className="sticky top-24 space-y-6">
+            <div className="space-y-6">
               <div>
                 <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
                 <form onSubmit={handleSearch}>
