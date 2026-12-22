@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { siteUrl } from "@/lib/site-url"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 
@@ -7,10 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogEnabled = isSectionEnabled(content, "blog")
   const aboutEnabled = isSectionEnabled(content, "about")
 
-  // Use root domain (without www) for consistency with robots.txt
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecxmate.com"
-  // Remove www if present to ensure consistent canonical URL
-  const rootUrl = baseUrl.replace(/^https?:\/\/(www\.)?/, 'https://')
+  // The address the site is served on (www, no trailing slash), as in canonical links.
+  const rootUrl = siteUrl()
 
   const staticUrls: MetadataRoute.Sitemap = [
     { 
@@ -19,30 +18,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily", 
       priority: 1 
     },
-    { 
-      url: `${rootUrl}/services`, 
-      lastModified: new Date(), 
-      changeFrequency: "weekly", 
-      priority: 0.9 
-    },
-    { 
-      url: `${rootUrl}/services/ai-application-development`, 
-      lastModified: new Date(), 
-      changeFrequency: "monthly", 
-      priority: 0.8 
-    },
-    { 
-      url: `${rootUrl}/services/business-automation`, 
-      lastModified: new Date(), 
-      changeFrequency: "monthly", 
-      priority: 0.8 
-    },
-    { 
-      url: `${rootUrl}/services/ai-integration-consulting`, 
-      lastModified: new Date(), 
-      changeFrequency: "monthly", 
-      priority: 0.8 
-    },
+    // Product pages shown on the site (AlphaTecx is hidden, so it is left out)
+    ...["bizmap", "voltecx", "voicetecx", "voicetecx/pricing", "coretecx", "tecxwork"].map((path) => ({
+      url: `${rootUrl}/products/${path}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${rootUrl}/research`,
       lastModified: new Date(),
