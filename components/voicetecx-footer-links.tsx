@@ -15,17 +15,17 @@ export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
 export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
-    ["/products/voicetecx/pricing", "vtf_pricing"],
-    ["/products/voicetecx/terms", "vtf_terms"],
-    ["/products/voicetecx/refund", "vtf_refund"],
-    ["/products/voicetecx/privacy", "vtf_privacy"],
+    ["/products/skytecx/pricing", "vtf_pricing"],
+    ["/products/skytecx/terms", "vtf_terms"],
+    ["/products/skytecx/refund", "vtf_refund"],
+    ["/products/skytecx/privacy", "vtf_privacy"],
     ["/products/voicetecx/enterprise", "vtf_enterprise"],
   ]
   return (
     <nav aria-label="SkyTecx" className="border-t border-border bg-muted">
       <div className="container px-4 md:px-6 max-w-6xl py-6 flex flex-col gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/products/voicetecx" className="font-semibold text-foreground">SkyTecx</Link>
+          <Link href="/products/skytecx" className="font-semibold text-foreground">SkyTecx</Link>
           {links.map(([href, key]) => (
             <Link key={href} href={href} className="whitespace-nowrap text-muted-foreground hover:text-primary">{t(key)}</Link>
           ))}

@@ -7,7 +7,7 @@ import { VoiceTecxCrossLink } from "@/components/voicetecx-research"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { VoiceTecxHero } from "@/components/voicetecx-hero"
 import { ProductSpecPage } from "@/components/product-spec-page"
-import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
+import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
 const baseUrl = siteUrl()
@@ -32,11 +32,11 @@ const voiceTecxShareImage = {
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/products/voicetecx` },
+  alternates: { canonical: `${baseUrl}/products/skytecx` },
   openGraph: {
     title,
     description,
-    url: `${baseUrl}/products/voicetecx`,
+    url: `${baseUrl}/products/skytecx`,
     siteName: "TECXMATE",
     type: "website",
     images: [voiceTecxShareImage],
@@ -53,18 +53,18 @@ const voiceTecxJsonLd = {
   name: "SkyTecx",
   alternateName: ["Sky Tecx", "SkyTecx by TECXMATE", "VoiceTecx"],   // the old name, so searches for it still find the app
   description,
-  url: `${baseUrl}/products/voicetecx`,
+  url: `${baseUrl}/products/skytecx`,
   image: voiceTecxShareImage.url,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "macOS 14 or later (Apple silicon); Windows 10 or 11, 64-bit (beta)",
   inLanguage: ["zh-TW", "en"],
-  downloadUrl: VOICETECX_DMG,
+  downloadUrl: `${baseUrl}/products/skytecx/download`,
   offers: {
     "@type": "Offer",
-    name: "Public beta",
+    name: "Free during launch",
     price: "0",
     priceCurrency: "TWD",
-    url: `${baseUrl}/products/voicetecx`,
+    url: `${baseUrl}/products/skytecx`,
   },
   publisher: {
     "@type": "Organization",

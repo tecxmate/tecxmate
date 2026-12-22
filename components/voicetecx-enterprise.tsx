@@ -199,7 +199,7 @@ export function VoiceTecxEnterprise() {
             </p>
             <div className="mt-7 flex flex-wrap gap-2.5">
               <a href={PILOT} className={btnPrimary}>{t("vte_cta_pilot")}</a>
-              <a href="/products/voicetecx" className={btnSecondary}>{t("vte_cta_mac")}</a>
+              <a href="/products/skytecx" className={btnSecondary}>{t("vte_cta_mac")}</a>
             </div>
           </div>
           <OfficeDiagram />

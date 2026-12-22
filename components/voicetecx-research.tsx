@@ -31,7 +31,7 @@ export function VoiceTecxCrossLink({ to }: { to: "product" | "research" }) {
   const { t } = useLanguage()
   const [title, body, cta, href]: [Key, Key, Key, string] =
     to === "product"
-      ? ["vr_app_t", "vr_app_b", "vr_app_cta", "/products/voicetecx"]
+      ? ["vr_app_t", "vr_app_b", "vr_app_cta", "/products/skytecx"]
       : ["vt_rs_t", "vt_rs_b", "vt_rs_cta", "/research/voicetecx"]
   return (
     <section className="py-16 md:py-20 bg-muted">

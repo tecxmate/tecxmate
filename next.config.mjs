@@ -36,6 +36,13 @@ const nextConfig = {
       { source: "/products/etecx", destination: "/products/voltecx", permanent: true },
       // TecxMap was renamed BizMap (Niko, 2026-12-15)
       { source: "/products/tecxmap", destination: "/products/bizmap", permanent: true },
+      // The Mac app is SkyTecx (Niko, 2026-12-20); VoiceTecx stays the speech model's name. The old addresses keep
+      // working. VoiceTecx Enterprise (the office server) stays at /products/voicetecx/enterprise until Niko names it.
+      { source: "/products/voicetecx", destination: "/products/skytecx", permanent: true },
+      { source: "/products/voicetecx/:page(pricing|terms|privacy|refund)", destination: "/products/skytecx/:page", permanent: true },
+      // No payment at launch: the founder-offer sign-up became the "Tell me when Premium opens" box on the pricing page.
+      { source: "/products/voicetecx/early-bird", destination: "/products/skytecx/pricing#notify", permanent: false },
+      { source: "/products/skytecx/early-bird", destination: "/products/skytecx/pricing#notify", permanent: false },
     ]
   },
   reactStrictMode: true,

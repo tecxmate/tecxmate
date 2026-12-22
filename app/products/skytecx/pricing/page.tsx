@@ -8,13 +8,13 @@ import type { Metadata } from "next"
 const baseUrl = siteUrl()
 const title = "SkyTecx pricing"
 const description =
-  "SkyTecx pricing: free to start, founder offer NT$99 a month, Personal NT$149 a month or NT$1,490 a year, Team per seat, Enterprise on your own server. Prices in NT$, tax included."
+  "SkyTecx is free during launch. Premium is planned at NT$124 a month billed yearly (NT$1,490), or NT$149 monthly; we tell you 30 days before it opens, and a free plan stays."
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/products/voicetecx/pricing` },
-  openGraph: { title, description, url: `${baseUrl}/products/voicetecx/pricing`, siteName: "TECXMATE", type: "website" },
+  alternates: { canonical: `${baseUrl}/products/skytecx/pricing` },
+  openGraph: { title, description, url: `${baseUrl}/products/skytecx/pricing`, siteName: "TECXMATE", type: "website" },
 }
 
 export default function VoiceTecxPricing() {

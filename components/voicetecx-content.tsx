@@ -150,14 +150,17 @@ const MODES: Chart[] = [
 // 2026-11-28: "mobile is too long"); from md up they are a grid again.
 const SWIPE = "flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-4 -mx-4 px-4 pb-3 after:content-[''] after:w-px after:shrink-0 md:scroll-px-0 md:after:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid"
 const ITEM = "shrink-0 w-[85%] snap-start md:w-auto"
+// Launch FAQ (docs/launch/ANNOUNCEMENT-DRAFT.md in tecxmate/voicetecx, 2026-12-22): every answer has a line in its
+// claims table, no accuracy numbers, no payment text while nothing is for sale (the invoice question is put away).
 const FAQ: { q: Key; a: Key }[] = [
+  { q: "vt_q10", a: "vt_q10_a" },
+  { q: "vt_q11", a: "vt_q11_a" },
   { q: "vt_q1", a: "vt_q1_a" },
   { q: "vt_q2", a: "vt_q2_a" },
   { q: "vt_q9", a: "vt_q9_a" },
   { q: "vt_q3", a: "vt_q3_a" },
   { q: "vt_q8", a: "vt_q8_a" },
   { q: "vt_q4", a: "vt_q4_a" },
-  { q: "vt_q6", a: "vt_q6_a" },
   { q: "vt_q7", a: "vt_q7_a" },
 ]
 
