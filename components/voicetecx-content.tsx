@@ -676,22 +676,22 @@ function Scenes() {
   const { t, language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   return (
-    <div className={`${SWIPE} md:grid-cols-3 md:gap-5`}>
+    <div className="flex flex-col gap-12 md:gap-20">
       {SCENES.map((s) => (
-        <figure key={s.key} className={ITEM}>
+        <figure key={s.key} className="grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/products/skytecx/scene-${s.key}-${l}.webp`}
             alt={t(s.title as Key)}
-            width={1500}
-            height={1000}
+            width={2400}
+            height={1600}
             loading="lazy"
             decoding="async"
-            className="block aspect-[3/2] w-full rounded-2xl object-cover"
+            className="block aspect-[3/2] w-full rounded-3xl object-cover md:col-span-8"
           />
-          <figcaption className="mt-4">
-            <h3 className="text-lg font-semibold text-foreground">{t(s.title as Key)}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(s.body as Key)}</p>
+          <figcaption className="md:col-span-4">
+            <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{t(s.title as Key)}</h3>
+            <p className="mt-3 text-base md:text-lg leading-relaxed text-muted-foreground">{t(s.body as Key)}</p>
           </figcaption>
         </figure>
       ))}
