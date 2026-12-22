@@ -14,7 +14,11 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "r2_buckets": [{ "binding": "SITE_BUCKET", "bucket_name": "tecxmate-site" }],
   "vars": { "STORAGE_BACKEND": "r2" },
-  "routes": [{ "pattern": "www.tecxmate.com", "custom_domain": true }],
+  // The bare domain is a plain route, so its DNS record stays as it is; next.config.mjs forwards it to www.
+  "routes": [
+    { "pattern": "www.tecxmate.com", "custom_domain": true },
+    { "pattern": "tecxmate.com/*", "zone_name": "tecxmate.com" }
+  ],
   "observability": { "enabled": true },
   // Preview addresses for uploaded versions (Niko, 2026-12-23: previews on Cloudflare, not Vercel). Uploading a
   // version with `wrangler versions upload --preview-alias <name>` never changes what www.tecxmate.com serves.

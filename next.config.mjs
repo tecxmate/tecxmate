@@ -29,6 +29,14 @@ const nextConfig = {
   // Careers lives on TECXWORK itself; the old /careers page is retired.
   async redirects() {
     return [
+      // tecxmate.com without www goes to www, on Cloudflare (Niko, 2026-12-23; it used to forward through Vercel).
+      // The worker gets the bare domain from its route in wrangler.jsonc.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "tecxmate.com" }],
+        destination: "https://www.tecxmate.com/:path*",
+        permanent: false,
+      },
       { source: "/support", destination: "/products/skytecx/support", permanent: false },
       { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
       // DataTecx became CoreTecx's data layer (Niko, 2026-11-30); its old page now lives at CoreTecx's
