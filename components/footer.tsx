@@ -142,10 +142,7 @@ export function Footer() {
               {/* Taiwan representative, below the Vietnamese company's details (Niko, 2026-11-30) */}
               <div className="space-y-2">
                 <p className="text-gray-300 text-xs sm:text-sm">{t("footer_tw_rep")}{sep}Nikolas Doan 段皇方</p>
-                <p className="text-gray-300 text-xs sm:text-sm">
-                  {t("footer_phone")}{sep}
-                  <a href={`tel:${company.phone.tw.tel}`} className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">{company.phone.tw.display}</a>
-                </p>
+                {/* No phone number in the footer (Niko, 2026-12-23); email is the contact. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_mail")}{sep}
                   <a href="mailto:nikolas@tecxmate.com" className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">nikolas@tecxmate.com</a>
