@@ -101,7 +101,8 @@
       files: [
         product("tecxmap", "BizMap"), product("voltecx", "Voltecx"), product("voicetecx", "SkyTecx"),
         product("voicetecx-enterprise", "VoiceTecx Enterprise"), product("coretecx", "CoreTecx"),
-        product("tecxwork", "TecxWork"), product("alphatecx", "AlphaTecx"),
+        // hidden from the site (lib/features.ts)
+        product("tecxwork", "TecxWork (hidden)"), product("alphatecx", "AlphaTecx (hidden)"),
       ],
     },
   ];

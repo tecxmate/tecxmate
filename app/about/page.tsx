@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: { absolute: "About TECXMATE | Frontier AI products" },
-  description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
+  description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx and CoreTecx. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
   keywords: [
     "About TECXMATE",
     "frontier AI products",
@@ -22,15 +22,14 @@ export const metadata: Metadata = {
     "BizMap",
     "Voltecx",
     "SkyTecx",
-    "CoreTecx",
-    "TecxWork"
+    "CoreTecx"
   ].join(", "),
   alternates: {
     canonical: `${baseUrl}/about`,
   },
   openGraph: {
     title: "About TECXMATE | Frontier AI products",
-    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
+    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx and CoreTecx.",
     url: `${baseUrl}/about`,
     siteName: "TECXMATE",
     locale: "en_US",
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About TECXMATE | Frontier AI products",
-    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
+    description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx and CoreTecx.",
     images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
 }
@@ -73,7 +72,7 @@ export default async function AboutPage() {
         "addressLocality": company.address.locality,
         "addressCountry": company.address.countryCode
       },
-      "description": "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
+      "description": "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx and CoreTecx.",
       "url": baseUrl,
     }
   }
