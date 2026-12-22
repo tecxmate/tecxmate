@@ -20,10 +20,10 @@ export function ResearchContent() {
     }`
 
   return (
-    <section className="pt-28 pb-20 md:pt-32 md:pb-28">
+    <section className="pt-24 pb-20 md:pt-28 md:pb-28">
       <div className="container px-4 md:px-6 max-w-6xl">
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">{t("rs_title")}</h1>
-        <p className="text-lg text-muted-foreground max-w-3xl mb-10">{t("rs_body")}</p>
+        {/* The bar already says Research (Niko, 2026-12-23): the page title stays for screen readers and search only. */}
+        <h1 className="sr-only">{t("rs_title")}</h1>
 
         {projects.length > 1 && (
           <div className="flex gap-2 overflow-x-auto pb-2 mb-8" role="group" aria-label={t("rs_filter")}>
