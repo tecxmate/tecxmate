@@ -2,36 +2,17 @@
 
 import Link from "next/link"
 import { useState, type FormEvent } from "react"
-import { Check, Loader2, Minus } from "lucide-react"
+import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
 /**
  * SkyTecx pricing for a launch without payment (launch shape A, tecxmate/voicetecx docs/launch/LAUNCH-PLAN.md §8,
- * 2026-12-22). Everything is free and unlimited during launch. The Free/Premium split is shown as "planned, when Premium
- * opens", with no limit numbers (not final) and no buy button until payment is live. The planned price follows
- * business/PRICES.md and is always shown in full: NT$124 a month billed yearly (NT$1,490), or NT$149 monthly (公平交易法).
- * Never "free forever": "Free during launch. We tell you 30 days before Premium opens, and a free plan stays."
+ * 2026-12-22): free during launch; the planned price in one line; no buy button until payment is live. Never "free
+ * forever": "Free during launch. We tell you 30 days before Premium opens, and a free plan stays."
  */
-type Cell = Key | true | false
-const PLAN: { row: Key; free: Cell; premium: Cell }[] = [
-  { row: "skp_r_typing", free: "skp_v_limit", premium: "skp_v_unlimited" },
-  { row: "skp_r_files", free: "skp_v_short", premium: "skp_v_anylength" },
-  { row: "skp_r_sky", free: true, premium: true },
-  { row: "skp_r_shelf", free: "skp_v_basic", premium: "skp_v_full" },
-  { row: "skp_r_words", free: false, premium: true },
-  { row: "skp_r_devices", free: "skp_v_one", premium: "skp_v_two" },
-]
-
-function CellView({ v, t }: { v: Cell; t: T }) {
-  if (v === true) return <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-label={t("skp_yes")} />
-  if (v === false) return <Minus className="h-4 w-4 text-muted-foreground" aria-label={t("skp_no")} />
-  return <span>{t(v)}</span>
-}
-
 /** One email box: "Tell me when Premium opens". It uses the founder-list sign-up that already exists. */
 function NotifyBox() {
   const { t, language } = useLanguage()
@@ -104,72 +85,21 @@ function NotifyBox() {
   )
 }
 
-export function VoiceTecxPricingPage() {
+/**
+ * The pricing section on the SkyTecx page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
+ * page"): free during launch, the planned price in one line, and the email box. No table, no separate page.
+ */
+export function SkyTecxPricing() {
   const { t } = useLanguage()
   return (
-    <section className="pt-28 pb-16 md:pt-32 md:pb-24">
-      <div className="container px-4 md:px-6 max-w-5xl">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
-          <Link href="/products/skytecx" className="hover:underline">SkyTecx</Link>
-        </p>
-        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-foreground mb-4">{t("skp_title")}</h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">{t("skp_lead")}</p>
-        <div className="mt-7 flex flex-wrap gap-2.5">
-          <a href="/products/skytecx/download" className="whitespace-nowrap rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-[#6b3fcc] transition-colors">
-            {t("skp_dl_mac")}
-          </a>
-          <a href={VOICETECX_WIN_ZIP} className="whitespace-nowrap rounded-full border border-foreground/30 px-6 py-3 font-semibold text-foreground hover:border-foreground transition-colors">
-            {t("skp_dl_win")}
-          </a>
-        </div>
-        <p className="mt-3 text-sm text-muted-foreground">{t("skp_dl_note")}</p>
-
-        <div className="mt-12">
+    <section id="pricing" className="scroll-mt-24 py-14 md:py-24">
+      <div className="container px-4 md:px-6 max-w-3xl">
+        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground">{t("skp_title")}</h2>
+        <p className="mt-4 text-lg text-muted-foreground">{t("skp_lead")}</p>
+        {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together (公平交易法). */}
+        <p className="mt-3 text-sm text-muted-foreground">{t("skp_price_line")}</p>
+        <div className="mt-8">
           <NotifyBox />
-        </div>
-
-        {/* The planned split: shown as a plan, not an offer (no buy button, no limit numbers). */}
-        <div className="mt-16">
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">{t("skp_plan_t")}</h2>
-          <p className="mt-2 text-muted-foreground max-w-2xl">{t("skp_plan_d")}</p>
-          <div className="mt-6 rounded-3xl border border-border bg-card">
-            <table className="w-full table-fixed text-left text-sm md:text-[15px]">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="p-3 md:p-5 font-medium text-muted-foreground w-[34%] md:w-[40%]"><span className="sr-only">{t("skp_feature")}</span></th>
-                  <th className="p-3 md:p-5 align-top">
-                    <span className="block text-lg font-semibold text-foreground">{t("vtp_free")}</span>
-                    <span className="block text-sm text-muted-foreground tabular-nums">NT$0</span>
-                  </th>
-                  <th className="p-3 md:p-5 align-top">
-                    <span className="block text-lg font-semibold text-foreground">Premium</span>
-                    {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together. */}
-                    <span className="block text-xs md:text-sm text-muted-foreground tabular-nums">{t("skp_price_planned")}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {PLAN.map((r, i) => (
-                  <tr key={r.row} className={i ? "border-t border-border" : ""}>
-                    <th scope="row" className="p-3 md:p-5 font-normal text-muted-foreground">{t(r.row)}</th>
-                    <td className="p-3 md:p-5 text-foreground"><CellView v={r.free} t={t} /></td>
-                    <td className="p-3 md:p-5 text-foreground"><CellView v={r.premium} t={t} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-sm text-muted-foreground">{t("skp_plan_note")}</p>
-        </div>
-
-        <div className="mt-12 rounded-3xl border border-border p-6 md:p-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-lg font-semibold text-foreground">{t("skp_office_t")}</p>
-            <p className="mt-1 text-muted-foreground">{t("vtp_enterprise_d")}</p>
-          </div>
-          <Link href="/products/voicetecx/enterprise" className="shrink-0 whitespace-nowrap rounded-full border border-foreground px-6 py-3 text-center text-sm font-semibold text-foreground hover:bg-foreground hover:text-background transition-colors">
-            {t("vtp_cta_enterprise")}
-          </Link>
         </div>
       </div>
     </section>

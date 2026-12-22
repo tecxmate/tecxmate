@@ -39,10 +39,10 @@ const nextConfig = {
       // The Mac app is SkyTecx (Niko, 2026-12-20); VoiceTecx stays the speech model's name. The old addresses keep
       // working. VoiceTecx Enterprise (the office server) stays at /products/voicetecx/enterprise until Niko names it.
       { source: "/products/voicetecx", destination: "/products/skytecx", permanent: true },
-      { source: "/products/voicetecx/:page(pricing|terms|privacy|refund)", destination: "/products/skytecx/:page", permanent: true },
-      // No payment at launch: the founder-offer sign-up became the "Tell me when Premium opens" box on the pricing page.
-      { source: "/products/voicetecx/early-bird", destination: "/products/skytecx/pricing#notify", permanent: false },
-      { source: "/products/skytecx/early-bird", destination: "/products/skytecx/pricing#notify", permanent: false },
+      { source: "/products/voicetecx/:page(terms|privacy|refund)", destination: "/products/skytecx/:page", permanent: true },
+      // No payment at launch: pricing is one short section on the SkyTecx page, with the "Tell me when Premium opens"
+      // box (Niko, 2026-12-22); the old pricing and founder sign-up pages go there.
+      { source: "/products/:app(voicetecx|skytecx)/:page(pricing|early-bird)", destination: "/products/skytecx#pricing", permanent: false },
     ]
   },
   reactStrictMode: true,

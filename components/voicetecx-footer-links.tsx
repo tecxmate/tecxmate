@@ -15,7 +15,7 @@ export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
 export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
-    ["/products/skytecx/pricing", "vtf_pricing"],
+    ["/products/skytecx#pricing", "vtf_pricing"],
     ["/products/skytecx/terms", "vtf_terms"],
     ["/products/skytecx/refund", "vtf_refund"],
     ["/products/skytecx/privacy", "vtf_privacy"],

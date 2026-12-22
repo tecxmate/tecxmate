@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
+import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro } from "@/components/voicetecx-content"
@@ -98,6 +99,7 @@ export default function VoiceTecxPage() {
             </>
           }
         />
+        <SkyTecxPricing />
         <VoiceTecxContent />
         {/* The benchmarks live on the VoiceTecx research page (Niko, 2026-12-20: research and product separate). */}
         <VoiceTecxCrossLink to="research" />

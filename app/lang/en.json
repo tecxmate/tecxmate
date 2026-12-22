@@ -641,5 +641,6 @@
   "skp_yes": "Included",
   "skp_no": "Not included",
   "skp_plan_note": "Planned prices in NT$, tax included. Nothing is for sale yet, so there is no buy button.",
-  "skp_office_t": "For offices"
+  "skp_office_t": "For offices",
+  "skp_price_line": "When Premium opens, it is planned at NT$124 a month, billed yearly (NT$1,490), or NT$149 monthly. Nothing is for sale yet."
 }
