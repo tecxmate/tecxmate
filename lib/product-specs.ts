@@ -166,7 +166,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "alphatecx",
     name: "AlphaTecx",
-    sub: b("Taiwan Stock AI Connector", "臺股 AI 連接器"),
+    sub: b("Taiwan stock AI connector", "臺股 AI 連接器"),
     line: b(
       "Connects Claude to Taiwan stock-market open data (TWSE, TPEx, MOPS). Ask in plain language, get sourced answers.",
       "把 Claude 接上臺股開放資料（證交所、櫃買中心、公開資訊觀測站）。用口語提問，取得有來源的回答。",
@@ -226,7 +226,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "voltecx",
     name: "Voltecx",
-    sub: b("AI-Driven Power Electronics and PCB Simulator", "AI 驅動的電力電子與 PCB 模擬器"),
+    sub: b("Power electronics and PCB simulator", "電力電子與 PCB 模擬器"),
     line: b(
       "A circuit simulator, desktop and web, for engineers who design power converters.",
       "給設計電源轉換器的工程師使用的電路模擬器，有桌面版與網頁版。",
@@ -268,7 +268,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
     // "Meeting" comes back only when the app records and transcribes meetings itself.
     tagline: b("A brand new Human-AI interface", "全新的人與 AI 介面"),   // Niko, 2026-12-22
-    sub: b("Audio Intelligence, Privately on your device", "語音智慧，隱私留在你的裝置"),
+    sub: b("Private audio intelligence on your device", "語音智慧，隱私留在你的裝置"),
     line: b(
       "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Voice typing works offline; your audio is not uploaded.",
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。",

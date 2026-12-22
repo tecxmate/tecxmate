@@ -567,6 +567,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 @keyframes vte-flow {
   to { stroke-dashoffset: -22; }
 }
+/* the office server's purple dots; the green status dot stays steady */
+@keyframes vte-dot {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
 @keyframes vt-glow {
   0%, 100% { background-color: transparent; }
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
