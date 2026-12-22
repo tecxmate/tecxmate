@@ -131,9 +131,9 @@
   "rs_read": "閱讀研究",
   "rs_more": "更多研究陸續發表。",
   "ph_voicetecx_sub": "語音智慧，隱私留在你的裝置",
-  "ph_voicetecx_line": "你說話，它在任何 App 打好字；你的 AI 也會回話。全部在你的電腦上。",
+  "ph_voicetecx_line": "你說話，它在任何 App 打好字；你的 AI 也會回話。你的聲音留在你的電腦上。",
   "ph_voicetecx_p1": "為繁體中文與臺灣的書寫習慣打造",
-  "ph_voicetecx_p2": "聲音與文字留在你的電腦，不需帳號",
+  "ph_voicetecx_p2": "聲音留在你的電腦，不需帳號",
   "ph_voicetecx_link": "了解更多",
   "ph_tecxwork_sub": "職缺平台與應徵者管理",
   "ph_tecxwork_line": "刊登職缺、篩選履歷，把應徵者從投遞一路推進到錄用，全部在同一個平台。",
@@ -545,7 +545,7 @@
   "vt_mt_c3": "長時間會議",
   "vt_mt_c4": "有時間的文字 · .srt",
   "vt_tb_t": "語音回覆",
-  "vt_with": "你說話，它在任何 App 打好字；你的 AI 也會回話。全部在你的電腦上。",
+  "vt_with": "你說話，它在任何 App 打好字；你的 AI 也會回話。你的聲音留在你的電腦上。",
   "vt_why_t": "在哪裡工作，都能用說的",
   "vt_why_1_t": "任何 AI 代理、任何 App",
   "vt_why_1_d": "終端機裡的 Claude Code、Codex、Cursor，或在 Gmail、Notion 裡直接打字。聊天 App 的語音模式只能用在它自己的輸入框。",
@@ -660,5 +660,7 @@
   "skp_office_t": "給辦公室",
   "skp_price_line": "Premium 開放後的規劃價格：NT$124 ／月（年繳 NT$1,490），或月繳 NT$149。目前尚未開放購買。",
   "vt_fn_twmix_t": "中英夾雜，臺灣的寫法",
-  "sky_nav_download": "下載"
+  "sky_nav_download": "下載",
+  "vtf_contact": "聯絡我們",
+  "vt_faq_more": "安裝說明、發票與其他問題"
 }

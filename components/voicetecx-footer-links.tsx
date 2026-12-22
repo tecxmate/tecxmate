@@ -15,6 +15,7 @@ export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
 export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
+    ["/products/skytecx/support", "vtf_support"],
     ["/products/skytecx#pricing", "vtf_pricing"],
     ["/products/skytecx/terms", "vtf_terms"],
     ["/products/skytecx/refund", "vtf_refund"],
@@ -32,7 +33,7 @@ export function VoiceTecxFooterLinks() {
         </div>
         {/* Two rows, each item kept on one line (Niko, 2026-11-29: "do not let it cut lines") */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-3 text-muted-foreground">
-          <span className="font-medium text-foreground">{t("vtf_support")}</span>
+          <span className="font-medium text-foreground">{t("vtf_contact")}</span>
           <a href={`mailto:${VOICETECX_SUPPORT_EMAIL}`} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-primary">
             <Mail className="h-4 w-4" aria-hidden="true" />
             {VOICETECX_SUPPORT_EMAIL}

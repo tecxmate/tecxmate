@@ -4,11 +4,9 @@ import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxLegalContent } from "@/components/voicetecx-legal-content"
 import type { Metadata } from "next"
 
-// Draft: the effective date and a lawyer's read are pending, so it stays out of search for now. Linked from the
-// VoiceTecx pages for Paddle's domain review (business/PADDLE-FIRST.md).
+// Live launch text (Niko, 2026-12-23: "just go live"); a lawyer's read is still recommended.
 export const metadata: Metadata = {
-  title: "VoiceTecx Refund Policy",
-  robots: { index: false, follow: false },
+  title: "SkyTecx Refund Policy",
 }
 
 export default function Page() {

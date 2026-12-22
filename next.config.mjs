@@ -29,6 +29,7 @@ const nextConfig = {
   // Careers lives on TECXWORK itself; the old /careers page is retired.
   async redirects() {
     return [
+      { source: "/support", destination: "/products/skytecx/support", permanent: false },
       { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
       // DataTecx became CoreTecx's data layer (Niko, 2026-11-30); its old page now lives at CoreTecx's
       { source: "/products/datatecx", destination: "/products/coretecx", permanent: true },

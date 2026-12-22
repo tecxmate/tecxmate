@@ -1,8 +1,10 @@
-# VoiceTecx 退款政策
+# SkyTecx 退款政策
 
-生效日期：2026 年 11 月 29 日・TECXMATE COMPANY LIMITED
+生效日期：2026 年 12 月 23 日・TECXMATE COMPANY LIMITED
 
-**14 天內，無需理由，全額退款。**如果 VoiceTecx 不適合您，請在購買（或年繳續訂）後 14 天內來信 **official@tecxmate.com**，
+**目前尚未販售任何方案**，因此現在沒有需要退款的項目。本政策自 Premium 開放之日起適用。
+
+**14 天內，無需理由，全額退款。**如果 SkyTecx 不適合您，請在購買（或年繳續訂）後 14 天內來信 **official@tecxmate.com**，
 附上訂單編號或購買時的電子郵件，我們會全額退款。
 
 - 由擔任賣方的 **Paddle** 辦理退款，退回原付款的卡片或帳戶；銀行入帳通常需 7–14 個工作天。
