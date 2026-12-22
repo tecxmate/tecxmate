@@ -722,7 +722,7 @@ export function VoiceTecxIntro() {
             </div>
           ))}
           <article className={`${ITEM} !w-[70%] md:!w-auto rounded-2xl bg-primary text-white p-5 flex flex-col justify-center`}>
-            <p className="text-5xl font-semibold tracking-tight tabular-nums text-white">0</p>
+            {/* Worded with care (Niko, 2026-12-23): one test on our own text set, about leaving correct text alone. */}
             <p className="text-lg font-semibold mb-2 text-white">{t("vt_s_zero_t")}</p>
             <p className="text-sm leading-relaxed text-white/85">{t("vt_s_zero_d")}</p>
           </article>
