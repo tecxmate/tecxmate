@@ -63,6 +63,7 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 - Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, SkyTecx (the Mac voice app, named VoiceTecx until 2026-12-20; VoiceTecx is now the speech model and VoiceTecx Enterprise), CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko,
   2026-12-05): leave it out of new posts and the boilerplate.
 - Never say we work with 數位發展部. BizMap: name sources, never methods.
+- No slogans and no AI-sounding filler (Niko, 2026-12-22). In Chinese, never 打造、賦能、助力、一站式、全方位、無縫、引領未來 or 開啟…新時代; use plain verbs such as 開發、做、建置. In English, never "unlock", "empower", "seamless", "game-changer" or "the future of". No em dashes, no hashtags in posts, no lists of three adjectives for rhythm.
 - No "X, not Y" constructions. English and Traditional Chinese, each written natively, not translated word for word.
   No Vietnamese.
 - No partner logo without the partner's written permission.
@@ -73,7 +74,7 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 electronics and PCB simulator), SkyTecx (on-device dictation for Mac), CoreTecx (enterprise AI on your own servers)
 and TecxWork (job board and applicant tracking). Learn more at www.tecxmate.com.
 
-**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、SkyTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
+**中文.** TECXMATE 為臺灣企業開發 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、SkyTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
 
 ## Publishing a post
 
