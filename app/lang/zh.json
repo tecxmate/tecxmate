@@ -690,5 +690,22 @@
   "rs_d_interactive": "互動版本",
   "vtf_new": "新功能",
   "skp_line_q": "現在就需要更多時間？",
-  "skp_line_a": "用 LINE 跟我們說"
+  "skp_line_a": "用 LINE 跟我們說",
+  "blog_no_match": "找不到符合條件的文章。",
+  "blog_clear_filters": "清除篩選",
+  "blog_load_failed": "無法載入文章，請稍後再試。",
+  "blog_found_one": "找到 {n} 篇文章",
+  "blog_found_many": "找到 {n} 篇文章",
+  "blog_tagged": "標籤「{x}」",
+  "blog_in_category": "分類「{x}」",
+  "blog_matching": "符合「{x}」",
+  "nf_title": "找不到頁面",
+  "nf_body": "您要找的頁面不存在，或已經移到別處。",
+  "nf_home": "回首頁",
+  "nf_quote": "索取報價",
+  "about_value_llc": "有限責任公司",
+  "about_value_taiwan": "臺灣",
+  "about_value_us": "美國",
+  "about_value_vietnam": "越南",
+  "about_value_hcmc": "胡志明市"
 }

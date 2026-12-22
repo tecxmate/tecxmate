@@ -690,5 +690,22 @@
   "rs_d_interactive": "Interactive version",
   "vtf_new": "What's new",
   "skp_line_q": "Need more minutes now?",
-  "skp_line_a": "Message us on LINE"
+  "skp_line_a": "Message us on LINE",
+  "blog_no_match": "No posts found matching your criteria.",
+  "blog_clear_filters": "Clear filters",
+  "blog_load_failed": "Failed to load blog posts. Please try again later.",
+  "blog_found_one": "Found {n} post",
+  "blog_found_many": "Found {n} posts",
+  "blog_tagged": "tagged with \"{x}\"",
+  "blog_in_category": "in category \"{x}\"",
+  "blog_matching": "matching \"{x}\"",
+  "nf_title": "Page Not Found",
+  "nf_body": "The page you're looking for doesn't exist or has been moved.",
+  "nf_home": "Go home",
+  "nf_quote": "Get a quote",
+  "about_value_llc": "Limited Liability Company (LLC)",
+  "about_value_taiwan": "Taiwan",
+  "about_value_us": "US",
+  "about_value_vietnam": "Vietnam",
+  "about_value_hcmc": "Ho Chi Minh City"
 }
