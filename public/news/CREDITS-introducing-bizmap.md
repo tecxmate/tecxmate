@@ -23,3 +23,11 @@ Screenshots of TECXMATE's own product, captured 2026-12-22 from the public sampl
 | introducing-bizmap-shot-2-zh.jpg | https://map.tecxmate.com/tbis/sample/cafe_supply, 第 1 週 · 星期二 route (captured 2026-12-22) | TECXMATE's own product |
 | introducing-bizmap-shot-3.jpg | https://map.tecxmate.com/tbis/sample/territory-cafe_supply/en, section 1 map (captured 2026-12-22) | TECXMATE's own product |
 | introducing-bizmap-shot-3-zh.jpg | https://map.tecxmate.com/tbis/sample/territory-cafe_supply, section 1 map (captured 2026-12-22) | TECXMATE's own product |
+
+## Cover
+
+| File | Pexels page | Photographer | Licence | Screen |
+| --- | --- | --- | --- | --- |
+| introducing-bizmap-light.jpg, introducing-bizmap-dark.jpg | https://www.pexels.com/photo/7873103/ | Pexels (no name in the image metadata) | Pexels licence (https://www.pexels.com/license/) | TECXMATE's own product, composited: the BizMap web map at map.tecxmate.com (light theme in -light.jpg, dark theme in -dark.jpg) |
+
+The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 1600×900.
