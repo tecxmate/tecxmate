@@ -398,103 +398,57 @@ export const defaultContent: SiteContent = {
     },
   },
   about: {
-    subtitle: M(
-      "Empowering SMEs and Founders with premier technology consultancy and solutions",
-      "",
-      "以頂尖的技術顧問與解決方案，賦能中小企業與創辦人",
-    ),
+    subtitle: M("We build frontier AI products.", "", "我們打造前沿 AI 產品。"),
     sections: [
       {
-        id: "mission",
-        heading: M("Our Mission", "", "我們的使命"),
+        id: "who-we-are",
+        heading: M("Who We Are", "", "關於我們"),
         paragraphs: [
           M(
-            "At TECXMATE, we believe that technology should be accessible and transformative for businesses of all sizes. We are an LLC headquartered in Ho Chi Minh City, Vietnam, with operations in Taiwan, the US, and Vietnam. We specialize in delivering cutting-edge technology solutions that help SMEs and startups thrive in the digital age.",
+            "TECXMATE COMPANY LIMITED builds frontier AI products. We are a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, and we operate in Taiwan, the US and Vietnam.",
             "",
-            "在 TECXMATE，我們相信技術應該人人可用，並為各種規模的企業帶來實質改變。我們是一家總部位於越南胡志明市的有限責任公司，業務遍及台灣、美國與越南。我們專注於提供尖端技術解決方案，協助中小企業與新創在數位時代中成長茁壯。",
+            "TECXMATE COMPANY LIMITED 打造前沿 AI 產品。我們是總部位於越南胡志明市的有限責任公司，在臺灣、美國與越南營運。",
           ),
           M(
-            "We incorporate AI into our core operations while leveraging human talents to achieve maximum delivery speed and product quality. Our mission is to give every business the tools they need to stay competitive and benefit from the world of modern technology.",
+            "Our products run in the browser, on the Mac and on our customers' own servers.",
             "",
-            "我們將 AI 導入核心營運，並結合人才的專業判斷，以達到最快的交付速度與最佳的產品品質。我們的使命是讓每一家企業都能取得所需工具，保持競爭力並從現代技術中獲益。",
+            "我們的產品可在瀏覽器、Mac 與客戶自有的伺服器上運作。",
           ),
         ],
         bullets: [],
       },
       {
-        id: "what-we-do",
-        heading: M("What We Do", "", "我們提供什麼"),
-        paragraphs: [
-          M(
-            "We provide comprehensive technology consultancy and solutions, including:",
-            "",
-            "我們提供全方位的技術顧問與解決方案，包括：",
-          ),
-        ],
+        id: "products",
+        heading: M("Our Products", "", "我們的產品"),
+        paragraphs: [M("We build five products:", "", "我們打造五項產品：")],
         bullets: [
           M(
-            "AI Application Development - Building intelligent applications powered by machine learning, NLP, and computer vision",
+            "BizMap (Taiwan Business Map): a map of the businesses registered in Taiwan, with district data from government open datasets.",
             "",
-            "AI 應用開發 – 打造以機器學習、自然語言處理與電腦視覺驅動的智慧應用",
+            "BizMap（臺灣商業地圖）：臺灣登記商業的地圖，並結合政府開放資料的行政區資訊。",
           ),
+          M("Voltecx: a power electronics and PCB simulator.", "", "Voltecx：電力電子與 PCB 模擬器。"),
           M(
-            "Business Automation - Automating workflows, streamlining operations, and integrating systems",
+            "SkyTecx: a private voice and audio app for Mac. VoiceTecx Enterprise brings it to teams on their own server.",
             "",
-            "企業流程自動化 – 自動化工作流程、精簡營運並整合系統",
+            "SkyTecx：Mac 上的私人語音與音訊應用程式。VoiceTecx 企業版讓團隊在自有伺服器上使用。",
           ),
+          M("CoreTecx: enterprise AI that runs on your own servers.", "", "CoreTecx：在企業自有伺服器上運作的企業 AI。"),
           M(
-            "AI Chatbot Development - Building chatbots for Line, Messenger, Telegram, and customer service automation",
+            "TecxWork: a job board and applicant tracking system for hiring in Taiwan.",
             "",
-            "AI 聊天機器人開發 – 建置 Line、Messenger、Telegram 聊天機器人與客服自動化",
-          ),
-          M(
-            "Digital Transformation - Helping businesses transform their operations with modern technology",
-            "",
-            "數位轉型 – 協助企業以現代技術轉型營運",
+            "TecxWork：在臺灣招募人才的職缺平台與應徵者追蹤系統（ATS）。",
           ),
         ],
       },
       {
-        id: "approach",
-        heading: M("Our Approach", "", "我們的做法"),
+        id: "organisations",
+        heading: M("Working With Organisations", "", "與企業合作"),
         paragraphs: [
           M(
-            "We combine the power of AI with human expertise to deliver fast, high-quality solutions. Our approach focuses on:",
+            "Organisations can run a pilot or a custom deployment of our products. Each one is agreed in writing.",
             "",
-            "我們結合 AI 的效率與人的專業判斷，快速交付高品質的解決方案。我們的做法著重於：",
-          ),
-        ],
-        bullets: [
-          M(
-            "Fast delivery without compromising quality",
-            "",
-            "快速交付，且不犧牲品質",
-          ),
-          M(
-            "Innovative solutions tailored to your business needs",
-            "",
-            "依您的業務需求量身打造的創新解決方案",
-          ),
-          M(
-            "Cost-effective solutions for SMEs and startups",
-            "",
-            "為中小企業與新創打造的高性價比方案",
-          ),
-          M(
-            "Ongoing support and partnership",
-            "",
-            "持續的支援與長期合作",
-          ),
-        ],
-      },
-      {
-        id: "why-choose",
-        heading: M("Why Choose TECXMATE", "", "為什麼選擇 TECXMATE"),
-        paragraphs: [
-          M(
-            "We serve clients worldwide with professional, high-quality technology solutions. Whether you're a startup looking to build your first AI application or an established SME seeking to automate operations, we're here to help you build the future.",
-            "",
-            "我們以專業、高品質的技術解決方案服務全球客戶。無論您是正要打造第一個 AI 應用的新創，或是希望自動化營運的成熟中小企業，我們都能協助您打造未來。",
+            "企業可以試用我們的產品，或進行客製部署。每項合作都以書面協議約定。",
           ),
         ],
         bullets: [],
