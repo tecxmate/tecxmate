@@ -61,7 +61,7 @@ export function ResearchContent() {
               )}
               <div className="p-6 flex flex-col flex-1">
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
-                  {s.project} · {s.topic[lang]} · {monthLabel(s.month, lang)}
+                  {s.project} · {s.topic[lang]} <span className="whitespace-nowrap">· {monthLabel(s.month, lang)}</span>
                 </p>
                 <h2 className="text-xl font-semibold text-foreground mb-2">{s.title[lang]}</h2>
                 <p className="text-muted-foreground leading-relaxed flex-1">{s.finding[lang]}</p>
