@@ -2,6 +2,18 @@ import { siteUrl } from "@/lib/site-url"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 
+// XML attribute escaping for URLs
+const attr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
+
+const IMAGE_TYPES: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" }
+
+// media:content, not enclosure: an RSS enclosure needs the file's byte length, which a post does not carry
+function media(baseUrl: string, image: string) {
+  const url = new URL(image, `${baseUrl}/`)
+  const type = IMAGE_TYPES[url.pathname.split(".").pop()?.toLowerCase() ?? ""]
+  return `<media:content url="${attr(url.href)}" medium="image"${type ? ` type="${type}"` : ""}/>`
+}
+
 export async function GET() {
   const baseUrl = siteUrl()
   const content = await readContent({ revalidate: 60 })
@@ -12,10 +24,10 @@ export async function GET() {
   const posts = await getAllPosts()
 
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>TECXMATE Blog</title>
-    <description>Insights, tutorials, and updates from our team of technology consultancy experts</description>
+    <description>News from TECXMATE: frontier AI products.</description>
     <link>${baseUrl}/blog</link>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-US</language>
@@ -23,7 +35,7 @@ export async function GET() {
     <pubDate>${new Date().toUTCString()}</pubDate>
     <ttl>60</ttl>
     <image>
-      <url>${baseUrl}/tecxmate-logo-cropped.png</url>
+      <url>${baseUrl}/graphics/tecxmate-logo-cropped.png</url>
       <title>TECXMATE Blog</title>
       <link>${baseUrl}/blog</link>
     </image>
@@ -35,7 +47,7 @@ export async function GET() {
       <guid isPermaLink="true">${baseUrl}/blog/${encodeURIComponent(post.slug)}</guid>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
       <category><![CDATA[${post.category}]]></category>
-      ${post.coverImage ? `<enclosure url="${post.coverImage}" type="image/jpeg"/>` : ''}
+      ${post.coverImage ? media(baseUrl, post.coverImage) : ''}
     </item>
     `).join('')}
   </channel>
