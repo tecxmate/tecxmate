@@ -21,3 +21,11 @@ Screenshots of TECXMATE's own product, captured 2026-12-22 from the public pages
 | tecxwork-shot-2.jpg | https://work.tecxmate.com/recruiter/65 (English) | TECXMATE's own product |
 | tecxwork-shot-2-zh.jpg | https://work.tecxmate.com/recruiter/65 (中 selected) | TECXMATE's own product |
 | tecxwork-shot-3.jpg | https://work.tecxmate.com/how-it-works, "One application, two records" (English only; used in both languages) | TECXMATE's own product |
+
+## Cover
+
+| File | Pexels page | Photographer | Licence | Screen |
+| --- | --- | --- | --- | --- |
+| introducing-tecxwork-light.jpg, introducing-tecxwork-dark.jpg | https://www.pexels.com/photo/4884117/ | Pexels (no name in the image metadata) | Pexels licence (https://www.pexels.com/license/) | TECXMATE's own product, composited: the Jobs page of the demo career fair at work.tecxmate.com/jobs, captured 2026-12-22 at 1440×900 (2× scale), no sign-in; the companies and jobs are samples (same screen in -light.jpg and -dark.jpg) |
+
+The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 1600×900.
