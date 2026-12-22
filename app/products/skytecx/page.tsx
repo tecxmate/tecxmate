@@ -24,10 +24,10 @@ const title = "SkyTecx – Private Assistant and Audio Intelligence"
 const voiceTecxShareImage = {
   // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
   // and some link-preview apps do not follow redirects for images.
-  url: "https://www.tecxmate.com/products/skytecx-share-3.png",
+  url: "https://www.tecxmate.com/products/skytecx-share-4.png",
   width: 1200,
   height: 630,
-  alt: "SkyTecx – Private Assistant and Audio Intelligence / 私密助理與語音智慧",
+  alt: "SkyTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧",
 }
 
 export const metadata: Metadata = {
