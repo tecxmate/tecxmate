@@ -28,8 +28,7 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
             <span className="sr-only">SkyTecx{spec.tagline ? ` – ${tx(spec.tagline)}` : ""}</span>
           </h1>
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
-          {/* Claude now has its own voice mode; SkyTecx works with it and everywhere else (Niko, 2026-12-20, from the
-              release session's brief). Names Claude as a fact only: no endorsement, no Claude UI or logo. */}
+          {/* Under "A brand new Human-AI interface": what it does, in one line (Niko, 2026-12-22: talk back works now). */}
           <p className="mt-3 text-base lg:text-lg text-muted-foreground [text-wrap:balance]">{t("vt_with")}</p>
           <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">
             {ctas.map((c) => (

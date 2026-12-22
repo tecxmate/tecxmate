@@ -52,7 +52,8 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     label: b("Operates your computer (clicks, types)", "操作你的電腦（點擊、輸入）"),
     cells: [
-      b("Coming", "即將推出"),
+      // Not this one: you talk with your AI and it does the work (Niko, 2026-12-22: not stable enough to take over).
+      b("No: your AI does the work, you talk with it", "不會：由你的 AI 動手，你跟它對話"),
       b("Yes, live screen video", "有，即時畫面串流"),
       b("Yes (beta, in Cowork and Claude Code)", "有（測試版，在 Cowork 與 Claude Code）"),
       YES,
