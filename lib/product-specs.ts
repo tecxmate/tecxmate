@@ -316,7 +316,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       },
     ],
     metaDescription:
-      "SkyTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice and text never leave your computer.",
+      "SkyTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice never leaves your computer.",
   },
   {
     id: "tecxwork",
