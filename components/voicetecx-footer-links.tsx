@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Mail, Phone } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { company } from "@/lib/company"
+import { SkyTecxPhoneDownload } from "@/components/skytecx-phone-download"
 
 /** VoiceTecx support contacts (Niko, 2026-11-29): the company address and the Taiwan and Vietnam phone numbers. */
 export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
@@ -16,6 +17,7 @@ export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
     ["/products/skytecx/support", "vtf_support"],
+    ["/products/skytecx/whats-new", "vtf_new"],
     ["/products/skytecx#pricing", "vtf_pricing"],
     ["/products/skytecx/terms", "vtf_terms"],
     ["/products/skytecx/refund", "vtf_refund"],
@@ -24,6 +26,7 @@ export function VoiceTecxFooterLinks() {
   ]
   return (
     <nav aria-label="SkyTecx" className="border-t border-border bg-muted">
+      <SkyTecxPhoneDownload />
       <div className="container px-4 md:px-6 max-w-6xl py-6 flex flex-col gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href="/products/skytecx" className="font-semibold text-foreground">SkyTecx</Link>

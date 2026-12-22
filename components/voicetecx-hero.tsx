@@ -1,10 +1,11 @@
 "use client"
 
-import { Fragment } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
-import type { Bi, ProductSpec } from "@/lib/product-specs"
+import { pillButton } from "@/components/ui/pill-button"
+import { VOICETECX_WIN_ZIP, type Bi, type ProductSpec } from "@/lib/product-specs"
 
 /**
  * The VoiceTecx page in the Apple style (Niko, 2026-11-29): one menu bar only (the site's), then the hero: the
@@ -27,11 +28,42 @@ export function phrases(text: string) {
     ))
 }
 
+/**
+ * SkyTecx's calls to action, in the hero and the closing band: one Download button and the waitlist, then the other
+ * ways in as small text links. `ctas` is spec.ctas: the first two are buttons, the rest links.
+ */
+export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-center" }: { ctas: ProductSpec["ctas"]; className?: string; rowClassName?: string }) {
+  const { language } = useLanguage()
+  const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
+  // Download gives the file for this computer, as the top bar's button does.
+  const [onWindows, setOnWindows] = useState(false)
+  useEffect(() => setOnWindows(/Windows/i.test(navigator.userAgent)), [])
+  return (
+    <div className={`flex flex-col gap-3 ${className}`}>
+      <div className={`flex flex-wrap gap-2 sm:gap-2.5 ${rowClassName}`}>
+        {ctas.slice(0, 2).map((c) => (
+          <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : c.href} className={pillButton(!!c.primary)}>
+            {tx(c.label)}
+          </a>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground">
+        {ctas.slice(2).map((c, i) => (
+          <Fragment key={c.href}>
+            {i > 0 && <span aria-hidden="true"> · </span>}
+            <a href={c.href} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
+              {tx(c.label)}
+            </a>
+          </Fragment>
+        ))}
+      </p>
+    </div>
+  )
+}
+
 export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
   const { language, t } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
-  // Mac, Windows and the founder offer (Niko, 2026-12-05)
-  const ctas = spec.ctas.slice(0, 3)
   return (
     <section id="top" className="scroll-mt-28 pt-4 md:pt-16 pb-16 md:pb-24 overflow-hidden">
       {/* Side by side on wider screens, the scene on the left so it is seen without scrolling (Niko, 2026-11-29);
@@ -48,21 +80,7 @@ export function VoiceTecxHero({ spec }: { spec: ProductSpec }) {
           {spec.tagline && <p className="mt-4 text-2xl lg:text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance]">{tx(spec.tagline)}</p>}
           {/* Under "A brand new Human-AI interface": what it does, in one line (Niko, 2026-12-22: talk back works now). */}
           <p className="mt-3 text-base lg:text-lg text-muted-foreground [text-wrap:pretty]">{phrases(t("vt_with"))}</p>
-          <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-2.5">
-            {ctas.map((c) => (
-              <a
-                key={c.href}
-                href={c.href}
-                className={
-                  c.primary
-                    ? "whitespace-nowrap rounded-full px-6 py-3 font-semibold bg-primary text-white hover:bg-[#6b3fcc] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
-                    : "whitespace-nowrap rounded-full px-6 py-3 font-semibold border border-foreground/30 text-foreground hover:border-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
-                }
-              >
-                {tx(c.label)}
-              </a>
-            ))}
-          </div>
+          <SkyTecxCtas ctas={spec.ctas} className="mt-7 items-center md:items-start" rowClassName="justify-center md:justify-start" />
         </div>
       </div>
     </section>
