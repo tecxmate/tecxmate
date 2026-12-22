@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   description: "TECXMATE COMPANY LIMITED builds frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
   keywords: [
     "About TECXMATE",
-    "technology consultancy team",
-    "AI development company",
-    "Vietnam tech consultancy",
-    "business automation experts",
-    "digital transformation consultants",
-    "SME technology solutions",
-    "startup consulting team"
+    "frontier AI products",
+    "AI product company",
+    "BizMap",
+    "Voltecx",
+    "SkyTecx",
+    "CoreTecx",
+    "TecxWork"
   ].join(", "),
   alternates: {
     canonical: `${baseUrl}/about`,

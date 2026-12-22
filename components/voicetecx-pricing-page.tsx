@@ -101,6 +101,11 @@ export function SkyTecxPricing() {
         <div className="mt-8">
           <NotifyBox />
         </div>
+        {/* For people who use up the 300 minutes before Premium opens (Niko, 2026-12-23). */}
+        <p className="mt-5 text-base text-muted-foreground">
+          {t("skp_line_q")}{" "}
+          <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className="inline-block py-2 font-semibold text-primary hover:underline">{t("skp_line_a")}</a>
+        </p>
       </div>
     </section>
   )
