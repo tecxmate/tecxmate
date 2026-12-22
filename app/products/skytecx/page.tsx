@@ -19,12 +19,12 @@ const description =
 const title = "SkyTecx – Private Assistant and Audio Intelligence"
 
 // The link-preview picture (LINE, Facebook, X, Slack): the hero scene (MacBook screen, the person speaking,
-// ⌥ Space), then the app icon, wordmark and tagline in both languages.
+// no shortcut keys, since people set their own), then the app icon, wordmark and tagline in both languages.
 // The main parts sit in the middle, so apps that crop it to a square still show them.
 const voiceTecxShareImage = {
   // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
   // and some link-preview apps do not follow redirects for images.
-  url: "https://www.tecxmate.com/products/skytecx-share-4.png",
+  url: "https://www.tecxmate.com/products/skytecx-share-5.png",
   width: 1200,
   height: 630,
   alt: "SkyTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧",
