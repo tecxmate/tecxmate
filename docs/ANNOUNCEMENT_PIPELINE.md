@@ -34,7 +34,8 @@ Niko, or any product session, sends tecxpost the news. A good request holds:
 
 - One branch `news/<slug>` from `origin/main`, one draft PR, with only the post, its pictures and nothing else.
 - Send Niko the headline, the deck, the lead in both languages, the open gaps and the preview link
-  (`https://tecxmate-website-git-news-<slug>-…vercel.app/blog/<slug>`).
+  (`https://news-<slug>-tecxmate-site.niko-tecx.workers.dev/blog/<slug>`, uploaded with
+  `pnpm cf:build && pnpm cf:preview news-<slug>`; Vercel is off).
 
 ## 5. Publish
 
