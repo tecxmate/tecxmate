@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from "react"
 import Link from "next/link"
 import { Wordmark } from "@/components/brand/logo"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
-import { Menu, X, Globe, ChevronDown, ArrowUpRight } from "lucide-react"
+import { Menu, X, Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
@@ -13,6 +13,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
 import { SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
+import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
 
 const DEFAULT_SECTIONS: SectionVisibility = {
   hero: true,
@@ -43,9 +44,13 @@ export function Navbar() {
   // name (Niko, 2026-12-02)
   const onNews = pathname?.startsWith("/blog") ?? false
   const { language, setLanguage, t } = useLanguage()
+  // On the SkyTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
+  // the Mac app everywhere else.
+  const [onWindows, setOnWindows] = useState(false)
 
   useEffect(() => {
     setMounted(true)
+    setOnWindows(/Windows/i.test(navigator.userAgent))
   }, [])
 
   useEffect(() => {
@@ -103,7 +108,7 @@ export function Navbar() {
             (Niko, 2026-11-29); everywhere else, the company wordmark. */}
         {onVoiceTecx ? (
           <Link href="/products/skytecx" className="flex items-baseline gap-2" aria-label="SkyTecx">
-            <span className="text-2xl">
+            <span className="text-xl md:text-2xl">
               <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
             </span>
           </Link>
@@ -184,15 +189,24 @@ export function Navbar() {
             languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
             size in both languages, so nothing beside it moves. */}
         <div className="flex items-center gap-1 md:gap-2">
+          {onVoiceTecx && (
+            <a
+              href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
+              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#8c52ff] px-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] md:h-10 md:gap-1.5 md:text-sm lg:px-5"
+            >
+              <Download className="hidden h-3.5 w-3.5 min-[380px]:block md:h-4 md:w-4" />
+              {t("sky_nav_download")}
+            </a>
+          )}
           <Button
             variant="ghost"
-            className="flex items-center justify-center gap-1.5 h-8 min-w-[5.25rem] rounded-full border border-border px-3 text-sm md:h-10 md:min-w-[8.5rem] md:gap-2 md:rounded-md md:border-0 md:px-4"
+            className={`flex items-center justify-center gap-1.5 h-8 rounded-full border border-border text-sm md:h-10 ${onVoiceTecx ? "min-w-0 px-2.5 lg:min-w-[8.5rem]" : "min-w-[5.25rem] px-3 md:min-w-[8.5rem]"} md:gap-2 md:rounded-md md:border-0 md:px-4`}
             onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
             aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
           >
             <Globe className="h-3.5 w-3.5 md:h-4 md:w-4" />
-            <span className="md:hidden">{mounted ? shortLabels[language] : shortLabels.en}</span>
-            <span className="hidden md:inline">{mounted ? languageLabels[language] : languageLabels.en}</span>
+            <span className={onVoiceTecx ? "lg:hidden" : "md:hidden"}>{mounted ? shortLabels[language] : shortLabels.en}</span>
+            <span className={onVoiceTecx ? "hidden lg:inline" : "hidden md:inline"}>{mounted ? languageLabels[language] : languageLabels.en}</span>
           </Button>
           <div className="flex">
             <ThemeToggle />
