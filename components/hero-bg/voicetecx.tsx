@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
+import { SkyFace } from "@/components/skytecx-face"
 
 /**
  * Home hero background for VoiceTecx (Niko, 2026-11-29): how dictation happens, told symbolically, not technically.
@@ -100,17 +101,13 @@ function Link({ vertical }: { vertical?: boolean }) {
   )
 }
 
-// the voice model: a chip whose cells light in turn while it listens, rings pulsing out
+// SkyTecx itself: the •‿• face on its pill (the product's icon everywhere, Niko 2026-12-22), rings pulsing out
 function Model() {
   return (
-    <div className="relative grid h-14 w-14 md:h-20 md:w-20 shrink-0 place-items-center">
-      <span className="hbg-vt-ring absolute inset-0 rounded-2xl border-2 border-[#8c52ff]" />
-      <span className="hbg-vt-ring absolute inset-0 rounded-2xl border-2 border-[#8c52ff]" style={{ animationDelay: "0.9s" }} />
-      <div className="relative grid h-full w-full grid-cols-3 gap-1.5 md:gap-2 rounded-2xl border-2 border-[#8c52ff] bg-[rgb(var(--hero-bg))] p-2.5 md:p-3.5">
-        {Array.from({ length: 9 }, (_, i) => (
-          <span key={i} className="hbg-vt-cell rounded-full bg-[#8c52ff]" style={{ animationDelay: `${(0.5 + ((i * 4) % 9) * 0.09).toFixed(2)}s` }} />
-        ))}
-      </div>
+    <div className="relative grid shrink-0 place-items-center">
+      <span className="hbg-vt-ring absolute inset-0 rounded-full border-2 border-[#8c52ff]" />
+      <span className="hbg-vt-ring absolute inset-0 rounded-full border-2 border-[#8c52ff]" style={{ animationDelay: "0.9s" }} />
+      <SkyFace className="relative text-2xl md:text-4xl ring-2 ring-[#8c52ff]" />
     </div>
   )
 }

@@ -243,6 +243,9 @@ export function HeroLineup() {
   const action = (id: string, href: string) => {
     const c = PRODUCT_SPECS.find((p) => p.id === id)?.ctas.find((x) => x.primary)
     if (!c) return { label: t("ph_read_more"), href }
+    // SkyTecx: the home slide opens the product page first; the download button is on that page and in its top bar
+    // (Niko, 2026-12-22).
+    if (id === "voicetecx") return { label: t("ph_read_more"), href }
     // A file download (VoiceTecx's .dmg) is useless on a phone, so the button says Download now and opens the
     // product page, where Mac and Windows each have their own button (Niko, 2026-12-06).
     if (/\.(dmg|zip|exe|msi)(\?|$)/i.test(c.href)) return { label: t("hero_download_now"), href }
