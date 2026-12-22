@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Hash, Lock, Mail, MessageCircle, Mic, Subtitles, Users, Volume2, X,
+  ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Lock, MessageCircle, Mic, Subtitles, Users, Volume2, X,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
@@ -443,35 +443,6 @@ function FilesArt() {
   )
 }
 
-/** 01: one voice, every app: real messages in the apps people use, as overlapping cards. */
-function AnyAppArt() {
-  const { t } = useLanguage()
-  const cards: { icon: LucideIcon; app: string; to: Key; text: Key; tilt: string }[] = [
-    { icon: MessageCircle, app: "LINE", to: "vt_fn_app1_to", text: "vt_fn_app1_text", tilt: "md:-rotate-3 md:translate-y-6" },
-    { icon: Mail, app: "Mail", to: "vt_fn_app2_to", text: "vt_fn_app2_text", tilt: "md:rotate-1 md:-translate-y-2 md:z-10" },
-    { icon: Hash, app: "Slack", to: "vt_fn_app3_to", text: "vt_fn_app3_text", tilt: "md:rotate-3 md:translate-y-8" },
-  ]
-  return (
-    <div className="flex flex-col gap-4 md:flex-row md:gap-0" aria-hidden="true">
-      {cards.map(({ icon: Icon, app, to, text, tilt }, i) => (
-        <div
-          key={app}
-          className={`rounded-2xl border border-white/10 bg-[#2a2833] p-4 text-white shadow-2xl md:w-1/3 ${i > 0 ? "md:-ml-6" : ""} ${tilt}`}
-        >
-          <div className="mb-3 flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20">
-              <Icon className="h-4 w-4 text-primary" />
-            </span>
-            <span className="text-xs text-white/50">{app}</span>
-            <span className="text-sm font-semibold">{t(to)}</span>
-          </div>
-          <p className="text-sm leading-relaxed text-white/85">{t(text)}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /** 02: what VoiceTecx writes: Chinese and English in one sentence, written properly. */
 function MixedArt() {
   const parts: [string, boolean][] = [
@@ -663,11 +634,12 @@ function AgentArt() {
 
 /**
  * Everyday scenes (Niko, 2026-12-22): real people at real computers, SkyTecx's pill at the top of the screen while
- * they talk: a chat with a friend, a comment on a post, and a coding agent in a terminal (developer words there).
+ * they talk: a chat with a friend, an email, a comment on a post, and a coding agent in a terminal (developer words there).
  * Photos from Pexels (free licence: cottonbro studio, and a home-office shot), with our own screen drawn on.
  */
 const SCENES = [
   { key: "chat", title: "vt_ev_1_t", body: "vt_ev_1_d" },
+  { key: "mail", title: "vt_ev_4_t", body: "vt_ev_4_d" },
   { key: "social", title: "vt_ev_2_t", body: "vt_ev_2_d" },
   { key: "dev", title: "vt_ev_3_t", body: "vt_ev_3_d" },
 ] as const
@@ -703,13 +675,8 @@ export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
     <>
-      <Chapter id="overview" title="vt_fn_any_t" dark>
-        <div className="mx-auto max-w-4xl md:pb-8">
-          <AnyAppArt />
-        </div>
-      </Chapter>
-
-      <Chapter id="everyday" title="vt_ev_t">
+      {/* Photos of real use under "Speak into any app" (Niko, 2026-12-22), in place of the three app cards */}
+      <Chapter id="overview" title="vt_fn_any_t">
         <Scenes />
       </Chapter>
 
