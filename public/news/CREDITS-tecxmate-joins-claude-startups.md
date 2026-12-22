@@ -12,8 +12,4 @@ The photo is cropped to 3:2 and resized to 1600×1067. Its caption describes the
 
 ## Cover
 
-| File | Pexels page | Photographer | Licence | Screen |
-| --- | --- | --- | --- | --- |
-| tecxmate-joins-claude-startups-light.jpg, tecxmate-joins-claude-startups-dark.jpg | https://www.pexels.com/photo/7698715/ | Yan Krukov (from the image metadata: krukphoto.com) | Pexels licence (https://www.pexels.com/license/) | None composited: the photo is used as taken. The laptop screen in the photo is not legible. No Anthropic or Claude logos, interface or imagery are used |
-
-Cropped to 16:9 and resized to 1600×900. A small illegible mark on the pen holder was darkened. The same image is used for -light.jpg and -dark.jpg.
+tecxmate-joins-claude-startups-light.jpg and -dark.jpg: a text lockup made by TECXMATE: the word "Anthropic" set in Inter (plain text, not Anthropic's logo), a slash, and the tecxmate wordmark, with the line "Claude Startups program". No stock photo.
