@@ -274,7 +274,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。",
     ),
     // Launch shape A (docs/launch/LAUNCH-PLAN.md, 2026-12-22): SkyTecx 1.0, free during launch; Windows stays a beta.
-    status: b("Free during launch · Mac · Windows beta", "上線期間免費 · Mac · Windows 測試版"),
+    status: b("300 free minutes a month · Mac · Windows beta", "每月免費 300 分鐘 · Mac · Windows 測試版"),
     ctas: [
       // Our own download address, which sends people on to the current file (app/products/skytecx/download).
       { label: b("Download for Mac", "下載 Mac 版"), href: "/products/skytecx/download", primary: true },

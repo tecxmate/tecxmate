@@ -59,8 +59,8 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
         a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch SkyTecx on. Then check that the right microphone is chosen in System Settings › Sound.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 SkyTecx 打開。再到「系統設定 › 聲音」確認選對了麥克風。"),
       },
       {
-        q: b("The app says my 30 free minutes are used up", "App 說我的 30 分鐘免費時間用完了"),
-        a: b("The current Mac version still counts free use: unlimited for the first 7 days, then 30 minutes a month. Nothing is for sale yet, so if you reach the limit, write to us and we will help.", "目前的 Mac 版仍會計算免費用量：前 7 天不限，之後每月 30 分鐘。現在還沒有販售任何方案，如果你用完了，請寫信給我們，我們會協助你。"),
+        q: b("The app says my free minutes are used up", "App 說我的免費時間用完了"),
+        a: b("SkyTecx has no limit for the first 7 days, then 300 free minutes of speech a month. If the app shows a smaller number, update it to get 300. Premium isn't for sale yet, so if you need more, write to us.", "SkyTecx 前 7 天不限時間，之後每月免費 300 分鐘語音。如果 App 顯示的數字比較少，更新後就是 300 分鐘。Premium 尚未開放購買，需要更多時間請寫信給我們。"),
       },
       {
         q: b("Report a problem", "回報問題"),
@@ -92,7 +92,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     items: [
       {
         q: b("Do I have to pay?", "需要付費嗎？"),
-        a: b("Not now. Nothing is for sale yet. We will tell you 30 days before Premium opens, and a free plan stays.", "現在不用，目前還沒有販售任何方案。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
+        a: b("No. You get 300 free minutes a month after a first week with no limit. We will tell you 30 days before Premium opens, and a free plan stays.", "不用。第一週不限時間，之後每月免費 300 分鐘。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
         link: { href: "/products/skytecx#pricing", label: b("See the planned price", "看規劃中的價格") },
       },
       {

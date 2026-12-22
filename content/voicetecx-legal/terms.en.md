@@ -5,9 +5,10 @@ SkyTecx was formerly named VoiceTecx. VoiceTecx is now the name of its speech mo
 Effective 23 December 2026 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using SkyTecx you agree to these terms.
 
 ## 1. Free use
-SkyTecx is free of charge while we launch, and nothing is for sale yet. A version of the app may limit how much speech
-you can use each month; the app shows you the limit that applies. We will tell you at least 30 days before Premium
-opens, and a free plan stays after that. The Windows version is a beta, for you to try.
+SkyTecx is free to use with no limit for the first 7 days, then for 300 minutes of speech a month (voice typing and
+files counted together). Older versions may allow less; update the app to get this amount. Nothing is for sale yet. We
+will tell you at least 30 days before Premium opens, and a free plan stays after that; if we change how much is free, we
+will update this page first. The Windows version is a beta, for you to try.
 
 ## 2. Plans and subscriptions
 Paid plans are not open yet. This section applies from the day Premium opens. We will show the final plans and prices

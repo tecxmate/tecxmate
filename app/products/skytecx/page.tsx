@@ -62,7 +62,7 @@ const voiceTecxJsonLd = {
   downloadUrl: `${baseUrl}/products/skytecx/download`,
   offers: {
     "@type": "Offer",
-    name: "Free during launch",
+    name: "Free, 300 minutes a month",
     price: "0",
     priceCurrency: "TWD",
     url: `${baseUrl}/products/skytecx`,
