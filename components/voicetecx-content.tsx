@@ -661,7 +661,6 @@ function AgentArt() {
   )
 }
 
-
 /**
  * Everyday scenes (Niko, 2026-12-22): real people at real computers, SkyTecx's pill at the top of the screen while
  * they talk: a chat with a friend, a comment on a post, and a coding agent in a terminal (developer words there).
@@ -732,28 +731,16 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      {/* SkyTecx is the voice of the agents that do the work (Niko, 2026-12-20: "you're doing much more than that") */}
-      <Chapter id="agents" title="vt_ag_t" dark>
-        <p className="-mt-6 mb-4 text-center md:-mt-10">
-          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_coming")}</span>
-        </p>
-        <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-white/75 [text-wrap:balance]">{t("vt_ag_lead")}</p>
-        <AgentArt />
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {(["1", "2", "3"] as const).map((n) => (
-            <article key={n} className="rounded-2xl bg-white/[0.06] p-6">
-              <h3 className="mb-2 text-lg font-semibold text-white">{t(`vt_ag_${n}_t` as Key)}</h3>
-              <p className="text-sm leading-relaxed text-white/70">{t(`vt_ag_${n}_d` as Key)}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mt-8 text-center text-xs text-white/50">{t("vt_ag_note")}</p>
-      </Chapter>
-
       {/* Just the headline and the result (Niko, 2026-11-29: no lead, no "you say" line) */}
       <Chapter title="vt_fn_mixed_t">
         <div className="mx-auto max-w-2xl">
           <MixedArt />
+        </div>
+      </Chapter>
+
+      <Chapter title="vt_fn_priv_t" dark>
+        <div className="mx-auto max-w-2xl">
+          <PrivateArt />
         </div>
       </Chapter>
 
@@ -796,10 +783,23 @@ export function VoiceTecxIntro() {
         </div>
       </Chapter>
 
-      <Chapter title="vt_fn_priv_t" dark>
-        <div className="mx-auto max-w-2xl">
-          <PrivateArt />
+      {/* For developers, last (Niko, 2026-12-22): SkyTecx is the voice; it does not take over the computer. The coding agent
+          does the work, so the pair is the assistant. Developer words are fine here. */}
+      <Chapter id="agents" title="vt_ag_t" dark>
+        <p className="-mt-6 mb-4 text-center md:-mt-10">
+          <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">{t("vt_coming")}</span>
+        </p>
+        <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-white/75 [text-wrap:balance]">{t("vt_ag_lead")}</p>
+        <AgentArt />
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {(["1", "2", "3"] as const).map((n) => (
+            <article key={n} className="rounded-2xl bg-white/[0.06] p-6">
+              <h3 className="mb-2 text-lg font-semibold text-white">{t(`vt_ag_${n}_t` as Key)}</h3>
+              <p className="text-sm leading-relaxed text-white/70">{t(`vt_ag_${n}_d` as Key)}</p>
+            </article>
+          ))}
         </div>
+        <p className="mt-8 text-center text-xs text-white/50">{t("vt_ag_note")}</p>
       </Chapter>
     </>
   )
