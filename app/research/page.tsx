@@ -5,15 +5,14 @@ import { ResearchContent } from "@/components/research-content"
 import type { Metadata } from "next"
 
 const baseUrl = siteUrl()
-const description =
-  "Studies and findings from every TECXMATE project, each with its sources. Every study also lives on its own project's site."
+const description = "Technical reports and studies by TECXMATE."
 
 export const metadata: Metadata = {
   title: "Research",
   description,
   alternates: { canonical: `${baseUrl}/research` },
   openGraph: {
-    title: "Research at TECXMATE",
+    title: "TECXMATE Research",
     description,
     url: `${baseUrl}/research`,
     siteName: "TECXMATE",
