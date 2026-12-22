@@ -140,7 +140,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     statusLink: { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, joiner: "dot" },
     ctas: [
       { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl, primary: true },
-      { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
+      { label: b("VoiceTecx Enterprise", "VoiceTecx Enterprise"), href: "/products/voicetecx/enterprise" },
       { label: b("Contact us", "聯絡我們"), href: "/quote?product=coretecx" },
     ],
     summary: b("Seeking first pilots with companies and agencies.", "正在尋找首批企業與機關試行單位。"),
@@ -150,7 +150,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         rows: [
           [b("Product type", "產品類型"), b("Enterprise AI infrastructure", "企業 AI 基礎設施")],
           [b("Runs on", "運作環境"), b("Your own servers, offline; no cloud", "自有伺服器，離線運作，不上雲")],
-          [b("Inside", "內含"), b("DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model", "DataTecx 資料層・VoiceTecx 企業版語音輸入・小型開放 AI 模型")],
+          [b("Inside", "內含"), b("DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model", "DataTecx 資料層・VoiceTecx Enterprise 語音輸入・小型開放 AI 模型")],
           [b("Tested on", "測試環境"), b("One laptop, fully offline", "一台筆電，完全離線")],
         ],
       },

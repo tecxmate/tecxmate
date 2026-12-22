@@ -67,7 +67,7 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-agents", "AI 代理、聊天機器人與知識庫"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"], ["ai-integration", "AI 顧問與策略"],
-    ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["voicetecx", "SkyTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx 企業版（自有伺服器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
+    ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["voicetecx", "SkyTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
     ["not-sure", "還不確定——希望有人幫我釐清"],
   ],
 }

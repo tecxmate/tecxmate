@@ -106,8 +106,8 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("Can my whole office use it?", "整個辦公室都可以用嗎？"),
-        a: b("VoiceTecx Enterprise runs on your own office server and is in pilot.", "VoiceTecx 企業版在你們自己的辦公室伺服器上執行，目前為試行階段。"),
-        link: { href: "/products/voicetecx/enterprise", label: b("VoiceTecx Enterprise", "VoiceTecx 企業版") },
+        a: b("VoiceTecx Enterprise runs on your own office server and is in pilot.", "VoiceTecx Enterprise 在你們自己的辦公室伺服器上執行，目前為試行階段。"),
+        link: { href: "/products/voicetecx/enterprise", label: b("VoiceTecx Enterprise", "VoiceTecx Enterprise") },
       },
     ],
   },
