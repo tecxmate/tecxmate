@@ -1,0 +1,218 @@
+{
+  "id": "voicetecx",
+  "name": "SkyTecx",
+  "icon": "/products/skytecx-icon.svg",
+  "tagline": {
+    "en": "A brand new Human-AI interface",
+    "zh": "全新的人與 AI 介面"
+  },
+  "sub": {
+    "en": "Private Assistant and Audio Intelligence",
+    "zh": "私人助理・語音智慧"
+  },
+  "line": {
+    "en": "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Voice typing works offline; your audio is not uploaded.",
+    "zh": "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。"
+  },
+  "summary": {
+    "en": "Talk with your computer and your AI, built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and your voice never uploaded.",
+    "zh": "為臺灣打造，用說的跟電腦和 AI 溝通：繁體中文標點一次到位、英文名稱拼得正確，錄音不會上傳。"
+  },
+  "status": {
+    "en": "300 free minutes a month · Mac · Windows beta",
+    "zh": "每月免費 300 分鐘 · Mac · Windows 測試版"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Download",
+        "zh": "下載"
+      },
+      "href": "/products/skytecx/download",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "Join the Premium waitlist",
+        "zh": "加入 Premium 候補名單"
+      },
+      "href": "/products/skytecx#pricing",
+      "primary": false
+    },
+    {
+      "label": {
+        "en": "Windows beta",
+        "zh": "Windows 測試版"
+      },
+      "href": "https://huggingface.co/nikolas-doan/VoiceTecx-releases/resolve/main/SkyTecx-Windows-Beta.zip",
+      "primary": false
+    },
+    {
+      "label": {
+        "en": "VoiceTecx Enterprise",
+        "zh": "VoiceTecx Enterprise"
+      },
+      "href": "/products/voicetecx/enterprise",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Languages",
+            "zh": "語言"
+          },
+          "value": {
+            "en": "Taiwan Mandarin, English, or both in one sentence",
+            "zh": "臺灣華語、英文，或一句話裡中英夾雜"
+          }
+        }
+      ],
+      "compare": {
+        "left": {
+          "en": "Mac",
+          "zh": "Mac"
+        },
+        "right": {
+          "en": "Windows",
+          "zh": "Windows"
+        },
+        "rows": [
+          {
+            "label": {
+              "en": "Status",
+              "zh": "狀態"
+            },
+            "left": {
+              "en": "Released",
+              "zh": "正式版"
+            },
+            "right": {
+              "en": "Beta",
+              "zh": "測試版"
+            }
+          },
+          {
+            "label": {
+              "en": "System",
+              "zh": "系統"
+            },
+            "left": {
+              "en": "macOS 14 or later",
+              "zh": "macOS 14 或更新版本"
+            },
+            "right": {
+              "en": "Windows 10 or 11, 64-bit",
+              "zh": "Windows 10 或 11（64 位元）"
+            }
+          },
+          {
+            "label": {
+              "en": "CPU / GPU",
+              "zh": "CPU / GPU"
+            },
+            "left": {
+              "en": "Apple silicon (M1 or later)",
+              "zh": "Apple 晶片（M1 或更新）"
+            },
+            "right": {
+              "en": "An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)",
+              "zh": "NVIDIA 或 AMD 獨立顯示卡（GPU），或較新的 Intel Core Ultra（CPU）"
+            }
+          },
+          {
+            "label": {
+              "en": "Memory",
+              "zh": "記憶體"
+            },
+            "left": {
+              "en": "8 GB minimum · 24 GB good · 32 GB best",
+              "zh": "最低 8 GB・24 GB 佳・32 GB 最佳"
+            },
+            "right": {
+              "en": "To be confirmed",
+              "zh": "待確認"
+            }
+          },
+          {
+            "label": {
+              "en": "Download",
+              "zh": "下載大小"
+            },
+            "left": {
+              "en": "About 2.5 GB for Chinese (English included); about 0.9 GB for English only",
+              "zh": "中文約 2.5 GB（含英文）；只要英文約 0.9 GB"
+            },
+            "right": {
+              "en": "About 2.5 GB, the first time",
+              "zh": "第一次約 2.5 GB"
+            }
+          },
+          {
+            "label": {
+              "en": "Audio and video files to text",
+              "zh": "錄音檔、影片轉文字"
+            },
+            "left": {
+              "en": "Yes",
+              "zh": "有"
+            },
+            "right": {
+              "en": "Yes, up to 3 hours",
+              "zh": "有，最長 3 小時"
+            }
+          },
+          {
+            "label": {
+              "en": "Place names, sound-alikes, industry words",
+              "zh": "地名、同音字、專業詞庫"
+            },
+            "left": {
+              "en": "Yes",
+              "zh": "有"
+            },
+            "right": {
+              "en": "Not yet",
+              "zh": "尚未提供"
+            }
+          },
+          {
+            "label": {
+              "en": "Meeting recording",
+              "zh": "會議錄音"
+            },
+            "left": {
+              "en": "Preview",
+              "zh": "預覽版"
+            },
+            "right": {
+              "en": "Not yet",
+              "zh": "尚未提供"
+            }
+          },
+          {
+            "label": {
+              "en": "Installing",
+              "zh": "安裝"
+            },
+            "left": {
+              "en": "Signed and notarized by Apple",
+              "zh": "經 Apple 簽章與公證"
+            },
+            "right": {
+              "en": "Not signed yet: Windows may warn you; choose More info, then Run anyway",
+              "zh": "尚未簽章：Windows 可能會跳出提醒，按「其他資訊」再按「仍要執行」"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "metaDescription": "SkyTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice never leaves your computer."
+}

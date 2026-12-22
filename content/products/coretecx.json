@@ -1,0 +1,133 @@
+{
+  "id": "coretecx",
+  "name": "CoreTecx",
+  "sub": {
+    "en": "Enterprise AI, on your own servers",
+    "zh": "企業地端 AI 基礎設施"
+  },
+  "line": {
+    "en": "Your company's own AI, running offline on your own servers. Data and voice stay in the building; nothing goes to the cloud.",
+    "zh": "企業自己的 AI，在自己的伺服器上離線運作。資料與語音都留在公司內，不上雲。"
+  },
+  "summary": {
+    "en": "Seeking first pilots with companies and agencies.",
+    "zh": "正在尋找首批企業與機關試行單位。"
+  },
+  "status": {
+    "en": "Pilot wanted",
+    "zh": "徵求試行"
+  },
+  "statusLink": {
+    "label": {
+      "en": "Book a call",
+      "zh": "預約通話"
+    },
+    "href": "https://cal.com/nikolasdoan/30min",
+    "joiner": "dot"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Book a call",
+        "zh": "預約通話"
+      },
+      "href": "https://cal.com/nikolasdoan/30min",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "VoiceTecx Enterprise",
+        "zh": "VoiceTecx Enterprise"
+      },
+      "href": "/products/voicetecx/enterprise",
+      "primary": false
+    },
+    {
+      "label": {
+        "en": "Contact us",
+        "zh": "聯絡我們"
+      },
+      "href": "/quote?product=coretecx",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Product type",
+            "zh": "產品類型"
+          },
+          "value": {
+            "en": "Enterprise AI infrastructure",
+            "zh": "企業 AI 基礎設施"
+          }
+        },
+        {
+          "label": {
+            "en": "Runs on",
+            "zh": "運作環境"
+          },
+          "value": {
+            "en": "Your own servers, offline; no cloud",
+            "zh": "自有伺服器，離線運作，不上雲"
+          }
+        },
+        {
+          "label": {
+            "en": "Inside",
+            "zh": "內含"
+          },
+          "value": {
+            "en": "DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model",
+            "zh": "DataTecx 資料層・VoiceTecx Enterprise 語音輸入・小型開放 AI 模型"
+          }
+        },
+        {
+          "label": {
+            "en": "Tested on",
+            "zh": "測試環境"
+          },
+          "value": {
+            "en": "One laptop, fully offline",
+            "zh": "一台筆電，完全離線"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "DataTecx, the data layer",
+        "zh": "DataTecx 資料層"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Sources",
+            "zh": "來源"
+          },
+          "value": {
+            "en": "Sourced records of Taiwan's agencies",
+            "zh": "臺灣各機關有來源的紀錄"
+          }
+        },
+        {
+          "label": {
+            "en": "Every answer",
+            "zh": "每個回答"
+          },
+          "value": {
+            "en": "With source and date",
+            "zh": "附來源與日期"
+          }
+        }
+      ]
+    }
+  ],
+  "metaDescription": "CoreTecx: enterprise AI infrastructure that runs offline on your own servers, with the DataTecx data layer and VoiceTecx Enterprise voice input inside."
+}

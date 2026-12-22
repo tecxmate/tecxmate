@@ -1,0 +1,127 @@
+{
+  "id": "voltecx",
+  "name": "Voltecx",
+  "sub": {
+    "en": "Power electronics and PCB simulator",
+    "zh": "電力電子與 PCB 模擬器"
+  },
+  "line": {
+    "en": "A circuit simulator, desktop and web, for engineers who design power converters.",
+    "zh": "給設計電源轉換器的工程師使用的電路模擬器，有桌面版與網頁版。"
+  },
+  "summary": {
+    "en": "Built-in AI design help, on the desktop and in the browser.",
+    "zh": "內建 AI 設計協助，桌面版與網頁版都有。"
+  },
+  "status": {
+    "en": "In development",
+    "zh": "開發中"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Contact us",
+        "zh": "聯絡我們"
+      },
+      "href": "/quote?product=voltecx",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "Book a call",
+        "zh": "預約通話"
+      },
+      "href": "https://cal.com/nikolasdoan/30min",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Product type",
+            "zh": "產品類型"
+          },
+          "value": {
+            "en": "AI-driven simulator for power electronics and PCBs",
+            "zh": "AI 驅動的電力電子與 PCB 模擬器"
+          }
+        },
+        {
+          "label": {
+            "en": "Supported platforms",
+            "zh": "支援平台"
+          },
+          "value": {
+            "en": "Desktop app and web browser",
+            "zh": "桌面應用程式與網頁瀏覽器"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "zh": "語言"
+          },
+          "value": {
+            "en": "English, 繁體中文",
+            "zh": "英文、繁體中文"
+          }
+        },
+        {
+          "label": {
+            "en": "AI",
+            "zh": "AI"
+          },
+          "value": {
+            "en": "Built-in design assistant",
+            "zh": "內建設計助理"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Accuracy",
+        "zh": "準確度"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Checks within tolerance",
+            "zh": "落在容許誤差內"
+          },
+          "value": {
+            "en": "322 of 338",
+            "zh": "338 項中 322 項"
+          }
+        },
+        {
+          "label": {
+            "en": "Compared against",
+            "zh": "比對對象"
+          },
+          "value": {
+            "en": "Analytic results, ngspice, data-sheet values",
+            "zh": "解析解、ngspice、規格書數值"
+          }
+        },
+        {
+          "label": {
+            "en": "Published",
+            "zh": "發表"
+          },
+          "value": {
+            "en": "November 2026",
+            "zh": "2026 年 11 月"
+          }
+        }
+      ]
+    }
+  ],
+  "metaDescription": "Voltecx: an AI-driven power electronics and PCB simulator, desktop and web, for engineers who design power converters."
+}

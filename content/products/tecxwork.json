@@ -1,0 +1,357 @@
+{
+  "id": "tecxwork",
+  "name": "TecxWork",
+  "sub": {
+    "en": "Job board and applicant tracking",
+    "zh": "職缺平台與應徵者管理"
+  },
+  "line": {
+    "en": "Post jobs, screen CVs and move applicants from application to hire, all in one place. Companies, recruiting agencies and career fairs run on it.",
+    "zh": "刊登職缺、篩選履歷，把應徵者從投遞一路推進到錄用，全部在同一個平台。企業、人力仲介與徵才博覽會都在使用。"
+  },
+  "summary": {
+    "en": "Built for hiring international talent in Taiwan, in English, 繁體中文 and Vietnamese. TECXMATE's own openings are posted on TecxWork too.",
+    "zh": "為在臺灣招募國際人才打造，支援英文、繁體中文與越南文。TECXMATE 自己的職缺也刊登在 TecxWork。"
+  },
+  "status": {
+    "en": "Live",
+    "zh": "已上線"
+  },
+  "statusLink": {
+    "label": {
+      "en": "work.tecxmate.com",
+      "zh": "work.tecxmate.com"
+    },
+    "href": "https://work.tecxmate.com",
+    "joiner": "at"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Open TecxWork",
+        "zh": "開啟 TecxWork"
+      },
+      "href": "https://work.tecxmate.com",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "Book a call",
+        "zh": "預約通話"
+      },
+      "href": "https://cal.com/nikolasdoan/30min",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Product type",
+            "zh": "產品類型"
+          },
+          "value": {
+            "en": "Job board and applicant tracking system (ATS)",
+            "zh": "職缺平台與應徵者追蹤系統（ATS）"
+          }
+        },
+        {
+          "label": {
+            "en": "Supported platforms",
+            "zh": "支援平台"
+          },
+          "value": {
+            "en": "Any web browser, desktop and phone",
+            "zh": "任何網頁瀏覽器，電腦與手機皆可"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "zh": "語言"
+          },
+          "value": {
+            "en": "English, 繁體中文, Vietnamese",
+            "zh": "英文、繁體中文、越南文"
+          }
+        },
+        {
+          "label": {
+            "en": "Time zone",
+            "zh": "時區"
+          },
+          "value": {
+            "en": "Events run on Taipei time",
+            "zh": "活動以臺北時間為準"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "For job seekers",
+        "zh": "給求職者"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Jobs",
+            "zh": "職缺"
+          },
+          "value": {
+            "en": "Browse jobs and companies",
+            "zh": "瀏覽職缺與公司"
+          }
+        },
+        {
+          "label": {
+            "en": "Interviews",
+            "zh": "面試"
+          },
+          "value": {
+            "en": "Book interview time slots with recruiters",
+            "zh": "向招募人員預約面試時段"
+          }
+        },
+        {
+          "label": {
+            "en": "Schools",
+            "zh": "學校"
+          },
+          "value": {
+            "en": "Taiwan school lookup, in Chinese and English",
+            "zh": "臺灣學校查詢，中英文皆可"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "For recruiters",
+        "zh": "給招募人員"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Job listings",
+            "zh": "職缺刊登"
+          },
+          "value": {
+            "en": "Post openings; applicants apply in a few taps",
+            "zh": "刊登職缺，應徵者幾個步驟就能投遞"
+          }
+        },
+        {
+          "label": {
+            "en": "CV screening",
+            "zh": "履歷篩選"
+          },
+          "value": {
+            "en": "Search candidates and their CVs; an AI interviewer runs a first screening and writes a report",
+            "zh": "搜尋候選人與履歷；AI 面試官進行初步篩選並寫出報告"
+          }
+        },
+        {
+          "label": {
+            "en": "Pipeline",
+            "zh": "招募看板"
+          },
+          "value": {
+            "en": "Move applicants from application to hire on a board, with stages you set",
+            "zh": "在看板上把應徵者從投遞推進到錄用，階段可自訂"
+          }
+        },
+        {
+          "label": {
+            "en": "Scorecards and interviews",
+            "zh": "評分與面試"
+          },
+          "value": {
+            "en": "Score candidates and book interview slots",
+            "zh": "為候選人評分並安排面試時段"
+          }
+        },
+        {
+          "label": {
+            "en": "No double-booking",
+            "zh": "不重複預約"
+          },
+          "value": {
+            "en": "The scheduler checks across companies, so two employers never book a candidate for the same slot",
+            "zh": "排程跨公司檢查，兩家雇主不會預約到同一位候選人的同一時段"
+          }
+        },
+        {
+          "label": {
+            "en": "Offers",
+            "zh": "錄用通知"
+          },
+          "value": {
+            "en": "An approval path with seven states, from draft to accepted",
+            "zh": "從草稿到接受，共七種狀態的審核流程"
+          }
+        },
+        {
+          "label": {
+            "en": "Notifications",
+            "zh": "通知"
+          },
+          "value": {
+            "en": "Push notifications for new activity",
+            "zh": "新動態推播通知"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "For recruiting agencies",
+        "zh": "給人力仲介"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Clients",
+            "zh": "客戶"
+          },
+          "value": {
+            "en": "Clients, job orders, submissions and placements",
+            "zh": "客戶、職缺委託、推薦與成功媒合"
+          }
+        },
+        {
+          "label": {
+            "en": "Compliance",
+            "zh": "合規"
+          },
+          "value": {
+            "en": "ARC and work-permit expiry alerts",
+            "zh": "居留證與工作許可到期提醒"
+          }
+        },
+        {
+          "label": {
+            "en": "Documents",
+            "zh": "文件"
+          },
+          "value": {
+            "en": "CV, ARC, work permit, passport, diploma and contract, tracked against what each role requires",
+            "zh": "履歷、居留證、工作許可、護照、學歷與合約，依職缺需求逐項追蹤"
+          }
+        },
+        {
+          "label": {
+            "en": "Billing",
+            "zh": "請款"
+          },
+          "value": {
+            "en": "Fee schedules, itemized invoices and credit notes",
+            "zh": "收費標準、明細發票與折讓單"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "For career fair organizers",
+        "zh": "給徵才博覽會主辦單位"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Event admin",
+            "zh": "活動管理"
+          },
+          "value": {
+            "en": "Companies, schedule and bookings in one admin panel",
+            "zh": "在同一個後台管理公司、時程與預約"
+          }
+        },
+        {
+          "label": {
+            "en": "Your own site",
+            "zh": "專屬網址"
+          },
+          "value": {
+            "en": "Each organization can run on its own subdomain",
+            "zh": "每個單位都能有自己的子網域"
+          }
+        },
+        {
+          "label": {
+            "en": "AI connector (MCP)",
+            "zh": "AI 連接器（MCP）"
+          },
+          "value": {
+            "en": "Connect an AI agent with OAuth 2.1 or an API key",
+            "zh": "以 OAuth 2.1 或 API 金鑰連接 AI 代理"
+          }
+        },
+        {
+          "label": {
+            "en": "Proven at",
+            "zh": "實戰驗證"
+          },
+          "value": {
+            "en": "V-GEN TRIDENT 2026, a one-day career fair at NTUT with 15-minute interview slots",
+            "zh": "V-GEN TRIDENT 2026，在臺北科技大學舉辦、以 15 分鐘面試時段進行的一日徵才博覽會"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Ready for audit day",
+        "zh": "隨時經得起稽核"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Roles",
+            "zh": "角色"
+          },
+          "value": {
+            "en": "Seven member roles; an interviewer sees the candidate and never the fee schedule",
+            "zh": "七種成員角色；面試官看得到候選人，看不到收費標準"
+          }
+        },
+        {
+          "label": {
+            "en": "Workspaces",
+            "zh": "工作區"
+          },
+          "value": {
+            "en": "Each organization's data kept separate",
+            "zh": "每個單位的資料彼此隔離"
+          }
+        },
+        {
+          "label": {
+            "en": "Audit log",
+            "zh": "稽核紀錄"
+          },
+          "value": {
+            "en": "Every change recorded",
+            "zh": "每項變更都有紀錄"
+          }
+        },
+        {
+          "label": {
+            "en": "Personal data",
+            "zh": "個人資料"
+          },
+          "value": {
+            "en": "CVs shared only with consent, and removed on a retention schedule",
+            "zh": "履歷經同意才分享，並依保存期限定期清除"
+          }
+        }
+      ]
+    }
+  ],
+  "metaDescription": "TecxWork: a job board and applicant tracking system. Post jobs, screen CVs and move applicants to hire. For companies, recruiting agencies and career fairs, in English, Chinese and Vietnamese."
+}
