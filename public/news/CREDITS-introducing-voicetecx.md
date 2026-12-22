@@ -9,4 +9,4 @@ All photos are from Pexels and used under the Pexels licence (free for commercia
 
 ## Cover
 
-introducing-voicetecx-light.jpg and -dark.jpg: the VoiceTecx model mark (public/products/voicetecx-mark.svg, TECXMATE's own) on a purple background. No stock photo.
+introducing-voicetecx-light.jpg and -dark.jpg: the VoiceTecx model mark (public/products/voicetecx-mark.svg, TECXMATE's own) and the model name "VoiceTecx-zh-TW" on a purple background. No stock photo.
