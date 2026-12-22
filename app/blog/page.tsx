@@ -1,7 +1,7 @@
 import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { BlogListing } from "@/components/blog-listing"
+import { BlogListing, BlogListingView, type BlogListingPosts } from "@/components/blog-listing"
 import { NewsHeader } from "@/components/news-header"
 import type { Metadata } from "next"
 import Script from "next/script"
@@ -85,6 +85,10 @@ export default async function BlogPage() {
   if (!isSectionEnabled(content, "blog")) notFound()
 
   const posts = await getAllPosts()
+  // Both languages go to the page (the language switch lives in the browser), without the article bodies the cards
+  // do not show, so the list is in the first HTML and switching language needs no request.
+  const cards = (list: Awaited<ReturnType<typeof getAllPosts>>) => list.map(({ content: _content, ...card }) => card)
+  const listing: BlogListingPosts = { en: cards(posts), zh: cards(await getAllPosts("zh")) }
 
   // Generate structured data for blog listing page
   const blogStructuredData = {
@@ -151,12 +155,10 @@ export default async function BlogPage() {
 
           <section>
             <div className="container px-4 md:px-6">
-              <Suspense fallback={
-                <div className="flex justify-center py-12">
-                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-                </div>
-              }>
-                <BlogListing />
+              {/* The page is built ahead of time, when the address's ?category=/?tag=/?search= are unknown: the built
+                  HTML holds the unfiltered list, and BlogListing applies the filters in the browser. */}
+              <Suspense fallback={<BlogListingView posts={listing} />}>
+                <BlogListing posts={listing} />
               </Suspense>
             </div>
           </section>

@@ -5,7 +5,6 @@ import { ArrowLeft, Facebook, Linkedin, Link as LinkIcon, Check } from "lucide-r
 import Link from "next/link"
 import type { BlogPost } from "@/lib/blog"
 import React from "react"
-import { useRouter } from "next/navigation"
 import { formatPostDate, RelatedPosts } from "@/components/related-posts"
 import { BlogSidebar } from "@/components/blog-sidebar"
 import { BlogTags } from "@/components/blog-tags"
@@ -17,16 +16,16 @@ import { categoryLabel } from "@/lib/blog-categories"
 
 interface BlogPostContentProps {
   slug: string
+  /** The post in English and Chinese, read on the server so its text is in the page's HTML. */
+  posts: Record<"en" | "zh", BlogPost>
 }
 
-export function BlogPostContent({ slug }: BlogPostContentProps) {
-  const [post, setPost] = useState<BlogPost | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
   const [linkCopied, setLinkCopied] = useState(false)
-  const router = useRouter()
-  // the post follows the site's language switch, like every other page
+  // the post follows the site's language switch, like every other page; both languages are already here, so
+  // switching needs no request
   const { language, t } = useLanguage()
+  const post = posts[language === "zh" ? "zh" : "en"]
   const { toast } = useToast()
 
   const getPostUrl = () => {
@@ -108,56 +107,6 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
       trackBlogPostView(slug, post.title, post.category, post.tags)
     }
   }, [post, slug])
-
-  useEffect(() => {
-    async function fetchPost() {
-      try {
-        const response = await fetch(`/api/blog/post/${slug}?lang=${encodeURIComponent(language)}`)
-
-        if (!response.ok) {
-          if (response.status === 404) {
-            router.push("/blog/not-found")
-            return
-          }
-          throw new Error(`Failed to fetch post: ${response.status}`)
-        }
-
-        const data = await response.json()
-        setPost(data)
-      } catch (err) {
-        console.error("Error fetching blog post:", err)
-        setError("Failed to load blog post. Please try again later.")
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchPost()
-  }, [slug, router, language])
-
-  if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      </div>
-    )
-  }
-
-  if (error || !post) {
-    return (
-      <div className="container px-4 py-12 md:px-6 md:py-16">
-        <div className="mx-auto max-w-3xl">
-          <div className="rounded-lg bg-red-50 p-6 text-center text-red-800">
-            <h3 className="mb-2 text-lg font-semibold">{t("news_error")}</h3>
-            <p>{t("news_load_failed")}</p>
-            <Link href="/blog" className="mt-4 inline-block text-primary">
-              {t("news_back")}
-            </Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <article className="overflow-x-hidden w-full">
