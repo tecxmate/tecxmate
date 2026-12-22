@@ -819,6 +819,7 @@ export function VoiceTecxContent() {
               </AccordionItem>
             ))}
           </Accordion>
+          <a href="/products/skytecx/support" className="mt-8 inline-block font-semibold text-primary hover:underline">{t("vt_faq_more")}</a>
         </div>
       </section>
     </>
