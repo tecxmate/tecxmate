@@ -5,7 +5,8 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
-import { phrases } from "@/components/voicetecx-hero"
+import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
+import type { ProductSpec } from "@/lib/product-specs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 import { SkyFace, SkyFaceMark } from "@/components/skytecx-face"
@@ -721,7 +722,7 @@ export function VoiceTecxIntro() {
             </div>
           ))}
           <article className={`${ITEM} !w-[70%] md:!w-auto rounded-2xl bg-primary text-white p-5 flex flex-col justify-center`}>
-            <p className="text-5xl font-semibold tracking-tight tabular-nums text-white">0</p>
+            {/* Worded with care (Niko, 2026-12-23): one test on our own text set, about leaving correct text alone. */}
             <p className="text-lg font-semibold mb-2 text-white">{t("vt_s_zero_t")}</p>
             <p className="text-sm leading-relaxed text-white/85">{t("vt_s_zero_d")}</p>
           </article>
@@ -777,28 +778,14 @@ export function VoiceTecxIntro() {
   )
 }
 
-export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string }; href: string; primary?: boolean }[] }) {
-  const { t, language } = useLanguage()
+export function VoiceTecxCta({ ctas }: { ctas: ProductSpec["ctas"] }) {
+  const { t } = useLanguage()
   return (
     <section className="py-20 md:py-28 bg-muted">
       <div className="container px-4 md:px-6 max-w-3xl text-center">
         <SkyFace className="text-4xl shadow-xl" label="SkyTecx" />
         <h2 className="mt-8 text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{t("vt_cta_t")}</h2>
-        <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          {ctas.map((c) => (
-            <a
-              key={c.href}
-              href={c.href}
-              className={
-                c.primary
-                  ? "whitespace-nowrap rounded-full px-6 py-3 font-semibold bg-primary text-white hover:bg-[#6b3fcc] transition-colors"
-                  : "whitespace-nowrap rounded-full px-6 py-3 font-semibold border border-foreground/30 text-foreground hover:border-foreground transition-colors"
-              }
-            >
-              {c.label[language === "zh" ? "zh" : "en"]}
-            </a>
-          ))}
-        </div>
+        <SkyTecxCtas ctas={ctas} className="mt-8 items-center" />
       </div>
     </section>
   )

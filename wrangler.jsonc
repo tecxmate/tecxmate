@@ -15,5 +15,8 @@
   "r2_buckets": [{ "binding": "SITE_BUCKET", "bucket_name": "tecxmate-site" }],
   "vars": { "STORAGE_BACKEND": "r2" },
   "routes": [{ "pattern": "www.tecxmate.com", "custom_domain": true }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Preview addresses for uploaded versions (Niko, 2026-12-23: previews on Cloudflare, not Vercel). Uploading a
+  // version with `wrangler versions upload --preview-alias <name>` never changes what www.tecxmate.com serves.
+  "preview_urls": true
 }
