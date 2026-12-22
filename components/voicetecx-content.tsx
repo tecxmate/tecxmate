@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
+import { SkyFace } from "@/components/skytecx-face"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -404,10 +405,7 @@ function FilesArt() {
           ))}
         </div>
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
-        <div className="w-12 h-12 sm:w-20 sm:h-20 rounded-[22.5%] bg-[#141414] shadow-sm overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/products/skytecx-icon.svg" alt="SkyTecx" className="block w-full h-full" />
-        </div>
+        <SkyFace className="text-xl sm:text-3xl shadow-sm" label="SkyTecx" />
         <ArrowRight className="hidden sm:block h-5 w-5 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-2">
           <div className="rounded-2xl border border-primary bg-card px-3 py-2">
@@ -518,7 +516,7 @@ function PrivateArt() {
           </ul>
           <ArrowRight className="h-6 w-6 shrink-0 rotate-90 text-primary motion-safe:animate-pulse md:rotate-0" aria-hidden="true" />
           <div className="flex shrink-0 flex-col items-center text-center md:w-36">
-            <Mark className="h-16 w-16 ring-1 ring-white/20" />
+            <SkyFace className="text-3xl ring-1 ring-primary/40 shadow-[0_0_30px_-6px_hsl(var(--primary)/0.7)]" />
             <p className="mt-3 text-sm font-semibold text-white [text-wrap:balance]">{t("vt_pv_local")}</p>
           </div>
           <ArrowRight className="h-6 w-6 shrink-0 rotate-90 text-primary motion-safe:animate-pulse md:rotate-0" aria-hidden="true" />
@@ -556,14 +554,6 @@ function PrivateFacts() {
   )
 }
 
-function Mark({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-block rounded-[22.5%] bg-[#141414] overflow-hidden ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/products/skytecx-icon.svg" alt="" className="block w-full h-full" />
-    </span>
-  )
-}
 
 /**
  * What VoiceTecx can do for you, right after the hero (Niko, 2026-11-29: what it is, what it can do, then the
@@ -838,7 +828,7 @@ export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string
   return (
     <section className="py-20 md:py-28 bg-muted">
       <div className="container px-4 md:px-6 max-w-3xl text-center">
-        <Mark className="mx-auto h-20 w-20 shadow-xl" />
+        <SkyFace className="text-4xl shadow-xl" label="SkyTecx" />
         <h2 className="mt-8 text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{t("vt_cta_t")}</h2>
         <p className="mt-4 text-lg md:text-xl text-muted-foreground">{t("vt_cta_d")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">

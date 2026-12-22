@@ -267,7 +267,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     icon: "/products/skytecx-icon.svg",
     // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0). "Transcription" = audio files (.txt, .srt);
     // "Meeting" comes back only when the app records and transcribes meetings itself.
-    tagline: b("Talk to your Mac. It talks back.", "跟 Mac 說話，它會回你"),   // 2026-12-20 draft: more than dictation now
+    tagline: b("A brand new Human-AI interface", "全新的人與 AI 介面"),   // Niko, 2026-12-22
     sub: b("On-device dictation for Mac", "Mac 裝置端語音輸入"),
     line: b(
       "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Fully offline, private and secure.",
