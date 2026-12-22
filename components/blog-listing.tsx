@@ -6,7 +6,7 @@ import { ThemedImage } from "@/components/themed-image"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import { Calendar, Clock, ArrowRight, Search, X, Eye, Star } from "lucide-react"
+import { ArrowRight, Search, X } from "lucide-react"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
@@ -19,13 +19,19 @@ const SIDEBAR_STRINGS = {
   zh: { all: "全部", activeFilters: "目前篩選", clearAll: "全部清除" },
 }
 
+/** "Dec 17, 2026" / 「2026 年 12 月 17 日」, read as a calendar day (UTC) so it never shifts. */
+function shortPostDate(date: string, language: string) {
+  const day = new Date(`${date.slice(0, 10)}T00:00:00Z`)
+  if (!/^\d{4}-\d{2}-\d{2}/.test(date) || Number.isNaN(day.getTime())) return date
+  if (language === "zh") return `${day.getUTCFullYear()} 年 ${day.getUTCMonth() + 1} 月 ${day.getUTCDate()} 日`
+  return day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+}
+
 export function BlogListing() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<"blog_load_failed" | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
-  const [viewCounts, setViewCounts] = useState<Record<string, number>>({})
-  const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
   // The route sets X-Blog-Source: unavailable when it has no posts to serve at
   // all, which an empty array cannot distinguish from "no filter matches".
   const [unavailable, setUnavailable] = useState(false)
@@ -52,28 +58,6 @@ export function BlogListing() {
         const data = await response.json()
         setUnavailable(response.headers.get("X-Blog-Source") === "unavailable")
         setBlogPosts(data)
-        
-        // Fetch view counts and like counts for all posts
-        if (data.length > 0) {
-          const slugs = data.map((post: BlogPost) => post.slug).join(',')
-          try {
-            // Fetch view counts
-            const viewsResponse = await fetch(`/api/blog/views?slugs=${encodeURIComponent(slugs)}`)
-            if (viewsResponse.ok) {
-              const viewsData = await viewsResponse.json()
-              setViewCounts(viewsData)
-            }
-            
-            // Fetch like counts
-            const likesResponse = await fetch(`/api/blog/likes?slugs=${encodeURIComponent(slugs)}`)
-            if (likesResponse.ok) {
-              const likesData = await likesResponse.json()
-              setLikeCounts(likesData)
-            }
-          } catch (err) {
-            console.error('Error fetching counts:', err)
-          }
-        }
       } catch (err) {
         console.error("Error fetching blog posts:", err)
         setError("blog_load_failed")
@@ -173,9 +157,9 @@ export function BlogListing() {
   return (
     <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-clip w-full">
       <div className="container px-4 md:px-6 w-full max-w-full">
-        <div className="grid gap-x-10 gap-y-8 md:grid-cols-4">
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
-            <div className="flex flex-wrap items-center gap-1 border-b border-border md:col-span-3">
+            <div className="flex flex-wrap items-center gap-1 border-b border-border lg:col-span-3">
               {/* a section with no posts gets no tab */}
               {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
@@ -203,7 +187,7 @@ export function BlogListing() {
               </Link>
             </div>
 
-          <div className="md:col-span-3 md:col-start-1">
+          <div className="lg:col-span-3 lg:col-start-1">
             {displayPosts.length === 0 ? (
               <div className="text-center py-12">
                 {unavailable ? (
@@ -254,33 +238,15 @@ export function BlogListing() {
                     </div>
                   </Link>
                   <CardContent className="flex-1 p-6">
-                    <div className="mb-2">
-                      <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                    {/* Category, date and read time on one line (Niko, 2026-12-23); no public views or likes.
+                        The row is one line high, so on a narrow card the read time drops out whole instead of cutting. */}
+                    <div data-card-meta className="mb-4 flex h-6 flex-wrap items-center gap-x-2.5 gap-y-2 overflow-hidden whitespace-nowrap text-[13px] leading-6 text-muted-foreground">
+                      <span className="inline-block shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
                         {categoryLabel(post.category, t)}
                       </span>
+                      <span>{shortPostDate(post.date, language)}</span>
+                      <span>{post.readTime}</span>
                     </div>
-                      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
-                          <span>{post.date}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          <span>{post.readTime}</span>
-                        </div>
-                        {viewCounts[post.slug] !== undefined && viewCounts[post.slug] > 0 && (
-                          <div className="flex items-center gap-1">
-                            <Eye className="h-4 w-4" />
-                            <span>{viewCounts[post.slug].toLocaleString()}</span>
-                          </div>
-                        )}
-                        {likeCounts[post.slug] !== undefined && likeCounts[post.slug] > 0 && (
-                          <div className="flex items-center gap-1">
-                            <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                            <span>{likeCounts[post.slug].toLocaleString()}</span>
-                          </div>
-                        )}
-                      </div>
                     <Link
                       href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
                       className="block"
@@ -318,7 +284,7 @@ export function BlogListing() {
             )}
           </div>
 
-          <div className="md:col-span-1 md:col-start-4 md:row-start-2">
+          <div className="lg:col-span-1 lg:col-start-4 lg:row-start-2">
             <div className="sticky top-24 space-y-6">
               <div>
                 <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
@@ -393,8 +359,8 @@ export function BlogListing() {
                 <ul className="space-y-4">
                   {displayPosts.slice(0, 3).map((post) => (
                     <li key={post.id}>
-                      <Link href={`/blog/${post.slug}`} className="group flex gap-3 md:flex-col md:gap-2 lg:flex-row lg:gap-3">
-                        <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden rounded-md md:w-full lg:w-24">
+                      <Link href={`/blog/${post.slug}`} className="group flex gap-3">
+                        <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden rounded-md">
                           <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
@@ -407,7 +373,7 @@ export function BlogListing() {
                         </div>
                         <div>
                           <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
-                          <p className="text-xs text-muted-foreground">{post.date}</p>
+                          <p className="text-xs text-muted-foreground">{shortPostDate(post.date, language)}</p>
                         </div>
                       </Link>
                     </li>
