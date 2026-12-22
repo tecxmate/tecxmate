@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { StoryChapter } from "@/components/product-story-page"
 
 type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
@@ -46,7 +47,7 @@ function NotifyBox() {
   return (
     <div id="notify" className="scroll-mt-28 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white">
       <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("skp_notify_kicker")}</p>
-      <h2 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-white">{t("skp_notify_t")}</h2>
+      <h3 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-white">{t("skp_notify_t")}</h3>
       <p className="mt-2 max-w-2xl text-white/80">{t("skp_notify_d")}</p>
       {state === "done" ? (
         <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
@@ -92,21 +93,18 @@ function NotifyBox() {
 export function SkyTecxPricing() {
   const { t } = useLanguage()
   return (
-    <section id="pricing" className="scroll-mt-24 py-14 md:py-24">
-      <div className="container px-4 md:px-6 max-w-3xl">
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground">{t("skp_title")}</h2>
-        <p className="mt-4 text-lg text-muted-foreground">{t("skp_lead")}</p>
+    // The family's chapter (Niko, 2026-12-23), centred, with the same heading size as the other chapters.
+    <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
+      <div className="mx-auto max-w-3xl">
         {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together (公平交易法). */}
-        <p className="mt-3 text-sm text-muted-foreground">{t("skp_price_line")}</p>
-        <div className="mt-8">
-          <NotifyBox />
-        </div>
+        <p className="-mt-6 md:-mt-10 mb-8 text-center text-sm text-muted-foreground">{t("skp_price_line")}</p>
+        <NotifyBox />
         {/* For people who use up the 300 minutes before Premium opens (Niko, 2026-12-23). */}
-        <p className="mt-5 text-base text-muted-foreground">
+        <p className="mt-5 text-center text-base text-muted-foreground">
           {t("skp_line_q")}{" "}
           <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className="inline-block py-2 font-semibold text-primary hover:underline">{t("skp_line_a")}</a>
         </p>
       </div>
-    </section>
+    </StoryChapter>
   )
 }
