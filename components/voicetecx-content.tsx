@@ -557,7 +557,6 @@ function PrivateFacts() {
   )
 }
 
-
 /**
  * What VoiceTecx can do for you, right after the hero (Niko, 2026-11-29: what it is, what it can do, then the
  * benchmark, then the specifications). One function per section, each said simply, then who it's for.
@@ -716,6 +715,32 @@ export function VoiceTecxIntro() {
         <Scenes />
       </Chapter>
 
+      {/* Chinese and English mixed, written the Taiwanese way: one chapter, right after the photos (Niko, 2026-12-22) */}
+      <Chapter id="taiwan" title="vt_fn_twmix_t" muted>
+        <div className="mx-auto mb-10 max-w-2xl md:mb-14">
+          <MixedArt />
+        </div>
+        <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-3`}>
+          {BEFORE_AFTER.map((b) => (
+            <div key={b.kind} className={`${ITEM} !w-[70%] md:!w-auto flex`}>
+              <BeforeAfter {...b} />
+            </div>
+          ))}
+          <article className={`${ITEM} !w-[70%] md:!w-auto rounded-2xl bg-primary text-white p-5 flex flex-col justify-center`}>
+            <p className="text-5xl font-semibold tracking-tight tabular-nums text-white">0</p>
+            <p className="text-lg font-semibold mb-2 text-white">{t("vt_s_zero_t")}</p>
+            <p className="text-sm leading-relaxed text-white/85">{t("vt_s_zero_d")}</p>
+          </article>
+        </div>
+      </Chapter>
+
+
+
+      <Chapter title="vt_fn_priv_t" lead="vt_pv_lead" dark>
+        <PrivateArt />
+        <PrivateFacts />
+      </Chapter>
+
       {/* Why SkyTecx beside a chat app's own voice mode (Niko, 2026-12-20, release session's brief). Only what the app
           does: the multi-session tile is in the next update, so it carries the Coming label like the chapter below. */}
       <Chapter id="why" title="vt_why_t" muted>
@@ -728,33 +753,6 @@ export function VoiceTecxIntro() {
               <p className="text-sm leading-relaxed text-muted-foreground">{t(`vt_why_${n}_d` as Key)}</p>
             </article>
           ))}
-        </div>
-      </Chapter>
-
-      {/* Just the headline and the result (Niko, 2026-11-29: no lead, no "you say" line) */}
-      <Chapter title="vt_fn_mixed_t">
-        <div className="mx-auto max-w-2xl">
-          <MixedArt />
-        </div>
-      </Chapter>
-
-      <Chapter title="vt_fn_priv_t" lead="vt_pv_lead" dark>
-        <PrivateArt />
-        <PrivateFacts />
-      </Chapter>
-
-      <Chapter id="taiwan" title="vt_fn_format_t" muted>
-        <div className={`${SWIPE} items-start md:items-stretch md:grid-cols-2 lg:grid-cols-3`}>
-          {BEFORE_AFTER.map((b) => (
-            <div key={b.kind} className={`${ITEM} !w-[70%] md:!w-auto flex`}>
-              <BeforeAfter {...b} />
-            </div>
-          ))}
-          <article className={`${ITEM} !w-[70%] md:!w-auto rounded-2xl bg-primary text-white p-5 flex flex-col justify-center`}>
-            <p className="text-5xl font-semibold tracking-tight tabular-nums">0</p>
-            <p className="text-lg font-semibold mb-2">{t("vt_s_zero_t")}</p>
-            <p className="text-sm leading-relaxed text-white/85">{t("vt_s_zero_d")}</p>
-          </article>
         </div>
       </Chapter>
 
