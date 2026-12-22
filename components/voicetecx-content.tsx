@@ -784,25 +784,6 @@ export function VoiceTecxIntro() {
   )
 }
 
-/** What it is for, as five tiles; meetings first and wider. */
-export function VoiceTecxAudience() {
-  const { t } = useLanguage()
-  return (
-    <Chapter title="vt_aud_title">
-      <div className={`${SWIPE} md:grid-cols-2 lg:grid-cols-3 md:gap-4`}>
-        {AUDIENCE.map(({ icon: Icon, title, body }, i) => (
-          <article key={title} className={`${ITEM} rounded-3xl bg-muted p-6 ${i === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
-            <Icon className="h-7 w-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">{t(title)}</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">{t(body)}</p>
-          </article>
-        ))}
-      </div>
-    </Chapter>
-  )
-}
-
-/** The closing call to action: the app icon, one line, the buttons. */
 export function VoiceTecxCta({ ctas }: { ctas: { label: { en: string; zh: string }; href: string; primary?: boolean }[] }) {
   const { t, language } = useLanguage()
   return (

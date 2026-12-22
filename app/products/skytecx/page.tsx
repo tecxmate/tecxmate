@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import { Footer } from "@/components/footer"
 import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
-import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro } from "@/components/voicetecx-content"
+import { VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro } from "@/components/voicetecx-content"
 import { VoiceTecxCrossLink } from "@/components/voicetecx-research"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { VoiceTecxHero } from "@/components/voicetecx-hero"
@@ -87,14 +87,13 @@ export default function VoiceTecxPage() {
       <Navbar />
       <main>
         {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
-            features as tiles, the benchmarks with the details folded away, then who it is for, the specs and questions. */}
+            features as tiles, the benchmarks with the details folded away, then the specs and questions. */}
         <ProductSpecPage
           spec={spec}
           customHero={<VoiceTecxHero spec={spec} />}
           afterHero={
             <>
               <VoiceTecxIntro />
-              <VoiceTecxAudience />
               <SkyTecxCompare />
             </>
           }

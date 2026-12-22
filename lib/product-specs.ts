@@ -302,7 +302,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
         compare: {
           cols: [b("Mac", "Mac"), b("Windows", "Windows")],
           rows: [
-            [b("Status", "狀態"), b("Free during launch", "上線期間免費"), b("Beta, needs an NVIDIA or AMD graphics card, or a recent Intel chip", "測試版，需要 NVIDIA 或 AMD 獨立顯示卡，或較新的 Intel 晶片")],
+            [b("Status", "狀態"), b("Free during launch", "上線期間免費"), b("Beta", "測試版")],
             [b("System", "系統"), b("macOS 14 or later", "macOS 14 或更新版本"), b("Windows 10 or 11, 64-bit", "Windows 10 或 11（64 位元）")],
             // One row for the chip that does the work (Niko, 2026-12-22: "should be GPU/CPU needed")
             [b("CPU / GPU", "CPU / GPU"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)", "NVIDIA 或 AMD 獨立顯示卡（GPU），或較新的 Intel Core Ultra（CPU）")],
