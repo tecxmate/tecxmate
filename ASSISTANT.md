@@ -68,8 +68,16 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    [contact us](/quote?product=alphatecx).
 
 4. **Voltecx** — a power-electronics circuit simulator (desktop and web) for
-   engineers who design power converters, with built-in AI design help. Status:
-   in development; interested visitors can [contact us](/quote?product=voltecx).
+   engineers who design power converters, with built-in AI design help. It
+   designs a converter from a spec (buck, boost, buck-boost, SEPIC, flyback,
+   LLC, phase-shifted full bridge and others) and its report lists what it
+   checked and what it did not. 322 of 338 accuracy checks against closed-form
+   results, ngspice, data sheets and published cases fall within tolerance
+   (November 2026). Its parts library holds 237 devices with data-sheet models.
+   No model has been checked against a lab bench yet, and EMI results are
+   estimates. Status: in development; interested visitors can
+   [contact us](/quote?product=voltecx). Its page is
+   [tecxmate.com/products/voltecx](/products/voltecx).
 
 5. **SkyTecx** — a voice app for the Mac: private voice typing and
    transcription, all on the computer, and a voice for AI coding agents (it

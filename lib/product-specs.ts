@@ -236,8 +236,14 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       { label: b("Contact us", "聯絡我們"), href: "/quote?product=voltecx", primary: true },
       { label: b("Book a call", "預約通話"), href: salesDeck.bookingUrl },
     ],
-    summary: b("Built-in AI design help, on the desktop and in the browser.", "內建 AI 設計協助，桌面版與網頁版都有。"),
-    // One group only, always open (Niko, 2026-11-29): features, test results and privacy repeated the page above.
+    summary: b(
+      "Design a power converter from a spec, with every number checked. Built-in AI design help, on the desktop and in the browser.",
+      "從規格設計電源轉換器，每個數字都經過檢查。內建 AI 設計協助，桌面版與網頁版都有。",
+    ),
+    // Every row traces to tecxmate/powercraft dev of 2026-12-10: docs/manual/en (16 automatic design, 01 install, 17 Python),
+    // docs/accuracy.md, crates/engine/devices/vendor.json, docs/automation-coverage.md and the README's cloud table. Its public-claims
+    // rules (docs/marketing/positioning.md) hold here too: no other simulator named, no lab validation, EMI only as an estimate,
+    // no customers or prices.
     groups: [
       {
         title: b("General specifications", "基本規格"),
@@ -246,14 +252,72 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           [b("Supported platforms", "支援平台"), b("Desktop app and web browser", "桌面應用程式與網頁瀏覽器")],
           [b("Languages", "語言"), b("English, 繁體中文", "英文、繁體中文")],
           [b("AI", "AI"), b("Built-in design assistant", "內建設計助理")],
+          [
+            b("Scripting", "腳本"),
+            b("Every action is a command, over 700 of them, from the app, the command line and Python", "每個操作都是指令，超過 700 個，可從 App、命令列與 Python 執行"),
+          ],
+          [
+            b("Files", "檔案"),
+            b("Opens SPICE netlists, LTspice files and files from other simulators; exports a bill of materials and a KiCad project", "可開啟 SPICE 網表、LTspice 檔案與其他模擬器的檔案；可匯出物料清單與 KiCad 專案"),
+          ],
         ],
       },
       {
-        title: b("Accuracy", "準確度"),
+        title: b("Design from a spec", "從規格開始設計"),
+        rows: [
+          [b("You give", "你提供"), b("The input range, the output, the load and the limits you care about", "輸入範圍、輸出、負載，以及你在意的限制")],
+          [
+            b("Voltecx returns", "Voltecx 交回"),
+            b("A drawn converter with its parts and magnetics sized, its voltage loop designed, and every corner of the spec simulated", "畫好的轉換器：元件與磁性元件已選定，電壓迴路已設計，規格的每個角落都經過模擬"),
+          ],
+          [
+            b("Topologies", "拓樸"),
+            b("Buck, boost, buck-boost, SEPIC, four-switch buck-boost, flyback, LLC and phase-shifted full bridge", "Buck、Boost、Buck-Boost、SEPIC、四開關 Buck-Boost、返馳、LLC 與相移全橋"),
+          ],
+          [
+            b("Every report", "每份報告"),
+            b("Lists what was checked, and what was not", "列出檢查過的項目，也列出沒檢查的項目"),
+          ],
+        ],
+      },
+      {
+        title: b("Checked against references", "與參考值比對"),
         rows: [
           [b("Checks within tolerance", "落在容許誤差內"), b("322 of 338", "338 項中 322 項")],
-          [b("Compared against", "比對對象"), b("Analytic results, ngspice, data-sheet values", "解析解、ngspice、規格書數值")],
+          [
+            b("Compared against", "比對對象"),
+            b("Closed-form results, ngspice, data-sheet values and published cases", "解析解、ngspice、規格書數值與已發表的案例"),
+          ],
+          [b("Two solvers", "兩個求解器"), b("A simple reference solver checks the fast one", "由簡單的參考求解器檢查快速求解器")],
           [b("Published", "發表"), b("November 2026", "2026 年 11 月")],
+        ],
+        note: b(
+          "The checks that miss their tolerance stay in the report. EMI results are estimates, and no model has been checked against a lab bench yet.",
+          "未達容許誤差的項目仍留在報告中。EMI 結果是估算，目前還沒有任何模型與實驗室量測比對過。",
+        ),
+      },
+      {
+        title: b("Parts library", "元件庫"),
+        rows: [
+          [b("Devices with data-sheet models", "附規格書模型的元件"), b("237: 170 MOSFETs, 36 IGBTs and 31 diodes", "237 顆：170 顆 MOSFET、36 顆 IGBT 與 31 顆二極體")],
+          [b("Technologies", "技術"), b("Silicon, SiC and GaN", "矽、SiC 與 GaN")],
+          [
+            b("Makers", "廠商"),
+            b("23, from Infineon, Wolfspeed and onsemi to Taiwan's APEC, PANJIT, Niko-Sem and Sinopower", "23 家，從 Infineon、Wolfspeed、onsemi 到臺灣的富鼎、強茂、尼克森與大中"),
+          ],
+          [b("Every value", "每個數值"), b("Cites the table or figure of the data sheet it came from", "都註明出自規格書的哪一張表或圖")],
+        ],
+      },
+      {
+        // Plain sentences, subject first (Niko, 2026-12-14).
+        title: b("Privacy", "隱私"),
+        rows: [
+          [b("Simulation and analysis", "模擬與分析"), b("They run on your computer", "在你的電腦上執行")],
+          [
+            b("Automatic design", "自動設計"),
+            b("It runs in Voltecx Cloud, which receives the design request; your open circuit stays on your computer", "在 Voltecx 雲端執行，雲端只收到設計要求；開啟中的電路留在你的電腦上"),
+          ],
+          [b("AI assistant", "AI 助理"), b("It only proposes changes; nothing changes until you accept", "只提出修改；你按下接受之前，什麼都不會改變")],
         ],
       },
     ],
