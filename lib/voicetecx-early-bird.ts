@@ -59,7 +59,34 @@ export async function earlyBirdRateLimit(ip: string): Promise<boolean> {
   }
 }
 
+/**
+ * The Premium waitlist lives in the licence database (Niko, 2026-12-22: "yes switch", voicetecx-pm's suggestion):
+ * POST {LICENCE_ORIGIN}/waitlist with the shared WAITLIST_TOKEN (tecxmate/voicetecx licence-worker). Until both are
+ * set (the licence Worker is not deployed yet) the sign-up keeps going to the store below, so nothing is lost.
+ */
+function licenceConfigured(): boolean {
+  return Boolean(process.env.LICENCE_ORIGIN && process.env.WAITLIST_TOKEN)
+}
+
+async function saveToLicence(entry: EarlyBird): Promise<boolean> {
+  const res = await fetch(`${process.env.LICENCE_ORIGIN!.replace(/\/$/, "")}/waitlist`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.WAITLIST_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: entry.email, lang: entry.language, source: "skytecx-page", consent: "waitlist-2026-12-22" }),
+  })
+  if (!res.ok) throw new Error(`licence waitlist: HTTP ${res.status}`)
+  return true
+}
+
 export async function saveEarlyBird(entry: EarlyBird): Promise<{ stored: boolean; listed: boolean; emailed: boolean }> {
+  if (licenceConfigured()) {
+    const [kept, emailed] = await Promise.allSettled([saveToLicence(entry), notifyTeam({ email: entry.email, language: entry.language, list: "Premium waitlist (licence database)" })])
+    for (const [what, r] of [["licence", kept], ["email", emailed]] as const) {
+      if (r.status === "rejected") console.error(`[waitlist] ${what} failed:`, r.reason)
+    }
+    // The licence database is the list; if it fails, fall through so the sign-up is still kept in the store below.
+    if (kept.status === "fulfilled" && kept.value) return { stored: true, listed: false, emailed: emailed.status === "fulfilled" && emailed.value }
+  }
   const id = createHash("sha256").update(entry.email).digest("hex").slice(0, 32)
   const path = `signups/voicetecx-early-bird/${id}.json`
   // Signing up again keeps earlier answers that this time were left blank, and the first sign-up date.
@@ -108,9 +135,9 @@ async function notifyTeam(record: Record<string, unknown>): Promise<boolean> {
   const { error } = await resend.emails.send({
     from: process.env.RESEND_FROM_EMAIL || "TECXMATE Website <onboarding@resend.dev>",
     to: process.env.VOICETECX_SIGNUP_EMAIL || process.env.QUOTE_NOTIFY_EMAIL || company.contactEmail,
-    subject: "VoiceTecx early-bird sign-up",
+    subject: "SkyTecx Premium waitlist sign-up",
     text: [
-      "New VoiceTecx early-bird sign-up from tecxmate.com",
+      "New SkyTecx Premium waitlist sign-up from tecxmate.com",
       "",
       ...Object.entries(record).map(([k, v]) => `${k.padEnd(10)} ${String(v) || "—"}`),
     ].join("\n"),

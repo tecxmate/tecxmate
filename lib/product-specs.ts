@@ -282,7 +282,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
       // specifications and the FAQ. Whether Windows shows at launch is Niko's open decision.
       { label: b("Download Windows beta", "下載 Windows 測試版"), href: VOICETECX_WIN_ZIP, primary: true },
       // No payment at launch: the list for when Premium opens (its founder price) replaces the founder-offer sign-up.
-      { label: b("Tell me when Premium opens", "Premium 開放時通知我"), href: "/products/skytecx#pricing" },
+      { label: b("Join the Premium waitlist", "加入 Premium 候補名單"), href: "/products/skytecx#pricing" },
       { label: b("VoiceTecx Enterprise", "VoiceTecx 企業版"), href: "/products/voicetecx/enterprise" },
     ],
     summary: b(

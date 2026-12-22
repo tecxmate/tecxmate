@@ -13,7 +13,7 @@ type Key = Parameters<T>[0]
  * 2026-12-22): free during launch; the planned price in one line; no buy button until payment is live. Never "free
  * forever": "Free during launch. We tell you 30 days before Premium opens, and a free plan stays."
  */
-/** One email box: "Tell me when Premium opens". It uses the founder-list sign-up that already exists. */
+/** One email box: the Premium waitlist (Niko, 2026-12-22). Kept in the licence database once it is deployed. */
 function NotifyBox() {
   const { t, language } = useLanguage()
   const [state, setState] = useState<"idle" | "sending" | "done">("idle")
