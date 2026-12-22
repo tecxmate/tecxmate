@@ -16,7 +16,7 @@ const description =
   "SkyTecx: talk with your AI and type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your voice never leaves your computer."
 
 // Niko, 2026-12-23. When the picture below changes, give it a new file name: chat apps keep the old one by address.
-const title = "SkyTecx – Private Audio Intelligence"
+const title = "SkyTecx – Private Assistant and Audio Intelligence"
 
 // The link-preview picture (LINE, Facebook, X, Slack): the hero scene (MacBook screen, the person speaking,
 // ⌥ Space), then the app icon, wordmark and tagline in both languages.
@@ -24,10 +24,10 @@ const title = "SkyTecx – Private Audio Intelligence"
 const voiceTecxShareImage = {
   // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
   // and some link-preview apps do not follow redirects for images.
-  url: "https://www.tecxmate.com/products/skytecx-share-2.png",
+  url: "https://www.tecxmate.com/products/skytecx-share-3.png",
   width: 1200,
   height: 630,
-  alt: "SkyTecx – Private Audio Intelligence / 私密語音智慧",
+  alt: "SkyTecx – Private Assistant and Audio Intelligence / 私密助理與語音智慧",
 }
 
 export const metadata: Metadata = {
