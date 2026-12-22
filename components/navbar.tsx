@@ -43,6 +43,8 @@ export function Navbar() {
   // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
   // name (Niko, 2026-12-02)
   const onNews = pathname?.startsWith("/blog") ?? false
+  // Research says Research the same way (Niko, 2026-12-23).
+  const onResearch = pathname?.startsWith("/research") ?? false
   const { language, setLanguage, t } = useLanguage()
   // On the SkyTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
   // the Mac app everywhere else.
@@ -114,9 +116,11 @@ export function Navbar() {
               <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
             </span>
           </Link>
-        ) : onNews ? (
-          <Link href="/blog" className="flex items-baseline gap-2">
-            <span className="font-accent text-2xl font-bold tracking-tight text-foreground">{t("nav_news")}</span>
+        ) : onNews || onResearch ? (
+          <Link href={onNews ? "/blog" : "/research"} className="flex items-baseline gap-2">
+            <span className="font-accent text-2xl font-bold tracking-tight text-foreground">
+              {t(onNews ? "nav_news" : "nav_research")}
+            </span>
           </Link>
         ) : (
           <Link href="/" className="flex items-baseline gap-2">
