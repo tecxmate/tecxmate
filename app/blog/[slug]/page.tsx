@@ -245,7 +245,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   ]
   
   return {
-    title: `${post.title} | TECXMATE Blog`,
+    title: { absolute: `${post.title} | TECXMATE Blog` },
     description,
     keywords: generateCountryKeywords(baseKeywords),
     creator: 'TECXMATE',
