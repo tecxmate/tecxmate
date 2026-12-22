@@ -11,3 +11,15 @@ All photos are from Pexels, used under the Pexels licence (free for commercial u
 Edits: cropped to 3:2 and resized to 1600×1067. In photo-1, vehicle number plates and a small distant store sign were blurred.
 
 introducing-bizmap-photo-1.jpg and -1-zh.jpg: the Pexels street photo above with example BizMap tags drawn on by TECXMATE. The shop names and details in the tags are made up.
+
+## BizMap screenshots
+
+Screenshots of TECXMATE's own product, captured 2026-12-22 from the public sample reports on map.tecxmate.com (no sign-in), cropped to 3:2. They show map markers and counts only, no business names.
+
+| File | Source | Owner |
+| --- | --- | --- |
+| introducing-bizmap-shot-1.jpg | https://map.tecxmate.com/tbis/sample/cafe_supply/en, section 2 map (captured 2026-12-22) | TECXMATE's own product |
+| introducing-bizmap-shot-2.jpg | https://map.tecxmate.com/tbis/sample/cafe_supply/en, Week 1 · Tuesday route (captured 2026-12-22) | TECXMATE's own product |
+| introducing-bizmap-shot-2-zh.jpg | https://map.tecxmate.com/tbis/sample/cafe_supply, 第 1 週 · 星期二 route (captured 2026-12-22) | TECXMATE's own product |
+| introducing-bizmap-shot-3.jpg | https://map.tecxmate.com/tbis/sample/territory-cafe_supply/en, section 1 map (captured 2026-12-22) | TECXMATE's own product |
+| introducing-bizmap-shot-3-zh.jpg | https://map.tecxmate.com/tbis/sample/territory-cafe_supply, section 1 map (captured 2026-12-22) | TECXMATE's own product |
