@@ -137,8 +137,9 @@ function OfficeDiagram() {
             <>
               <rect x="-44" y="-34" width="88" height="56" rx="7" fill="#0b0b0c" stroke="rgba(255,255,255,0.14)" />
               <rect x="-39" y="-29" width="78" height="46" rx="3" className="fill-[#f5f5f7] dark:fill-[#2c2c2e]" />
-              <rect x="-9" y="-15" width="18" height="18" rx="4" fill="#141414" />
-              <image href="/products/skytecx-icon.svg" x="-9" y="-15" width="18" height="18" />
+              {/* SkyTecx's icon is the face •‿• on its dark pill (Niko, 2026-12-22) */}
+              <rect x="-16" y="-14" width="32" height="16" rx="8" fill="#1c1530" />
+              <text y="-2" textAnchor="middle" fontSize="11" fontWeight="900" fill="#ffffff">•‿•</text>
               <path d="M-54 22 H54 L48 30 H-48 Z" className="fill-zinc-400 dark:fill-zinc-500" />
               <text y="54" textAnchor="middle" fontSize="15" className="fill-foreground">Mac</text>
             </>
