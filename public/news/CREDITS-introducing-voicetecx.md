@@ -9,8 +9,4 @@ All photos are from Pexels and used under the Pexels licence (free for commercia
 
 ## Cover
 
-| File | Pexels page | Photographer | Licence | Screen |
-| --- | --- | --- | --- | --- |
-| introducing-voicetecx-light.jpg, introducing-voicetecx-dark.jpg | https://www.pexels.com/photo/8217470/ | Pexels (no name in the image metadata) | Pexels licence (https://www.pexels.com/license/) | TECXMATE's own product, composited: the VoiceTecx page on tecxmate.com (light and dark theme) |
-
-The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 1600×900. The person's face is cropped out.
+introducing-voicetecx-light.jpg and -dark.jpg: the VoiceTecx model mark (public/products/voicetecx-mark.svg, TECXMATE's own) on a purple background. No stock photo.
