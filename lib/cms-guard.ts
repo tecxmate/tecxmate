@@ -22,7 +22,8 @@ type Body = Tree & { ref?: string; force?: boolean; head?: string; base?: string
 export function checkCmsRequest(method: string, path: string, body: Body | null): Verdict {
   if (path.split("/").includes("..") || path.includes("\\") || path.includes("//")) return no("path")
   if (method === "GET" || method === "HEAD") {
-    return path === "/user" || path === BASE || path.startsWith(`${BASE}/`) ? yes : no("path")
+    // /users/<name> is a public profile: the editor shows who last saved
+    return path === "/user" || /^\/users\/[\w-]+$/.test(path) || path === BASE || path.startsWith(`${BASE}/`) ? yes : no("path")
   }
   if (!path.startsWith(`${BASE}/`)) return no("path")
   const rest = path.slice(BASE.length)

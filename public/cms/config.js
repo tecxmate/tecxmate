@@ -39,7 +39,7 @@
           name: "text", label: "Text", widget: "object", summary: "Text: {{fields.title.en}}",
           fields: [
             show, bi("title", "Heading"), bi("body", "Text", { long: true, hint: "Leave an empty line to start a new paragraph." }),
-            { name: "image", label: "Picture (optional)", widget: "image", required: false },
+            { name: "image", label: "Picture", widget: "image", required: false },
             bi("imageAlt", "What the picture shows", { required: false, collapsed: true, hint: "Read aloud to people who cannot see it." }),
             buttons(),
           ],
@@ -54,13 +54,13 @@
 
   const productFields = (skytecx) => [
     hidden("id"), hidden("name"), hidden("suffix"), hidden("icon"),
-    bi("tagline", "Tagline (optional)", { required: false, collapsed: true }),
+    bi("tagline", "Tagline", { required: false, collapsed: true }),
     bi("sub", "Short description"),
     bi("line", "Opening sentence", { long: true }),
     bi("summary", "Closing sentence", { long: true }),
     bi("status", "Status"),
     {
-      name: "statusLink", label: "Link after the status (optional)", widget: "object", collapsed: true, required: false,
+      name: "statusLink", label: "Link after the status", widget: "object", collapsed: true, required: false,
       fields: [
         bi("label", "Text", { required: false }),
         { name: "href", label: "Link", widget: "string", required: false },
@@ -78,7 +78,7 @@
           fields: [bi("label", "Name"), bi("value", "Value", { long: true })],
         },
         {
-          name: "compare", label: "Side-by-side table (optional)", widget: "object", collapsed: true, required: false,
+          name: "compare", label: "Side-by-side table", widget: "object", collapsed: true, required: false,
           fields: [
             bi("left", "First column", { required: false }), bi("right", "Second column", { required: false }),
             {
@@ -87,7 +87,7 @@
             },
           ],
         },
-        bi("note", "Note under the rows (optional)", { long: true, required: false, collapsed: true }),
+        bi("note", "Note under the rows", { long: true, required: false, collapsed: true }),
       ],
     },
     { name: "metaDescription", label: "Description in Google results", widget: "text" },
