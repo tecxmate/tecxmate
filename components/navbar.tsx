@@ -229,8 +229,23 @@ export function Navbar() {
               <span className="hidden sm:inline">{t("sky_nav_download")}</span>
             </a>
           )}
-          {/* On the SkyTecx pages the Download button takes the place of the language and theme controls
-              (Niko, 2026-12-23); they move to the phone menu and the footer. */}
+          {/* Language and theme as two icons to the right of Download, from the width where the links show; below it they are in
+              the phone menu (Niko, 2026-12-23). */}
+          {onVoiceTecx && (
+            <div className="hidden items-center lg:flex">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9"
+                onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
+                aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
+                title={mounted && language === "zh" ? "English" : "繁體中文"}
+              >
+                <Globe className="h-4 w-4" />
+              </Button>
+              <ThemeToggle />
+            </div>
+          )}
           {!onVoiceTecx && (
             <>
           <Button
