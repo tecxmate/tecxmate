@@ -9,6 +9,7 @@ import type { BlogPost } from "@/lib/blog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
+import { formatPostDate } from "@/components/related-posts"
 import { categoryLabel } from "@/lib/blog-categories"
 
 interface BlogSidebarProps {
@@ -135,7 +136,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
                   </div>
                   <div>
                     <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
-                    <p className="text-xs text-muted-foreground">{post.date}</p>
+                    <p className="text-xs text-muted-foreground">{formatPostDate(post.date, language)}</p>
                   </div>
                 </Link>
               </li>
