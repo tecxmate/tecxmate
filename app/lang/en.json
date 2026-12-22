@@ -189,7 +189,7 @@
   "vt_q3": "Which Mac do I need?",
   "vt_q3_a": "A Mac with Apple silicon (M1 or later) and macOS 14 or later. Memory: 8 GB minimum, 24 GB good, 32 GB best. Intel Macs are not supported. Speed was measured on an M5; older Macs are slower, and SkyTecx shows its estimate for long files.",
   "vt_q8": "Is there a Windows version?",
-  "vt_q8_a": "Yes, a beta for Windows 10 and 11 (64-bit) on PCs with a dedicated graphics card: use \"Download Windows beta\" at the top of this page. Like the Mac app, it works on the PC itself. It does not yet fix place names, sound-alikes or industry words; the specifications compare Mac and Windows.",
+  "vt_q8_a": "Yes, a beta for Windows 10 and 11 (64-bit) on PCs with an NVIDIA or AMD graphics card, or a recent Intel Core Ultra chip: use \"Download Windows beta\" at the top of this page. Like the Mac app, it works on the PC itself. It does not yet fix place names, sound-alikes or industry words; the specifications compare Mac and Windows.",
   "vt_q4": "How is it better than the dictation built into macOS?",
   "vt_q4_a": "It writes Traditional Chinese with Taiwan punctuation as you speak, handles Chinese and English in one sentence, spells English names and your own words correctly, and learns from the fixes you make. Our test methods and results are on the research page.",
   "vt_q6": "Can my company get an invoice?",
