@@ -157,16 +157,16 @@ export const STUDIES: Study[] = [
     topic: { zh: "語音辨識", en: "Speech recognition" },
     month: "2026-11",
     finding: {
-      zh: "368 個鄉鎮市區、35,798 條路名、367 個車站、117 個政府機關。測試 172,221 段正確的文字，0 次改錯",
-      en: "368 districts, 35,798 roads, 367 stations, 117 government offices. 0 wrong changes to correct text across 172,221 test passages",
+      zh: "368 個鄉鎮市區、35,798 條路名、367 個車站、117 個政府機關。在 172,221 段本來就正確的文字上測試，名稱修正沒有改動任何一段",
+      en: "368 districts, 35,798 roads, 367 stations, 117 government offices. In our test on 172,221 passages that were already correct, the name corrections changed none",
     },
     // The finding, plus BENCHMARK-REPORT.md §5 claim 8 (Ads OK for the safety; the fix rates are research only).
     abstract: {
-      zh: "VoiceTecx 以內建的臺灣名稱清單修正辨識結果：368 個鄉鎮市區、35,798 條路名、367 個鐵路與捷運車站、117 個政府機關。我們把這些修正規則套用在 172,221 段正確的文字上，結果 0 次改錯。",
-      en: "VoiceTecx corrects its transcripts against built-in lists of Taiwan names: 368 districts, 35,798 roads, 367 rail and MRT stations and 117 government offices. We ran these correction rules over 172,221 passages of correct text; they made 0 wrong changes.",
+      zh: "VoiceTecx 以內建的臺灣名稱清單修正辨識結果：368 個鄉鎮市區、35,798 條路名、367 個鐵路與捷運車站、117 個政府機關。我們在測試中把這些修正規則套用在 172,221 段本來就正確的文字上，沒有改動任何一段。這項測試只檢查規則是否會誤改正確的文字，並不衡量它修正錯誤名稱的比率。",
+      en: "VoiceTecx corrects its transcripts against built-in lists of Taiwan names: 368 districts, 35,798 roads, 367 rail and MRT stations and 117 government offices. In our test, we ran these correction rules over 172,221 passages that were already correct, and they changed none of them. This test checks only that the rules leave correct text alone; it does not measure how often they fix a wrong name.",
     },
     keyFigures: [
-      { value: "0", label: { zh: "次改錯，172,221 段正確文字", en: "wrong changes across 172,221 passages of correct text" } },
+      { value: "172,221", label: { zh: "段正確文字受測，無一被改動（我們的測試）", en: "correct passages tested, none changed (our test)" } },
       { value: "35,798", label: { zh: "條路名", en: "roads" } },
       { value: "368", label: { zh: "個鄉鎮市區", en: "districts" } },
     ],

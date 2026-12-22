@@ -14,8 +14,8 @@ import { notFound } from "next/navigation"
 const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
-  title: { absolute: "Blog - Technology Insights & Expert Articles | TECXMATE" },
-  description: "Product news, AI and technology notes from the TECXMATE team.",
+  title: { absolute: "News | TECXMATE" },
+  description: "News from TECXMATE about our products, research and company.",
   keywords: generateCountryKeywords([
     "technology blog",
     "web development",
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Blog - Technology Insights & Expert Articles | TECXMATE",
-    description: "Product news, AI and technology notes from the TECXMATE team.",
+    title: "News",
+    description: "News from TECXMATE about our products, research and company.",
     url: `${baseUrl}/blog`,
     siteName: "TECXMATE",
     locale: "en_US",
@@ -57,14 +57,14 @@ export const metadata: Metadata = {
         url: `${baseUrl}/graphics/tecxmate-share.png`,
         width: 1200,
         height: 630,
-        alt: "TECXMATE Blog",
+        alt: "TECXMATE News",
       }
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog - Technology Insights & Expert Articles | TECXMATE",
-    description: "Product news, AI and technology notes from the TECXMATE team.",
+    title: "News",
+    description: "News from TECXMATE about our products, research and company.",
     images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
   robots: {
@@ -91,8 +91,8 @@ export default async function BlogPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${baseUrl}/blog`,
-    "name": "TECXMATE Blog",
-    "description": "Product news, AI and technology notes from the TECXMATE team.",
+    "name": "TECXMATE News",
+    "description": "News from TECXMATE about our products, research and company.",
     "url": `${baseUrl}/blog`,
     "mainEntity": {
       "@type": "ItemList",
@@ -125,7 +125,7 @@ export default async function BlogPage() {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Blog",
+        "name": "News",
         "item": `${baseUrl}/blog`
       }
     ]
@@ -143,9 +143,9 @@ export default async function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
       />
-      <div className="min-h-screen bg-background overflow-x-hidden w-full">
+      <div className="min-h-screen bg-background overflow-x-clip w-full">
         <Navbar />
-        <main className="overflow-x-hidden w-full pt-16">
+        <main className="overflow-x-clip w-full">
           {/* No banner: the bar already says News (Niko, 2026-12-01). The heading stays for screen readers and search. */}
           <NewsHeader />
 

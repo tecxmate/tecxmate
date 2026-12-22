@@ -4,6 +4,7 @@ import dynamic from "next/dynamic"
 import type { ComponentType } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
+import { ExternalIcon, pillButton } from "@/components/ui/pill-button"
 import type { Bi, ProductSpec, SpecGroup } from "@/lib/product-specs"
 
 /**
@@ -36,16 +37,10 @@ function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string;
             key={c.href}
             href={c.href}
             {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={
-              primary
-                ? "inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
-                : `inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-6 py-3 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${
-                    dark ? "border-white/30 text-white hover:border-white" : "border-foreground/30 text-foreground hover:border-foreground"
-                  }`
-            }
+            className={pillButton(primary, dark)}
           >
             {tx(c.label)}
-            {ext && <span aria-hidden="true">↗</span>}
+            {ext && <ExternalIcon />}
           </a>
         )
       })}

@@ -1,155 +1,110 @@
 # Terms of Service
 
-**Last Updated: April 2026**
+**Last Updated: December 2026**
 
 ## 1. Introduction
 
-Welcome to TECXMATE. We are TECXMATE COMPANY LIMITED (CÔNG TY TNHH TECXMATE), a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, providing premier technology consultancy and solutions to clients in Taiwan, the US, and Vietnam. These Terms of Service ("Terms") govern your access to and use of our website, services, and any related agreements between you and tecxmate.
+Welcome to TECXMATE. We are TECXMATE COMPANY LIMITED, a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, operating in Taiwan, the US and Vietnam. We build frontier AI products. These Terms of Service ("Terms") govern your use of our website at www.tecxmate.com and of our products.
 
-By accessing our website or engaging our services, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use our website or services.
+By using our website or products, you agree to these Terms. If you do not agree, please do not use them.
 
-## 2. About TECXMATE
+## 2. Our Products
 
-TECXMATE is an independent development team specializing in:
+TECXMATE builds and operates these products:
 
-- **AI Application Development**: Building intelligent applications powered by machine learning, natural language processing, and computer vision
-- **Business Automation**: Automating workflows, streamlining operations, and integrating systems
-- **AI Integration & Consulting**: Integrating AI tools and providing expert guidance on AI strategy
+- **BizMap** (Taiwan Business Map, 台灣商業地圖): a map of the businesses registered in Taiwan
+- **Voltecx**: a power electronics and PCB simulator
+- **SkyTecx**: a private voice app for Mac, with VoiceTecx Enterprise for organisations
+- **CoreTecx**: enterprise AI that runs on your own servers
+- **TecxWork**: a job board and applicant tracking system
 
-We serve clients worldwide with professional, high-quality technology solutions.
+### 2.1 Product Terms
+A product may have its own terms, privacy notice or refund policy, and an order may set its own terms. Where they exist, they govern your use of that product and take precedence over these Terms where the two differ. Where a product has none, these Terms apply.
 
-## 3. Service Agreements
+SkyTecx has its own [Terms](/products/skytecx/terms), [Privacy Policy](/products/skytecx/privacy) and [Refund Policy](/products/skytecx/refund).
 
-### 3.1 Project Contracts
-All services are provided pursuant to written agreements or contracts ("Service Agreements") that specify:
+## 3. Accounts
 
-- Project scope and deliverables
-- Timeline and milestones
-- Payment terms and schedules
-- Intellectual property arrangements
-- Other terms specific to your project
+Some products ask you to create an account. When you do, you agree to:
 
-### 3.2 Payment Terms
-Payment terms, including deposits, milestones, and final payments, are defined in the Service Agreement between TECXMATE and the client. All payments are subject to the terms specified in the applicable Service Agreement.
+- **Provide Accurate Information**: Give accurate and complete details and keep them up to date
+- **Keep Your Account Secure**: Keep your login details private and tell us promptly at official@tecxmate.com if you think someone else has used your account
+- **Take Responsibility**: Take responsibility for activity under your account
 
-## 4. Intellectual Property Rights
+## 4. Acceptable Use
 
-### 4.1 Client Ownership
-**The client owns the final product and deliverables** created as part of the project. Upon full payment, the client receives ownership rights to the completed work product as specified in the Service Agreement.
+You agree to use our website and products only for lawful purposes and in line with these Terms. You agree not to:
 
-### 4.2 TECXMATE Technology Rights
-**TECXMATE retains ownership of the underlying technology, methodologies, tools, frameworks, and techniques** developed or utilized during the project work. This includes:
+- Use the website or products in any way that violates applicable laws or the rights of others
+- Attempt to gain unauthorized access to any part of the website, the products or their systems
+- Interfere with or disrupt the website, the products or their servers
+- Use automated systems to access the website or products without permission, except where a product offers an API or tool for that purpose and you use it within its terms
 
-- Proprietary development frameworks and libraries
-- Reusable code components and modules
-- Development methodologies and processes
-- Technical knowledge and expertise gained
+## 5. Intellectual Property Rights
 
-### 4.3 Technology Reuse
-TECXMATE may use the technology, tools, and methodologies we own for other development projects, subject to the following restrictions:
+### 5.1 TECXMATE's Rights
+TECXMATE owns its products and this website, including their software, design, text, graphics and logos, and the underlying technology, methodologies, tools and frameworks. They are protected by copyright and other intellectual property laws. Using a product gives you the right to use it as its terms allow; it does not transfer ownership.
 
-- **No Direct Competition**: TECXMATE will not create a direct competitor to the client's product or service
-- **Confidentiality**: We maintain confidentiality of client-specific information and business logic
-- **Fair Use**: Technology reuse is limited to underlying technical components, not client-specific features or business logic
+### 5.2 Your Data and Content
+**You own your own data and content.** This includes the files, text, recordings and other material you put into a product. You give TECXMATE only the permissions needed to run the product for you.
 
-### 4.4 Pre-existing Materials
-Any pre-existing materials, code, or intellectual property owned by either party prior to the project remain the property of the original owner.
+You are responsible for making sure that the content you provide complies with applicable laws and does not infringe third-party rights.
 
-## 5. Client Responsibilities
+## 6. Paid Plans and Refunds
 
-As a client, you agree to:
+Prices, billing and refunds for a paid plan are set out in that product's terms or in your order. For SkyTecx, see the [SkyTecx Refund Policy](/products/skytecx/refund).
 
-- **Provide Accurate Information**: Supply accurate, complete, and timely information necessary for project completion
-- **Timely Feedback**: Provide feedback and approvals in a timely manner to avoid project delays
-- **Payment Obligations**: Make payments according to the terms specified in the Service Agreement
-- **Compliance**: Ensure that any content, materials, or requirements you provide comply with applicable laws and do not infringe third-party rights
-- **Cooperation**: Cooperate reasonably with TECXMATE in the performance of services
+## 7. Custom Work and Pilots for Organisations
 
-## 6. Service Standards
+When TECXMATE does custom work, a pilot or a deployment for an organisation, a written agreement between that organisation and TECXMATE sets the scope, timeline, payment, ownership of deliverables, confidentiality and termination. That agreement governs the work and takes precedence over these Terms where the two differ. Materials either party owned before the work began remain the property of their original owner.
 
-We strive to provide high-quality services. However, you acknowledge that:
+## 8. Disclaimers
 
-- **No Guarantees**: We do not guarantee specific business outcomes, results, or performance metrics
-- **Timeline Estimates**: Project timelines are estimates and may be subject to change based on project complexity and client cooperation
-- **Scope Changes**: Material changes to project scope may require adjustments to timeline and pricing
+We work to make our website and products useful and reliable. You acknowledge that:
 
-## 7. Limitation of Liability
+- **No Guarantees**: We do not guarantee specific business outcomes, results or performance metrics
+- **As Is**: Except as stated in a product's own terms or a written agreement, the website and products are provided "as is" without warranties of any kind, express or implied
+- **Use at Your Own Risk**: You use the website and products at your own risk
 
-**Important**: As of the date of these Terms, TECXMATE's liability limitations are as follows:
+## 9. Limitation of Liability
 
-- **No Liability Accepted**: TECXMATE does not assume liability for any damages, losses, or claims arising from the use of our services, except as may be explicitly agreed in writing in a Service Agreement
-- **Use at Your Own Risk**: You use our services at your own risk
-- **No Warranties**: Services are provided "as is" without warranties of any kind, express or implied
+TECXMATE does not assume liability for any damages, losses or claims arising from the use of our website or products, except as explicitly agreed in a product's own terms or in a written agreement.
 
-Future Service Agreements may include specific liability provisions, which will be clearly stated in those agreements.
+### 9.1 Limitation of Damages
+To the maximum extent permitted by law, TECXMATE's total liability for any claims arising from or related to our website or products shall not exceed the total amount you paid to TECXMATE for the specific product or service giving rise to the claim.
 
-### 7.1 Limitation of Damages
-To the maximum extent permitted by law, TECXMATE's total liability for any claims arising from or related to our services shall not exceed the total amount paid by the client to TECXMATE for the specific project giving rise to the claim.
+### 9.2 Excluded Damages
+TECXMATE shall not be liable for any indirect, incidental, special, consequential or punitive damages, including but not limited to loss of profits, data or business opportunities.
 
-### 7.2 Excluded Damages
-TECXMATE shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or business opportunities.
+## 10. Privacy
 
-## 8. Confidentiality
+Please review our [Privacy Policy](/privacy-policy), which explains how we collect, use and protect your information. A product's own privacy notice takes precedence for that product.
 
-We respect the confidentiality of your information:
+## 11. Termination
 
-- **Non-Disclosure**: We will not disclose your confidential information to third parties without your consent
-- **Confidential Information**: Includes business plans, proprietary information, customer data, and other sensitive information
-- **Exceptions**: Confidentiality obligations do not apply to information that is publicly available, independently developed, or required to be disclosed by law
+You may stop using our website or a product at any time. We may suspend or close an account that breaches these Terms or a product's terms. A written agreement or order ends according to its own terms.
 
-A detailed confidentiality agreement may be included in your Service Agreement.
+## 12. Dispute Resolution
 
-## 9. Data Collection and Privacy
-
-Your privacy is important to us. Please review our [Privacy Policy](/privacy-policy) which explains how we collect, use, and protect your information.
-
-**Data Collection Consent**: Before collecting your personal information, we will obtain your explicit consent through a data collection consent form. You have the right to review and consent to data collection practices.
-
-## 10. Termination
-
-### 10.1 By Client
-You may terminate a Service Agreement according to the terms specified in that agreement. Termination may be subject to payment for work completed and cancellation fees as specified in the Service Agreement.
-
-### 10.2 By TECXMATE
-We may terminate a Service Agreement if:
-- You breach material terms of the agreement
-- Payment obligations are not met
-- Other circumstances as specified in the Service Agreement
-
-## 11. Dispute Resolution
-
-### 11.1 Governing Law
+### 12.1 Governing Law
 These Terms are governed by and construed in accordance with the laws of Vietnam.
 
-### 11.2 Dispute Resolution Process
-Any disputes arising from or related to these Terms or our services shall be resolved through:
+### 12.2 Dispute Resolution Process
+Any disputes arising from or related to these Terms, our website or our products shall be resolved through:
 
-1. **Good Faith Negotiation**: Parties will attempt to resolve disputes through good faith discussion
+1. **Good Faith Negotiation**: The parties will attempt to resolve disputes through good faith discussion
 2. **Mediation**: If negotiation fails, disputes may be submitted to mediation
 3. **Jurisdiction**: Any legal proceedings shall be subject to the exclusive jurisdiction of the courts of Vietnam
 
-## 12. Website Use
-
-### 12.1 Acceptable Use
-You agree to use our website only for lawful purposes and in accordance with these Terms. You agree not to:
-
-- Use the website in any way that violates applicable laws
-- Attempt to gain unauthorized access to any part of the website
-- Interfere with or disrupt the website or servers
-- Use automated systems to access the website without permission
-
-### 12.2 Content
-Content on our website, including text, graphics, logos, and software, is owned by TECXMATE or its licensors and is protected by copyright and other intellectual property laws.
-
 ## 13. Modifications to Terms
 
-We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting to our website. Material changes will be communicated through:
+We may update these Terms from time to time. Changes take effect when posted on this page. We communicate material changes by:
 
 - Posting the updated Terms on this page
 - Updating the "Last Updated" date
 - Email notification (if you have provided your email)
 
-Your continued use of our website or services after changes are posted constitutes acceptance of the modified Terms.
+Your continued use of our website or products after changes are posted constitutes acceptance of the updated Terms.
 
 ## 14. Severability
 
@@ -157,14 +112,15 @@ If any provision of these Terms is found to be unenforceable or invalid, that pr
 
 ## 15. Entire Agreement
 
-These Terms, together with any Service Agreements, constitute the entire agreement between you and TECXMATE regarding the subject matter herein and supersede all prior agreements and understandings.
+These Terms, together with any product terms, orders and written agreements that apply to you, constitute the entire agreement between you and TECXMATE regarding the subject matter herein and supersede all prior agreements and understandings.
 
 ## 16. Contact Information
 
 If you have any questions about these Terms of Service, please contact us:
 
-**TECXMATE COMPANY LIMITED** (CÔNG TY TNHH TECXMATE)  
+**TECXMATE COMPANY LIMITED**  
 Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam  
+Tax ID: 0319431089  
 Email: official@tecxmate.com  
 Website: https://www.tecxmate.com
 
@@ -172,4 +128,4 @@ Website: https://www.tecxmate.com
 
 **Governing Law**: These Terms of Service are governed by the laws of Vietnam.
 
-By using our website or services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
+By using our website or products, you acknowledge that you have read, understood and agree to be bound by these Terms of Service.

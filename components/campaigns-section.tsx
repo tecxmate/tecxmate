@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { Calendar, ArrowRight, Clock } from "lucide-react"
 import Link from "next/link"
 import { useLanguage } from "@/components/language-provider"
+import { formatPostDate } from "@/components/related-posts"
 import { BLOG_CATEGORY_TABS, postsForTab, type BlogCategoryTab } from "@/lib/blog-categories"
 import { PRODUCTS, postForProduct, type Product } from "@/lib/products"
 import type { BlogPost } from "@/lib/blog"
@@ -36,6 +37,7 @@ function tabById(id: (typeof BLOG_CATEGORY_TABS)[number]["id"]): BlogCategoryTab
 }
 
 function PostCard({ post, readLabel }: { post: BlogPost; readLabel: string }) {
+  const { language } = useLanguage()
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -55,7 +57,7 @@ function PostCard({ post, readLabel }: { post: BlogPost; readLabel: string }) {
         <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
           <div className="flex items-center gap-1">
             <Calendar className="h-3 w-3" />
-            <span>{post.date}</span>
+            <span className="whitespace-nowrap">{formatPostDate(post.date, language)}</span>
           </div>
           <div className="flex items-center gap-1">
             <Clock className="h-3 w-3" />
@@ -76,14 +78,16 @@ function PostCard({ post, readLabel }: { post: BlogPost; readLabel: string }) {
 }
 
 /** One category as a single row of posts, headed by the category name. */
-function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab; className: string }) {
+function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; className: string }) {
   const [posts, setPosts] = useState<BlogPost[] | null>(null)
   const { language, t } = useLanguage()
 
   useEffect(() => {
     let mounted = true
     loadPosts(language).then((all) => {
-      if (mounted) setPosts(postsForTab(all, tab).slice(0, POSTS_PER_ROW))
+      // No tab: the newest posts from every category, newest first (the home page's News row).
+      const list = tab ? postsForTab(all, tab) : [...all].sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      if (mounted) setPosts(list.slice(0, POSTS_PER_ROW))
     })
     return () => {
       mounted = false
@@ -95,14 +99,14 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab; className: 
   if (posts && posts.length === 0) return null
 
   return (
-    <section id={`blog-${tab.id}`} className={className}>
+    <section id={tab ? `blog-${tab.id}` : "news"} className={className}>
       <div className="container px-4 md:px-6 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <h2
             className="text-3xl font-semibold md:text-4xl tracking-tight text-foreground"
             suppressHydrationWarning
           >
-            {t(tab.labelKey)}
+            {t(tab ? tab.labelKey : "nav_news")}
           </h2>
           <Link
             href="/blog"
@@ -121,7 +125,7 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab; className: 
                 <div key={i} className="h-[26rem] bg-card border border-border animate-pulse" />
               ))
             : posts.map((post) => (
-                <PostCard key={post.id} post={post} readLabel={t("read_full_article")} />
+                <PostCard key={post.id} post={post} readLabel={t("news_read_more")} />
               ))}
         </div>
       </div>
@@ -129,8 +133,9 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab; className: 
   )
 }
 
+/** The home page's row under the hero: the three newest News posts from every category (Niko, 2026-12-23). */
 export function StoriesSection() {
-  return <BlogCategoryRow tab={tabById("our-stories")} className="bg-background py-20 md:py-24" />
+  return <BlogCategoryRow tab={null} className="bg-background py-20 md:py-24" />
 }
 
 function ProductCard({ product, post }: { product: Product; post: BlogPost | undefined }) {
@@ -163,7 +168,7 @@ function ProductCard({ product, post }: { product: Product; post: BlogPost | und
         </p>
         {post ? (
           <div className="inline-flex items-center text-sm font-bold text-primary group-hover:gap-2 transition-all">
-            <span>{t("read_full_article")}</span>
+            <span>{t("news_read_more")}</span>
             <ArrowRight className="h-4 w-4 ml-1" />
           </div>
         ) : (

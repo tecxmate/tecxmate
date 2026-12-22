@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1 
     },
     // The product pages people should find (Niko, 2026-12-22: SkyTecx launched at /products/skytecx).
-    ...["skytecx", "skytecx/support", "voicetecx/enterprise", "tecxwork", "bizmap", "coretecx", "voltecx"].map((p) => ({
+    ...["skytecx", "skytecx/support", "skytecx/whats-new", "voicetecx/enterprise", "tecxwork", "bizmap", "coretecx", "voltecx"].map((p) => ({
       url: `${rootUrl}/products/${p}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
