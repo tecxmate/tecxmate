@@ -8,7 +8,9 @@ import type { Metadata } from "next"
 const baseUrl = siteUrl()
 const spec = productSpec("tecxwork")!
 
+// Off the site (lib/features.ts HIDDEN_PRODUCTS, Niko 2026-12-23): next.config.mjs forwards this address home.
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: spec.name,
   description: spec.metaDescription,
   alternates: { canonical: `${baseUrl}/products/tecxwork` },

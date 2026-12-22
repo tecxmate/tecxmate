@@ -434,11 +434,6 @@ export const defaultContent: SiteContent = {
             "SkyTecx：Mac 上的私人語音與音訊應用程式。VoiceTecx Enterprise 讓團隊在自有伺服器上使用。",
           ),
           M("CoreTecx: enterprise AI that runs on your own servers.", "", "CoreTecx：在企業自有伺服器上運作的企業 AI。"),
-          M(
-            "TecxWork: a job board and applicant tracking system for hiring in Taiwan.",
-            "",
-            "TecxWork：在臺灣招募人才的職缺平台與應徵者追蹤系統（ATS）。",
-          ),
         ],
       },
       {
@@ -475,7 +470,7 @@ export const defaultContent: SiteContent = {
     // Kept under ~60 characters so Google does not truncate it in results.
     title: "TECXMATE — Frontier AI products",
     description:
-      "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
+      "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac) and CoreTecx (enterprise AI infrastructure).",
     keywords: [
       "Frontier AI products",
       "Taiwan business map",
@@ -489,8 +484,8 @@ export const defaultContent: SiteContent = {
       "app development",
     ],
     ogTitle: "TECXMATE — Frontier AI products",
-    ogDescription: "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring).",
-    twitterDescription: "Frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork.",
+    ogDescription: "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac) and CoreTecx (enterprise AI infrastructure).",
+    twitterDescription: "Frontier AI products: BizMap, Voltecx, SkyTecx and CoreTecx.",
     twitterCreator: "@tecxmate",
   },
   homepage: {
