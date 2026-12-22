@@ -1,6 +1,6 @@
 # Photo credits: introducing-skytecx
 
-Photos from Pexels, used under the Pexels licence (https://www.pexels.com/license/). Cropped to 3:2 and resized to 1600×1067.
+Photos from Pexels, used under the Pexels licence (https://www.pexels.com/license/). Cropped to 3:2 and resized to 2400×1600.
 
 | Image | Pexels page | Photographer | Licence |
 | --- | --- | --- | --- |
