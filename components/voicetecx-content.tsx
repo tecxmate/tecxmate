@@ -662,6 +662,44 @@ function AgentArt() {
 }
 
 
+/**
+ * Everyday scenes (Niko, 2026-12-22): real people at real computers, SkyTecx's pill at the top of the screen while
+ * they talk: a chat with a friend, a comment on a post, and a coding agent in a terminal (developer words there).
+ * Photos from Pexels (free licence: cottonbro studio, and a home-office shot), with our own screen drawn on.
+ */
+const SCENES = [
+  { key: "chat", title: "vt_ev_1_t", body: "vt_ev_1_d" },
+  { key: "social", title: "vt_ev_2_t", body: "vt_ev_2_d" },
+  { key: "dev", title: "vt_ev_3_t", body: "vt_ev_3_d" },
+] as const
+
+function Scenes() {
+  const { t, language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
+  return (
+    <div className={`${SWIPE} md:grid-cols-3 md:gap-5`}>
+      {SCENES.map((s) => (
+        <figure key={s.key} className={ITEM}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/products/skytecx/scene-${s.key}-${l}.webp`}
+            alt={t(s.title as Key)}
+            width={1500}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            className="block aspect-[3/2] w-full rounded-2xl object-cover"
+          />
+          <figcaption className="mt-4">
+            <h3 className="text-lg font-semibold text-foreground">{t(s.title as Key)}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(s.body as Key)}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
 export function VoiceTecxIntro() {
   const { t } = useLanguage()
   return (
@@ -670,6 +708,10 @@ export function VoiceTecxIntro() {
         <div className="mx-auto max-w-4xl md:pb-8">
           <AnyAppArt />
         </div>
+      </Chapter>
+
+      <Chapter id="everyday" title="vt_ev_t">
+        <Scenes />
       </Chapter>
 
       {/* Why SkyTecx beside a chat app's own voice mode (Niko, 2026-12-20, release session's brief). Only what the app
