@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
+import { pillButton } from "@/components/ui/pill-button"
 
 /**
  * VoiceTecx Enterprise (Niko, 2026-11-29): the office's own server does the recognition for every Mac in the office.
@@ -75,11 +76,6 @@ const FAQ: { q: Key; a: Key }[] = [
   { q: "vte_q4", a: "vte_q4_a" },
   { q: "vte_q5", a: "vte_q5_a" },
 ]
-
-const btnPrimary =
-  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-primary bg-primary text-white hover:bg-[#6b3fcc] hover:border-[#6b3fcc] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
-const btnSecondary =
-  "whitespace-nowrap rounded-full px-6 py-3.5 font-semibold border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
 
 /** The office network: Macs talk to the office server; nothing goes out to the cloud. */
 function OfficeDiagram() {
@@ -200,8 +196,8 @@ export function VoiceTecxEnterprise() {
               {t("vte_status")}
             </p>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <a href={PILOT} className={btnPrimary}>{t("vte_cta_pilot")}</a>
-              <a href="/products/skytecx" className={btnSecondary}>{t("vte_cta_mac")}</a>
+              <a href={PILOT} className={pillButton(true)}>{t("vte_cta_pilot")}</a>
+              <a href="/products/skytecx" className={pillButton(false)}>{t("vte_cta_mac")}</a>
             </div>
           </div>
           <OfficeDiagram />
@@ -333,7 +329,7 @@ export function VoiceTecxEnterprise() {
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-4">{t("vte_pilot_t")}</h2>
             <p className="text-lg leading-relaxed text-white/70 mb-4">{t("vte_pilot_d")}</p>
             <p className="text-base text-white/60">{t("vte_price")}</p>
-            <a href={PILOT} className={`${btnPrimary} mt-8 inline-block`}>{t("vte_cta_pilot")}</a>
+            <a href={PILOT} className={`${pillButton(true)} mt-8`}>{t("vte_cta_pilot")}</a>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {([

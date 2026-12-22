@@ -25,7 +25,6 @@ Only when you choose one of these:
 - **Typing into an app.** SkyTecx types the text into the app you are using. What that app does with it, for example a chat or a web page, is up to that app.
 - **Talking to an AI agent** (Claude Code, OpenAI Codex, Google Antigravity or another you connect). **The text of what you said** goes to that agent's own program on your computer, which sends it to its company under that company's terms. SkyTecx itself sends nothing to those companies, and your audio is never sent.
 - **Letting agents use the Mac** (experimental, off unless you turn it on). An agent that asks receives the front window's app name and title, and its buttons and fields with their text. Password fields are hidden and no screenshot is taken. Sending, deleting and paying ask you first.
-- **Files on the shelf** (experimental, off unless you turn it on). A file is given to an agent only when you click it.
 
 ## 3. When the app connects to the internet
 

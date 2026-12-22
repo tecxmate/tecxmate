@@ -16,6 +16,14 @@ interface RelatedPostsProps {
   currentTags?: string[]
 }
 
+/** "2026-12-02" as "December 2, 2026" or 「2026 年 12 月 2 日」. Read as UTC, so the day never shifts. */
+export function formatPostDate(date: string, language: string) {
+  const day = new Date(`${date.slice(0, 10)}T00:00:00Z`)
+  if (!/^\d{4}-\d{2}-\d{2}/.test(date) || Number.isNaN(day.getTime())) return date
+  if (language === "zh") return `${day.getUTCFullYear()} 年 ${day.getUTCMonth() + 1} 月 ${day.getUTCDate()} 日`
+  return day.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+}
+
 export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: RelatedPostsProps) {
   const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
@@ -109,7 +117,7 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
                   <div className="mb-4 flex items-center gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
                       <Calendar className="h-4 w-4" />
-                      <span>{post.date}</span>
+                      <span>{formatPostDate(post.date, language)}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />

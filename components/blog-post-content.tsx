@@ -1,16 +1,15 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Calendar, Clock, ArrowLeft, Star, Facebook, Linkedin, Link as LinkIcon, Check, Eye } from "lucide-react"
+import { ArrowLeft, Facebook, Linkedin, Link as LinkIcon, Check } from "lucide-react"
 import Link from "next/link"
 import type { BlogPost } from "@/lib/blog"
 import React from "react"
 import { useRouter } from "next/navigation"
-import { RelatedPosts } from "@/components/related-posts"
+import { formatPostDate, RelatedPosts } from "@/components/related-posts"
 import { BlogSidebar } from "@/components/blog-sidebar"
 import { BlogTags } from "@/components/blog-tags"
 import { BlogCitations } from "@/components/blog-citations"
-import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
 import { trackBlogPostView } from "@/lib/keyword-tracking"
 import { useLanguage } from "@/components/language-provider"
@@ -24,11 +23,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
   const [post, setPost] = useState<BlogPost | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [liked, setLiked] = useState(false)
-  const [likes, setLikes] = useState<number>(0)
   const [linkCopied, setLinkCopied] = useState(false)
-  const [views, setViews] = useState<number>(0)
-  const [isLiking, setIsLiking] = useState(false)
   const router = useRouter()
   // the post follows the site's language switch, like every other page
   const { language, t } = useLanguage()
@@ -91,18 +86,13 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
   useEffect(() => {
     async function trackView() {
       try {
-        const response = await fetch('/api/blog/views', {
+        await fetch('/api/blog/views', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({ slug }),
         })
-        
-        if (response.ok) {
-          const data = await response.json()
-          setViews(data.views || 0)
-        }
       } catch (err) {
         console.error('Error tracking view:', err)
       }
@@ -118,101 +108,6 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
       trackBlogPostView(slug, post.title, post.category, post.tags)
     }
   }, [post, slug])
-
-  // Fetch view count on mount
-  useEffect(() => {
-    async function fetchViews() {
-      try {
-        const response = await fetch(`/api/blog/views?slug=${encodeURIComponent(slug)}`)
-        if (response.ok) {
-          const data = await response.json()
-          setViews(data.views || 0)
-        }
-      } catch (err) {
-        console.error('Error fetching views:', err)
-      }
-    }
-
-    fetchViews()
-  }, [slug])
-
-  // Fetch like count and check if user has liked (using localStorage)
-  useEffect(() => {
-    async function fetchLikes() {
-      try {
-        const response = await fetch(`/api/blog/likes?slug=${encodeURIComponent(slug)}`)
-        if (response.ok) {
-          const data = await response.json()
-          setLikes(data.likes || 0)
-          
-          // Check if user has liked this post (stored in localStorage)
-          if (typeof window !== 'undefined') {
-            const likedPosts = JSON.parse(localStorage.getItem('likedPosts') || '[]')
-            setLiked(likedPosts.includes(slug))
-          }
-        }
-      } catch (err) {
-        console.error('Error fetching likes:', err)
-      }
-    }
-
-    fetchLikes()
-  }, [slug])
-
-  // Handle like/unlike
-  const handleLike = async () => {
-    if (isLiking) return
-    
-    setIsLiking(true)
-    const action = liked ? 'unlike' : 'like'
-    
-    try {
-      const response = await fetch('/api/blog/likes', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ slug, action }),
-      })
-      
-      if (response.ok) {
-        const data = await response.json()
-        setLikes(data.likes || 0)
-        setLiked(data.liked)
-        
-        // Store liked state in localStorage
-        if (typeof window !== 'undefined') {
-          const likedPosts = JSON.parse(localStorage.getItem('likedPosts') || '[]')
-          if (data.liked) {
-            if (!likedPosts.includes(slug)) {
-              likedPosts.push(slug)
-            }
-          } else {
-            const index = likedPosts.indexOf(slug)
-            if (index > -1) {
-              likedPosts.splice(index, 1)
-            }
-          }
-          localStorage.setItem('likedPosts', JSON.stringify(likedPosts))
-        }
-      } else {
-        toast({
-          title: t("news_like_failed"),
-          description: t("news_try_later"),
-          variant: "destructive",
-        })
-      }
-    } catch (err) {
-      console.error('Error toggling like:', err)
-      toast({
-        title: t("news_like_failed"),
-        description: t("news_try_later"),
-        variant: "destructive",
-      })
-    } finally {
-      setIsLiking(false)
-    }
-  }
 
   useEffect(() => {
     async function fetchPost() {
@@ -281,33 +176,19 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
 
             {/* Post header */}
             <header className="mb-8 pb-8 border-b border-border">
-              {/* Category */}
-              <div className="mb-4">
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+              {/* Category, date and read time on one row above the title, as on the News cards (Niko, 2026-12-23) */}
+              <div data-post-meta className="mb-4 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground">
+                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
                   {categoryLabel(post.category, t)}
                 </span>
+                <span>{formatPostDate(post.date, language)}</span>
+                <span>{post.readTime}</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
                 {post.title}
               </h1>
-
-              {/* Meta Information */}
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <Calendar className="h-4 w-4" />
-                  <span>{post.date}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  <span>{post.readTime}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Eye className="h-4 w-4" />
-                  <span>{views.toLocaleString()} {views === 1 ? t("news_view") : t("news_views")}</span>
-                </div>
-              </div>
             </header>
 
             {/* Hero cover image */}
@@ -351,22 +232,9 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
             {/* Citations Section */}
             <BlogCitations citations={post.citations} />
 
-            {/* Like and Share Buttons */}
+            {/* Share buttons */}
             <div className="mt-8 pt-8 border-t border-border">
               <div className="flex items-center gap-4 flex-wrap">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleLike}
-                  disabled={isLiking}
-                  className={`flex items-center gap-2 ${liked ? 'text-primary border-primary bg-primary/5' : ''}`}
-                >
-                  <Star className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />
-                  {isLiking ? '...' : liked ? t("news_liked") : t("news_like")}
-                  {likes > 0 && (
-                    <span className="ml-1 text-xs">({likes.toLocaleString()})</span>
-                  )}
-                </Button>
                 <div className="flex items-center gap-3 flex-wrap">
                   <span className="text-sm text-muted-foreground font-medium">{t("news_share")}</span>
                   <div className="flex items-center gap-3">
