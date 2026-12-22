@@ -371,7 +371,7 @@ export function HeroLineup() {
               screens level with the button, on phones just under it, in the bottom margin, since a phone's row is too
               narrow for both. */}
           <div
-            className="absolute z-10 right-5 bottom-3 md:right-[max(2rem,calc((100%-80rem)/2+2rem))] md:bottom-[66px] flex items-center gap-2 isolate before:absolute before:-z-10 before:-inset-x-5 before:-inset-y-4 before:rounded-full before:bg-[rgb(var(--hero-bg)/0.92)] before:blur-xl before:content-['']"
+            className="absolute z-10 right-5 bottom-3 md:right-[max(2rem,calc((100%-80rem)/2+2rem))] md:bottom-[66px] flex items-center gap-2"
             role="group"
             aria-label={t("products")}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
