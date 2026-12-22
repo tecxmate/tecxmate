@@ -12,7 +12,7 @@ const baseUrl = siteUrl()
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: "Tecxbook — Interactive HTML Artifacts | TECXMATE",
+  title: { absolute: "Tecxbook — Interactive HTML Artifacts | TECXMATE" },
   description:
     "A growing library of interactive HTML artifacts — visual essays, maps, and references you can open in your browser.",
   alternates: { canonical: `${baseUrl}/tecxbook` },

@@ -14,7 +14,7 @@ import { notFound } from "next/navigation"
 const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
-  title: "Blog - Technology Insights & Expert Articles | TECXMATE",
+  title: { absolute: "Blog - Technology Insights & Expert Articles | TECXMATE" },
   description: "Product news, AI and technology notes from the TECXMATE team.",
   keywords: generateCountryKeywords([
     "technology blog",
