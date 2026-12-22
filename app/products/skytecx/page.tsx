@@ -13,7 +13,7 @@ import type { Metadata } from "next"
 
 const baseUrl = siteUrl()
 const description =
-  "SkyTecx: on-device dictation for Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac."
+  "SkyTecx: talk with your AI and type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your voice never leaves your computer."
 
 // Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0).
 const title = "SkyTecx – Talk with your AI, privately"

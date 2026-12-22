@@ -1,15 +1,9 @@
 import { siteUrl } from "@/lib/site-url"
-import { readFile } from 'fs/promises'
-import { join } from 'path'
+import { PRIVACY_POLICY } from "@/lib/site-legal"
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import ReactMarkdown from 'react-markdown'
-import { cache } from 'react'
 import type { Metadata } from 'next'
-
-// Cache the file reading for better performance
-// Revalidate every hour (3600 seconds) - these pages rarely change
-export const revalidate = 3600
 
 const baseUrl = siteUrl()
 
@@ -27,23 +21,7 @@ export const metadata: Metadata = {
   },
 }
 
-async function getPrivacyPolicy() {
-  try {
-    const filePath = join(process.cwd(), 'public', 'privacy-policy.md')
-    const content = await readFile(filePath, 'utf8')
-    return content
-  } catch (error) {
-    console.error('Error reading privacy policy:', error)
-    return '# Privacy Policy\n\nContent not available.'
-  }
-}
-
-// Cache the content reading function
-const getCachedPrivacyPolicy = cache(getPrivacyPolicy)
-
-export default async function PrivacyPolicyPage() {
-  const content = await getCachedPrivacyPolicy()
-
+export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -60,7 +38,7 @@ export default async function PrivacyPolicyPage() {
               strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
             }}
           >
-            {content}
+            {PRIVACY_POLICY}
           </ReactMarkdown>
         </article>
       </div>
