@@ -27,47 +27,45 @@ function shortPostDate(date: string, language: string) {
   return day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
 }
 
-export function BlogListing() {
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<"blog_load_failed" | null>(null)
-  const [searchQuery, setSearchQuery] = useState("")
-  // The route sets X-Blog-Source: unavailable when it has no posts to serve at
-  // all, which an empty array cannot distinguish from "no filter matches".
-  const [unavailable, setUnavailable] = useState(false)
+/** The posts in each language, read on the server (content/news/posts.json) so the cards are in the page's HTML. */
+export type BlogListingPosts = Record<"en" | "zh", BlogPost[]>
+
+/**
+ * The News list. The page passes every post in English and Chinese, so the cards are in the first HTML and a language
+ * switch needs no request. Reading `?category=`, `?tag=` and `?search=` needs useSearchParams, which a page built ahead
+ * of time cannot know, so the page renders `BlogListingView` with no filters as the Suspense fallback (that is what
+ * the built HTML holds) and this component takes over in the browser with the address's filters.
+ */
+export function BlogListing({ posts }: { posts: BlogListingPosts }) {
   const searchParams = useSearchParams()
-  const selectedCategory = searchParams.get("category")
-  const selectedTag = searchParams.get("tag")
-  const searchParam = searchParams.get("search")
+  return (
+    <BlogListingView
+      posts={posts}
+      selectedCategory={searchParams.get("category")}
+      selectedTag={searchParams.get("tag")}
+      searchParam={searchParams.get("search")}
+    />
+  )
+}
+
+export function BlogListingView({
+  posts,
+  selectedCategory = null,
+  selectedTag = null,
+  searchParam = null,
+}: {
+  posts: BlogListingPosts
+  selectedCategory?: string | null
+  selectedTag?: string | null
+  searchParam?: string | null
+}) {
+  const [searchQuery, setSearchQuery] = useState("")
   const { language, t } = useLanguage()
   const s = SIDEBAR_STRINGS[language === "zh" ? "zh" : "en"]
-
-  useEffect(() => {
-    async function fetchPosts() {
-      setLoading(true)
-      setError(null)
-      try {
-        // const response = await fetch(`/api/blog/posts?category=${encodeURIComponent(language)}`)
-        const response = await fetch(`/api/blog/posts?lang=${encodeURIComponent(language)}`)
-
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch posts: ${response.status}`)
-        }
-
-        const data = await response.json()
-        setUnavailable(response.headers.get("X-Blog-Source") === "unavailable")
-        setBlogPosts(data)
-      } catch (err) {
-        console.error("Error fetching blog posts:", err)
-        setError("blog_load_failed")
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchPosts()
-  }, [language])
+  // Chinese falls back to English when it has no posts, as /api/blog/posts does.
+  const blogPosts = language === "zh" && posts.zh.length > 0 ? posts.zh : posts.en
+  // No posts at all: say so, rather than "no post matches your filters".
+  const unavailable = blogPosts.length === 0
 
   useEffect(() => {
     if (searchParam) {
@@ -127,31 +125,6 @@ export function BlogListing() {
 
   const clearFilters = () => {
     window.location.href = "/blog"
-  }
-
-  if (loading) {
-    return (
-      <section className="py-12 md:py-16">
-        <div className="container px-4 md:px-6">
-          <div className="flex justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  if (error) {
-    return (
-      <section className="py-12 md:py-16">
-        <div className="container px-4 md:px-6">
-          <div className="rounded-lg bg-red-50 p-6 text-center text-red-800">
-            <h3 className="mb-2 text-lg font-semibold">{t("news_error")}</h3>
-            <p>{t(error)}</p>
-          </div>
-        </div>
-      </section>
-    )
   }
 
   return (

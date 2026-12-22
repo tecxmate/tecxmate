@@ -39,6 +39,7 @@ const nextConfig = {
       },
       { source: "/support", destination: "/products/skytecx/support", permanent: false },
       { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
+      { source: "/blog/introducing-tecxwork", destination: "/products/tecxwork", permanent: false },
       // DataTecx became CoreTecx's data layer (Niko, 2026-11-30); its old page now lives at CoreTecx's
       { source: "/products/datatecx", destination: "/products/coretecx", permanent: true },
       // eTecx was renamed Voltecx (Niko, 2026-12-01)
