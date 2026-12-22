@@ -519,7 +519,7 @@ function PrivateArt() {
           <ArrowRight className="h-6 w-6 shrink-0 rotate-90 text-primary motion-safe:animate-pulse md:rotate-0" aria-hidden="true" />
           <div className="flex shrink-0 flex-col items-center text-center md:w-36">
             <Mark className="h-16 w-16 ring-1 ring-white/20" />
-            <p className="mt-3 text-sm font-semibold text-white">{t("vt_pv_local")}</p>
+            <p className="mt-3 text-sm font-semibold text-white [text-wrap:balance]">{t("vt_pv_local")}</p>
           </div>
           <ArrowRight className="h-6 w-6 shrink-0 rotate-90 text-primary motion-safe:animate-pulse md:rotate-0" aria-hidden="true" />
           <div className="flex shrink-0 flex-col items-center text-center md:w-28">
