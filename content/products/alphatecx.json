@@ -1,0 +1,225 @@
+{
+  "id": "alphatecx",
+  "name": "AlphaTecx",
+  "sub": {
+    "en": "Taiwan stock AI connector",
+    "zh": "臺股 AI 連接器"
+  },
+  "line": {
+    "en": "Connects Claude to Taiwan stock-market open data (TWSE, TPEx, MOPS). Ask in plain language, get sourced answers.",
+    "zh": "把 Claude 接上臺股開放資料（證交所、櫃買中心、公開資訊觀測站）。用口語提問，取得有來源的回答。"
+  },
+  "summary": {
+    "en": "Fund flows, supply chain and risk alerts, from open data.",
+    "zh": "資金流向、供應鏈與風險提醒，全部來自開放資料。"
+  },
+  "status": {
+    "en": "Live preview",
+    "zh": "預覽中"
+  },
+  "statusLink": {
+    "label": {
+      "en": "Book a call",
+      "zh": "預約通話"
+    },
+    "href": "https://cal.com/nikolasdoan/30min",
+    "joiner": "dot"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Contact us",
+        "zh": "聯絡我們"
+      },
+      "href": "/quote?product=alphatecx",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "Book a call",
+        "zh": "預約通話"
+      },
+      "href": "https://cal.com/nikolasdoan/30min",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Product type",
+            "zh": "產品類型"
+          },
+          "value": {
+            "en": "AI connector (MCP)",
+            "zh": "AI 連接器（MCP）"
+          }
+        },
+        {
+          "label": {
+            "en": "Supported platforms",
+            "zh": "支援平台"
+          },
+          "value": {
+            "en": "Claude",
+            "zh": "Claude"
+          }
+        },
+        {
+          "label": {
+            "en": "Markets",
+            "zh": "市場"
+          },
+          "value": {
+            "en": "TWSE, TPEx",
+            "zh": "上市、上櫃"
+          }
+        },
+        {
+          "label": {
+            "en": "Data sources",
+            "zh": "資料來源"
+          },
+          "value": {
+            "en": "TWSE, TPEx and MOPS open data",
+            "zh": "證交所、櫃買中心與公開資訊觀測站開放資料"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Capabilities",
+        "zh": "功能"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Fund flows",
+            "zh": "資金流向"
+          },
+          "value": {
+            "en": "Institutional buying and selling",
+            "zh": "三大法人買賣"
+          }
+        },
+        {
+          "label": {
+            "en": "Supply chain",
+            "zh": "供應鏈"
+          },
+          "value": {
+            "en": "Links between listed companies",
+            "zh": "上市櫃公司之間的關聯"
+          }
+        },
+        {
+          "label": {
+            "en": "Risk alerts",
+            "zh": "風險提醒"
+          },
+          "value": {
+            "en": "Risk light and stop alerts; it never gives a buy signal",
+            "zh": "風險燈號與停損提醒；從不給買進訊號"
+          }
+        },
+        {
+          "label": {
+            "en": "News",
+            "zh": "新聞"
+          },
+          "value": {
+            "en": "Market news feeds checked every three minutes",
+            "zh": "每三分鐘檢查一次市場新聞來源"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Built to run every trading day",
+        "zh": "每個交易日穩定運作"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Updates",
+            "zh": "更新"
+          },
+          "value": {
+            "en": "After the market closes, every weekday, on Taipei time",
+            "zh": "每個交易日收盤後更新，以臺北時間為準"
+          }
+        },
+        {
+          "label": {
+            "en": "Every answer",
+            "zh": "每個回答"
+          },
+          "value": {
+            "en": "Its source, as-of date and a freshness marker",
+            "zh": "附來源、資料日期與新鮮度標記"
+          }
+        },
+        {
+          "label": {
+            "en": "Testing",
+            "zh": "測試"
+          },
+          "value": {
+            "en": "819 automated tests",
+            "zh": "819 項自動化測試"
+          }
+        },
+        {
+          "label": {
+            "en": "Backups",
+            "zh": "備份"
+          },
+          "value": {
+            "en": "Nightly, with a written restore procedure",
+            "zh": "每晚備份，並有書面還原程序"
+          }
+        }
+      ],
+      "note": {
+        "en": "Read the full story in News: AlphaTecx brings Taiwan's market data to AI agents.",
+        "zh": "完整介紹請見新聞：AlphaTecx 為 AI 代理接上臺灣市場資料。"
+      }
+    },
+    {
+      "title": {
+        "en": "Privacy",
+        "zh": "隱私"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Bank and brokerage accounts",
+            "zh": "銀行與證券帳戶"
+          },
+          "value": {
+            "en": "AlphaTecx never reads them",
+            "zh": "AlphaTecx 從不讀取"
+          }
+        },
+        {
+          "label": {
+            "en": "Access",
+            "zh": "權限"
+          },
+          "value": {
+            "en": "Read-only",
+            "zh": "唯讀"
+          }
+        }
+      ]
+    }
+  ],
+  "metaDescription": "AlphaTecx connects Claude to Taiwan stock-market open data (TWSE, TPEx, MOPS): fund flows, supply chain and risk alerts with sources."
+}

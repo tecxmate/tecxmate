@@ -5,10 +5,12 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import dynamic from "next/dynamic"
 import { AnimationPauser } from "@/components/animation-pauser"
-import { FinalCta, ProductsHero } from "@/components/products-home"
+import { ProductsHero } from "@/components/products-home"
+import { CtaBlock, TextBlock } from "@/components/page-blocks"
+import { HOME_BLOCKS } from "@/lib/page-blocks"
 
-// The homepage frames TECXMATE as a product company. The order is fixed here;
-// the admin "homepage order" setting only applied to the old sales sections.
+// The homepage frames TECXMATE as a product company. Its blocks, their order and their
+// words come from content/pages/home.json, edited at /cms or by an agent in git.
 const TeamSection = dynamic(() => import("@/components/team-section").then((mod) => ({ default: mod.TeamSection })))
 const StoriesSection = dynamic(() =>
   import("@/components/campaigns-section").then((mod) => ({ default: mod.StoriesSection })),
@@ -91,11 +93,23 @@ export default function Home() {
           }),
         }}
       />
-      <ProductsHero />
-      <StoriesSection />
       {/* The product cards section is off (Niko, 2026-11-30): the hero's lineup already shows every product. */}
-      <TeamSection />
-      <FinalCta />
+      {HOME_BLOCKS.map((block, i) => {
+        switch (block.type) {
+          case "hero":
+            return <ProductsHero key={i} />
+          case "news":
+            return <StoriesSection key={i} />
+          case "team":
+            return <TeamSection key={i} />
+          case "text":
+            return <TextBlock key={i} block={block} />
+          case "cta":
+            return <CtaBlock key={i} block={block} />
+          default:
+            return null
+        }
+      })}
       <Footer />
     </main>
   )

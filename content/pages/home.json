@@ -1,0 +1,20 @@
+{
+  "blocks": [
+    { "type": "hero", "show": true },
+    { "type": "news", "show": true },
+    { "type": "team", "show": true },
+    {
+      "type": "cta",
+      "show": true,
+      "title": { "en": "The answer is here.", "zh": "答案就在這裡" },
+      "body": {
+        "en": "Book a call to discover our AI Products and suitable Technologies for your business.",
+        "zh": "預約通話，認識我們的 AI 產品，以及適合您企業的技術。"
+      },
+      "buttons": [
+        { "label": { "en": "See products", "zh": "查看產品" }, "href": "/", "primary": true },
+        { "label": { "en": "Book a call", "zh": "預約通話" }, "href": "https://cal.com/nikolasdoan/30min", "primary": false }
+      ]
+    }
+  ]
+}

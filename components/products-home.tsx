@@ -1,10 +1,7 @@
 "use client"
 
 import { ArrowRight, Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
-import { salesDeck } from "@/lib/sales-deck"
-import { useSiteContent } from "@/lib/use-site-content"
 import { SHOW_PRODUCTS, isShownProduct } from "@/lib/features"
 import { HeroLineup } from "@/components/hero-lineup"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
@@ -135,44 +132,6 @@ export function ProductsGrid() {
           {PRODUCTS.filter((product) => isShownProduct(product.id)).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-
-
-export function FinalCta() {
-  const { t, language } = useLanguage()
-  const content = useSiteContent()
-  // The heading stays admin-editable (Admin › Homepage › CTA title), as before.
-  const override = content?.homepage?.cta?.title
-  const title = override?.[language] || override?.en || t("ph_final_title")
-  return (
-    <section id="cta" className="bg-gray-950 py-24 md:py-32">
-      <div className="container px-4 md:px-6 max-w-4xl text-center">
-        <h2 className="text-4xl font-semibold md:text-5xl lg:text-6xl tracking-tight text-white mb-6">{title}</h2>
-        <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">{t("ph_final_body")}</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg whitespace-nowrap"
-            asChild
-          >
-            {/* About tecxmate as a whole, not one product (Niko, 2026-11-29) */}
-            <a href="/">{t("ph_cta_products")}</a>
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="text-base px-8 py-6 rounded-full bg-transparent text-white border-white/40 hover:bg-white/10 hover:text-white whitespace-nowrap"
-            asChild
-          >
-            <a href={salesDeck.bookingUrl} target="_blank" rel="noopener noreferrer">
-              {t("ph_cta_call")}
-            </a>
-          </Button>
         </div>
       </div>
     </section>

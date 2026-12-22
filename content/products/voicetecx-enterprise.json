@@ -1,0 +1,41 @@
+{
+  "id": "voicetecx-enterprise",
+  "name": "VoiceTecx",
+  "suffix": "Enterprise",
+  "sub": {
+    "en": "Dictation for the whole office, on your own server",
+    "zh": "整間辦公室的語音輸入，跑在你自己的伺服器上"
+  },
+  "line": {
+    "en": "Your office server does the speech recognition for every Mac in the office. Speech and text stay inside your building. Nothing goes to the cloud.",
+    "zh": "辦公室自己的伺服器，替每一台 Mac 做語音辨識。聲音和文字都留在公司裡，什麼都不上雲端。"
+  },
+  "summary": {
+    "en": "Your office server does the speech recognition for every Mac in the office. Speech and text stay inside your building. Nothing goes to the cloud.",
+    "zh": "辦公室自己的伺服器，替每一台 Mac 做語音辨識。聲音和文字都留在公司裡，什麼都不上雲端。"
+  },
+  "status": {
+    "en": "Now looking for pilot firms",
+    "zh": "現正招募試行機構"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Book a pilot",
+        "zh": "申請試行"
+      },
+      "href": "/quote?product=voicetecx-enterprise",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "SkyTecx for Mac",
+        "zh": "SkyTecx Mac 版"
+      },
+      "href": "/products/skytecx",
+      "primary": false
+    }
+  ],
+  "groups": [],
+  "metaDescription": "VoiceTecx Enterprise: your office server does the speech recognition for every Mac in the office. Speech and text stay in the building, nothing is kept. The voice input for CoreTecx. Now looking for pilot firms."
+}
