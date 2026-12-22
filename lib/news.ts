@@ -77,3 +77,8 @@ export function newsPost(slug: string, lang?: string): BlogPost | null {
   const i = POSTS.findIndex((p) => p.slug === slug)
   return i < 0 ? null : toPost(POSTS[i], i, pickLang(lang))
 }
+
+/** Every post's slug, hidden posts included (they still open at their URL), for building the pages ahead of time. */
+export function newsSlugs(): string[] {
+  return POSTS.map((p) => p.slug)
+}

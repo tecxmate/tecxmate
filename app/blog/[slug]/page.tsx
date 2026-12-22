@@ -3,11 +3,19 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BlogPostContent } from "@/components/blog-post-content"
 import { getPostBySlug } from "@/lib/blog"
+import { newsSlugs } from "@/lib/news"
 import { generateCountryKeywords } from "@/lib/keywords"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import type { Metadata } from "next"
 import Script from "next/script"
 import { notFound } from "next/navigation"
+
+// Every post is built ahead of time (posts live in content/news/posts.json, so a new post means a new deploy) and
+// served from the build on Cloudflare (open-next.config.ts). An address that is not a post is rendered on request and
+// answers the not-found page.
+export async function generateStaticParams() {
+  return newsSlugs().map((slug) => ({ slug }))
+}
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const content = await readContent({ revalidate: 60 })
@@ -198,7 +206,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       ))}
       <div className="min-h-screen bg-background overflow-x-hidden w-full">
         <Navbar />
-        <BlogPostContent slug={slug} />
+        <BlogPostContent slug={slug} posts={{ en: post, zh: (await getPostBySlug(slug, "zh")) ?? post }} />
         <Footer />
       </div>
     </>
