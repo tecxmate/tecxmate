@@ -3,7 +3,7 @@
     {
       "slug": "bizmap-in-claude-connector-directory",
       "date": "2026-12-17",
-      "image": "/graphics/tecxmate-share.png",
+      "image": "/news/bizmap-in-claude-connector-directory-light.jpg",
       "category": "Our Products",
       "en": {
         "title": "BizMap is now in Claude's connector directory",
@@ -14,7 +14,8 @@
         "title": "商業地圖上架 Claude 連接器目錄",
         "deck": "商業地圖（台灣商業地圖）現已成為 Claude 的連接器：直接詢問臺灣約 170 萬筆營業登記，每個回答都附上來源與日期。",
         "html": "<p>2026 年 12 月 17 日，商業地圖（BizMap · 台灣商業地圖）正式上架 Claude 的連接器目錄。Claude 是 Anthropic 開發的 AI 助理；使用 Claude 的人，現在可以把商業地圖加入為連接器，直接向 Claude 詢問臺灣營業登記的相關問題。</p>\n<p>這個連接器為 Claude 帶來約 170 萬筆財政部稅籍登記資料、其他政府開放資料中的行政區資料，以及上市櫃公司的財務資訊。每一個回答都附上來源與日期。</p>\n<h2>Claude 能回答什麼</h2>\n<p>以下工具免費使用：</p>\n<ul><li><strong>登記查詢</strong>：依名稱、行業與地區搜尋登記資料，也能列出任一地點附近的登記。</li><li><strong>區域概況</strong>：整理一個行政區或指定半徑內的登記組成，並比較各行政區的排名。</li><li><strong>產業集中度</strong>：以區位商數（location quotient）衡量某個產業在行政區內相對於全市的集中程度。</li><li><strong>縣市銷售額</strong>：依稅務行業列出各縣市的銷售額與家數，資料來自財政部統計處。</li><li><strong>上市櫃公司</strong>：提供上市、上櫃與興櫃公司的月營收與季度財報。</li><li><strong>醫療院所</strong>：查詢健保特約的醫院、診所與藥局名冊。</li></ul>\n<h2>商業地圖方案的規劃工具</h2>\n<p>使用商業地圖方案的企業，以組織 API 金鑰連線，即可使用規劃工具：拜訪計畫、路線規劃、地段報告（單一地點或整個行政區），以及公司的裁罰紀錄。Team 方案另提供每週異動，呈現各縣市與行政區每週新設立與歇業的家數。方案與價格請見 <a href=\"https://map.tecxmate.com/pricing\">map.tecxmate.com/pricing</a>。</p>\n<h2>對客戶的意義</h2>\n<p>業務與規劃團隊現在可以用日常語言詢問市場狀況，而且就在規劃每週行程的同一個 Claude 對話裡。Claude 的回答附上數字、來源與日期，每個數字都能查證、引用。</p>\n<h2>展望未來</h2>\n<p>商業地圖連接器的新功能，我們會在這裡分享。現在就可以從 Claude 的連接器目錄加入商業地圖、開啟地圖 <a href=\"https://map.tecxmate.com\">map.tecxmate.com</a>，或到<a href=\"/products/bizmap\">商業地圖產品頁</a>了解更多。如有任何問題，歡迎來信 support@tecxmate.com。</p>\n<h2>關於 TECXMATE</h2>\n<p>TECXMATE 為臺灣企業打造 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、SkyTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。</p>\n<p><strong>媒體聯絡：</strong> official@tecxmate.com</p>"
-      }
+      },
+      "imageDark": "/news/bizmap-in-claude-connector-directory-dark.jpg"
     },
     {
       "slug": "tecxmate-joins-claude-startups",
