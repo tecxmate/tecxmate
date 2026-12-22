@@ -111,15 +111,15 @@ export function Navbar() {
         {/* One rule on every page (Niko, 2026-12-23): the TECXMATE wordmark always sits top left and always goes
             home. On a section (News, Research, SkyTecx) the section's name follows it after a thin rule and links to
             that section's front page, as on Apple Newsroom. */}
-        <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
-          <Link href="/" className="flex shrink-0 items-baseline" aria-label="TECXMATE home">
+        <div className="flex min-w-0 items-baseline gap-2.5 md:gap-3">
+          <Link href="/" className={`flex shrink-0 items-baseline ${onVoiceTecx || onNews || onResearch ? "self-center xl:self-auto" : ""}`} aria-label="TECXMATE home">
             {onVoiceTecx || onNews || onResearch ? (
               <>
                 {/* Below xl a section bar has room for the X mark only, so the section name and the links fit. */}
                 <span className="text-primary dark:text-white xl:hidden">
                   <BrandMark className="block h-6 w-6" />
                 </span>
-                <span className="hidden text-2xl text-primary dark:text-white xl:block">
+                <span className="hidden translate-y-[2px] text-2xl text-primary dark:text-white xl:block">
                   <Wordmark className="block h-[0.78em] w-auto" />
                 </span>
               </>
@@ -131,7 +131,7 @@ export function Navbar() {
           </Link>
           {(onVoiceTecx || onNews || onResearch) && (
             <>
-              <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />
+              <span aria-hidden="true" className="h-5 w-px shrink-0 self-center bg-border" />
               {onVoiceTecx ? (
                 <Link href="/products/skytecx" className="flex min-w-0 items-baseline" aria-label="SkyTecx">
                   <span className="text-lg md:text-xl">
@@ -149,7 +149,7 @@ export function Navbar() {
             </>
           )}
         </div>
-        <nav className="hidden md:flex gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
+        <nav className="hidden lg:flex gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
           <Link
             href="/"
             className={`text-sm font-medium transition-colors ${isActive("/") ? "text-primary" : "hover:text-primary"}`}
@@ -198,9 +198,15 @@ export function Navbar() {
           )}
           <Link
             href="/research"
-            className={`text-sm font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+            className={`text-sm font-medium transition-colors ${onResearch ? "text-primary" : "hover:text-primary"}`}
           >
             {t("nav_research")}
+          </Link>
+          <Link
+            href="/blog"
+            className={`text-sm font-medium transition-colors ${onNews ? "text-primary" : "hover:text-primary"}`}
+          >
+            {t("nav_news")}
           </Link>
           {sections.about && (
             <Link
@@ -245,14 +251,14 @@ export function Navbar() {
           </div>
             </>
           )}
-          <Button variant="ghost" size="icon" className="h-11 w-11 md:hidden" onClick={toggleMenu}>
+          <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden" onClick={toggleMenu}>
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             <span className="sr-only">Toggle menu</span>
           </Button>
         </div>
       </div>
       {isMenuOpen && (
-        <div className="container max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 md:hidden">
+        <div className="container max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 lg:hidden">
           <nav className="flex flex-col px-0 py-2">
             <Link
               href="/"
@@ -301,10 +307,17 @@ export function Navbar() {
             )}
             <Link
               href="/research"
-              className={`py-3 text-base font-medium transition-colors ${isActive("/research") ? "text-primary" : "hover:text-primary"}`}
+              className={`py-3 text-base font-medium transition-colors ${onResearch ? "text-primary" : "hover:text-primary"}`}
               onClick={closeMenu}
             >
               {t("nav_research")}
+            </Link>
+            <Link
+              href="/blog"
+              className={`py-3 text-base font-medium transition-colors ${onNews ? "text-primary" : "hover:text-primary"}`}
+              onClick={closeMenu}
+            >
+              {t("nav_news")}
             </Link>
             {sections.about && (
               <Link
