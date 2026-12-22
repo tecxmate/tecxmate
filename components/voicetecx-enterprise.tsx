@@ -1,5 +1,6 @@
 "use client"
 
+import { SkyFaceMark } from "@/components/skytecx-face"
 import type { ReactNode } from "react"
 import {
   ArrowDown, ArrowRight, Building2, ChevronDown, DatabaseZap, FileAudio, FileText, Landmark, Laptop, Mic,
@@ -139,7 +140,7 @@ function OfficeDiagram() {
               <rect x="-39" y="-29" width="78" height="46" rx="3" className="fill-[#f5f5f7] dark:fill-[#2c2c2e]" />
               {/* SkyTecx's icon is the face •‿• on its dark pill (Niko, 2026-12-22) */}
               <rect x="-16" y="-14" width="32" height="16" rx="8" fill="#1c1530" />
-              <text y="-2" textAnchor="middle" fontSize="11" fontWeight="900" fill="#ffffff">•‿•</text>
+              <SkyFaceMark className="text-white" x={-9.5} y={-10} width={19} height={8} />
               <path d="M-54 22 H54 L48 30 H-48 Z" className="fill-zinc-400 dark:fill-zinc-500" />
               <text y="54" textAnchor="middle" fontSize="15" className="fill-foreground">Mac</text>
             </>
