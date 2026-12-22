@@ -304,9 +304,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           rows: [
             [b("Status", "狀態"), b("Free during launch", "上線期間免費"), b("Beta, needs an NVIDIA or AMD graphics card, or a recent Intel chip", "測試版，需要 NVIDIA 或 AMD 獨立顯示卡，或較新的 Intel 晶片")],
             [b("System", "系統"), b("macOS 14 or later", "macOS 14 或更新版本"), b("Windows 10 or 11, 64-bit", "Windows 10 或 11（64 位元）")],
-            [b("Processor", "處理器"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("Intel or AMD", "Intel 或 AMD")],
-            // Niko, 2026-12-22: an NVIDIA or AMD graphics card, or the newest Intel chips (Core Ultra), instead of the CPU.
-            [b("Graphics", "顯示卡"), b("Built into Apple silicon", "Apple 晶片內建"), b("An NVIDIA or AMD dedicated graphics card, or a recent Intel Core Ultra chip", "NVIDIA 或 AMD 獨立顯示卡，或較新的 Intel Core Ultra 晶片")],
+            // One row for the chip that does the work (Niko, 2026-12-22: "should be GPU/CPU needed")
+            [b("CPU / GPU", "CPU / GPU"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)", "NVIDIA 或 AMD 獨立顯示卡（GPU），或較新的 Intel Core Ultra（CPU）")],
             [b("Memory", "記憶體"), b("8 GB minimum · 24 GB good · 32 GB best", "最低 8 GB・24 GB 佳・32 GB 最佳"), b("To be confirmed", "待確認")],
             [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB"), b("About 2.5 GB, the first time", "第一次約 2.5 GB")],
             [b("Dictation in any app", "在任何 App 聽寫"), b("Yes", "有"), b("Yes", "有")],
