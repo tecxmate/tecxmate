@@ -55,15 +55,29 @@ export function AboutContent({ about }: { about: SiteContent["about"] }) {
   )
 }
 
+// Company values are stored in English only; these are the ones we have a Chinese name for. Anything else (say, a
+// value edited in Admin) shows as stored.
+const COMPANY_VALUE_KEYS = {
+  "Limited Liability Company (LLC)": "about_value_llc",
+  "Limited Liability Company": "about_value_llc",
+  Taiwan: "about_value_taiwan",
+  US: "about_value_us",
+  Vietnam: "about_value_vietnam",
+  "Ho Chi Minh City": "about_value_hcmc",
+} as const
+
 // The company's particulars: labels follow the language, values come from the editable content.
 export function AboutCompany({ company }: { company: CompanyInfo }) {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
+  const zh = language === "zh"
+  const value = (v: string) => (v in COMPANY_VALUE_KEYS ? t(COMPANY_VALUE_KEYS[v as keyof typeof COMPANY_VALUE_KEYS]) : v)
   const { street, locality, country } = company.address
   const rows = [
-    ["about_formation", company.formation],
-    ["about_headquarters", `${street}, ${locality}, ${country}`],
+    ["about_formation", value(company.formation)],
+    // Chinese addresses run from the country down; the street stays as registered.
+    ["about_headquarters", zh ? `${value(country)}${value(locality)}，${street}` : `${street}, ${locality}, ${country}`],
     ["about_legal_name_en", company.legalName.en],
-    ["about_markets", company.operatingMarkets.join(", ")],
+    ["about_markets", company.operatingMarkets.map(value).join(zh ? "、" : ", ")],
   ] as const
 
   return (
