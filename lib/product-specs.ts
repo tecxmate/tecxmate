@@ -303,7 +303,8 @@ export const PRODUCT_SPECS: ProductSpec[] = [
           rows: [
             [b("Status", "狀態"), b("Public beta", "公開測試版"), b("Beta (early preview)", "測試版（搶先預覽）")],
             [b("System", "系統"), b("macOS 14 or later", "macOS 14 或更新版本"), b("Windows 10 or 11, 64-bit", "Windows 10 或 11（64 位元）")],
-            [b("Processor", "處理器"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("Intel or AMD", "Intel 或 AMD")],
+            // One row for the chip that does the work (Niko, 2026-12-22: "should be GPU/CPU needed")
+            [b("CPU / GPU", "CPU / GPU"), b("Apple silicon (M1 or later)", "Apple 晶片（M1 或更新）"), b("An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)", "NVIDIA 或 AMD 獨立顯示卡（GPU），或較新的 Intel Core Ultra（CPU）")],
             [b("Memory", "記憶體"), b("8 GB minimum · 24 GB good · 32 GB best", "最低 8 GB・24 GB 佳・32 GB 最佳"), b("To be confirmed", "待確認")],
             [b("Download", "下載大小"), b("About 2.5 GB for Chinese (English included); about 0.9 GB for English only", "中文約 2.5 GB（含英文）；只要英文約 0.9 GB"), b("About 2.5 GB, the first time", "第一次約 2.5 GB")],
             [b("Talk in any app", "在任何 App 用說的"), b("Yes", "有"), b("Yes", "有")],
