@@ -8,7 +8,7 @@ All photos are from Pexels, used under the Pexels licence (free for commercial u
 | introducing-bizmap-photo-2.jpg | https://www.pexels.com/photo/woman-in-a-beige-blazer-working-on-her-laptop-9304667/ | Mikhail Nilov | Pexels licence |
 | introducing-bizmap-photo-3.jpg | https://www.pexels.com/photo/woman-standing-by-the-doorway-of-a-store-5413992/ | See Pexels page | Pexels licence |
 
-Edits: cropped to 3:2 and resized to 1600×1067. In photo-1, vehicle number plates and a small distant store sign were blurred.
+Edits: cropped to 3:2 and resized to 2400×1600. In photo-1, vehicle number plates and a small distant store sign were blurred.
 
 introducing-bizmap-photo-1.jpg and -1-zh.jpg: the Pexels street photo above with example BizMap tags drawn on by TECXMATE. The shop names and details in the tags are made up.
 
@@ -30,4 +30,4 @@ Screenshots of TECXMATE's own product, captured 2026-12-22 from the public sampl
 | --- | --- | --- | --- | --- |
 | introducing-bizmap-light.jpg, introducing-bizmap-dark.jpg | https://www.pexels.com/photo/8217470/ | Pexels (no name in the image metadata) | Pexels licence (https://www.pexels.com/license/) | TECXMATE's own product, composited: the BizMap web map at map.tecxmate.com (light theme in -light.jpg, dark theme in -dark.jpg) |
 
-The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 1600×900. The person's face is cropped out. Display corners rounded to match the laptop.
+The laptop's blank screen in the photo was replaced with the screenshot by a perspective warp, with light shading to match the photo. Cropped to 16:9 and resized to 2400×1350. The person's face is cropped out. Display corners rounded to match the laptop.
