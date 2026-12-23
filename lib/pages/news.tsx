@@ -19,8 +19,8 @@ const url = (path: string, lang: Lang) => baseUrl + localPath(path, lang)
 const LOCALE = { en: "en_US", zh: "zh_TW" }
 const LANGUAGE = { en: "en", zh: "zh-Hant-TW" }
 const WORDS = {
-  en: { news: "News", home: "Home", list: "News | TECXMATE", suffix: "TECXMATE News", description: "News from TECXMATE about our products, research and company." },
-  zh: { news: "新聞", home: "首頁", list: "新聞｜TECXMATE", suffix: "TECXMATE 新聞", description: "TECXMATE 的產品、研究與公司最新消息。" },
+  en: { news: "TecxBlogs", home: "Home", list: "TecxBlogs | TECXMATE", suffix: "TecxBlogs", description: "News from TECXMATE about our products, research and company." },
+  zh: { news: "TecxBlogs", home: "首頁", list: "TecxBlogs｜TECXMATE", suffix: "TecxBlogs", description: "TECXMATE 的產品、研究與公司最新消息。" },
 }
 const ROBOTS: Metadata["robots"] = {
   index: true, follow: true,
@@ -81,7 +81,7 @@ export async function NewsListPage({ lang }: { lang: Lang }) {
       <div className="min-h-screen bg-background overflow-x-clip w-full">
         <Navbar />
         <main className="overflow-x-clip w-full">
-          {/* No banner: the bar already says News (Niko, 2026-12-01). The heading stays for screen readers and search. */}
+          {/* No banner: the bar already says TecxBlogs (Niko, 2026-12-01). The heading stays for screen readers and search. */}
           <NewsHeader />
           <section>
             <div className="container px-4 max-sm:px-0 md:px-6 max-w-7xl">

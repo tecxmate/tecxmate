@@ -103,7 +103,9 @@
     fields: [
       { name: "title", label: "Title", widget: "string" },
       { name: "body", label: "Text", widget: "markdown", modes: ["rich_text"], buttons: TEXT_BUTTONS, editor_components: ["image", "pair"], hint: "The + button adds a picture with its caption, or two pictures side by side." },
-      { name: "deck", label: "Summary", widget: "text", hint: "Shown on the card in the News list." },
+      { name: "deck", label: "Summary", widget: "text", hint: "Shown on the card in the TecxBlogs list." },
+      { name: "image", label: `Cover picture for ${label}`, widget: "image", required: false, hint: "Only when the cover has words in it. The shared cover picture below is used when empty." },
+      { name: "imageDark", label: `Cover picture for ${label}, dark mode`, widget: "image", required: false },
       { name: "imageCaption", label: "Caption under the cover picture", widget: "string", required: false },
       { name: "imageAlt", label: "What the cover picture shows", widget: "string", required: false, hint: "Read aloud to people who cannot see it. The title is used when empty." },
       { name: "seoTitle", label: "Title in Google results", widget: "string", required: false, hint: "The post's title is used when empty." },
@@ -111,7 +113,7 @@
     ],
   });
   const news = {
-    name: "news", label: "News", label_singular: "post", folder: "content/news", create: true,
+    name: "news", label: "TecxBlogs", label_singular: "post", folder: "content/news", create: true,
     // deleting would write to the live branch directly; a post is taken off the list with "Hide" instead
     delete: false,
     extension: "json", format: "json", identifier_field: "slug", slug: "{{fields.slug}}",
@@ -132,7 +134,7 @@
         ],
       },
       { name: "slug", label: "Web address", widget: "string", hint: "The part after /blog/, such as tecxmate-joins-claude-startups. Keep it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
-      { name: "hidden", label: "Hide from the News list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
+      { name: "hidden", label: "Hide from the TecxBlogs list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
       { name: "order", label: "Order among posts of the same day", widget: "number", value_type: "int", min: 1, required: false, hint: "1 comes first." },
     ],
   };
