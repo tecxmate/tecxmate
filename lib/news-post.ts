@@ -8,6 +8,9 @@ type NewsText = {
   deck: string
   /** Markdown (lib/news-markdown.ts) */
   body: string
+  /** This language's own cover, when the shared one below has words in the other language. */
+  image?: string
+  imageDark?: string
   imageAlt?: string
   imageCaption?: string
   seoTitle?: string
@@ -45,6 +48,8 @@ function readTime(html: string, lang: NewsLang): string {
 export function toBlogPost(p: NewsPost, i: number, lang: NewsLang): BlogPost {
   const text: Partial<NewsText> = p[lang] ?? {}
   const html = newsHtml(text.body ?? "", lang)
+  // a language's covers go together: its light one without a dark one shows in both themes, never beside the shared dark one
+  const cover = text.image ? text : p
   return {
     id: i + 1,
     slug: p.slug ?? "",
@@ -53,8 +58,8 @@ export function toBlogPost(p: NewsPost, i: number, lang: NewsLang): BlogPost {
     date: String(p.date ?? "").slice(0, 10),
     readTime: readTime(html, lang),
     category: p.category ?? "Our Stories",
-    coverImage: p.image ?? "",
-    coverImageDark: p.imageDark || undefined,
+    coverImage: cover.image ?? "",
+    coverImageDark: cover.imageDark || undefined,
     coverAlt: text.imageAlt || undefined,
     coverCaption: text.imageCaption || undefined,
     author: p.author?.[lang] || p.author?.en || undefined,

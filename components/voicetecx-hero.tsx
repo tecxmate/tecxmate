@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import { Fragment, useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { pillButton } from "@/components/ui/pill-button"
@@ -40,7 +41,7 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
     <div className={`flex flex-col gap-3 ${className}`}>
       <div className={`flex flex-wrap gap-2 sm:gap-2.5 ${rowClassName}`}>
         {ctas.slice(0, 2).map((c) => (
-          <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : c.href} className={pillButton(!!c.primary)}>
+          <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : localPath(c.href, language)} className={pillButton(!!c.primary)}>
             {tx(c.label)}
           </a>
         ))}
@@ -49,7 +50,7 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
         {ctas.slice(2).map((c, i) => (
           <Fragment key={c.href}>
             {i > 0 && <span aria-hidden="true"> · </span>}
-            <a href={c.href} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
+            <a href={localPath(c.href, language)} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
               {tx(c.label)}
             </a>
           </Fragment>

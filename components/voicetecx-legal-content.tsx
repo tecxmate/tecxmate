@@ -1,7 +1,7 @@
 "use client"
 
 import ReactMarkdown from "react-markdown"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { useLanguage } from "@/components/language-provider"
 import { VOICETECX_LEGAL, type LegalDoc } from "@/lib/voicetecx-legal"
 

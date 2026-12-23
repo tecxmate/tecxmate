@@ -7,7 +7,7 @@ Both edit the same files, so neither overwrites the other's system.
 | Where | https://www.tecxmate.com/cms | the repository |
 | Homepage blocks | Pages → Home page | `content/pages/home.json` |
 | Product pages | Products | `content/products/<id>.json` |
-| News posts | News | `content/news/<slug>.json`, one file per post |
+| News posts | TecxBlogs | `content/news/<slug>.json`, one file per post |
 
 **By hand:** sign in with the admin password, edit, **Save** (keeps a draft), set the status to **Ready**, then
 **Publish**. Publishing changes the live site after about 4 minutes. A draft is a pull request from a `cms/…` branch,
@@ -25,13 +25,13 @@ or Chinese, light or dark, and for a post its card too. The eye button hides it.
 
 **A post** has a title, text, summary, cover caption and description, Google title and description, cover pictures,
 category, date, author and web address. In the text, **+** adds a picture with a caption, or two side by side. To take a
-post off the list, switch on **Hide from the News list**.
+post off the list, switch on **Hide from the TecxBlogs list**.
 
 **A post by agent:** the text (`body`) is Markdown. A picture is `![what it shows](/news/file.jpg "caption")` on its own
 line; two such lines together sit side by side. Raw HTML is removed. The file has the same name as its `slug`.
 
-**Two languages, two addresses:** News and Learn are at `/blog` and `/learn` in English and under `/zh` in Chinese, so
-Google finds both. Links in a text are written without `/zh`; the site adds it for Chinese (`lib/local-path.ts`). Each
+**Two languages, two addresses:** News, Learn and the product pages have an English address (`/blog`, `/learn`,
+`/products`) and a Chinese one under `/zh`, so Google finds both. Links in a text are written without `/zh`; the site adds it for Chinese (`lib/local-path.ts`). Each
 language has its own Google title and description.
 
 ## How it works

@@ -1,23 +1,12 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { VoiceTecxLegalContent } from "@/components/voicetecx-legal-content"
-import type { Metadata } from "next"
+import { ProductPage, productMetadata } from "@/lib/pages/products"
 
-// Live launch text (Niko, 2026-12-23: "just go live"); a lawyer's read is still recommended.
-export const metadata: Metadata = {
-  title: "SkyTecx Refund Policy",
-}
+export const metadata = productMetadata("refund", "en")
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <VoiceTecxLegalContent doc="refund" />
-      </main>
-      <VoiceTecxFooterLinks />
-      <Footer />
-    </div>
+    <ProductPage id="refund" lang="en">
+      <VoiceTecxLegalContent doc="refund" />
+    </ProductPage>
   )
 }

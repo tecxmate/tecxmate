@@ -9,6 +9,13 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
+    version: "1.0.9",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Models and updates now come from TECXMATE's own download page.", "模型與更新改由 TECXMATE 自己的下載頁面提供。"),
+    ],
+  },
+  {
     version: "1.0.8",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [
