@@ -51,6 +51,24 @@ quickly and Niko can fix any of them by hand at /cms.
 - A recipe names one TECXMATE product only where it does the job (BizMap for lead lists and locations, SkyTecx for
   dictation, VoiceTecx Enterprise or CoreTecx when data must stay in-house).
 
+## Search (every lesson and recipe)
+```json
+{
+  "seo": {
+    "title":       { "en": "AI for accounting: check a month of invoices in Excel", "zh": "AI 會計教學：用 Excel 檢查一個月的發票" },
+    "description": { "en": "≤155 characters, the job and the result, with the main search words", "zh": "≤80 字" },
+    "queries":     { "en": ["how to use AI for accounting", "…"], "zh": ["會計 AI 怎麼用", "…"] }
+  }
+}
+```
+- `seo.title` is the Google title: the job plus the words people search ("AI for accounting", 「AI 會計」, 「ChatGPT」 only
+  if the recipe works the same there), 60 characters or fewer in English, 32 or fewer in Chinese. A statement.
+- `seo.description` is the Google snippet: what the reader gets, in plain words.
+- `seo.queries` are 4 to 8 real phrasings people search for in each language, questions allowed. The page shows them
+  nowhere as headings; they guide the summary, the first paragraph and internal links. Take them from real search
+  suggestions where possible.
+- The first paragraph of `body` names the job and the main search words in natural language.
+
 ## Rules
 - Product facts come only from official pages (docs.claude.com, code.claude.com, support.claude.com, claude.com,
   anthropic.com, modelcontextprotocol.io), listed in `sources`. If it can't be confirmed, leave it out.
