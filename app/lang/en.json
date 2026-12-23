@@ -709,5 +709,12 @@
   "about_value_taiwan": "Taiwan",
   "about_value_us": "US",
   "about_value_vietnam": "Vietnam",
-  "about_value_hcmc": "Ho Chi Minh City"
+  "about_value_hcmc": "Ho Chi Minh City",
+  "vtf_specs": "Specifications",
+  "sky_any_l": "You talk. It types.",
+  "sky_tw_l": "Names, numbers and mixed sentences, written the way we write them here.",
+  "sky_pv_l": "Your voice never leaves your computer.",
+  "sky_pv_voice": "Your voice",
+  "sky_ag_t": "Talk with your AI",
+  "sky_ag_l": "Your coding agent speaks. You answer, hands free."
 }

@@ -709,5 +709,12 @@
   "about_value_taiwan": "臺灣",
   "about_value_us": "美國",
   "about_value_vietnam": "越南",
-  "about_value_hcmc": "胡志明市"
+  "about_value_hcmc": "胡志明市",
+  "vtf_specs": "規格",
+  "sky_any_l": "你說，它打字。",
+  "sky_tw_l": "地名、數字、中英夾雜，都照臺灣的寫法。",
+  "sky_pv_l": "你的聲音不會離開你的電腦。",
+  "sky_pv_voice": "你的聲音",
+  "sky_ag_t": "跟你的 AI 說話",
+  "sky_ag_l": "你的 coding agent 說給你聽，你開口回答，不用動手。"
 }

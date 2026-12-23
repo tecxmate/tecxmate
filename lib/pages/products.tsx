@@ -73,6 +73,12 @@ const PAGES = {
     },
     skytecxLinks: true,
   },
+  specs: {
+    path: "/products/skytecx/specs",
+    title: { en: "SkyTecx Specifications", zh: "SkyTecx 規格" },
+    description: { en: "What SkyTecx needs on Mac and Windows, and how it compares with other voice and AI tools.", zh: "SkyTecx 在 Mac 與 Windows 上的需求，以及和其他語音與 AI 工具的比較。" },
+    skytecxLinks: true,
+  },
   whatsNew: {
     path: "/products/skytecx/whats-new",
     title: { en: "What's New in SkyTecx", zh: "SkyTecx 新功能" },
