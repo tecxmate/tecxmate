@@ -16,6 +16,10 @@ and this repository is public, so drafts can be read by others.
 **By agent:** edit the JSON, run `node scripts/check-cms.mjs`, read `docs/PRODUCT_COPY_NOTES.md` first, and open a pull
 request. Before starting, look for an open `cms/…` pull request on the same file: that is Niko's unfinished edit.
 
+**Learn** (lessons and recipes) has its own section, and its menu is under Pages → Learn menu; a lesson shows once it is
+in the menu and no longer marked as a draft. Format: `docs/LEARN_FORMAT.md`. The whole of `/learn` is off on the public
+site until `SHOW_LEARN` is switched on in `lib/features.ts`; build with `NEXT_PUBLIC_LEARN_DRAFTS=1` for a preview.
+
 **Preview:** the right-hand side shows the page as you type, with the site's own components: phone or computer, English
 or Chinese, light or dark, and for a post its card too. The eye button hides it.
 
@@ -26,6 +30,10 @@ post off the list, switch on **Hide from the News list**.
 **A post by agent:** the text (`body`) is Markdown. A picture is `![what it shows](/news/file.jpg "caption")` on its own
 line; two such lines together sit side by side. Raw HTML is removed. The file has the same name as its `slug`.
 
+**Two languages, two addresses:** News and Learn are at `/blog` and `/learn` in English and under `/zh` in Chinese, so
+Google finds both. Links in a text are written without `/zh`; the site adds it for Chinese (`lib/local-path.ts`). Each
+language has its own Google title and description.
+
 ## How it works
 - The preview is `/cms/preview` in a frame (`components/cms-preview.tsx`); `public/cms/preview.js` sends it the words
   being edited. The page shows nothing when opened on its own.
@@ -33,7 +41,7 @@ line; two such lines together sit side by side. Raw HTML is removed. The file ha
   the fields. A new key in a content file needs a field there.
 - `/api/cms/login` checks `ADMIN_PASSWORD` and gives a 7-day session. Changing the password ends every session.
 - `/api/cms/github` forwards to GitHub within the limits of `lib/cms-guard.ts`: only `content/pages`,
-  `content/products`, `content/news` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
+  `content/products`, `content/news`, `content/learn` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
   published there.
 
 ## Setup (once)

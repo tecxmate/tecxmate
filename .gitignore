@@ -66,3 +66,6 @@ next-env.d.ts
 # Cloudflare (OpenNext) build output
 .open-next/
 .wrangler/
+
+# Learn recipe sample files (made-up data, marked as samples)
+!public/learn/samples/*.xlsx

@@ -28,7 +28,9 @@ class CacheMiss extends Error {
 }
 
 // Since Next.js 15.5.27 a page's key starts with the route that owns it: route-cache/APP_PAGE/<hash>/$/blog/<slug>.
-const NEWS_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?blog(\/[^/]+)?$/
+const NEWS_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?(zh\/)?blog(\/[^/]+)?$/
+// TECXMATE Learn is built the same way, from content/learn
+const LEARN_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?(zh\/)?learn(\/[^/]+)?$/
 
 type Bucket = { get(key: string): Promise<{ json<T>(): Promise<T> } | null> }
 
@@ -55,10 +57,10 @@ type Cache = typeof staticAssets
 const newsPagesFromBuild: Pick<Cache, "name" | "get" | "set" | "delete"> = {
   name: staticAssets.name,
   get: (async (key, cacheType) => {
-    if (cacheType === "fetch" || cacheType === "composable" || !NEWS_PAGE.test(key)) {
-      throw new CacheMiss("Only News pages are served from the build")
+    if (cacheType === "fetch" || cacheType === "composable" || !(NEWS_PAGE.test(key) || LEARN_PAGE.test(key))) {
+      throw new CacheMiss("Only News and Learn pages are served from the build")
     }
-    if (!(await newsSectionEnabled())) throw new CacheMiss("The News section is switched off")
+    if (NEWS_PAGE.test(key) && !(await newsSectionEnabled())) throw new CacheMiss("The News section is switched off")
     return staticAssets.get(key, cacheType)
   }) as Cache["get"],
   async set() {

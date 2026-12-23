@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { ThemedImage } from "@/components/themed-image"

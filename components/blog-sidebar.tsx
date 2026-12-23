@@ -4,7 +4,8 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { ThemedImage } from "@/components/themed-image"
 import { Search } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import type { BlogPost } from "@/lib/blog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -55,7 +56,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 

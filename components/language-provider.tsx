@@ -1,8 +1,10 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import en from '@/app/lang/en.json'
 import zh from '@/app/lang/zh.json'
+import { isLocalizedPath, localPath, pathLanguage } from '@/lib/local-path'
 
 const dictionaries = {
   en,
@@ -31,7 +33,11 @@ const LANGUAGE_STORAGE_KEY = 'tecxmate:lang'
 /** `fixed`: show this language and leave the visitor's own choice alone (the preview at /cms). */
 export function LanguageProvider({ children, fixed }: { children: ReactNode; fixed?: Language }) {
   const [chosen, setLanguageState] = useState<Language>('en')
-  const language = fixed ?? chosen
+  const pathname = usePathname() ?? ''
+  const router = useRouter()
+  // News and Learn pages have an address per language, so there the address decides (lib/local-path.ts)
+  const inAddress = fixed ? null : pathLanguage(pathname)
+  const language = fixed ?? inAddress ?? chosen
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -46,13 +52,25 @@ export function LanguageProvider({ children, fixed }: { children: ReactNode; fix
     }
   }, [])
 
+  // someone reading a Chinese page gets the rest of the site in Chinese too
+  useEffect(() => {
+    if (inAddress !== 'zh') return
+    setLanguageState('zh')
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, 'zh')
+  }, [inAddress])
+
+  useEffect(() => {
+    if (!fixed) document.documentElement.lang = language === 'zh' ? 'zh-Hant-TW' : 'en'
+  }, [fixed, language])
+
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang)
 
     if (typeof window !== 'undefined') {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang)
+      if (!fixed && isLocalizedPath(pathname)) router.push(localPath(pathname, lang) + window.location.search, { scroll: false })
     }
-  }, [])
+  }, [fixed, pathname, router])
 
   const t = useCallback(
     (key: keyof typeof en) => {

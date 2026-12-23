@@ -6,7 +6,8 @@ import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { formatPostDate, POST_GRID, PostCard } from "@/components/post-card"
 import { Search, X } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
 import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
@@ -110,7 +111,7 @@ export function BlogListingView({
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 
@@ -124,7 +125,7 @@ export function BlogListingView({
       <div className="w-full max-sm:px-4">
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
-            <div className="flex flex-wrap items-center gap-1 border-b border-border lg:col-span-3">
+            <div className="flex items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] max-sm:-mx-4 max-sm:px-1 lg:col-span-3 [&::-webkit-scrollbar]:hidden [&_a]:shrink-0 [&_a]:whitespace-nowrap max-sm:[&_a]:px-3">
               {/* a section with no posts gets no tab */}
               {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
@@ -132,7 +133,7 @@ export function BlogListingView({
                   <Link
                     key={tab.id}
                     href={`/blog?category=${encodeURIComponent(tab.wpCategory)}`}
-                    className={`-mb-px border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
+                    className={`border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                       isActive
                         ? "border-primary text-primary"
                         : "border-transparent text-muted-foreground hover:text-foreground"
