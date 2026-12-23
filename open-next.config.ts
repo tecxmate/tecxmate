@@ -28,9 +28,9 @@ class CacheMiss extends Error {
 }
 
 // Since Next.js 15.5.27 a page's key starts with the route that owns it: route-cache/APP_PAGE/<hash>/$/blog/<slug>.
-const NEWS_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?blog(\/[^/]+)?$/
+const NEWS_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?(zh\/)?blog(\/[^/]+)?$/
 // TECXMATE Learn is built the same way, from content/learn
-const LEARN_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?learn(\/[^/]+)?$/
+const LEARN_PAGE = /^\/?(route-cache\/APP_PAGE\/[0-9a-f]{64}\/\$\/)?(zh\/)?learn(\/[^/]+)?$/
 
 type Bucket = { get(key: string): Promise<{ json<T>(): Promise<T> } | null> }
 

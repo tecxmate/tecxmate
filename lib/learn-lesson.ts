@@ -22,9 +22,11 @@ export type LessonFile = {
   sample?: string
   basics?: string[]
   sources?: { url: string; note?: string }[]
+  /** For search results: title and description, and the searches the page answers (notes for writers, never shown). */
+  seo?: { title?: Bi; description?: Bi; queries?: { en?: string[]; zh?: string[] } }
 }
 
-type LessonText = { title: string; summary: string; who: string; needs: string; body: string; tryIt: string; result: string; mistake: string }
+type LessonText = { title: string; summary: string; who: string; needs: string; body: string; tryIt: string; result: string; mistake: string; seoTitle: string; seoDescription: string }
 
 /** A lesson ready to show: plain titles, and Markdown already turned into safe HTML, in both languages. */
 export type Lesson = {
@@ -41,10 +43,11 @@ export type Lesson = {
 export function toLesson(file: Partial<LessonFile>): Lesson {
   const text = (lang: LearnLang): LessonText => {
     const plain = (v?: Bi) => v?.[lang] || v?.en || ""
-    const html = (v?: Bi) => (plain(v).trim() ? newsHtml(plain(v)) : "")
+    const html = (v?: Bi) => (plain(v).trim() ? newsHtml(plain(v), lang) : "")
     return {
       title: plain(file.title), summary: plain(file.summary), who: plain(file.who), needs: html(file.needs),
       body: html(file.body), tryIt: html(file.tryIt), result: html(file.result), mistake: html(file.mistake),
+      seoTitle: file.seo?.title?.[lang] ?? "", seoDescription: file.seo?.description?.[lang] ?? "",
     }
   }
   return {

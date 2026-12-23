@@ -44,7 +44,7 @@ function readTime(html: string, lang: NewsLang): string {
 /** Also draws the preview at /cms, where a post can be half written: every part may be missing. */
 export function toBlogPost(p: NewsPost, i: number, lang: NewsLang): BlogPost {
   const text: Partial<NewsText> = p[lang] ?? {}
-  const html = newsHtml(text.body ?? "")
+  const html = newsHtml(text.body ?? "", lang)
   return {
     id: i + 1,
     slug: p.slug ?? "",

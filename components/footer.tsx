@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { Wordmark } from "@/components/brand/logo"
 import { CalendarDays } from "lucide-react"
 import { SocialIconSvg } from "@/components/brand/social-icons"

@@ -30,6 +30,10 @@ post off the list, switch on **Hide from the News list**.
 **A post by agent:** the text (`body`) is Markdown. A picture is `![what it shows](/news/file.jpg "caption")` on its own
 line; two such lines together sit side by side. Raw HTML is removed. The file has the same name as its `slug`.
 
+**Two languages, two addresses:** News and Learn are at `/blog` and `/learn` in English and under `/zh` in Chinese, so
+Google finds both. Links in a text are written without `/zh`; the site adds it for Chinese (`lib/local-path.ts`). Each
+language has its own Google title and description.
+
 ## How it works
 - The preview is `/cms/preview` in a frame (`components/cms-preview.tsx`); `public/cms/preview.js` sends it the words
   being edited. The page shows nothing when opened on its own.

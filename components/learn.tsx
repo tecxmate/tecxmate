@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { ArrowLeft, ArrowRight, Download, List } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { formatPostDate } from "@/components/post-card"

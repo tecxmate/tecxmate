@@ -6,7 +6,8 @@ import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { formatPostDate, POST_GRID, PostCard } from "@/components/post-card"
 import { Search, X } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
 import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
@@ -110,7 +111,7 @@ export function BlogListingView({
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 

@@ -3,7 +3,19 @@ import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import { siteUrl } from "@/lib/site-url"
 import { LEARN_TRACKS } from "@/lib/learn"
+import { isLocalizedPath, languageLinks, localPath } from "@/lib/local-path"
 import { publicStudies } from "@/lib/research"
+
+/** News and Learn pages are listed once per language, each entry naming both addresses. */
+function bothLanguages(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  const root = siteUrl()
+  return entries.flatMap((entry) => {
+    const path = entry.url.slice(root.length)
+    if (!isLocalizedPath(path)) return [entry]
+    const alternates = { languages: languageLinks(root, path) }
+    return [{ ...entry, alternates }, { ...entry, url: root + localPath(path, "zh"), alternates }]
+  })
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await readContent({ revalidate: 60 })
@@ -94,7 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let postUrls: MetadataRoute.Sitemap = []
   try {
-    if (!blogEnabled) return staticUrls
+    if (!blogEnabled) return bothLanguages(staticUrls)
 
     const posts = await getAllPosts()
     postUrls = posts.map((p) => ({
@@ -108,6 +120,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // ignore and return static urls
   }
 
-  return [...staticUrls, ...postUrls]
+  return bothLanguages([...staticUrls, ...postUrls])
 }
 

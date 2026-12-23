@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useCallback, useEffect } from "react"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { BrandMark, Wordmark } from "@/components/brand/logo"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { Menu, X, Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation"
 import { useLanguage, type Language } from "@/components/language-provider"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
+import { englishPath } from "@/lib/local-path"
 import { SHOW_LEARN, SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
 import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
@@ -42,10 +43,10 @@ export function Navbar() {
   const onVoiceTecx = pathname?.startsWith("/products/skytecx") ?? false
   // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
   // name (Niko, 2026-12-02)
-  const onNews = pathname?.startsWith("/blog") ?? false
+  const onNews = englishPath(pathname ?? "").startsWith("/blog")
   // Research says Research the same way (Niko, 2026-12-23).
   const onResearch = pathname?.startsWith("/research") ?? false
-  const onLearn = pathname?.startsWith("/learn") ?? false
+  const onLearn = englishPath(pathname ?? "").startsWith("/learn")
   // the section whose name stands in the bar
   const section = onNews ? { href: "/blog", label: "nav_news" as const } : onResearch ? { href: "/research", label: "nav_research" as const } : onLearn ? { href: "/learn", label: "nav_learn" as const } : null
   const { language, setLanguage, t } = useLanguage()

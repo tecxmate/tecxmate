@@ -105,11 +105,8 @@
       { name: "deck", label: "Summary", widget: "text", hint: "Shown on the card in the News list." },
       { name: "imageCaption", label: "Caption under the cover picture", widget: "string", required: false },
       { name: "imageAlt", label: "What the cover picture shows", widget: "string", required: false, hint: "Read aloud to people who cannot see it. The title is used when empty." },
-      // a post has one address for both languages, and search engines read the English version
-      ...(name === "en" ? [
-        { name: "seoTitle", label: "Title in Google results", widget: "string", required: false, hint: "The post's title is used when empty." },
-        { name: "seoDescription", label: "Description in Google results", widget: "text", required: false, hint: "About 150 letters. The summary is used when empty." },
-      ] : []),
+      { name: "seoTitle", label: "Title in Google results", widget: "string", required: false, hint: "The post's title is used when empty." },
+      { name: "seoDescription", label: "Description in Google results", widget: "text", required: false, hint: name === "zh" ? "80 characters or fewer. The summary is used when empty." : "About 150 letters. The summary is used when empty." },
     ],
   });
   const news = {
@@ -166,6 +163,17 @@
       {
         name: "sources", label: "Sources", label_singular: "source", widget: "list", collapsed: true, required: false, summary: "{{fields.url}}",
         fields: [{ name: "url", label: "Address", widget: "string" }, { name: "note", label: "What it supports", widget: "string", required: false }],
+      },
+      {
+        name: "seo", label: "Google results", widget: "object", collapsed: true, required: false,
+        fields: [
+          bi("title", "Title", { required: false, hint: "The lesson's title is used when empty." }),
+          bi("description", "Description", { long: true, required: false, hint: "The summary is used when empty." }),
+          {
+            name: "queries", label: "Searches this page answers", widget: "object", collapsed: true, required: false, hint: "Notes for the writer, never shown on the page.",
+            fields: [{ name: "en", label: "English", widget: "list", required: false }, { name: "zh", label: "繁體中文", widget: "list", required: false }],
+          },
+        ],
       },
       { name: "checkedOn", label: "Facts last checked on", widget: "datetime", default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false },
       { name: "track", label: "Job (recipes)", widget: "string", required: false, hint: "The menu section's id, such as sales or owners. Leave empty for a Basics lesson." },
