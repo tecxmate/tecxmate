@@ -20,7 +20,7 @@
     { "pattern": "tecxmate.com/*", "zone_name": "tecxmate.com" }
   ],
   "observability": { "enabled": true },
-  // Preview addresses for uploaded versions (Niko, 2026-12-23: previews on Cloudflare, not Vercel). Uploading a
-  // version with `wrangler versions upload --preview-alias <name>` never changes what www.tecxmate.com serves.
+  // Previews go to their own Worker: scripts/preview.sh, wrangler.preview.jsonc. Never upload a version here without
+  // deploying it: the next secret changed in the dashboard would join the live code with that version's files.
   "preview_urls": true
 }
