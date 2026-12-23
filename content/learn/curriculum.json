@@ -39,6 +39,46 @@
       ]
     },
     {
+      "id": "admin",
+      "title": {
+        "en": "Admin and accounting",
+        "zh": "行政與會計"
+      },
+      "audience": {
+        "en": "Office admin, accounting and HR staff",
+        "zh": "行政、會計與人事同仁"
+      },
+      "lessons": [
+        "admin-invoice-check",
+        "admin-receipts-to-expenses",
+        "admin-bank-reconciliation",
+        "admin-labour-insurance-updates",
+        "admin-gongwen-reply",
+        "admin-meeting-minutes",
+        "admin-sop-handbook"
+      ]
+    },
+    {
+      "id": "factory",
+      "title": {
+        "en": "Factory and engineering",
+        "zh": "工廠與工程"
+      },
+      "audience": {
+        "en": "Production, quality, purchasing and design engineers",
+        "zh": "生產、品管、採購與設計工程師"
+      },
+      "lessons": [
+        "factory-supplier-rfq-email",
+        "factory-spec-sheet-compare",
+        "factory-8d-report",
+        "factory-defect-pareto",
+        "factory-bom-cost-rollup",
+        "factory-shift-handover",
+        "factory-power-design-checks"
+      ]
+    },
+    {
       "id": "owners",
       "title": {
         "en": "Owners and managers",
@@ -56,6 +96,26 @@
         "owners-hiring",
         "owners-ai-policy",
         "owners-ai-costs"
+      ]
+    },
+    {
+      "id": "students",
+      "title": {
+        "en": "Students",
+        "zh": "學生"
+      },
+      "audience": {
+        "en": "High school and university students",
+        "zh": "高中與大學生"
+      },
+      "lessons": [
+        "students-lecture-notes",
+        "students-exam-practice",
+        "students-honest-writing",
+        "students-reading-papers",
+        "students-english-practice",
+        "students-coding-homework",
+        "students-cv-and-autobiography"
       ]
     }
   ]
