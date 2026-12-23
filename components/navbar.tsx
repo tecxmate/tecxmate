@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation"
 import { useLanguage, type Language } from "@/components/language-provider"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
-import { SHOW_PRODUCTS } from "@/lib/features"
+import { SHOW_LEARN, SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
 import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
 
@@ -45,6 +45,9 @@ export function Navbar() {
   const onNews = pathname?.startsWith("/blog") ?? false
   // Research says Research the same way (Niko, 2026-12-23).
   const onResearch = pathname?.startsWith("/research") ?? false
+  const onLearn = pathname?.startsWith("/learn") ?? false
+  // the section whose name stands in the bar
+  const section = onNews ? { href: "/blog", label: "nav_news" as const } : onResearch ? { href: "/research", label: "nav_research" as const } : onLearn ? { href: "/learn", label: "nav_learn" as const } : null
   const { language, setLanguage, t } = useLanguage()
   // On the SkyTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
   // the Mac app everywhere else.
@@ -113,7 +116,7 @@ export function Navbar() {
             that section's front page, as on Apple Newsroom. */}
         <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
           <Link href="/" className={`flex shrink-0 items-baseline`} aria-label="TECXMATE home">
-            {onVoiceTecx || onNews || onResearch ? (
+            {onVoiceTecx || section ? (
               <>
                 {/* A section bar shows the X mark, then the section's name (Niko, 2026-12-23). */}
                 <span className="text-primary dark:text-white">
@@ -126,7 +129,7 @@ export function Navbar() {
               </span>
             )}
           </Link>
-          {(onVoiceTecx || onNews || onResearch) && (
+          {(onVoiceTecx || section) && (
             <>
               <span aria-hidden="true" className="h-5 w-px shrink-0 self-center bg-border" />
               {onVoiceTecx ? (
@@ -135,12 +138,12 @@ export function Navbar() {
                     <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
                   </span>
                 </Link>
-              ) : (
+              ) : section && (
                 <Link
-                  href={onNews ? "/blog" : "/research"}
+                  href={section.href}
                   className="truncate font-accent text-lg font-bold tracking-tight text-foreground md:text-xl"
                 >
-                  {t(onNews ? "nav_news" : "nav_research")}
+                  {t(section.label)}
                 </Link>
               )}
             </>
@@ -199,6 +202,14 @@ export function Navbar() {
           >
             {t("nav_research")}
           </Link>
+          {SHOW_LEARN && (
+            <Link
+              href="/learn"
+              className={`text-sm font-medium transition-colors ${onLearn ? "text-primary" : "hover:text-primary"}`}
+            >
+              {t("nav_learn")}
+            </Link>
+          )}
           <Link
             href="/blog"
             className={`text-sm font-medium transition-colors ${onNews ? "text-primary" : "hover:text-primary"}`}
@@ -324,6 +335,15 @@ export function Navbar() {
             >
               {t("nav_research")}
             </Link>
+            {SHOW_LEARN && (
+              <Link
+                href="/learn"
+                className={`py-3 text-base font-medium transition-colors ${onLearn ? "text-primary" : "hover:text-primary"}`}
+                onClick={closeMenu}
+              >
+                {t("nav_learn")}
+              </Link>
+            )}
             <Link
               href="/blog"
               className={`py-3 text-base font-medium transition-colors ${onNews ? "text-primary" : "hover:text-primary"}`}

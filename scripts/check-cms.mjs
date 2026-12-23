@@ -37,5 +37,21 @@ for (const c of collections) {
     files++
   }
 }
+// Learn: the menu and the links between lessons must lead somewhere. A menu entry without a file is only announced: the
+// site leaves it out until the file arrives.
+const read = async (path) => JSON.parse(await readFile(`${root}${path}`, "utf8"))
+const lessons = await Promise.all((await readdir(`${root}content/learn/lessons`)).map((n) => read(`content/learn/lessons/${n}`)))
+const menu = (await read("content/learn/curriculum.json")).tracks.flatMap((t) => t.lessons)
+const written = new Set(lessons.map((l) => l.slug))
+const waiting = menu.filter((slug) => !written.has(slug))
+const problems = []
+for (const l of lessons) {
+  if (!menu.includes(l.slug)) problems.push(`${l.slug}: not in content/learn/curriculum.json, so nobody can open it`)
+  for (const slug of new Set([...JSON.stringify(l).matchAll(/\]\(\/learn\/([a-z0-9-]+)/g)].map((m) => m[1]).concat(l.basics ?? [])))
+    if (!menu.includes(slug)) problems.push(`${l.slug}: links to /learn/${slug}, which does not exist`)
+}
+if (waiting.length) console.log(`in the Learn menu, not written yet: ${waiting.join(", ")}`)
+if (problems.length) { console.error(`Learn:\n  ${problems.join("\n  ")}`); process.exitCode = 1 }
+
 if (missing.size) { console.error(`No field in public/cms/config.js for:\n  ${[...missing].join("\n  ")}`); process.exit(1) }
 console.log(`every key in ${files} content files has a field`)

@@ -6,7 +6,7 @@ export const CMS_REPO = "tecxmate/tecxmate"
 export const CMS_BRANCH = "main"
 const BASE = `/repos/${CMS_REPO}`
 /** Folders the editor may write to. Everything else in the repository is code. */
-const WRITABLE = ["content/pages/", "content/products/", "content/news/", "public/uploads/"]
+const WRITABLE = ["content/pages/", "content/products/", "content/news/", "content/learn/", "public/uploads/", "public/learn/samples/"]
 
 export const isWritablePath = (path: string) =>
   WRITABLE.some((dir) => path.startsWith(dir)) && !path.split("/").includes("..") && !path.includes("\\")

@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { Globe } from "lucide-react"
 import { useConsent } from "@/components/consent/consent-provider"
 import { company } from "@/lib/company"
+import { SHOW_LEARN } from "@/lib/features"
 import type { CompanyInfo } from "@/lib/site-content"
 
 // The contact row, in the order people reach for them: chat apps first, then socials, then booking a call.
@@ -87,6 +88,13 @@ export function Footer() {
                   {t("nav_research")}
                 </Link>
               </li>
+              {SHOW_LEARN && (
+                <li>
+                  <Link href="/learn" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                    {t("nav_learn")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/about" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("about")}

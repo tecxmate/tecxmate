@@ -139,9 +139,56 @@
     ],
   };
 
+  // TECXMATE Learn (docs/LEARN_FORMAT.md): one entry per lesson or recipe
+  const learnText = (name, label, opt = {}) => ({
+    name, label, widget: "object", collapsed: opt.collapsed ?? true, required: false, ...(opt.hint ? { hint: opt.hint } : {}),
+    fields: [["en", "English"], ["zh", "繁體中文"]].map(([n, l]) => ({
+      name: n, label: l, widget: "markdown", modes: ["rich_text"], buttons: [...TEXT_BUTTONS, "code"], editor_components: ["image", "code-block"], required: false,
+    })),
+  });
+  const learn = {
+    name: "learn", label: "Learn", label_singular: "lesson", folder: "content/learn/lessons", create: true, delete: false,
+    extension: "json", format: "json", identifier_field: "slug", slug: "{{fields.slug}}", summary: "{{title.en}}", sortable_fields: ["slug", "checkedOn"],
+    view_filters: [{ label: "Drafts", field: "draft", pattern: true }, { label: "Public", field: "draft", pattern: false }],
+    description: "Lessons and recipes. A new one shows on the site after you also add it to the Learn menu.",
+    editor: { preview: true },
+    fields: [
+      { name: "draft", label: "Draft: keep it off the public site", widget: "boolean", default: true, required: false },
+      bi("title", "Title"), bi("summary", "Summary", { long: true, hint: "One sentence, for the lesson list and search results." }),
+      bi("who", "Who it is for (recipes)", { required: false, collapsed: true }),
+      learnText("needs", "What the reader needs (recipes)"),
+      learnText("body", "Lesson text, or the steps of a recipe", { collapsed: false }),
+      learnText("tryIt", "Prompt or example to copy", { collapsed: false, hint: "Put the prompt in a code block, so it gets a Copy button." }),
+      learnText("result", "A good result (recipes)"),
+      learnText("mistake", "Common mistake"),
+      { name: "sample", label: "Sample file to download", widget: "file", required: false, media_folder: "/public/learn/samples", public_folder: "/learn/samples", hint: "Made-up data only." },
+      { name: "basics", label: "Basics it uses (recipes)", widget: "relation", collection: "learn", multiple: true, required: false, value_field: "slug", search_fields: ["title.en", "title.zh"], display_fields: ["title.en"] },
+      {
+        name: "sources", label: "Sources", label_singular: "source", widget: "list", collapsed: true, required: false, summary: "{{fields.url}}",
+        fields: [{ name: "url", label: "Address", widget: "string" }, { name: "note", label: "What it supports", widget: "string", required: false }],
+      },
+      { name: "checkedOn", label: "Facts last checked on", widget: "datetime", default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false },
+      { name: "track", label: "Job (recipes)", widget: "string", required: false, hint: "The menu section's id, such as sales or owners. Leave empty for a Basics lesson." },
+      { name: "slug", label: "Web address", widget: "string", hint: "The part after /learn/. Keep it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
+      hidden("level"),
+    ],
+  };
+  const learnMenu = {
+    name: "curriculum", label: "Learn menu", file: "content/learn/curriculum.json",
+    fields: [{
+      name: "tracks", label: "Sections", label_singular: "section", widget: "list", collapsed: true, summary: "{{fields.title.en}}", hint: "Drag to reorder.",
+      fields: [
+        bi("title", "Title"), bi("audience", "Line under the title"),
+        { name: "lessons", label: "Lessons in order", widget: "relation", collection: "learn", multiple: true, required: false, value_field: "slug", search_fields: ["title.en", "title.zh"], display_fields: ["title.en"] },
+        { name: "id", label: "Id", widget: "string", pattern: ["^[a-z0-9-]+$", "Small letters, numbers and hyphens only"] },
+      ],
+    }],
+  };
+
   const collections = [
     news,
-    { name: "pages", label: "Pages", editor: { preview: true }, files: [home] },
+    learn,
+    { name: "pages", label: "Pages", editor: { preview: true }, files: [home, learnMenu] },
     {
       name: "products", label: "Products", editor: { preview: true },
       files: [

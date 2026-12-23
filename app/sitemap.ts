@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import { siteUrl } from "@/lib/site-url"
+import { LEARN_TRACKS } from "@/lib/learn"
 import { publicStudies } from "@/lib/research"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -39,6 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    // TECXMATE Learn: nothing while it is off (lib/features.ts); drafts are never listed
+    ...(LEARN_TRACKS.length ? ["", ...LEARN_TRACKS.flatMap((t) => t.lessons.filter((l) => !l.draft).map((l) => `/${l.slug}`))] : []).map((path) => ({
+      url: `${rootUrl}/learn${path}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     // One page per public study (lib/research.ts).
     ...publicStudies().map((s) => ({
       url: `${rootUrl}/research/${s.id}`,
