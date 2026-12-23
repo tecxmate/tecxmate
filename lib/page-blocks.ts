@@ -5,6 +5,7 @@ import type { Bi } from "@/lib/product-specs"
 export type BlockButton = { label: Bi; href: string; primary?: boolean }
 export type PageBlock =
   | { type: "hero"; show?: boolean }
+  | { type: "stories"; show?: boolean }
   | { type: "news"; show?: boolean }
   | { type: "team"; show?: boolean }
   | { type: "text"; show?: boolean; title: Bi; body: Bi; image?: string; imageAlt?: Bi; buttons?: BlockButton[] }

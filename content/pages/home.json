@@ -5,6 +5,10 @@
       "show": true
     },
     {
+      "type": "stories",
+      "show": true
+    },
+    {
       "type": "news",
       "show": true
     },
