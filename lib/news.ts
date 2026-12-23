@@ -1,4 +1,5 @@
 import type { BlogPost } from "./blog"
+import { safeHtml } from "./safe-html"
 import data from "@/content/news/posts.json"
 
 /**
@@ -8,7 +9,7 @@ import data from "@/content/news/posts.json"
  * switching the site's language could not switch a post, and the list carried old Vietnamese briefs and empty
  * drafts. Niko (2026-12-01) asked for every post to be professional and to switch between English and Chinese like
  * the rest of the site; the posts were rewritten to docs/ANNOUNCEMENT_STYLE.md and moved here. A new post is a pull
- * request, reviewed like any other change. When this file has posts, it is the only source the section reads.
+ * request, or an edit at /cms (docs/PAGE_EDITOR.md). When this file has posts, it is the only source the section reads.
  */
 
 type Lang = "en" | "zh"
@@ -58,8 +59,8 @@ function toPost(p: NewsPost, i: number, lang: Lang): BlogPost {
     readTime: readTime(text.html, lang),
     category: p.category,
     coverImage: p.image,
-    coverImageDark: p.imageDark,
-    content: text.html,
+    coverImageDark: p.imageDark || undefined,
+    content: safeHtml(text.html),
     tags: [],
   }
 }

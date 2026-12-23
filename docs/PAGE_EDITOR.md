@@ -7,6 +7,7 @@ Both edit the same files, so neither overwrites the other's system.
 | Where | https://www.tecxmate.com/cms | the repository |
 | Homepage blocks | Pages → Home page | `content/pages/home.json` |
 | Product pages | Products | `content/products/<id>.json` |
+| News posts | News → News posts | `content/news/posts.json` |
 
 **By hand:** sign in with the admin password, edit, **Save** (keeps a draft), set the status to **Ready**, then
 **Publish**. Publishing changes the live site after about 4 minutes. A draft is a pull request from a `cms/…` branch,
@@ -20,7 +21,7 @@ request. Before starting, look for an open `cms/…` pull request on the same fi
   the fields. A new key in a content file needs a field there.
 - `/api/cms/login` checks `ADMIN_PASSWORD` and gives a 7-day session. Changing the password ends every session.
 - `/api/cms/github` forwards to GitHub within the limits of `lib/cms-guard.ts`: only `content/pages`,
-  `content/products` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
+  `content/products`, `content/news/posts.json` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
   published there.
 
 ## Setup (once)
@@ -29,5 +30,4 @@ Worker secret `CMS_GITHUB_TOKEN`: a fine-grained GitHub token for `tecxmate/tecx
 Fine-grained tokens expire; when the editor says GitHub did not accept the token, make a new one.
 
 ## Not in the editor yet
-News posts (`content/news/posts.json`, written by the tecxpost session), Research, About, and the animated sections of
-the SkyTecx and VoiceTecx Enterprise pages (`app/lang`, their components).
+Research, About, and the animated sections of the SkyTecx and VoiceTecx Enterprise pages (`app/lang`, their components).

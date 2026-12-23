@@ -7,9 +7,10 @@ export const CMS_BRANCH = "main"
 const BASE = `/repos/${CMS_REPO}`
 /** Folders the editor may write to. Everything else in the repository is code. */
 const WRITABLE = ["content/pages/", "content/products/", "public/uploads/"]
+const WRITABLE_FILES = ["content/news/posts.json"]
 
 export const isWritablePath = (path: string) =>
-  WRITABLE.some((dir) => path.startsWith(dir)) && !path.split("/").includes("..") && !path.includes("\\")
+  (WRITABLE_FILES.includes(path) || WRITABLE.some((dir) => path.startsWith(dir))) && !path.split("/").includes("..") && !path.includes("\\")
 
 type Verdict = { ok: true; checkMerge?: number } | { ok: false; reason: string }
 const no = (reason: string): Verdict => ({ ok: false, reason })

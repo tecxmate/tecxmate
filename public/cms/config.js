@@ -1,4 +1,4 @@
-// The fields of the content editor at /cms. Every key in content/pages and content/products needs a field here:
+// The fields of the content editor at /cms. Every key in content/pages, content/products and content/news needs a field here:
 // node scripts/check-cms.mjs checks that. An agent edits the same JSON files directly in git.
 (function (root) {
   // English and Chinese side by side
@@ -95,7 +95,34 @@
   ];
   const product = (id, label) => ({ name: id, label, file: `content/products/${id}.json`, fields: productFields(id === "voicetecx") });
 
+  const HTML_HINT = "Change the words between the tags. <p>…</p> is a paragraph, <h2>…</h2> a heading, <strong>…</strong> bold. Scripts are removed.";
+  const postText = (name, label) => ({
+    name, label, widget: "object", collapsed: name !== "en", summary: "{{fields.title}}",
+    fields: [
+      { name: "title", label: "Title", widget: "string" },
+      { name: "deck", label: "Summary on the card", widget: "text" },
+      { name: "html", label: "Text (HTML)", widget: "text", hint: HTML_HINT },
+    ],
+  });
+  const news = {
+    name: "news", label: "News posts", file: "content/news/posts.json",
+    fields: [{
+      name: "posts", label: "Posts", label_singular: "post", widget: "list", collapsed: true, add_to_top: true,
+      summary: "{{fields.date}}  {{fields.en.title}}", hint: "The site sorts posts by date. Write every post in both languages.",
+      fields: [
+        postText("en", "English"), postText("zh", "繁體中文"),
+        { name: "date", label: "Date", widget: "string", hint: "Year-month-day, such as 2026-12-24", pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Write the date as 2026-12-24"] },
+        { name: "category", label: "Section", widget: "select", options: ["Our Stories", "Our Products", "Industry News"], default: "Our Stories" },
+        { name: "image", label: "Cover picture", widget: "image", hint: "Wide, 16:9" },
+        { name: "imageDark", label: "Cover picture in dark mode", widget: "image", required: false },
+        { name: "slug", label: "Web address", widget: "string", hint: "The part after /blog/. Do not change it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
+        { name: "hidden", label: "Hide from the News list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
+      ],
+    }],
+  };
+
   const collections = [
+    { name: "news", label: "News", editor: { preview: false }, files: [news] },
     { name: "pages", label: "Pages", editor: { preview: false }, files: [home] },
     {
       name: "products", label: "Products", editor: { preview: false },
