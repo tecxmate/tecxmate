@@ -111,7 +111,8 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
   return (
     <article className="overflow-x-hidden w-full">
       <div className="container px-4 py-8 md:px-6 md:py-12 w-full max-w-full">
-        <div className="grid gap-10 md:grid-cols-4">
+        {/* grid-cols-1: a track that cannot grow past the screen, or a long line eats the right margin on phones */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           {/* Main Content - Left side */}
           <div className="md:col-span-3">
             {/* one reading column, so lines stay short and header, cover and text share their edges */}
@@ -142,7 +143,8 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
 
             {/* Hero cover image */}
             {post.coverImage && (
-              <figure className="mb-8 overflow-hidden rounded-xl border border-border shadow-sm">
+              // Pictures run edge to edge on phones and have square corners everywhere (Niko, 2026-12-24)
+              <figure className="-mx-4 mb-8 overflow-hidden md:mx-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={post.coverImage}
@@ -164,9 +166,10 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
             )}
 
             {/* Main Content */}
-            <div className="overflow-x-hidden">
+            <div>
               <div
-                className="wp-content prose prose-lg dark:prose-invert max-w-none text-[17px] leading-[1.65] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-2 prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:rounded-lg prose-img:shadow-md prose-img:mx-auto prose-img:w-full prose-img:max-w-[36rem] prose-img:max-h-[28rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal prose-blockquote:not-italic [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none"
+                // -mx-4 px-4: the text keeps its margin while a figure can reach the screen's edges (app/globals.css)
+                className="wp-content -mx-4 px-4 md:mx-0 md:px-0 prose prose-lg dark:prose-invert max-w-none text-[17px] leading-[1.65] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-2 prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:mx-auto prose-img:w-full prose-img:max-w-none prose-img:max-h-[36rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal prose-blockquote:not-italic [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none"
                 dangerouslySetInnerHTML={{ __html: post.content || "" }} 
               />
             </div>

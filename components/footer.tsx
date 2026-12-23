@@ -55,7 +55,8 @@ export function Footer() {
           <div className="space-y-4 md:col-span-4">
             <Link href="/" className="flex items-baseline gap-2 max-md:min-h-11 max-md:items-center">
               <span className="text-2xl text-white">
-                <Wordmark className="block h-[0.78em] w-auto" markClassName="text-primary" />
+                {/* all white on the black footer, the x too (Niko, 2026-12-24) */}
+                <Wordmark className="block h-[0.78em] w-auto" />
               </span>
             </Link>
             {/* Contact as icons (Niko, 2026-11-29): socials, chat apps and booking in one row; the email is spelled out

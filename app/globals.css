@@ -142,6 +142,19 @@
         overflow-wrap: break-word;
       }
       
+      /* Post pictures on phones: edge to edge, captions keep the text margin (Niko, 2026-12-24) */
+      @media (max-width: 767px) {
+        .wp-content figure img,
+        .wp-content > img,
+        .wp-content > p > img {
+          width: calc(100% + 2rem) !important;
+          max-width: none !important;
+          max-height: none !important;
+          margin-left: -1rem !important;
+          margin-right: -1rem !important;
+        }
+      }
+      
       /* Fix tables, code blocks, and pre elements */
       .prose table,
       .wp-content table {
