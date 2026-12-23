@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import {
   ArrowDown, ArrowRight, Check, CloudOff, FileAudio, FileText, Lock, MessageCircle, Mic, Subtitles, Users, Volume2, X,
 } from "lucide-react"
@@ -779,13 +780,13 @@ export function VoiceTecxIntro() {
 
 /** The questions, after the specifications and pricing, as the family's hairline list. */
 export function VoiceTecxContent() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   return (
     <StoryFaq
       id="faq"
       title={t("vt_faq_title")}
       items={FAQ.map(({ q, a }) => ({ q: t(q), a: t(a) }))}
-      after={<a href="/products/skytecx/support" className="inline-block py-1 font-semibold text-primary hover:underline">{t("vt_faq_more")}</a>}
+      after={<a href={localPath("/products/skytecx/support", language)} className="inline-block py-1 font-semibold text-primary hover:underline">{t("vt_faq_more")}</a>}
     />
   )
 }

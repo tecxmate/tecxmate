@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import { ArrowRight, Check } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { SHOW_PRODUCTS, isShownProduct } from "@/lib/features"
@@ -86,7 +87,7 @@ export function ProductsHero() {
 }
 
 function ProductCard({ product }: { product: ProductCardData }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   return (
     <article id={`product-${product.id}`} className="bg-card border border-border shadow-sm overflow-hidden h-full flex flex-col scroll-mt-20">
       <div className="aspect-video w-full flex items-center justify-center bg-primary/5 relative">
@@ -109,7 +110,7 @@ function ProductCard({ product }: { product: ProductCardData }) {
         </ul>
         {product.link && (
           <a
-            href={product.link.href}
+            href={localPath(product.link.href, language)}
             {...(product.link.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
             className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:gap-2 transition-all whitespace-nowrap"
           >

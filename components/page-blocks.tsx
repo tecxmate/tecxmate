@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import type { BlockButton, PageBlock } from "@/lib/page-blocks"
@@ -15,6 +16,7 @@ const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", 
 /** The closing band: a heading, one line and buttons on black. */
 export function CtaBlock({ block }: { block: Extract<PageBlock, { type: "cta" }> }) {
   const tx = useBi()
+  const { language } = useLanguage()
   return (
     <section id="cta" className="bg-gray-950 py-24 md:py-32">
       <div className="container px-4 md:px-6 max-w-4xl text-center">
@@ -33,7 +35,7 @@ export function CtaBlock({ block }: { block: Extract<PageBlock, { type: "cta" }>
               }
               asChild
             >
-              <a href={b.href} {...external(b.href)}>{tx(b.label)}</a>
+              <a href={localPath(b.href, language)} {...external(b.href)}>{tx(b.label)}</a>
             </Button>
           ))}
         </div>
@@ -45,6 +47,7 @@ export function CtaBlock({ block }: { block: Extract<PageBlock, { type: "cta" }>
 /** A heading with text, and optionally a picture and buttons. Blank lines in the text start new paragraphs. */
 export function TextBlock({ block }: { block: Extract<PageBlock, { type: "text" }> }) {
   const tx = useBi()
+  const { language } = useLanguage()
   const paragraphs = tx(block.body).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
   return (
     <section className="bg-background py-20 md:py-24">
@@ -58,7 +61,7 @@ export function TextBlock({ block }: { block: Extract<PageBlock, { type: "text" 
             <div className="mt-8 flex flex-wrap gap-3">
               {block.buttons.map((b, i) => (
                 <Button key={i} size="lg" variant={b.primary ? "default" : "outline"} className="rounded-full px-8 whitespace-nowrap" asChild>
-                  <a href={b.href} {...external(b.href)}>{tx(b.label)}</a>
+                  <a href={localPath(b.href, language)} {...external(b.href)}>{tx(b.label)}</a>
                 </Button>
               ))}
             </div>

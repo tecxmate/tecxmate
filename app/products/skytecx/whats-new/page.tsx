@@ -1,25 +1,12 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
 import { SkyTecxWhatsNew } from "@/components/skytecx-whats-new"
-import { siteUrl } from "@/lib/site-url"
-import type { Metadata } from "next"
+import { ProductPage, productMetadata } from "@/lib/pages/products"
 
-export const metadata: Metadata = {
-  title: "What's New in SkyTecx",
-  description: "New features and fixes in each version of SkyTecx for Mac.",
-  alternates: { canonical: `${siteUrl()}/products/skytecx/whats-new` },
-}
+export const metadata = productMetadata("whatsNew", "en")
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <SkyTecxWhatsNew />
-      </main>
-      <VoiceTecxFooterLinks />
-      <Footer />
-    </div>
+    <ProductPage id="whatsNew" lang="en">
+      <SkyTecxWhatsNew />
+    </ProductPage>
   )
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import dynamic from "next/dynamic"
 import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
@@ -73,7 +74,7 @@ function usePrefersReducedMotion() {
 }
 
 export function HeroLineup() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const products = HERO_PRODUCTS
   // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
   // its name, so the headline never repeats (Niko, 2026-11-29).
@@ -241,7 +242,7 @@ export function HeroLineup() {
     const p = products[i - 1]
     // every product's button opens its own page first, never a form, a booking page or a download; those are on the
     // product page (Niko, 2026-12-22)
-    const a = p ? { label: t("ph_read_more"), href: p.href } : { label: t("hero_intro_cta"), href: "#" }
+    const a = p ? { label: t("ph_read_more"), href: localPath(p.href, language) } : { label: t("hero_intro_cta"), href: "#" }
     return (
       <div
         className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-20 before:-inset-y-20 md:before:-inset-x-32 md:before:-inset-y-28 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.92)_0%,rgb(var(--hero-bg)/0.86)_45%,rgb(var(--hero-bg)/0.5)_72%,rgb(var(--hero-bg)/0)_100%)] before:content-['']"
@@ -255,7 +256,7 @@ export function HeroLineup() {
         {p ? (
           <div className="max-w-md">
             <a
-              href={p.href}
+              href={localPath(p.href, language)}
               {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
             >

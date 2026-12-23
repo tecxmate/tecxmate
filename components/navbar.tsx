@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation"
 import { useLanguage, type Language } from "@/components/language-provider"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
-import { englishPath } from "@/lib/local-path"
+import { englishPath, localPath } from "@/lib/local-path"
 import { SHOW_LEARN, SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
 import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
@@ -40,7 +40,7 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
-  const onVoiceTecx = pathname?.startsWith("/products/skytecx") ?? false
+  const onVoiceTecx = englishPath(pathname ?? "").startsWith("/products/skytecx")
   // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
   // name (Niko, 2026-12-02)
   const onNews = englishPath(pathname ?? "").startsWith("/blog")
@@ -175,7 +175,7 @@ export function Navbar() {
                 {NAV_PRODUCTS.map((p) => (
                   <DropdownMenuItem key={p.id} asChild className="cursor-pointer flex-col items-start gap-0.5 px-2.5 py-2 text-left">
                     <a
-                      href={p.href}
+                      href={localPath(p.href, language)}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       <span className="flex items-center gap-1 text-sm font-semibold text-foreground">
@@ -307,7 +307,7 @@ export function Navbar() {
                   {NAV_PRODUCTS.map((p) => (
                     <a
                       key={p.id}
-                      href={p.href}
+                      href={localPath(p.href, language)}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       // name in bold, what it is under it: the same line the desktop menu shows
                       className="group flex min-h-11 flex-col justify-center gap-0.5 py-2 transition-colors"

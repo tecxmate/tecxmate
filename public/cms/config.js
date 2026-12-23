@@ -91,7 +91,8 @@
         bi("note", "Note under the rows", { long: true, required: false, collapsed: true }),
       ],
     },
-    { name: "metaDescription", label: "Description in Google results", widget: "text" },
+    { name: "metaDescription", label: "Description in Google results, English", widget: "text" },
+    { name: "metaDescriptionZh", label: "Description in Google results, 繁體中文", widget: "text", required: false, hint: "80 characters or fewer. The opening sentence is used when empty." },
   ];
   const product = (id, label) => ({ name: id, label, file: `content/products/${id}.json`, fields: productFields(id === "voicetecx") });
 

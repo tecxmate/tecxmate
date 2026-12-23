@@ -29,7 +29,7 @@ const nextConfig = {
   // Careers lives on TECXWORK itself; the old /careers page is retired.
   async redirects() {
     return [
-      // only News and Learn have Chinese addresses (lib/local-path.ts)
+      // only News, Learn and the product pages have Chinese addresses (lib/local-path.ts)
       { source: '/zh', destination: '/', permanent: false },
       // tecxmate.com without www goes to www, on Cloudflare (Niko, 2026-12-23; it used to forward through Vercel).
       // The worker gets the bare domain from its route in wrangler.jsonc.
