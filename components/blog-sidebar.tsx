@@ -9,7 +9,7 @@ import type { BlogPost } from "@/lib/blog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
-import { formatPostDate } from "@/components/related-posts"
+import { formatPostDate } from "@/components/post-card"
 import { categoryLabel } from "@/lib/blog-categories"
 
 interface BlogSidebarProps {
@@ -123,7 +123,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
             {recentPosts.map((post) => (
               <li key={post.id}>
                 <Link href={`/blog/${post.slug}`} className="group flex gap-3 md:flex-col md:gap-2 lg:flex-row lg:gap-3">
-                  <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden rounded-md md:w-full lg:w-24">
+                  <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden md:w-full lg:w-24">
                     <ThemedImage srcDark={post.coverImageDark}
                       src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                       alt={post.title}
