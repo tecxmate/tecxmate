@@ -17,6 +17,7 @@ export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
     ["/products/skytecx/support", "vtf_support"],
+    ["/products/skytecx/specs", "vtf_specs"],
     ["/products/skytecx/whats-new", "vtf_new"],
     ["/products/skytecx#pricing", "vtf_pricing"],
     ["/products/skytecx/terms", "vtf_terms"],

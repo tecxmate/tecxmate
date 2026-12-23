@@ -45,12 +45,12 @@ function NotifyBox() {
   }
 
   return (
-    <div id="notify" className="scroll-mt-28 rounded-3xl bg-[#16151c] p-6 md:p-8 text-white">
+    <div id="notify" className="scroll-mt-28 rounded-3xl border border-border bg-card p-6 md:p-12 text-foreground">
       <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("skp_notify_kicker")}</p>
-      <h3 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-white">{t("skp_notify_t")}</h3>
-      <p className="mt-2 max-w-2xl text-white/80">{t("skp_notify_d")}</p>
+      <h3 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-foreground">{t("skp_notify_t")}</h3>
+      <p className="mt-2 max-w-2xl text-muted-foreground">{t("skp_notify_d")}</p>
       {state === "done" ? (
-        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
+        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-muted px-4 py-2 text-sm font-semibold">
           <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
           {t("skp_notify_done")}
         </p>
@@ -60,7 +60,7 @@ function NotifyBox() {
             <label className="sr-only" htmlFor="notify-email">{t("vt_eb_email")}</label>
             <input
               id="notify-email" name="email" type="email" required autoComplete="email" placeholder={t("skp_notify_ph")}
-              className="min-w-0 flex-1 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:border-primary"
+              className="min-w-0 flex-1 rounded-full border border-border bg-background px-5 py-3 text-base text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
             />
             <button
               type="submit" disabled={state === "sending"}
@@ -72,14 +72,14 @@ function NotifyBox() {
           </div>
           {/* Honeypot: hidden from people, filled by bots. */}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-          <label className="mt-3 flex items-start gap-2 text-sm text-white/70">
+          <label className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
             <input type="checkbox" name="consent" required className="mt-1 accent-[#8c52ff]" />
             <span>
               {t("skp_notify_consent")}{" "}
-              <Link href="/products/skytecx/privacy" className="underline underline-offset-2 hover:text-white">{t("vt_eb_privacy")}</Link>
+              <Link href="/products/skytecx/privacy" className="underline underline-offset-2 hover:text-foreground">{t("vt_eb_privacy")}</Link>
             </span>
           </label>
-          {error && <p className="mt-2 text-sm text-red-300" role="alert">{error}</p>}
+          {error && <p className="mt-2 text-sm text-red-600" role="alert">{error}</p>}
         </form>
       )}
     </div>
@@ -94,8 +94,8 @@ export function SkyTecxPricing() {
   const { t } = useLanguage()
   return (
     // The family's chapter (Niko, 2026-12-23), centred, with the same heading size as the other chapters.
-    <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
-      <div className="mx-auto max-w-3xl">
+    <StoryChapter id="pricing" title={t("skp_title")} lead={t("skp_lead")}>
+      <div className="mx-auto max-w-4xl">
         {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together (公平交易法). */}
         <p className="-mt-6 md:-mt-10 mb-8 text-center text-sm text-muted-foreground">{t("skp_price_line")}</p>
         <NotifyBox />
