@@ -1,0 +1,60 @@
+{
+  "slug": "owners-ai-costs",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "Keeping your team's AI costs in check",
+    "zh": "控管團隊的 AI 費用"
+  },
+  "summary": {
+    "en": "How much does Claude cost for a team? Compare plan prices from Claude's official pricing page, set spend limits and make a simple monthly estimate for your team.",
+    "zh": "團隊用 AI 一個月要花多少錢？依 Claude 官方價格頁比較方案、設定支出上限，替團隊做一份簡單的每月費用估算。"
+  },
+  "who": {
+    "en": "Owners and managers who pay for their team's AI tools",
+    "zh": "替團隊支付 AI 工具費用的老闆與主管"
+  },
+  "needs": {
+    "en": "- The official price pages: `claude.com/pricing` for plans and the Claude API pricing page for developers. Prices change, so open them on the day you estimate.\n- On a Team plan, the Owner or Primary Owner role to set spend limits.\n- A list of who on your team uses AI, and for what.",
+    "zh": "- 官方價格頁：方案價格看 `claude.com/pricing`，開發人員用的 API 價格看 Claude API 價格頁。價格會變動，估算當天請重新打開確認。\n- 使用 Team 方案時，要有 Owner 或 Primary Owner 身分才能設定支出上限。\n- 團隊裡誰在用 AI、用來做什麼的清單。"
+  },
+  "body": {
+    "en": "In this recipe you write down who uses AI and how much, match each person to a plan, set spend limits, and check the bill once a month. All prices below are in US dollars as listed on Anthropic's official pages on **2026-12-24**. Check the pages again before you decide.\n\n## Know the price list\n\nPlans on `claude.com/pricing` (USD):\n\n- **Free:** $0.\n- **Pro:** $20 a month billed monthly, or $17 a month billed annually ($200 up front).\n- **Max:** $100 a month. **Ultra:** $200 a month.\n- **Team** (2 to 150 people): standard seat $25 a month billed monthly or $20 billed annually; premium seat, with five times the usage of a standard seat, $125 billed monthly or $100 billed annually.\n- **Enterprise:** US$20 per seat per month plus tax, billed annually, 20-seat minimum, with usage billed separately.\n\nHow fast someone reaches a usage limit depends on the model, the length of their chats and the size of their files.\n\nFor developers, the API is billed per million tokens. Examples from the API pricing page: Claude Sonnet 5.6 costs $2 input and $10 output; Claude Haiku 5.5 costs $0.10 input and $0.50 output for prompts up to 100,000 tokens; Claude Opus 5.6 costs $4 input and $20 output. The Batch API takes 50% off for work that can wait. The API has no free tier; the minimum credit purchase is $5.\n\nYour card is charged in USD, so the amount in 新臺幣 depends on the exchange rate and your bank. Ask your 會計師 how to record the expense. This recipe is not tax advice.\n\n## Match people to plans\n\n1. **List each person and their use:** daily, weekly or rare; chat only, or also Claude Code and long files.\n2. **Start most people on a standard seat** and move the heaviest users to premium seats after a month of real use.\n3. **Write the estimate** with the prompt below. Paste the prices from the pricing page yourself so Claude works from today's numbers.\n\n**An example, for illustration only:** a team of five on Team standard seats billed monthly costs 5 × US$25 = US$125 a month before any tax. Billed annually, it is 5 × US$20 = US$100 a month.\n\n**An API example, for illustration only:** sorting 1,000 customer emails a month, each about 1,500 input tokens and 300 output tokens, on Claude Haiku 5.5: 1.5 million input tokens × $0.10 = $0.15, plus 300,000 output tokens × $0.50 = $0.15, about $0.30 a month. Token counts for Chinese text vary; measure real ones with the token counting tool before you rely on them.\n\n## Set spend limits\n\n4. **On a Team plan,** an Owner or Primary Owner goes to **Organization settings > Usage**. In **Usage and spend limits**, click **Adjust limit**, enter an amount and click **Set spend limit**.\n5. **Per-person limits,** where offered, are under **Spend limits by user**; the **MTD Spend** column shows each member's month-to-date spend. Not every Team organization has them.\n6. **Know what happens at the limit.** Usage credits pause until the end of the month or until you change the limit. People can still use what their seat includes. Usage credits expire 12 months after purchase and cannot be refunded.\n\n## Check once a month\n\n7. **Compare the bill with your estimate.** Ask: who used their seat, who hit limits, who barely used it.\n8. **Fit the model to the task.** Simple sorting and short replies rarely need the largest model.\n\nRelated: [A one-page AI policy for your company](/learn/owners-ai-policy) · [A weekly sales dashboard as an artifact](/learn/owners-weekly-dashboard)",
+    "zh": "這個食譜教你寫下誰在用 AI、用多少，替每個人配對方案、設定支出上限，再每個月對一次帳。以下價格皆為美元，依 Anthropic 官方頁面 **2026-12-24** 所列。做決定之前，請再打開官方頁面確認一次。\n\n## 先看懂價目\n\n`claude.com/pricing` 列出的方案（美元）：\n\n- **Free：** 0 元。\n- **Pro：** 月繳每月 20 美元；年繳每月 17 美元（一次付 200 美元）。\n- **Max：** 每月 100 美元。**Ultra：** 每月 200 美元。\n- **Team**（2 到 150 人）：標準席位月繳每月 25 美元、年繳每月 20 美元；進階席位的用量是標準席位的五倍，月繳每月 125 美元、年繳每月 100 美元。\n- **Enterprise：** 每席每月 20 美元另加稅，按年計費，最少 20 席，用量另外計費。\n\n多快會用到用量上限，取決於使用的模型、對話長度和檔案大小。\n\n開發人員使用的 API 以每百萬 token 計費。API 價格頁的例子：Claude Sonnet 5.6 輸入 2 美元、輸出 10 美元；Claude Haiku 5.5 在提示詞不超過 100,000 token 時，輸入 0.10 美元、輸出 0.50 美元；Claude Opus 5.6 輸入 4 美元、輸出 20 美元。不急著要結果的工作，用 Batch API 可以打五折。API 沒有免費額度，最低儲值 5 美元。\n\n信用卡以美元扣款，換成新臺幣的金額取決於匯率和你的銀行。費用怎麼入帳，請問你的會計師。本食譜不是稅務建議。\n\n## 替每個人配對方案\n\n1. **列出每個人和他們的用法：** 每天、每週或很少用；只用對話，還是也用 Claude Code、處理大型檔案。\n2. **大部分人先用標準席位**，實際用一個月後，再把用量最大的人改成進階席位。\n3. **用下面的提示詞寫估算表。** 價格請你自己從價格頁貼上，Claude 才會用當天的數字計算。\n\n**以下為示範例子：** 五個人使用 Team 標準席位、月繳，每月是 5 × 25 美元 = 125 美元（未含稅）。改成年繳，每月是 5 × 20 美元 = 100 美元。\n\n**API 的示範例子：** 每月分類 1,000 封客戶來信，每封約 1,500 個輸入 token、300 個輸出 token，使用 Claude Haiku 5.5：150 萬輸入 token × 0.10 美元 = 0.15 美元，加上 30 萬輸出 token × 0.50 美元 = 0.15 美元，每月約 0.30 美元。中文的 token 數會有差異，正式採用前，請用 token 計數工具量一次實際的數字。\n\n## 設定支出上限\n\n4. **使用 Team 方案時，** 由 Owner 或 Primary Owner 到 **Organization settings > Usage**，在 **Usage and spend limits** 點 **Adjust limit**，輸入金額後點 **Set spend limit**。\n5. **個人上限**（有開放的話）在 **Spend limits by user**；**MTD Spend** 欄位顯示每位成員當月至今的花費。不是每個 Team 組織都有這項設定。\n6. **了解到達上限會怎樣。** 用量額度（usage credits）會暫停到月底，或到你調整上限為止。成員仍然可以使用席位本身包含的用量。用量額度在購買後 12 個月到期，不能退款。\n\n## 每個月檢查一次\n\n7. **把帳單和估算對照。** 看看誰有用到席位、誰常碰到上限、誰幾乎沒用。\n8. **依工作選模型。** 簡單的分類和簡短回覆，很少需要用到最大的模型。\n\n相關食譜：[公司的一頁 AI 使用規範](/learn/owners-ai-policy)・[用 Artifact 做每週營收儀表板](/learn/owners-weekly-dashboard)"
+  },
+  "tryIt": {
+    "en": "Open `claude.com/pricing`, copy today's prices into the brackets, then send:\n\n```\nHelp me estimate our monthly AI cost. Use only the prices I paste below; do not use any other prices.\n\nPrices from claude.com/pricing, checked on [date]:\n- Team standard seat: [US$ per month, billed monthly] / [billed annually]\n- Team premium seat: [US$ per month, billed monthly] / [billed annually]\n\nOur team:\n- 3 people use Claude daily for emails, quotes and translation\n- 1 person uses Claude Code most days\n- 2 people use it once or twice a week\n\nMake a table: person (by role), suggested seat, monthly cost billed monthly, monthly cost billed annually. Add totals. Then write two sentences on when we should move someone to a premium seat. Mark the whole table \"Estimate, based on prices checked on [date]\".\n```",
+    "zh": "打開 `claude.com/pricing`，把當天的價格填進括號，送出：\n\n```\n請幫我估算我們每個月的 AI 費用。只用我下面貼的價格，不要用其他任何價格。\n\nclaude.com/pricing 的價格，查詢日期〔日期〕：\n- Team 標準席位：月繳每月〔美元〕／年繳每月〔美元〕\n- Team 進階席位：月繳每月〔美元〕／年繳每月〔美元〕\n\n我們的團隊：\n- 3 個人每天用 Claude 寫信、做報價和翻譯\n- 1 個人大部分的日子都用 Claude Code\n- 2 個人一週用一兩次\n\n請做一張表：人員（以職務稱呼）、建議席位、月繳每月費用、年繳每月費用，並加總。接著用兩句話說明什麼情況下應該把某人改成進階席位。整張表標註「估算，依〔日期〕查詢的價格」。\n```"
+  },
+  "result": {
+    "en": "A good answer is a short table with totals, marked as an estimate with the date of the prices. Check it like this:\n\n- Every price in the table is one you pasted. If Claude used a number you did not give it, ask it to remove that line.\n- Recalculate one row and the total yourself.\n- The table says whether amounts include tax. Plan prices are listed in USD; the Enterprise price is listed plus tax.\n- The advice on premium seats is tied to real use, such as hitting limits often.",
+    "zh": "好的回覆是一張附加總的短表，標註為估算，並寫出價格的查詢日期。這樣檢查：\n\n- 表裡的每個價格都是你貼上的。如果 Claude 用了你沒給的數字，請它刪掉那一行。\n- 自己重算一列和總額。\n- 表格寫明金額是否含稅。方案價格以美元標示；Enterprise 的價格標示為另加稅。\n- 進階席位的建議和實際用量有關，例如常常碰到上限。"
+  },
+  "mistake": {
+    "en": "Asking Claude \"How much does Claude cost?\" and using the answer as the price. Claude's built-in knowledge can be out of date, and prices change. Open the official pricing page on the day you estimate, paste the prices in, and keep the date with your estimate.",
+    "zh": "直接問 Claude「Claude 多少錢？」，把回答當成價格。Claude 本身的知識可能過時，價格也會變動。估算當天打開官方價格頁，把價格貼進去，估算表上也記下查詢日期。"
+  },
+  "basics": [
+    "checking-answers",
+    "writing-a-clear-request"
+  ],
+  "sources": [
+    {
+      "url": "https://claude.com/pricing",
+      "note": "Checked 2026-12-24: Free $0; Pro $20 monthly or $17 a month billed annually ($200); Max $100; Ultra $200; Team 2 to 150, standard seat $25 monthly or $20 annually, premium $125 or $100 with 5x standard usage; Enterprise US$20 per seat per month plus tax, billed annually, 20-seat minimum, usage billed separately; usage limits depend on model, chat length and file size"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "Checked 2026-12-24: Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 up to 100,000-token prompts, Opus 5.6 $4/$20 per million tokens; Batch API 50% off; no free tier, minimum credit purchase $5"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12005970",
+      "note": "Manage usage credits for Team and seat-based Enterprise plans: Organization settings > Usage, Adjust limit, Set spend limit, Spend limits by user, MTD Spend, pause until end of month, 12-month expiry, non-refundable"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "note": "Token counting to measure real token use"
+    }
+  ]
+}

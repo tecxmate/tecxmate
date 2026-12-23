@@ -1,0 +1,55 @@
+{
+  "slug": "sales-weekly-report",
+  "track": "sales",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "A weekly sales report from your Excel export",
+    "zh": "從 Excel 匯出檔做每週業務報告"
+  },
+  "summary": {
+    "en": "How to make a weekly sales report or sales dashboard with AI: upload the Excel export from your sales system to Claude and get totals by rep, district and customer that you can check.",
+    "zh": "每週業務報告怎麼做：把銷售系統匯出的 Excel 上傳到 Claude，拿到依業務、行政區和客戶整理、可以核對的週報和圖表。"
+  },
+  "who": {
+    "en": "Sales managers and reps who report sales every week",
+    "zh": "每週要回報業績的業務主管和業務"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Create and edit files** turned on in Settings > Capabilities, so Claude can read the .xlsx and make files. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- An export from your sales or accounting system as .xlsx or .csv. To practise, download the sample below.",
+    "zh": "- 任何 Claude 方案都可以。\n- 在 Settings > Capabilities 開啟 **Create and edit files**，Claude 才能讀 .xlsx 和產生檔案。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。\n- 從銷售或會計系統匯出的 .xlsx 或 .csv。想先練習，可以下載下面的範例檔。"
+  },
+  "body": {
+    "en": "You will upload one export file, say which week and which rows count, and get a short report: totals by rep against target, by district and by customer, with the rows behind each number. The sample holds one month of made-up sales for four reps in 臺中市 and 彰化縣.\n\n## Step 1: Export the same way every week\n\n1. Export the same columns each time: date, rep, customer, area, product, quantity, amount, status.\n2. Use customer codes in the export when your system has them. The sample uses C001 to C030.\n3. Check whether amounts are 未稅 or 含稅. Write it in your request.\n\n## Step 2: Remove what you do not need\n\nDelete columns with phone numbers, personal names of buyers and 統一編號 before you upload. A sales report needs none of them. Read [Privacy basics](/learn/privacy-basics) if you are unsure what to keep out.\n\n## Step 3: Say which rows count\n\nThis step decides whether the report is right. In the sample, a row can be 已出貨, 報價中 or 取消. Tell Claude:\n\n- count only 已出貨 as sales\n- show 報價中 separately as open quotes\n- leave out 取消\n- the week runs Monday to Sunday, for example 2026-11-16 to 2026-11-22\n\n## Step 4: Ask for the report\n\nAsk for:\n\n1. three lines at the top: total sales, change from last week, the one thing to act on\n2. a table by rep: this week, month to date, monthly target, percent of target\n3. a table by 行政區\n4. the top five customers by code\n5. open quotes by rep\n\nAsk Claude to show how many rows it used for each total. Then ask for an Excel file with one sheet per table, or a chart as an artifact (see [Artifacts](/learn/artifacts)).\n\n## Step 5: Check one number yourself\n\nOpen the export in Excel, filter to the week and to 已出貨, and add up the amounts. Your total should match the report. Then check one rep the same way. If they differ, ask Claude which rows it counted.\n\n## Step 6: Reuse the request\n\nSave your request as a note. Next week, upload the new export and paste the same request with the new dates. The same rules every week make the numbers comparable.\n\nRelated: [From a price list to a 報價單](/learn/sales-price-list-to-quote) · [A lead list for one district with BizMap and Claude](/learn/sales-lead-list-by-district)",
+    "zh": "這份食譜帶你上傳一個匯出檔，說清楚是哪一週、哪些資料要算，拿到一份簡短的週報：依業務對照目標、依行政區、依客戶的合計，每個數字背後用了哪些資料也一併列出。範例檔是四位業務在臺中市和彰化縣一個月的虛構銷售資料。\n\n## 第一步：每週用同樣的方式匯出\n\n1. 每次匯出同樣的欄位：日期、業務、客戶、區域、品名、數量、金額、狀態。\n2. 系統有客戶代號的話，匯出時就用代號。範例檔用 C001 到 C030。\n3. 確認金額是未稅還是含稅，並寫進你的請求。\n\n## 第二步：拿掉用不到的欄位\n\n上傳前，刪掉電話、採購人員姓名和統一編號這些欄位，業務報告都用不到。不確定哪些該拿掉，請看[隱私基本功](/learn/privacy-basics)。\n\n## 第三步：說清楚哪些資料要算\n\n報告對不對，就看這一步。範例檔每一列的狀態是「已出貨」「報價中」或「取消」。請告訴 Claude：\n\n- 只有「已出貨」算業績\n- 「報價中」另外列成未結報價\n- 「取消」不要算\n- 一週從星期一到星期日，例如 2026/11/16 到 2026/11/22\n\n## 第四步：請它做週報\n\n請它整理：\n\n1. 最上面三行：本週業績、和上週比較、最需要處理的一件事\n2. 依業務的表格：本週、本月累計、本月目標、達成率\n3. 依行政區的表格\n4. 依客戶代號的前五名\n5. 各業務的未結報價\n\n請 Claude 列出每個合計用了幾筆資料。接著請它做成 Excel 檔，一個表格一個工作表，或做成 artifact 圖表（請看[Artifacts](/learn/artifacts)）。\n\n## 第五步：自己核對一個數字\n\n用 Excel 打開匯出檔，篩選那一週和「已出貨」，把金額加總。你的合計應該和週報一樣。再用同樣方法核對一位業務。對不上，就請 Claude 列出它算了哪些資料。\n\n## 第六步：重複使用這段請求\n\n把請求存成一則筆記。下週上傳新的匯出檔，貼上同一段請求、換成新的日期。每週用同樣的規則，數字才能互相比較。\n\n相關食譜：[從價目表到報價單](/learn/sales-price-list-to-quote) · [用商業地圖與 Claude 整理一個行政區的開發名單](/learn/sales-lead-list-by-district)"
+  },
+  "tryIt": {
+    "en": "Download the sample export, upload it in a new chat, then send this.\n\n```\nThe attached file is our November sales export. Amounts are before tax (未稅), in New Taiwan dollars.\nMake the weekly sales report for the week of 2026-11-16 (Monday) to 2026-11-22 (Sunday).\nRules:\n- Count only rows with status 已出貨 as sales.\n- Show rows with status 報價中 separately as open quotes.\n- Leave out rows with status 取消.\n- Monthly targets are in the 本月目標 sheet.\nReport, in English:\n1. Three lines at the top: total sales this week, change from the week before, one thing to act on.\n2. By rep: this week, month to date up to 2026-11-22, monthly target, percent of target.\n3. By district (行政區).\n4. Top five customers by customer code.\n5. Open quotes by rep.\nUnder each table, say how many rows you used.\nThen make an Excel file with one sheet per table.\n```",
+    "zh": "下載範例匯出檔，在新對話中上傳，再送出下面這段。\n\n```\n附件是我們 11 月的銷售匯出檔，金額為未稅、新臺幣。\n請做 2026/11/16（星期一）到 2026/11/22（星期日）這一週的業務週報。\n規則：\n- 只有狀態為「已出貨」的資料算業績。\n- 狀態為「報價中」的資料另外列成未結報價。\n- 狀態為「取消」的資料不要算。\n- 每位業務的本月目標在「本月目標」工作表。\n週報內容（繁體中文）：\n1. 最上面三行：本週業績、和前一週比較、最需要處理的一件事。\n2. 依業務：本週、本月累計（到 11/22）、本月目標、達成率。\n3. 依行政區。\n4. 依客戶代號的前五名。\n5. 各業務的未結報價。\n每個表格下方寫出用了幾筆資料。\n最後做成 Excel 檔，一個表格一個工作表。\n```"
+  },
+  "result": {
+    "en": "A short report with three summary lines, tables by rep, district and customer code, and open quotes kept apart from sales. Each table says how many rows it used, and the Excel file has one sheet per table. Check it by filtering the export yourself to the week and 已出貨: your sum should equal the report's weekly total.",
+    "zh": "一份簡短的週報：三行摘要，依業務、行政區和客戶代號的表格，未結報價和業績分開列。每個表格都寫出用了幾筆資料，Excel 檔一個表格一個工作表。查證方式：自己在匯出檔篩選那一週和「已出貨」，加總結果應該和週報的本週業績一樣。"
+  },
+  "mistake": {
+    "en": "The common mistake is not saying which rows count, so open quotes and cancelled orders end up in the sales total. Name the status that counts as sales, the exact dates of the week, and whether amounts are 未稅 or 含稅.",
+    "zh": "最常見的錯誤，是沒說清楚哪些資料要算，結果報價中和取消的訂單都算進業績。寫明哪個狀態算業績、這一週的確切日期，以及金額是未稅還是含稅。"
+  },
+  "sample": "/learn/samples/monthly-sales-export.xlsx",
+  "basics": [
+    "working-with-files",
+    "artifacts",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ button to upload; CSV and XLSX supported; XLSX upload needs code execution and file creation turned on; up to 20 files per chat"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "File creation on all plans (Free, Pro, Max, Ultra, Team, Enterprise); Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; creates .xlsx, .docx, .pptx, PDF"
+    }
+  ]
+}

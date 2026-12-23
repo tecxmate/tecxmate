@@ -1,0 +1,53 @@
+{
+  "slug": "owners-read-before-you-sign",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "Reading a contract or supplier quote before you sign",
+    "zh": "簽約前先讀懂合約與供應商報價"
+  },
+  "summary": {
+    "en": "Use AI to read a contract or a supplier quote before you sign: a plain summary of the terms, a list of questions for your lawyer and a check for missing items. This recipe is not legal advice.",
+    "zh": "合約看不懂怎麼辦？簽約前用 AI 把合約或供應商報價整理成白話重點、要問律師的問題清單，並找出缺漏項目。本食譜不是法律意見。"
+  },
+  "who": {
+    "en": "Owners and managers who sign supplier quotes, leases and service contracts",
+    "zh": "需要簽供應商報價、租約與服務合約的老闆與主管"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Uploading PDF and Word files works on every plan.\n- The company's work account for company documents, if you have one ([Privacy basics](/learn/privacy-basics)).\n- Your lawyer (律師) for any legal question, and your 會計師 for tax questions. Claude helps you prepare; they advise.",
+    "zh": "- 任何 Claude 方案。所有方案都能上傳 PDF 和 Word 檔。\n- 公司文件請用公司的企業帳號（如果有的話），請看〈[工作上使用 AI 的隱私基本功](/learn/privacy-basics)〉。\n- 法律問題請問律師，稅務問題請問會計師。Claude 幫你做準備，給意見的是他們。"
+  },
+  "body": {
+    "en": "In this recipe you give Claude a contract or a supplier quote and get three things back: the terms in plain words, a list of questions to take to your lawyer, and a list of items that are missing or unclear. You walk into the lawyer's office, or reply to the supplier, already knowing what to ask.\n\n**This recipe is not legal advice.** Claude can misread a clause or miss one, and it does not know your full situation. Use what it writes to understand the document and to prepare. Any decision to sign, change or refuse a term belongs with you and your lawyer.\n\n## Prepare the document\n\n1. **Use the full, final version.** Include every 附件 and the terms on the back of a 報價單. A summary of an old draft is worse than no summary.\n2. **Remove what Claude does not need.** Bank account numbers, the 統一編號 of either side and the ID numbers of the people signing add nothing to understanding the terms. Black them out or replace them with \"Company A\" and \"Supplier B\".\n3. **Check that the text is readable.** For a scanned contract, ask Claude to quote the first clause back to you. If the words are wrong, rescan it more clearly. For PDFs over 100 pages Claude reads the text only, so upload the sections you need ([Giving Claude your files](/learn/working-with-files)).\n\n## Ask for three lists\n\n4. **A plain summary.** Who does what, by when, for how much. Payment terms (月結 30 天, deposit), length and renewal (自動續約), how either side can end it, penalties (違約金), warranty, delivery and acceptance (驗收).\n5. **Questions for your lawyer.** Clauses that put most of the risk on you, words that could be read two ways, and terms that differ from what you agreed in person.\n6. **Missing or unclear items.** For a quote: 含稅 or 未稅, currency (新臺幣 or USD), how long the price is valid, delivery date, shipping and installation, payment terms and warranty. For a contract: termination, confidentiality, who owns work made under it, personal data handling and which court handles disputes.\n\n## Check what Claude wrote\n\n7. **Ask for the clause number with every point** (第 X 條) and open the document to read that clause yourself. If Claude cannot point to a clause, treat the point as unconfirmed. [Checking an answer before you trust it](/learn/checking-answers) has the routine.\n8. **Compare two quotes side by side.** Upload both and ask for one table with the same units, all prices 含稅, and a row for every item that appears in only one quote.\n\n## Take it to the right person\n\n9. **Send supplier questions in writing.** Ask Claude to turn the \"missing items\" list into a short, polite message to the supplier, so their answers are on record.\n10. **Bring the question list to your lawyer.** A short list of specific clauses makes the meeting faster and the advice clearer.\n\nRelated: [Choosing a new shop location with registration data](/learn/owners-new-location) · [Keeping your team's AI costs in check](/learn/owners-ai-costs)",
+    "zh": "這個食譜教你把合約或供應商報價交給 Claude，拿回三樣東西：白話的條款重點、要帶去問律師的問題清單，以及缺漏或寫得不清楚的項目。去找律師或回覆供應商之前，你就已經知道要問什麼。\n\n**本食譜不是法律意見。** Claude 可能讀錯或漏看條款，也不了解你的完整狀況。它寫的內容用來幫你看懂文件、做好準備。要不要簽、要不要改條款，請由你和律師決定。\n\n## 準備文件\n\n1. **用完整的最終版本。** 每一份附件、報價單背面的條款都要放進去。整理舊版草稿，比不整理更糟。\n2. **刪掉 Claude 用不到的資料。** 銀行帳號、雙方的統一編號、簽約人的身分證字號，對理解條款沒有幫助。塗掉，或改成「甲公司」「乙供應商」。\n3. **確認文字讀得出來。** 掃描的合約，先請 Claude 把第一條原文念回來。字不對就重新掃描得清楚一點。超過 100 頁的 PDF，Claude 只讀文字，所以只上傳需要的章節（請看〈[把檔案交給 Claude](/learn/working-with-files)〉）。\n\n## 請 Claude 列出三份清單\n\n4. **白話重點。** 誰做什麼、何時完成、多少錢。付款條件（月結 30 天、訂金）、合約期間與續約（自動續約）、雙方怎樣可以終止、違約金、保固、交貨與驗收。\n5. **要問律師的問題。** 把大部分風險放在你這邊的條款、可以有兩種解讀的文字，以及和當面談好的內容不一樣的地方。\n6. **缺漏或不清楚的項目。** 報價單：含稅或未稅、幣別（新臺幣或美元）、報價有效期限、交貨日、運費與安裝、付款條件、保固。合約：終止條款、保密、合約期間產出的成果歸誰、個人資料的處理，以及發生爭議時由哪個法院管轄。\n\n## 檢查 Claude 寫的內容\n\n7. **每一點都請 Claude 註明條號**（第 X 條），再打開文件自己讀那一條。Claude 指不出條號的內容，就當作還沒確認。檢查步驟請看〈[先查證，再相信答案](/learn/checking-answers)〉。\n8. **兩份報價並排比較。** 兩份都上傳，請 Claude 做成一張表：單位一致、價格一律換成含稅，只出現在其中一份報價的品項也各列一行。\n\n## 交給對的人\n\n9. **用書面問供應商。** 請 Claude 把「缺漏項目」清單改寫成一則簡短、客氣的訊息寄給供應商，對方的回覆就有紀錄。\n10. **把問題清單帶去給律師。** 一份點出具體條號的短清單，會讓討論更快、意見更清楚。\n\n相關食譜：[用登記資料挑選新店點](/learn/owners-new-location)・[控管團隊的 AI 費用](/learn/owners-ai-costs)"
+  },
+  "tryIt": {
+    "en": "Upload the contract or quote, then send:\n\n```\nThe attached file is a supplier contract we have been asked to sign. I removed bank details and ID numbers. I am the buyer. I am not asking for legal advice; I want to understand the document and prepare for a meeting with our lawyer.\n\nWrite three lists, in plain English, and give the clause number (第 X 條) for every point:\n\n1. Summary: who does what, by when, for how much; payment terms; length and renewal; how either side can end it; penalties (違約金); warranty; delivery and acceptance (驗收).\n2. Questions for our lawyer: clauses that put most of the risk on us, wording that could be read two ways, anything unusual.\n3. Missing or unclear items: check for 含稅 or 未稅, currency, price validity, delivery date, shipping, termination, confidentiality, personal data and which court handles disputes. Say \"not found\" when an item is not in the document.\n\nIf a clause is unreadable or you are unsure, say so. Do not guess.\n```",
+    "zh": "上傳合約或報價單，送出：\n\n```\n附件是供應商請我們簽的合約，銀行資料和身分證字號已經刪掉。我是買方。我不是要法律意見，是想先看懂這份文件，準備和律師開會。\n\n請用白話的繁體中文列出三份清單，每一點都註明條號（第 X 條）：\n\n1. 重點摘要：誰做什麼、何時完成、多少錢；付款條件；合約期間與續約；雙方怎樣可以終止；違約金；保固；交貨與驗收。\n2. 要問律師的問題：把大部分風險放在我們這邊的條款、可能有兩種解讀的文字、不尋常的地方。\n3. 缺漏或不清楚的項目：檢查含稅或未稅、幣別、報價有效期限、交貨日、運費、終止條款、保密、個人資料，以及爭議由哪個法院管轄。文件裡沒有的項目請寫「未找到」。\n\n有讀不清楚或不確定的條款，請直接說，不要猜。\n```"
+  },
+  "result": {
+    "en": "A good answer has three clear lists, and every point has a clause number. Check it like this:\n\n- Open three of the clauses it cites and read them. The summary should match what the clause says.\n- The \"missing\" list says \"not found\" for items that are truly absent. Search the document for one of them to confirm.\n- The questions for your lawyer point at specific clauses. A list of general worries (\"check the penalties\") is too vague to use.\n- Nothing in the answer tells you to sign or not to sign. If it does, ignore that part.",
+    "zh": "好的回覆有三份清楚的清單，每一點都有條號。這樣檢查：\n\n- 挑三個它引用的條號，打開文件讀原文，摘要應該和條文內容一致。\n- 「缺漏」清單裡寫「未找到」的項目，確實不在文件裡。挑一項在文件裡搜尋確認。\n- 要問律師的問題要指向具體條號。只寫「注意違約金」這種籠統的提醒，派不上用場。\n- 回覆裡不應該建議你簽或不簽。如果有，那一段請忽略。"
+  },
+  "mistake": {
+    "en": "Asking Claude \"Is this contract safe to sign?\" and treating the answer as approval. Claude cannot take responsibility for that decision, and a confident answer can still miss a clause. Ask for understanding, questions and missing items, then make the decision with your lawyer.",
+    "zh": "直接問 Claude「這份合約可以簽嗎？」，把回答當成核可。Claude 無法為這個決定負責，而且回答得再肯定，也可能漏看條款。請它幫你看懂、列問題、找缺漏，再和律師一起決定。"
+  },
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "PDF and DOCX uploads; PDFs over 100 pages are read as text only"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "note": "Claude can give incorrect or misleading answers; check high-stakes advice carefully"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "owners-weekly-dashboard",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "A weekly sales dashboard as an artifact",
+    "zh": "用 Artifact 做每週營收儀表板"
+  },
+  "summary": {
+    "en": "How to make a sales dashboard with AI: upload your monthly sales Excel file and have Claude build a weekly dashboard artifact that you check and share with your team.",
+    "zh": "營收儀表板怎麼用 AI 做？上傳每月銷售 Excel，請 Claude 做成每週營收儀表板 Artifact，核對數字後再分享給團隊。"
+  },
+  "who": {
+    "en": "Owners of a shop or a few branches, and team leads who get a monthly sales export",
+    "zh": "拿到每月銷售匯出檔的老闆、分店店長與團隊主管"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Creating artifacts in chat is available on Free, Pro, Max, Ultra, Team and Enterprise.\n- **Cloud code execution and file creation** turned on under **Settings > Capabilities** (called **Create and edit files** in the updated Settings layout). On Team and Enterprise an admin sets it under **Organization settings > Capabilities**.\n- One month of sales as .xlsx or .csv: your own export, or the sample file on this page.",
+    "zh": "- 任何 Claude 方案。在對話中建立 Artifact，Free、Pro、Max、Ultra、Team 與 Enterprise 都可以。\n- 在 **Settings > Capabilities** 開啟 **Cloud code execution and file creation**（新版設定畫面稱為 **Create and edit files**）。Team 與 Enterprise 由管理員在 **Organization settings > Capabilities** 設定。\n- 一個月的銷售資料，.xlsx 或 .csv 檔：可以用你自己的匯出檔，或本頁的範例檔。"
+  },
+  "body": {
+    "en": "In this recipe you turn one month of sales data into a dashboard that shows each week at a glance: totals by week, by store and by category, and the changes worth talking about at Monday's meeting. You build it once, check the numbers, and reuse the same prompt every month.\n\nThe sample file `store-sales-sample.xlsx` has made-up daily sales for November 2026 from three branches of a café: one in 臺北市大安區, one in 新北市板橋區 and one in 臺中市西屯區. Amounts are in 新臺幣, 含稅. Try the recipe with it first, then with your own export.\n\n## Prepare the file\n\n1. **Export one month from your POS or accounting system.** You need one row per sale or per day, with a date, a store, a category and an amount. Extra columns are fine.\n2. **Note whether amounts are 含稅 or 未稅.** Say which in your prompt. Mixing the two is the most common reason a dashboard total does not match the books.\n3. **Remove what the dashboard does not need.** Customer names, phone numbers and 統一編號 add nothing to a sales chart. Delete those columns before you upload. [Privacy basics](/learn/privacy-basics) has the simple rules.\n\n## Ask for the dashboard\n\n4. **Upload the file and paste the prompt below.** [Giving Claude your files](/learn/working-with-files) shows how to upload. The prompt tells Claude where weeks start (Monday), the currency and what to show.\n5. **Check the totals before you look at the charts.** The prompt asks Claude to show a small table of the month total and the total for each store. Open the file in Excel, select the amount column and compare the sum. For the sample file the month total is NT$1,528,930. If a number differs, ask Claude which rows it left out.\n6. **Look at the partial weeks.** November 2026 starts on a Sunday and ends on a Monday, so the first and last weeks have only one day each. A good dashboard marks them as partial so nobody reads them as a drop in sales.\n\n## Make it yours\n\n7. **Change one thing at a time.** \"Put the three stores side by side.\" \"Show 咖啡豆與禮盒 as its own chart.\" \"Make the headline numbers bigger.\" Small requests are easier to check than one long list. The [Artifacts](/learn/artifacts) lesson covers editing and keeping versions.\n8. **Share it when the numbers are right.** A new artifact is private to you, and you choose when to share it and with whom. Share it with the people who come to the Monday meeting.\n\n## Use it again next month\n\n9. **Keep the prompt.** Next month, open a new chat, upload the new export and paste the same prompt. You get the same layout with new numbers, and you check the total again.\n10. **Connected data is a later step.** On Pro, Max, Ultra, Team and Enterprise, the Data template can build dashboards from connected apps. Start with a file you trust; move to a connection once the layout is settled.\n\nRelated: [A weekly competitor watch that runs on its own](/learn/owners-competitor-watch) · [Keeping your team's AI costs in check](/learn/owners-ai-costs)",
+    "zh": "這個食譜教你把一個月的銷售資料做成儀表板，每週的狀況一眼看清楚：每週合計、各門市、各品類，以及週一會議值得討論的變化。做一次、核對數字，之後每個月用同一段提示詞就好。\n\n範例檔 `store-sales-sample.xlsx` 是一家咖啡店三間分店 2026 年 11 月的虛構每日銷售：臺北市大安區、新北市板橋區和臺中市西屯區各一間。金額為新臺幣，含稅。先用範例檔試一次，再換成你自己的匯出檔。\n\n## 準備檔案\n\n1. **從 POS 或會計系統匯出一個月的資料。** 每筆銷售或每天一列，要有日期、門市、品類和金額。多出來的欄位沒關係。\n2. **確認金額是含稅還是未稅。** 在提示詞裡寫清楚。含稅、未稅混在一起，是儀表板總額和帳上對不起來最常見的原因。\n3. **刪掉儀表板用不到的欄位。** 客戶姓名、電話和統一編號對銷售圖表沒有幫助，上傳前先刪除。簡單的原則請看〈[工作上使用 AI 的隱私基本功](/learn/privacy-basics)〉。\n\n## 請 Claude 做儀表板\n\n4. **上傳檔案，貼上下面的提示詞。** 上傳方式請看〈[把檔案交給 Claude](/learn/working-with-files)〉。提示詞會告訴 Claude 每週從星期一開始、幣別，以及要呈現哪些內容。\n5. **先核對總數，再看圖表。** 提示詞會請 Claude 先列一個小表：當月合計和各門市合計。用 Excel 打開檔案，選取金額欄看加總，兩邊對照。範例檔的當月合計是新臺幣 1,528,930 元。數字不一樣時，請 Claude 說明漏掉了哪些列。\n6. **注意不完整的週。** 2026 年 11 月從星期日開始、在星期一結束，所以第一週和最後一週都只有一天。好的儀表板會把這兩週標成「不完整週」，大家才不會誤以為業績下滑。\n\n## 調整成你要的樣子\n\n7. **一次改一件事。** 「把三間門市並排比較。」「把咖啡豆與禮盒單獨做一張圖。」「把重點數字放大。」小的修改比一長串要求容易檢查。修改和保留版本的方法請看〈[Artifacts：報告、計算機與小工具](/learn/artifacts)〉。\n8. **數字正確了再分享。** 新的 Artifact 只有你看得到，要不要分享、分享給誰由你決定。分享給參加週一會議的同事就好。\n\n## 下個月再用一次\n\n9. **保留提示詞。** 下個月開一個新對話，上傳新的匯出檔，貼上同一段提示詞。版面一樣、數字更新，再核對一次總數。\n10. **串接資料可以之後再做。** Pro、Max、Ultra、Team 與 Enterprise 方案的 Data 範本，可以用已連接的 App 資料做儀表板。先用你信得過的檔案；版面固定之後，再考慮改用連接。\n\n相關食譜：[每週自動執行的競爭對手追蹤](/learn/owners-competitor-watch)・[控管團隊的 AI 費用](/learn/owners-ai-costs)"
+  },
+  "tryIt": {
+    "en": "Upload `store-sales-sample.xlsx` (or your own export) and send:\n\n```\nThe attached file has one month of daily sales for our café's three stores. Amounts are in NT$ and include tax (含稅). The first row is a note; the headers are in row 2.\n\nMake a weekly sales dashboard as an artifact for our Monday team meeting.\n\n1. First, show a small table: the month total and the total for each store, so I can check them against Excel.\n2. Weeks run Monday to Sunday. Mark any week with fewer than 7 days as \"partial\".\n3. Show: total sales by week; sales by store by week; sales by category for the month; the number of transactions by week.\n4. Add three short notes on the biggest changes between full weeks, each with the numbers behind it.\n5. Labels in Traditional Chinese, amounts as NT$ with thousands separators. Keep it to one screen on a laptop.\n\nDo not estimate or fill in missing data. If something in the file is unclear, tell me before you build the charts.\n```",
+    "zh": "上傳 `store-sales-sample.xlsx`（或你自己的匯出檔），送出：\n\n```\n附件是我們咖啡店三間門市一個月的每日銷售。金額為新臺幣，含稅。第一列是說明，欄位名稱在第二列。\n\n請做一個每週營收儀表板 Artifact，給週一團隊會議用。\n\n1. 先列一個小表：當月合計和各門市合計，讓我用 Excel 核對。\n2. 每週從星期一到星期日。不滿 7 天的週請標示「不完整週」。\n3. 呈現：每週總營收；各門市每週營收；當月各品類營收；每週交易筆數。\n4. 加三則簡短說明，寫出完整週之間變化最大的地方，每則附上數字。\n5. 標籤用繁體中文，金額用新臺幣並加千分位。筆電一個畫面放得下。\n\n不要推估或補上缺少的資料。檔案有看不懂的地方，先問我再做圖表。\n```"
+  },
+  "result": {
+    "en": "A good answer starts with the check table, then opens a dashboard beside the chat. Check it like this:\n\n- The month total matches your own sum in Excel. For the sample file it is NT$1,528,930, and the store totals are NT$579,050 (大安), NT$428,130 (板橋) and NT$521,750 (西屯).\n- The first and last weeks of November are marked as partial.\n- Every note has numbers you can find in the charts. In the sample, look for the dip at the 板橋 store in the week of 16 November and the rise in 咖啡豆與禮盒 late in the month.\n- Labels are in Traditional Chinese and amounts are in NT$.",
+    "zh": "好的回覆會先給核對用的小表，再在對話旁開出儀表板。這樣檢查：\n\n- 當月合計和你在 Excel 加總的數字一樣。範例檔是新臺幣 1,528,930 元；各門市合計為大安 579,050 元、板橋 428,130 元、西屯 521,750 元。\n- 11 月的第一週和最後一週標示為不完整週。\n- 每則說明的數字都能在圖表上找到。範例檔裡可以看到板橋門市在 11 月 16 日那一週下滑，以及月底咖啡豆與禮盒的成長。\n- 標籤是繁體中文，金額是新臺幣。"
+  },
+  "mistake": {
+    "en": "Trusting the charts without checking the total. A chart can look right while it skips a sheet, counts the header row or mixes 含稅 and 未稅 amounts. Always ask for the check table first and compare it with your own sum in Excel. [Checking an answer before you trust it](/learn/checking-answers) has a short routine.",
+    "zh": "沒核對總數就相信圖表。圖表看起來沒問題，也可能漏掉一個工作表、把標題列算進去，或把含稅和未稅金額混在一起。一定要先請 Claude 列出核對用的小表，再和你自己在 Excel 的加總比對。簡短的檢查步驟請看〈[先查證，再相信答案](/learn/checking-answers)〉。"
+  },
+  "sample": "/learn/samples/store-sales-sample.xlsx",
+  "basics": [
+    "artifacts",
+    "working-with-files",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "note": "Cloud code execution and file creation setting (Create and edit files in updated Settings), admin setting for Team and Enterprise, plan availability for artifacts in chat, Data template on Pro, Max, Ultra, Team and Enterprise, artifacts start private"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "XLSX and CSV uploads; XLSX needs code execution and file creation"
+    }
+  ]
+}
