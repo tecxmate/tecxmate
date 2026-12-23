@@ -11,7 +11,7 @@ import { ProductStoryPage } from "@/components/product-story-page"
 import { ProductsHero } from "@/components/products-home"
 import { TeamSection } from "@/components/team-section"
 import { VoiceTecxEnterprise } from "@/components/voicetecx-enterprise"
-import { SkyTecxStoryPage } from "@/components/voicetecx-content"
+import { SkyTecxStory } from "@/components/skytecx-story"
 import { toLesson, type LearnTrack, type LessonFile } from "@/lib/learn-lesson"
 import { toBlogPost, type NewsPost } from "@/lib/news-post"
 import type { PageBlock } from "@/lib/page-blocks"
@@ -97,7 +97,7 @@ function Draft({ message }: { message: Message }) {
     ))
   }
   const spec = toSpec(message.data as SpecFile)
-  if (spec.id === "voicetecx") return <SkyTecxStoryPage spec={spec} />
+  if (spec.id === "voicetecx") return <SkyTecxStory spec={spec} />
   if (spec.id === "voicetecx-enterprise") return <VoiceTecxEnterprise spec={spec} />
   return <ProductStoryPage spec={spec} />
 }
