@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "crypto"
 import { Redis } from "@upstash/redis"
 import type { NextRequest } from "next/server"
 import { clientIp } from "./rate-limit"
+import { redisCredentials } from "./redis-env"
 
 function getAllowlist(): string[] {
   const raw = process.env.ADMIN_PASSWORD ?? ""
@@ -31,8 +32,8 @@ export function matchesCronSecret(provided: string): boolean {
 }
 
 function getRedis(): Redis | null {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return null
-  return Redis.fromEnv()
+  const credentials = redisCredentials()
+  return credentials ? new Redis(credentials) : null
 }
 
 const MAX_FAILED_ATTEMPTS = 10
