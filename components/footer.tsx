@@ -47,11 +47,11 @@ export function Footer() {
   const displayAddress = company.addressDisplay?.[language] || company.addressDisplay?.en || t("address")
 
   return (
-    <footer id="footer" className="bg-alt-black py-12 md:py-16 border-0">
+    <footer id="footer" className="bg-alt-black py-8 md:py-12 border-0">
       <div className="container px-4 md:px-6 max-w-6xl">
-        <div className="grid gap-8 md:grid-cols-12 md:gap-6">
+        <div className="grid gap-5 md:grid-cols-12 md:gap-6">
           {/* Brand & Social */}
-          <div className="space-y-4 md:col-span-4">
+          <div className="space-y-1 md:space-y-4 md:col-span-4">
             <Link href="/" className="flex items-baseline gap-2 max-md:min-h-11 max-md:items-center">
               <span className="text-2xl text-white">
                 {/* all white on the black footer, the x too (Niko, 2026-12-24) */}
@@ -80,41 +80,42 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="space-y-3 md:col-span-2">
-            <ul className="md:space-y-2 text-sm text-gray-300">
+            {/* two columns on phones, so six links take three short rows (Niko, 2026-12-24) */}
+            <ul className="max-md:grid max-md:grid-cols-2 max-md:gap-x-4 md:space-y-2 text-sm text-gray-300">
               <li>
-                <Link href="/research" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                <Link href="/research" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("nav_research")}
                 </Link>
               </li>
               {SHOW_LEARN && (
                 <li>
-                  <Link href="/learn" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                  <Link href="/learn" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                     {t("nav_learn")}
                   </Link>
                 </li>
               )}
               <li>
-                <Link href="/about" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                <Link href="/about" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("about")}
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                <Link href="/blog" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("news_insights")}
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                <Link href="/privacy-policy" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("privacy_policy")}
                 </Link>
               </li>
               <li>
-                <Link href="/terms-of-service" className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                <Link href="/terms-of-service" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("terms_of_service")}
                 </Link>
               </li>
               <li>
-                <button type="button" onClick={openSettings} className="max-md:inline-flex max-md:min-h-11 max-md:items-center hover:text-white transition-colors duration-200">
+                <button type="button" onClick={openSettings} className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {cookieSettingsLabel}
                 </button>
               </li>
@@ -141,7 +142,7 @@ export function Footer() {
                 </p>
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_mail")}{sep}
-                  <a href={`mailto:${co.contactEmail}`} className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">
+                  <a href={`mailto:${co.contactEmail}`} className="max-md:inline-block max-md:py-1.5 max-md:-my-1.5 text-white hover:text-primary transition-colors duration-200">
                     {co.contactEmail}
                   </a>
                 </p>
@@ -152,7 +153,7 @@ export function Footer() {
                 {/* No phone number in the footer (Niko, 2026-12-23); email is the contact. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_mail")}{sep}
-                  <a href="mailto:nikolas@tecxmate.com" className="max-md:inline-flex max-md:min-h-11 max-md:items-center text-white hover:text-primary transition-colors duration-200">nikolas@tecxmate.com</a>
+                  <a href="mailto:nikolas@tecxmate.com" className="max-md:inline-block max-md:py-1.5 max-md:-my-1.5 text-white hover:text-primary transition-colors duration-200">nikolas@tecxmate.com</a>
                 </p>
               </div>
             </div>
@@ -160,7 +161,7 @@ export function Footer() {
         </div>
 
         {/* Cookie settings sits in the link list above; the admin pages have no link: open /admin directly. */}
-        <div className="mt-10 pt-6 text-sm text-white">
+        <div className="mt-6 text-sm text-white md:mt-10">
           <p className="whitespace-nowrap text-white">
             © {new Date().getFullYear()} {co.name.toUpperCase()}. {t("all_rights_reserved")}
           </p>
