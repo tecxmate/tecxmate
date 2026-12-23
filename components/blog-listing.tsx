@@ -120,7 +120,8 @@ export function BlogListingView({
 
   return (
     <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-clip w-full">
-      <div className="container px-4 max-sm:px-0 md:px-6 w-full max-w-full">
+      {/* The phone margin sits inside the section, which clips, so the cards can reach the screen edge. */}
+      <div className="w-full max-sm:px-4">
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
             <div className="flex flex-wrap items-center gap-1 border-b border-border lg:col-span-3">

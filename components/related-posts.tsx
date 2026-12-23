@@ -73,9 +73,9 @@ export function RelatedPosts({ currentPostSlug, currentCategory, currentTags }: 
   }
 
   return (
-    <section className="container px-4 py-12 md:px-6 md:py-16">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="mb-8 text-2xl font-bold">{t("news_related")}</h2>
+    <section className="container px-4 py-12 md:px-6 md:py-16 max-w-7xl">
+      <div>
+        <h2 className="mb-8 text-3xl font-semibold tracking-tight">{t("news_related")}</h2>
         <div className={`${POST_GRID} lg:grid-cols-3`}>
           {relatedPosts.map((post) => (
             <PostCard key={post.id} post={post} />
