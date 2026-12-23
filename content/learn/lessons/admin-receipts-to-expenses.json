@@ -1,0 +1,80 @@
+{
+  "slug": "admin-receipts-to-expenses",
+  "track": "admin",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "From receipt photos to an expense sheet",
+    "zh": "從收據照片到報帳表"
+  },
+  "summary": {
+    "en": "報帳 with AI: photograph a stack of receipts and 發票 with your phone, send the photos to Claude and get an Excel expense sheet with one row per receipt that you check against the paper.",
+    "zh": "收據報帳 AI 做法：用手機拍下一疊收據和發票，傳給 Claude，拿到一張每張收據一列、可以對照紙本核對的 Excel 報帳表。"
+  },
+  "seo": {
+    "title": {
+      "en": "Receipt photos to an Excel expense report with AI",
+      "zh": "收據報帳 AI 教學：手機拍照做成 Excel 報帳表"
+    },
+    "description": {
+      "en": "Turn receipt photos into an expense report with AI: send phone photos of receipts and 發票 to Claude and get an Excel sheet, one row per receipt.",
+      "zh": "用 AI 做收據報帳：手機拍下收據和發票傳給 Claude，拿到每張一列、可對照紙本核對的 Excel 報帳表。"
+    },
+    "queries": {
+      "en": [
+        "receipt to excel",
+        "receipt photo to excel",
+        "scan receipt to spreadsheet",
+        "ai receipt scanner",
+        "expense report template excel"
+      ],
+      "zh": [
+        "收據 報帳",
+        "報帳收據",
+        "報帳系統",
+        "發票 拍照 記帳",
+        "收據 excel",
+        "費用 報銷 表"
+      ]
+    }
+  },
+  "who": {
+    "en": "Office admin and accounting staff who collect receipts for 報帳, and anyone who files their own expenses",
+    "zh": "負責收單據、整理報帳的行政與會計同仁，以及要自己報帳的同事"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Create and edit files** turned on in Settings > Capabilities, so Claude can make the Excel sheet. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- The Claude app on your phone, or photos you upload on the web. Claude reads JPEG, PNG, GIF and WebP images, up to 20 files per chat.\n- Your company's expense categories and rules.",
+    "zh": "- 任何 Claude 方案都可以。\n- 在 Settings > Capabilities 開啟 **Create and edit files**，Claude 才能產生 Excel 檔。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。\n- 手機上的 Claude App，或在網頁上傳照片。Claude 可以讀 JPEG、PNG、GIF 和 WebP 圖片，每個對話最多 20 個檔案。\n- 公司的費用類別和報帳規定。"
+  },
+  "body": {
+    "en": "This recipe turns receipt photos into an Excel expense report with AI. You will photograph your receipts, send the photos to Claude, and get back an expense sheet with one row per receipt. Claude reads the photos. You check each row against the paper before you file it.\n\n## Step 1: Photograph the receipts\n\n1. Lay each receipt flat in good light. Get the whole receipt in the frame, with the date, the shop name and the total.\n2. Thermal paper fades, so photograph receipts soon after you get them.\n3. In the Claude app on iOS or Android, tap **+** and choose **Camera** to take the photo in the chat, or choose **Photos** to add ones you already took. On the web, click **+** and choose **Add files or photos**.\n4. A chat takes up to 20 files. For a big stack, send them in batches of 20, or put a few receipts side by side in one photo without overlapping. Anthropic's help page suggests images of at least 1000 × 1000 pixels for best results.\n\n## Step 2: Cover the numbers Claude does not need\n\nReceipts can show the last digits of a card, a member number, a 載具 barcode or a buyer 統一編號. Crop them out or cover them with a sticky note before you take the photo. For the sheet, Claude only needs to know whether a 統編 is printed, so a yes or no column is enough. See [Privacy basics](/learn/privacy-basics).\n\n## Step 3: Set the columns once\n\nTell Claude the exact columns and your categories, so every month's sheet looks the same:\n\n- 日期, 店家, 發票或收據號碼, 品項摘要, 金額（含稅）, 費用類別, 付款方式, 有無打統編, 照片編號, 備註\n- your category list, for example 交通費, 餐費, 文具用品, 郵電費, 雜費\n- amounts in 新臺幣; any foreign currency flagged in 備註\n\nTell it plainly: when a field is hard to read, write 「看不清楚」 and leave the amount empty. A guessed digit is harder to spot than an empty cell.\n\n## Step 4: Check the sheet against the paper\n\n1. Count the rows. There should be one per receipt.\n2. Pick three rows and compare date, shop and amount with the paper.\n3. Fill in every 「看不清楚」 cell yourself.\n4. Look for the same receipt photographed twice. Ask Claude to list rows with the same date, shop and amount.\n5. Check the total cell. Ask for a SUM formula so you can see it.\n\n[Checking an answer](/learn/checking-answers) has a short routine.\n\n## Step 5: Reuse the same request every month\n\nSave your prompt and category list in a note, and paste it each month. Which receipts your company accepts, and how input tax on receipts is handled, depend on your company's rules and your 會計師. Claude records what the receipt shows; your 會計師 decides how it is booked.\n\nRead [Giving Claude your files](/learn/working-with-files) for file types and limits.\n\nRelated: [Checking a month of 發票 in Excel](/learn/admin-invoice-check) · [Matching a bank statement to your books](/learn/admin-bank-reconciliation)",
+    "zh": "這份食譜用 AI 處理收據報帳：拍下收據、把照片傳給 Claude，拿回一張每張收據一列的 Excel 報帳表。Claude 負責讀照片，你在送出報帳前逐列對照紙本。\n\n## 第一步：拍下收據\n\n1. 收據攤平，光線充足。整張收據都要入鏡，日期、店名和總金額都要看得到。\n2. 感熱紙會褪色，拿到收據後盡快拍。\n3. 在 iOS 或 Android 的 Claude App 點 **+**，選 **Camera** 直接在對話中拍照，或選 **Photos** 加入已經拍好的照片。網頁版點 **+**，選 **Add files or photos**。\n4. 一個對話最多 20 個檔案。收據很多時，每 20 張分一批，或把幾張收據並排拍在同一張照片裡，彼此不要重疊。Anthropic 的說明頁建議圖片至少 1000 × 1000 像素，效果最好。\n\n## 第二步：遮住 Claude 不需要的號碼\n\n收據上可能有信用卡末幾碼、會員編號、載具條碼或買方統一編號。拍照前先裁掉，或用便利貼遮住。報帳表只需要知道有沒有打統編，用「有／無」一欄就夠了。詳細請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第三步：一次定好欄位\n\n把確切的欄位和你的費用類別告訴 Claude，每個月的報帳表就會長得一樣：\n\n- 日期、店家、發票或收據號碼、品項摘要、金額（含稅）、費用類別、付款方式、有無打統編、照片編號、備註\n- 你的費用類別，例如交通費、餐費、文具用品、郵電費、雜費\n- 金額用新臺幣；外幣請在備註標出\n\n直接跟它說：看不清楚的欄位寫「看不清楚」，金額留空。猜出來的數字，比空白的儲存格難發現得多。\n\n## 第四步：對照紙本核對\n\n1. 數一數列數，應該和收據張數一樣。\n2. 挑三列，和紙本核對日期、店家和金額。\n3. 每個「看不清楚」的儲存格都由你自己補上。\n4. 找找有沒有同一張收據拍了兩次。請 Claude 列出日期、店家和金額都相同的列。\n5. 檢查合計儲存格。請它用 SUM 公式，你才看得到怎麼算的。\n\n快速查證的步驟請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第五步：每個月用同一段請求\n\n把你的請求和費用類別存在記事本，每個月貼上就好。公司收哪些單據、收據上的進項稅額怎麼處理，要看公司規定和你的會計師。Claude 記下收據上寫的內容，怎麼入帳由會計師決定。\n\n檔案類型和限制請看[把檔案交給 Claude](/learn/working-with-files)。\n\n相關食譜：[用 Excel 檢查一個月的發票](/learn/admin-invoice-check) · [銀行對帳單與帳冊核對](/learn/admin-bank-reconciliation)"
+  },
+  "tryIt": {
+    "en": "Photograph a few receipts, add the photos to a new chat, then send this.\n\n```\nThe attached photos are receipts and 統一發票 for my December 2026 expenses, in New Taiwan dollars.\n\nMake an expense sheet (報帳表) as an Excel file in Traditional Chinese, one row per receipt.\nColumns: 日期, 店家, 發票或收據號碼, 品項摘要, 金額（含稅）, 費用類別, 付款方式, 有無打統編, 照片編號, 備註.\n費用類別 must be one of: 交通費, 餐費, 文具用品, 郵電費, 雜費. If none fits, use 雜費 and say why in 備註.\n有無打統編: write 有 or 無 only. Do not copy any 統一編號 into the sheet.\n照片編號: the order of the photo in this chat (1, 2, 3...). If one photo has several receipts, add a, b, c.\nIf a field is hard to read, write 看不清楚 and leave the amount empty. Do not guess digits.\nFlag any amount that is not in New Taiwan dollars in 備註.\nAdd a total row with a SUM formula.\nAfter the file, list in the chat every row with 看不清楚 and any receipts that look like duplicates.\n```",
+    "zh": "拍幾張收據，加到新對話中，再送出下面這段。\n\n```\n附件照片是我 2026 年 12 月的收據和統一發票，金額為新臺幣。\n\n請做一份繁體中文的 Excel 報帳表，每張收據一列。\n欄位：日期、店家、發票或收據號碼、品項摘要、金額（含稅）、費用類別、付款方式、有無打統編、照片編號、備註。\n費用類別只能是：交通費、餐費、文具用品、郵電費、雜費。都不適合時用「雜費」，並在備註說明原因。\n有無打統編：只寫「有」或「無」，不要把任何統一編號抄進表格。\n照片編號：照片在這個對話中的順序（1、2、3……）。一張照片裡有好幾張收據時，加上 a、b、c。\n看不清楚的欄位寫「看不清楚」，金額留空，不要猜數字。\n不是新臺幣的金額，請在備註標出。\n最後加一列合計，用 SUM 公式。\n檔案完成後，在對話中列出所有寫「看不清楚」的列，以及看起來重複的收據。\n```"
+  },
+  "result": {
+    "en": "A downloadable .xlsx with one row per receipt, a category from your list on every row, 有 or 無 in the 統編 column, and a total built from a SUM formula. Hard-to-read fields say 看不清楚 instead of a guess, and the chat lists them. Check it by counting rows against the receipts and comparing three rows with the paper.",
+    "zh": "一份可以下載的 .xlsx，每張收據一列，每列的費用類別都來自你的清單，統編欄只寫「有」或「無」，合計由 SUM 公式算出。看不清楚的欄位寫「看不清楚」，沒有用猜的，對話中也會列出這些列。查證方式：列數和收據張數對一下，再挑三列和紙本比對。"
+  },
+  "mistake": {
+    "en": "The common mistake is sending blurry or cut-off photos and trusting every number. Claude may read a faded 8 as a 3. Retake any photo where you cannot read the total yourself, tell Claude not to guess, and compare the total with the paper before you file.",
+    "zh": "最常見的錯誤，是傳了模糊或沒拍完整的照片，又相信每一個數字。褪色的 8 可能被讀成 3。你自己看不清總金額的照片就重拍，告訴 Claude 不要猜，送出報帳前把合計和紙本對一次。"
+  },
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "Web: + > Add files or photos; iOS and Android: + > Camera, Photos or Files; images JPEG, PNG, GIF, WebP; up to 8000 × 8000 pixels, at least 1000 × 1000 suggested; up to 20 files per chat"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "File creation on Free, Pro, Max, Ultra, Team and Enterprise, on web, desktop and mobile; Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; creates .xlsx"
+    }
+  ]
+}

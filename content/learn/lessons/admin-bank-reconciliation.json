@@ -1,0 +1,82 @@
+{
+  "slug": "admin-bank-reconciliation",
+  "track": "admin",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Matching a bank statement to your books",
+    "zh": "銀行對帳單與帳冊核對"
+  },
+  "summary": {
+    "en": "Bank reconciliation (銀行對帳) with AI: upload a month's bank statement and your bank ledger to Claude and get the matched pairs, the unmatched items and a 銀行存款調節表 in Excel that you can check.",
+    "zh": "銀行對帳 AI 做法：把一個月的銀行對帳單和帳上的銀行存款明細上傳到 Claude，拿到配對結果、對不上的項目和一份可以核對的 Excel 銀行存款調節表。"
+  },
+  "seo": {
+    "title": {
+      "en": "Bank reconciliation with AI: match a bank statement in Excel",
+      "zh": "銀行對帳 AI 教學：用 Excel 做銀行存款調節表"
+    },
+    "description": {
+      "en": "Do a bank reconciliation with AI: upload a month's bank statement and ledger, get matched pairs, unmatched items and a reconciliation statement in Excel.",
+      "zh": "用 AI 做銀行對帳：上傳一個月的銀行對帳單和帳上明細，拿到配對結果、對不上的項目和 Excel 銀行存款調節表。"
+    },
+    "queries": {
+      "en": [
+        "bank reconciliation",
+        "bank reconciliation excel",
+        "bank reconciliation template excel",
+        "bank reconciliation statement",
+        "ai bank reconciliation",
+        "ai account reconciliation"
+      ],
+      "zh": [
+        "銀行對帳單",
+        "銀行存款調節表",
+        "銀行調節表excel",
+        "銀行調節表怎麼做",
+        "銀行調節表範例",
+        "銀行存款調節表 格式"
+      ]
+    }
+  },
+  "who": {
+    "en": "Accounting staff and owners who reconcile the company bank account each month",
+    "zh": "每月核對公司銀行帳戶的會計同仁和老闆"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Create and edit files** turned on in Settings > Capabilities, so Claude can read .xlsx files and make one. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- The month's bank statement and your bank ledger (銀行存款帳), each as .xlsx or .csv. To practise, download the sample statement below and the [sample ledger](/learn/samples/books-sample.xlsx).",
+    "zh": "- 任何 Claude 方案都可以。\n- 在 Settings > Capabilities 開啟 **Create and edit files**，Claude 才能讀 .xlsx 檔並產生 Excel 檔。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。\n- 當月的銀行對帳單和帳上的銀行存款帳，各一個 .xlsx 或 .csv。想先練習，可以下載下面的範例對帳單和[範例帳冊](/learn/samples/books-sample.xlsx)。"
+  },
+  "body": {
+    "en": "This recipe does a bank reconciliation with AI. You will give Claude the bank's statement and your own bank ledger for the same month, and get back an Excel file that pairs the lines, lists what is left over and builds a bank reconciliation statement (銀行存款調節表). The two sample files are made up and have a few items that do not match.\n\n## Step 1: Export both sides for the same month\n\n1. Download the statement from online banking as .xlsx or .csv, for one account and one month.\n2. Export the bank ledger (銀行存款帳) for the same account and the same dates from your accounting software.\n3. Check that both files show the opening balance. If the opening balances differ, fix last month first.\n\n## Step 2: Mask the account details\n\nKeep only the last four digits of the account number, as the sample does. Remittance memos can carry people's names; replace them with codes if they are individuals. Use your company's work account for company records ([Privacy basics](/learn/privacy-basics)). If your rules say bank data must stay on your own servers, CoreTecx runs AI on your own servers.\n\n## Step 3: Ask Claude to match, then list what is left\n\nClick **+**, add both files, and give the matching rules:\n\n- same amount and same direction (money in or out)\n- dates within three days of each other\n- each line matched once at most\n\nThen ask for the leftovers in groups:\n\n1. On the statement only: bank fees, interest, money received that is not yet in the books.\n2. In the books only: checks not yet cashed (未兌現支票), deposits the bank has not yet credited (在途存款).\n3. Amounts that almost match. A difference that divides by 9 often means two digits were swapped.\n\nLast, ask for the 銀行存款調節表: the bank's closing balance adjusted by the book-only items, and the books' closing balance adjusted by the statement-only items and corrections. The two adjusted balances must be equal. Ask for formulas in every amount cell.\n\n## Step 4: Check every leftover yourself\n\n1. Look at the source for each leftover: the check stub, the deposit slip, the supplier's bill, the bank's fee notice.\n2. For an amount difference, decide from the bill which side is right.\n3. Equal totals do not prove each pair is right. Pick three matched pairs and check them.\n4. Ask Claude to list any line it matched with low confidence.\n\n[Checking an answer](/learn/checking-answers) has a short routine.\n\n## Step 5: Record the adjustments in the books\n\nBank fees, interest and money received that is missing from the books need entries in your accounting software. You or your 會計師 post them; Claude only lists them. Keep the 調節表 with the month-end file, and follow up the uncashed checks next month.\n\nRead [Giving Claude your files](/learn/working-with-files) for file types and limits.\n\nRelated: [Checking a month of 發票 in Excel](/learn/admin-invoice-check) · [From receipt photos to an expense sheet](/learn/admin-receipts-to-expenses)",
+    "zh": "這份食譜教你用 AI 做銀行對帳。把同一個月的銀行對帳單和帳上的銀行存款帳交給 Claude，拿回一份 Excel 檔：逐筆配對、列出對不上的項目，再做成銀行存款調節表。兩個範例檔都是虛構的，裡面有幾筆對不上的項目。\n\n## 第一步：匯出同一個月的兩邊資料\n\n1. 從網路銀行下載對帳單，存成 .xlsx 或 .csv，一個帳戶、一個月份。\n2. 從會計軟體匯出同一個帳戶、同一段期間的銀行存款帳。\n3. 確認兩個檔案都有期初餘額。期初餘額不同，就先把上個月處理好。\n\n## 第二步：遮蔽帳戶資料\n\n帳號只留末四碼，像範例檔一樣。匯款附言可能有個人姓名，對方是個人時換成代號。公司資料請用公司的工作帳號（[工作上使用 AI 的隱私基本功](/learn/privacy-basics)）。如果公司規定銀行資料必須留在自己的伺服器，CoreTecx 可以在你自己的伺服器上執行 AI。\n\n## 第三步：請 Claude 配對，再列出剩下的項目\n\n點 **+** 加入兩個檔案，並給它配對規則：\n\n- 金額相同、方向相同（存入或支出）\n- 日期相差三天以內\n- 每一筆最多只配對一次\n\n接著請它把剩下的項目分組列出：\n\n1. 只在對帳單上：銀行手續費、利息、帳上還沒記的入帳。\n2. 只在帳上：未兌現支票、銀行還沒入帳的在途存款。\n3. 金額差一點的項目。差額能被 9 整除，常常是兩個數字寫反了。\n\n最後請它做銀行存款調節表：銀行期末餘額加減只在帳上的項目，帳上期末餘額加減只在對帳單上的項目和更正。兩邊調整後的餘額必須相等。每個金額儲存格都請它用公式。\n\n## 第四步：每筆剩下的項目都自己確認\n\n1. 每一筆都找原始單據：支票存根、存款單、廠商帳單、銀行的手續費通知。\n2. 金額有差的項目，依帳單判斷哪一邊才對。\n3. 總數相等，不代表每一組配對都對。挑三組配對自己檢查。\n4. 請 Claude 列出它沒有把握的配對。\n\n快速查證的步驟請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第五步：在帳上補記調整\n\n手續費、利息和帳上漏記的入帳，都要在會計軟體補記分錄。由你或會計師入帳，Claude 只負責列出來。調節表和月結資料放在一起保存，未兌現支票下個月繼續追蹤。\n\n檔案類型和限制請看[把檔案交給 Claude](/learn/working-with-files)。\n\n相關食譜：[用 Excel 檢查一個月的發票](/learn/admin-invoice-check) · [從收據照片到報帳表](/learn/admin-receipts-to-expenses)"
+  },
+  "tryIt": {
+    "en": "Download both sample files, upload them in a new chat, then send this.\n\n```\nThe attached files are for one bank account, November 2026, in New Taiwan dollars:\n- bank-statement-sample.xlsx is the bank's statement.\n- books-sample.xlsx is our bank ledger (銀行存款帳).\n\nReconcile them and make an Excel file in Traditional Chinese:\n1. 配對: pair statement lines with ledger lines. A pair has the same amount, the same direction (in or out) and dates within 3 days. Use each line once at most. Show both dates and both descriptions.\n2. 只在對帳單: statement lines with no pair.\n3. 只在帳上: ledger lines with no pair.\n4. 金額不符: lines that look like the same transaction with a different amount. Show the difference and say if it divides by 9.\n5. 調節表: the bank's closing balance adjusted for the ledger-only items, and the ledger's closing balance adjusted for the statement-only items and the amount differences. Both adjusted balances must be equal. Use formulas for every amount.\nNever add a balancing line to make the two sides agree. If they do not agree, say so and list what is still open.\nAfter the file, list every unmatched item in the chat in one line each.\n```",
+    "zh": "下載兩個範例檔，在新對話中上傳，再送出下面這段。\n\n```\n附件是同一個銀行帳戶 2026 年 11 月的資料，金額為新臺幣：\n- bank-statement-sample.xlsx 是銀行對帳單。\n- books-sample.xlsx 是我們帳上的銀行存款帳。\n\n請核對兩者，做一份繁體中文的 Excel 檔：\n1. 配對：把對帳單和帳上的每一筆配對。金額相同、方向相同（存入或支出）、日期相差三天以內才算一組。每一筆最多用一次。列出兩邊的日期和摘要。\n2. 只在對帳單：沒有配對的對帳單項目。\n3. 只在帳上：沒有配對的帳上項目。\n4. 金額不符：看起來是同一筆交易、但金額不同的項目。列出差額，並說明差額能不能被 9 整除。\n5. 調節表：銀行期末餘額加減只在帳上的項目；帳上期末餘額加減只在對帳單上的項目和金額差異。兩邊調整後的餘額必須相等。所有金額都用公式。\n不要為了讓兩邊相等而加一行差額。如果對不起來，請直接說明，並列出還沒解決的項目。\n檔案完成後，在對話中每一筆對不上的項目用一句話列出。\n```"
+  },
+  "result": {
+    "en": "A downloadable .xlsx with the five parts. With the sample files, a correct answer has nine matched pairs and these leftovers:\n\n- **Statement only:** 2026-11-06 跨行匯款手續費 15, and 2026-11-28 匯入 範例公司丁 12,600.\n- **Ledger only:** 2026-11-27 check to 範例廠商丁 8,400 (not yet cashed), and 2026-11-30 現金存入銀行 9,800 (not yet credited).\n- **Amount difference:** 範例廠商乙 on 2026-11-21, 5,520 on the statement and 5,250 in the ledger. The difference of 270 divides by 9.\n\nThe bank's closing balance is 144,656 and the ledger's is 133,741. Adjusted, the bank side is 144,656 − 8,400 + 9,800 = 146,056, and the ledger side is 133,741 − 15 + 12,600 − 270 = 146,056. In the sample the 調節表 balances when the ledger is corrected to 5,520; in real life, check the supplier's bill first.",
+    "zh": "一份可以下載、有五個部分的 .xlsx。用範例檔試的話，正確答案有九組配對，剩下這些項目：\n\n- **只在對帳單**：2026-11-06 跨行匯款手續費 15 元；2026-11-28 匯入 範例公司丁 12,600 元。\n- **只在帳上**：2026-11-27 開給範例廠商丁的支票 8,400 元（未兌現）；2026-11-30 現金存入銀行 9,800 元（銀行尚未入帳）。\n- **金額不符**：2026-11-21 範例廠商乙，對帳單 5,520 元，帳上 5,250 元，差額 270 元，能被 9 整除。\n\n銀行期末餘額 144,656 元，帳上期末餘額 133,741 元。調整後，銀行這邊是 144,656 − 8,400 + 9,800 = 146,056，帳上這邊是 133,741 − 15 + 12,600 − 270 = 146,056。範例中把帳上那筆更正為 5,520 元，調節表就平了；實際工作上，請先看廠商帳單再決定。"
+  },
+  "mistake": {
+    "en": "The common mistake is closing the gap with a balancing line such as 「差額」 or 「其他」. The 調節表 then looks right and the real error stays in the books. Tell Claude never to add a balancing line, and treat every difference as a transaction you can point to.",
+    "zh": "最常見的錯誤，是用一行「差額」或「其他」把兩邊湊平。調節表看起來沒問題，真正的錯誤卻留在帳上。告訴 Claude 絕對不要加差額列，每一筆差異都要對應到一筆找得到的交易。"
+  },
+  "sample": "/learn/samples/bank-statement-sample.xlsx",
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ > Add files or photos; CSV and XLSX supported; XLSX needs code execution and file creation on; up to 20 files per chat"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "File creation on Free, Pro, Max, Ultra, Team and Enterprise; Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; creates .xlsx"
+    }
+  ]
+}
