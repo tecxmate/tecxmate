@@ -1,0 +1,14 @@
+﻿"範例資料，非真實客戶與產品 / Sample data, not real customers or products",,,,
+項目,數值,單位,頁碼,備註
+Model,KB-4712,,1,範例風扇 B 的規格書（原文為英文）
+Rated voltage,24,VDC,1,
+Rated current,230,mA,1,
+Power input,5.5,W,1,
+Dimensions,4.72 x 4.72 x 0.98,in,1,
+Weight,5.3,oz,1,
+Speed,2800,RPM,2,
+Max. airflow,68.5,CFM,2,
+Max. static pressure,0.30,inH2O,2,
+Noise level,36.5,dBA,2,
+Operating temperature,14 ~ 158,°F,3,
+"Life expectancy (L10, 40 °C)",60000,h,3,

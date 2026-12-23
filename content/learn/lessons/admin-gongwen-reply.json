@@ -1,0 +1,88 @@
+{
+  "slug": "admin-gongwen-reply",
+  "track": "admin",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Drafting a reply to a 公文",
+    "zh": "草擬公文回覆"
+  },
+  "summary": {
+    "en": "How to reply to a government 公文 with AI: Claude drafts a 函 with 主旨, 說明 and 辦法 from the agency's letter and your facts, and you check, stamp and send it.",
+    "zh": "公文怎麼回？把機關來文和你的回覆重點交給 Claude，請它照「主旨、說明、辦法」草擬一份函，再由你核對、用印、發文。"
+  },
+  "seo": {
+    "title": {
+      "en": "AI for 公文: draft a reply 函 with 主旨, 說明 and 辦法",
+      "zh": "公文回覆 AI 範例：照主旨、說明、辦法草擬函"
+    },
+    "description": {
+      "en": "Reply to a government 公文 with AI: Claude drafts a 函 with 主旨, 說明 and 辦法 from the agency's letter and your facts. You check, stamp and send it.",
+      "zh": "用 AI 回覆機關公文：Claude 依來文和你的重點，照主旨、說明、辦法的格式草擬函，再由你核對、用印、發文。"
+    },
+    "queries": {
+      "en": [
+        "official letter reply format",
+        "government reply letter sample",
+        "chinese official letter format",
+        "ai official letter generator",
+        "ai formal letter"
+      ],
+      "zh": [
+        "公文 回覆 範例",
+        "公文 回覆 用語",
+        "公文寫法 函",
+        "公文 格式 函",
+        "公文 主旨 說明 辦法",
+        "公文 ai"
+      ]
+    }
+  },
+  "who": {
+    "en": "Office admin staff at a company that has to answer a letter from a government agency",
+    "zh": "公司裡要回覆政府機關來文的行政同仁"
+  },
+  "needs": {
+    "en": "- Any Claude plan. You can upload the agency's letter as a PDF or a photo.\n- For a Word file of the draft: **Create and edit files** turned on in Settings > Capabilities. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- The agency's letter, and your own answer to each point it raises.\n- Your company's letter template, stamps and whoever signs off. Claude drafts; you review, stamp and send.",
+    "zh": "- 任何 Claude 方案都可以。機關來文可以用 PDF 或照片上傳。\n- 想直接拿到 Word 檔：在「設定 > 功能」（Settings > Capabilities）打開「建立與編輯檔案」（Create and edit files）。Team 與 Enterprise 方案由擁有者在「組織設定 > 功能」管理。\n- 機關來文，以及你對來文每一點的回覆內容。\n- 公司的發文範本、印章，以及負責核准的人。Claude 寫草稿，由你核對、用印、發文。"
+  },
+  "body": {
+    "en": "A government letter (公文) from an agency arrives with a deadline and a format you rarely use. Claude can turn your reply into a draft in the usual 函 shape. The facts and the decision stay with you.\n\nThe format points below come from the Executive Yuan's 文書處理手冊 (September 2023 edition) and the 公文程式條例. The handbook is written for government agencies. Many companies follow the same shape when they reply, so use it unless the agency tells you otherwise.\n\n## Step 1: Read the incoming letter first\n\nMark these on the agency's letter:\n\n1. The 發文日期 and 發文字號. The handbook asks that a reply cite the incoming letter's date and number, so the agency can find the file.\n2. The deadline. A deadline for the reply is usually stated in the 主旨.\n3. What they ask for: an explanation, documents, a correction, a meeting.\n4. The 承辦人 and their phone number, the 附件, and the 正本 and 副本 lists.\n\nIf the letter is a 書函, the handbook uses that form for consultation, queries and general contact. It follows the same structure as a 函.\n\n## Step 2: Remove what Claude does not need\n\nCross out personal ID numbers, employee names and bank details before you upload. Keep the agency name and the letter's date and number. Read [Privacy basics](/learn/privacy-basics) first. If the matter is a penalty or a dispute, ask your lawyer or 會計師 before you answer at all.\n\n## Step 3: Write your answer in plain notes\n\nClaude only knows what you give it. For each point in the letter, write one or two lines: what happened, what you have done, what you will send and by when. List the documents you will attach.\n\n## Step 4: Ask for a 函 in three parts\n\nUpload the letter, paste your notes and use the prompt below. The handbook describes the three parts this way:\n\n- **主旨**: the purpose and what you expect, short and concrete, written straight after the colon with no numbered items. Closing phrases such as 請查照 go here.\n- **說明**: the facts and reasons that do not fit in the 主旨. The first item usually cites the agency's letter: 復 貴局○年○月○日○○字第○○號函.\n- **辦法**: specific requests to the recipient, only when you have some.\n\nThe handbook says one part is enough when one part does the job. Numbering is 一、, (一), 1, (1), each item one point. The 公文程式條例 asks for 國曆 dates and plain, clear wording.\n\n## Step 5: Fill in the header\n\nAdd the 受文者 (the agency's full name), the 發文日期, your own letter number if your company numbers its letters, the 速別, the 附件 and the 正本 and 副本. Use the full names of agencies. A 副本 goes to anyone who should know, such as your 會計師.\n\n## Step 6: Check, stamp and send\n\nCompare every date, number, name and law cited against the incoming letter and your files. The handbook asks writers to check these carefully. Then put it on your company template, have the person in charge approve it, stamp it and send it the way the agency asked. Keep a copy with the incoming letter.\n\nRelated: [Meeting minutes with owners and due dates](/learn/admin-meeting-minutes) · [An SOP your new colleague can follow](/learn/admin-sop-handbook)",
+    "zh": "機關來文通常有期限，公文格式又不是天天在用。Claude 可以把你的公文回覆重點寫成一般「函」的格式。事實內容和最後決定，都由你負責。\n\n下面的格式重點出自行政院《文書處理手冊》（112 年 9 月版）與《公文程式條例》。手冊是寫給政府機關用的，很多公司回文時也照同樣的格式；除非機關另有指示，照這個寫就好。\n\n## 第一步：先讀懂來文\n\n在機關來文上標出：\n\n1. 發文日期和發文字號。手冊要求復文要寫入來文機關的發文日期及字號，方便對方查案。\n2. 期限。復文期限通常寫在「主旨」裡。\n3. 對方要你做什麼：說明、補件、改正，還是開會。\n4. 承辦人和電話、附件，以及正本、副本的名單。\n\n如果來文是「書函」，依手冊，這種文用在磋商、徵詢意見或一般聯繫，結構和函一樣。\n\n## 第二步：拿掉 Claude 不需要的資料\n\n上傳前，先遮掉身分證字號、員工姓名和銀行帳號。機關名稱、來文日期和字號要留著。上傳前請先讀[隱私基本功](/learn/privacy-basics)。如果是裁罰或爭議案件，回文前先問律師或會計師。\n\n## 第三步：用白話寫下你的回覆重點\n\nClaude 只知道你告訴它的事。來文的每一點，各寫一兩行：發生了什麼、你已經做了什麼、會補什麼資料、什麼時候送。要附的文件也列出來。\n\n## 第四步：請它寫成三段式的函\n\n上傳來文、貼上你的重點，再用下面的提示。手冊對三段的說法如下：\n\n- **主旨**：行文目的與期望，具體扼要，文字緊接在冒號後面，不分項。「請查照」這類期望語放在這裡。\n- **說明**：主旨放不下的事實、來源或理由。第一項通常引述來文：「復 貴局○年○月○日○○字第○○號函」。\n- **辦法**：有具體要求要請對方處理時才寫。\n\n手冊也說，一段能寫完的，不必湊成兩段、三段。分項標號依序是「一、」「(一)」「１、」「(１)」，每項只講一件事。《公文程式條例》要求記明國曆年月日，文字簡淺明確。\n\n## 第五步：補上文頭資料\n\n補上受文者（機關全銜）、發文日期、公司自己的發文字號（如果公司有編號）、速別、附件、正本和副本。機關名稱寫全銜。需要知道這件事的人，例如你的會計師，可以列為副本。\n\n## 第六步：核對、用印、發文\n\n每個日期、字號、名稱和引用的法規，都要對照來文和你的檔案核一遍，手冊也要求這些要詳加核對。接著套進公司範本，給負責人核准、用印，依機關指定的方式送出。回文影本和來文放在一起歸檔。\n\n相關食譜：[有負責人與期限的會議紀錄](/learn/admin-meeting-minutes) · [新同事看得懂的 SOP](/learn/admin-sop-handbook)"
+  },
+  "tryIt": {
+    "en": "Upload the agency's letter, then paste this with your own notes.\n\n```\nThe attached PDF is a letter from 某市政府○○局 to our company.\nDraft our reply as a 函 in Traditional Chinese, in the format of the Executive Yuan 文書處理手冊.\n\nHeader: 受文者 (the agency's full name), 發文日期 in 民國 format, 發文字號: [our number or leave blank], 速別, 附件, 正本, 副本.\nBody:\n- 主旨: one or two sentences with our answer and a closing phrase such as 請查照. No numbered items.\n- 說明: item 一 cites their letter (date and 字號 exactly as on the letter). Then one point per item.\n- 辦法: only if we ask the agency to do something.\nUse 一、(一)、１、 numbering. Plain, short sentences.\n\nUse only the facts below. If something the letter asks for is missing from my notes, write [待補] and list it after the draft.\n\nMy notes:\n- [point 1 of their letter: what happened, what we did]\n- [documents we will attach]\n- [date we will send them]\n```",
+    "zh": "先上傳機關來文，再貼上下面這段，換成你自己的重點。\n\n```\n附件 PDF 是某市政府○○局寄給本公司的來文。\n請用繁體中文，依行政院《文書處理手冊》的格式，草擬本公司的回覆「函」。\n\n文頭：受文者（機關全銜）、發文日期（民國年月日）、發文字號：[本公司字號，沒有就留空]、速別、附件、正本、副本。\n本文：\n- 主旨：一兩句話寫出我們的回覆和「請查照」這類期望語，不分項。\n- 說明：第一項引述來文，日期和字號照來文原樣寫。之後每項只講一件事。\n- 辦法：只有需要請機關處理事情時才寫。\n分項用「一、」「(一)」「１、」。句子簡短清楚。\n\n只能用下面的資料。來文要求但我的重點裡沒有的內容，請寫 [待補]，並在草稿後面列出來。\n\n我的回覆重點：\n- [來文第一點：發生了什麼、我們做了什麼]\n- [要附的文件]\n- [預計送出的日期]\n```"
+  },
+  "result": {
+    "en": "A draft with a header, a 主旨 that answers in one or two sentences, a 說明 whose first item cites the agency's letter date and number exactly, and a 辦法 only if you asked for something. Every fact comes from your notes, and anything missing is marked [待補]. Check it by putting the incoming letter beside the draft: each request in the letter should have an answer, and each date and 字號 should match.",
+    "zh": "一份有文頭的草稿：主旨用一兩句話回覆，說明第一項正確引述來文的日期和字號，有要求才出現辦法。每個事實都來自你的重點，缺的地方標了 [待補]。查證方式：把來文和草稿並排，來文的每一項要求都要有回覆，每個日期和字號都要一致。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking Claude to \"reply to this 公文\" with no notes. It then writes polite sentences with facts it guessed, such as dates or documents you never promised. Give it your answer point by point, tell it to mark gaps as [待補], and check every date and number against the incoming letter before anyone stamps it.",
+    "zh": "最常見的錯誤，是只丟一句「幫我回這份公文」，沒給回覆重點。Claude 就會寫出客氣但內容是猜的句子，例如你沒答應過的日期或文件。把你的回覆逐點給它，要求缺的地方標 [待補]，用印前再把每個日期和字號對照來文核一遍。"
+  },
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ey.gov.tw/File/2549CDCFAACC57E1?A=C",
+      "note": "行政院《文書處理手冊》112 年 9 月版: 函 and 書函 uses; 主旨、說明、辦法 rules; one part is enough when it does the job; numbering and half-width digits; reply cites the incoming letter's 發文日期及字號; check dates and numbers; 正本、副本 written as full names; 速別; deadlines in the 主旨"
+    },
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030018",
+      "note": "公文程式條例: 函 for replies between agencies and the public (art. 2); 國曆 dates and 發文字號 (art. 6); 簡淺明確 wording (art. 8); 副本 (art. 9); 附件 numbering (art. 10)"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "PDF and image uploads"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "Create and edit files setting in Settings > Capabilities; Team and Enterprise owners manage it in Organization settings > Capabilities; Claude can create .docx files"
+    }
+  ]
+}

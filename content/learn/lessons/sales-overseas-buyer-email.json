@@ -11,6 +11,33 @@
     "en": "How to write a sales email to an overseas buyer in English or Japanese with AI: give Claude the facts in Chinese, ask for native-sounding drafts, then check them with a back-translation.",
     "zh": "英文、日文業務信怎麼寫：用中文把重點交給 Claude，請它寫出道地的英文和日文版本，再請它翻回中文核對意思。"
   },
+  "seo": {
+    "title": {
+      "en": "AI sales email to overseas buyers in English and Japanese",
+      "zh": "英文與日文業務信：用 AI 寫給海外買家"
+    },
+    "description": {
+      "en": "Write a sales email to an overseas buyer in English or Japanese with AI: give Claude the facts in Chinese and check the drafts by back-translation.",
+      "zh": "用 AI 寫英文、日文業務信和開發信：用中文交代重點，請 Claude 寫出道地版本，再翻回中文核對意思。"
+    },
+    "queries": {
+      "en": [
+        "ai sales email generator",
+        "introduction email to buyer",
+        "email to buyer for new order",
+        "japanese business email example",
+        "japanese business email format"
+      ],
+      "zh": [
+        "開發信",
+        "開發信範本",
+        "英文開發信 範例",
+        "商業 英文 書信 範例",
+        "日文商業書信範例",
+        "日文 email 格式"
+      ]
+    }
+  },
   "who": {
     "en": "Sales and export staff who write to buyers abroad",
     "zh": "需要寫信給國外買家的業務和外銷人員"
@@ -20,8 +47,8 @@
     "zh": "- 任何 Claude 方案都可以。\n- 這次要談的重點：產品、規格、最低訂購量、價格條件、交期。\n- 重要的信，最好有一位該語言很好的同事幫忙看。"
   },
   "body": {
-    "en": "You will write the facts once in Chinese and get an English email and a Japanese email that read as if a native speaker wrote them. Then you will check that both say what you meant.\n\n## Step 1: Write the facts in Chinese\n\nList what the buyer must know, one fact per line:\n\n- product and specification\n- minimum order quantity\n- price and terms, for example USD per unit, FOB 基隆\n- lead time and sample policy\n- what you want next: a call, a sample request, a reply by a date\n\nWrite numbers with their units and currency. \"100\" is unclear. \"100 pcs\" and \"USD 2.40 per pc\" are clear.\n\n## Step 2: Name both languages and the reader\n\nAnthropic's guidance is to state the input and output languages explicitly, and to ask for idiomatic writing as a native speaker would write it. Tell Claude who the reader is: a purchasing manager at a mid-size distributor in Osaka, a first contact or an existing buyer. The reader decides the tone.\n\n## Step 3: Ask for the right level of politeness\n\nFor Japanese, say how formal you want it. A first email to a company usually needs a formal business style, with a standard opening and closing. For English, ask for short paragraphs and one clear request. Anthropic also suggests keeping cultural and regional context in mind.\n\n## Step 4: Get a back-translation\n\nAsk Claude to translate each draft back into Traditional Chinese, sentence by sentence. Read the back-translation against your facts. If a number, a date or a promise changed, fix the facts and ask again.\n\n## Step 5: Check the details that cause trouble\n\n1. Dates: write them as 15 January 2027 in English. Japanese uses 2027年1月15日.\n2. Currency: say USD, JPY or NTD every time.\n3. Company names: use the buyer's own spelling from their website or business card.\n4. Names: in Japanese, use the family name with 様.\n\nFor an important first offer, ask a colleague who reads the language to look at it once. Then save the final version as a template for the next buyer.\n\nRead [Writing a clear request](/learn/writing-a-clear-request) for more on giving Claude context.\n\nRelated: [A one-page brief before a customer visit](/learn/sales-customer-visit-brief) · [From a price list to a 報價單](/learn/sales-price-list-to-quote)",
-    "zh": "這份食譜帶你用中文把重點寫一次，拿到讀起來像母語人士寫的英文信和日文信，再確認兩封信說的都是你的意思。\n\n## 第一步：用中文寫出重點\n\n列出買家一定要知道的事，一行一個：\n\n- 產品和規格\n- 最低訂購量\n- 價格和條件，例如每個多少美元、FOB 基隆\n- 交期和樣品規則\n- 你希望的下一步：通個電話、索取樣品、在某個日期前回覆\n\n數字要加單位和幣別。只寫「100」不清楚，「100 個」「每個 2.40 美元」才清楚。\n\n## 第二步：說清楚兩種語言和收信人\n\nAnthropic 的建議是明確寫出輸入和輸出的語言，並請它用母語人士的道地說法寫。也告訴 Claude 收信人是誰：大阪一家中型經銷商的採購經理、第一次聯絡還是老客戶。收信人決定語氣。\n\n## 第三步：指定禮貌的程度\n\n日文要說清楚多正式。第一次寫給一家公司，通常需要正式的商業書信體，有固定的開頭和結尾。英文則請它分短段落、只提一個明確的請求。Anthropic 也建議把文化和地區背景考慮進去。\n\n## 第四步：請它翻回中文\n\n請 Claude 把每封草稿逐句翻回繁體中文。拿回譯內容和你的重點對照。數字、日期或承諾有變，就修改重點再請它重寫。\n\n## 第五步：核對最容易出錯的細節\n\n1. 日期：英文寫成 15 January 2027，日文寫成 2027年1月15日。\n2. 幣別：每次都寫 USD、JPY 或 NTD。\n3. 公司名稱：照對方官網或名片上的拼法。\n4. 稱呼：日文用對方的姓加「様」。\n\n重要的第一次報價，請一位懂該語言的同事看過一次。定稿後存成範本，下一位買家可以直接用。\n\n想多了解怎麼給 Claude 背景資訊，請看[寫出清楚的請求](/learn/writing-a-clear-request)。\n\n相關食譜：[拜訪客戶前的一頁簡報](/learn/sales-customer-visit-brief) · [從價目表到報價單](/learn/sales-price-list-to-quote)"
+    "en": "You will write the facts once in Chinese and get an English sales email and a Japanese sales email to your overseas buyer that read as if a native speaker wrote them. Then you will check that both say what you meant.\n\n## Step 1: Write the facts in Chinese\n\nList what the buyer must know, one fact per line:\n\n- product and specification\n- minimum order quantity\n- price and terms, for example USD per unit, FOB 基隆\n- lead time and sample policy\n- what you want next: a call, a sample request, a reply by a date\n\nWrite numbers with their units and currency. \"100\" is unclear. \"100 pcs\" and \"USD 2.40 per pc\" are clear.\n\n## Step 2: Name both languages and the reader\n\nAnthropic's guidance is to state the input and output languages explicitly, and to ask for idiomatic writing as a native speaker would write it. Tell Claude who the reader is: a purchasing manager at a mid-size distributor in Osaka, a first contact or an existing buyer. The reader decides the tone.\n\n## Step 3: Ask for the right level of politeness\n\nFor Japanese, say how formal you want it. A first email to a company usually needs a formal business style, with a standard opening and closing. For English, ask for short paragraphs and one clear request. Anthropic also suggests keeping cultural and regional context in mind.\n\n## Step 4: Get a back-translation\n\nAsk Claude to translate each draft back into Traditional Chinese, sentence by sentence. Read the back-translation against your facts. If a number, a date or a promise changed, fix the facts and ask again.\n\n## Step 5: Check the details that cause trouble\n\n1. Dates: write them as 15 January 2027 in English. Japanese uses 2027年1月15日.\n2. Currency: say USD, JPY or NTD every time.\n3. Company names: use the buyer's own spelling from their website or business card.\n4. Names: in Japanese, use the family name with 様.\n\nFor an important first offer, ask a colleague who reads the language to look at it once. Then save the final version as a template for the next buyer.\n\nRead [Writing a clear request](/learn/writing-a-clear-request) for more on giving Claude context.\n\nRelated: [A one-page brief before a customer visit](/learn/sales-customer-visit-brief) · [From a price list to a 報價單](/learn/sales-price-list-to-quote)",
+    "zh": "這份食譜帶你用中文把重點寫一次，拿到讀起來像母語人士寫的英文業務信和日文業務信，寄給海外買家之前，再確認兩封信說的都是你的意思。\n\n## 第一步：用中文寫出重點\n\n列出買家一定要知道的事，一行一個：\n\n- 產品和規格\n- 最低訂購量\n- 價格和條件，例如每個多少美元、FOB 基隆\n- 交期和樣品規則\n- 你希望的下一步：通個電話、索取樣品、在某個日期前回覆\n\n數字要加單位和幣別。只寫「100」不清楚，「100 個」「每個 2.40 美元」才清楚。\n\n## 第二步：說清楚兩種語言和收信人\n\nAnthropic 的建議是明確寫出輸入和輸出的語言，並請它用母語人士的道地說法寫。也告訴 Claude 收信人是誰：大阪一家中型經銷商的採購經理、第一次聯絡還是老客戶。收信人決定語氣。\n\n## 第三步：指定禮貌的程度\n\n日文要說清楚多正式。第一次寫給一家公司，通常需要正式的商業書信體，有固定的開頭和結尾。英文則請它分短段落、只提一個明確的請求。Anthropic 也建議把文化和地區背景考慮進去。\n\n## 第四步：請它翻回中文\n\n請 Claude 把每封草稿逐句翻回繁體中文。拿回譯內容和你的重點對照。數字、日期或承諾有變，就修改重點再請它重寫。\n\n## 第五步：核對最容易出錯的細節\n\n1. 日期：英文寫成 15 January 2027，日文寫成 2027年1月15日。\n2. 幣別：每次都寫 USD、JPY 或 NTD。\n3. 公司名稱：照對方官網或名片上的拼法。\n4. 稱呼：日文用對方的姓加「様」。\n\n重要的第一次報價，請一位懂該語言的同事看過一次。定稿後存成範本，下一位買家可以直接用。\n\n想多了解怎麼給 Claude 背景資訊，請看[寫出清楚的請求](/learn/writing-a-clear-request)。\n\n相關食譜：[拜訪客戶前的一頁簡報](/learn/sales-customer-visit-brief) · [從價目表到報價單](/learn/sales-price-list-to-quote)"
   },
   "tryIt": {
     "en": "Replace the facts with your own and send this in a new chat.\n\n```\nI am a sales rep at a fastener maker in Taichung, Taiwan.\nWrite a first email to a purchasing manager, Mr. Tanaka, at a mid-size hardware distributor in Osaka.\nFacts:\n- Product: M8 stainless steel hex screws, SUS304\n- Minimum order: 5,000 pcs\n- Price: USD 0.12 per pc, FOB Keelung\n- Lead time: 30 days after order; free samples of 50 pcs\n- Next step: ask if he would like samples, reply by 15 January 2027\n\n1. Write the email in English, as a native speaker would write it. Short paragraphs, one clear request.\n2. Write the same email in Japanese, in formal business style for a first contact (敬語), as a native speaker would write it.\n3. Translate each draft back into Traditional Chinese, sentence by sentence, so I can check the meaning.\n4. List any fact you changed or were unsure about.\n```",

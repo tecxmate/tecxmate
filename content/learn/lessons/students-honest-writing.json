@@ -1,0 +1,80 @@
+{
+  "slug": "students-honest-writing",
+  "track": "students",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Writing a report with AI and keeping it your own work",
+    "zh": "用 AI 寫報告，作品仍是你自己的"
+  },
+  "summary": {
+    "en": "How to use AI for a school report honestly: check your teacher's AI rules, write the sentences yourself, ask Claude for feedback, keep your drafts and disclose your AI use.",
+    "zh": "用 AI 寫報告會不會被當成抄襲？先看老師的 AI 規定，句子自己寫，請 Claude 給回饋，留下草稿，並說明你怎麼用了 AI。"
+  },
+  "who": {
+    "en": "Students writing a report, essay or 專題 for a class",
+    "zh": "要交報告、作文或專題的學生"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- Your teacher's rules on AI use for this assignment, from the syllabus or by asking.\n- A place to save dated drafts: a folder on your computer or your school's cloud drive.",
+    "zh": "- 任何 Claude 方案都可以。\n- 老師對這份作業的 AI 使用規定，從課程大綱找，或直接問老師。\n- 存放每一版草稿的地方：電腦裡的資料夾，或學校的雲端硬碟。"
+  },
+  "body": {
+    "en": "This recipe shows how to write a school report with AI and keep it your own work. Use AI to understand the topic, test your ideas and get feedback on your draft. Write the sentences yourself, keep your drafts and say how you used AI. Many students ask: is it cheating to use AI for a report? The answer depends on your teacher's rules, so start there.\n\n## Step 1: Read the rules for this assignment\n\nLook in the syllabus or the assignment sheet for a line about AI. If you find none, ask your teacher in one short message: 「老師好，這份報告可以用 AI 討論想法或檢查文法嗎？需要註明嗎？」 Rules can differ between schools, courses and even assignments. Write down the answer and keep it with your drafts.\n\nAnthropic's guide for students on Claude for Education accounts says the same: follow your school's academic integrity policies, and do not use Claude to complete work you are expected to do on your own.\n\n## Step 2: Use Claude to understand the topic\n\nAsk Claude to explain the background in plain words, give two or three ways to look at the question, and list terms you should know. Then read real sources: the textbook, library databases, articles your teacher assigned. Claude can write a reference that looks real and does not exist, so every source you cite must be one you found and opened yourself. See [Checking an answer before you trust it](/learn/checking-answers).\n\n## Step 3: Write your outline and draft yourself\n\nWrite your thesis in one sentence, then an outline, then the first draft. It can be rough. Save it as a dated file, such as 報告_v1_1210.docx. Each time you revise, save a new version. Drafts show your thinking and your progress, and they are your proof if anyone asks how you wrote it.\n\n## Step 4: Ask for feedback without a rewrite\n\nPaste your draft with the prompt below. It asks Claude to point out problems and ask questions, and to leave the writing to you. Good feedback names a paragraph and says what is unclear, what claim needs evidence, or where the argument jumps.\n\nRevise in your own words. If a suggestion does not fit your idea, skip it. You are the author.\n\n## Step 5: Keep a short AI log\n\nKeep a note beside your drafts: the date, what you asked and what you used. For example: 「12/10 請 Claude 解釋邊際成本；12/12 請它檢查第二段的邏輯，我改寫了結論」. Some teachers ask for this. It also makes Step 6 easy.\n\n## Step 6: Disclose your AI use\n\nAdd a short statement at the end of the report, in the form your teacher asks for. A plain example: 「本報告使用 Claude 協助理解背景知識並檢查段落邏輯，所有文字由我撰寫，參考資料皆由我查證。」 If your teacher uses a citation style such as APA or MLA, ask which format they want for AI use.\n\nRelated: [Reading an English paper faster](/learn/students-reading-papers) · [Practising English conversation and writing](/learn/students-english-practice)",
+    "zh": "這份食譜教你用 AI 寫學校報告，同時讓作品仍是你自己的。AI 用來理解主題、檢驗想法、對草稿給回饋；句子自己寫，草稿自己留，最後說明你怎麼用了 AI。很多學生會問：用 AI 寫報告算不算作弊？答案取決於老師的規定，所以從規定開始。\n\n## 第一步：看這份作業的規定\n\n在課程大綱或作業說明裡找有關 AI 的那一句。找不到，就傳一則簡短的訊息問老師：「老師好，這份報告可以用 AI 討論想法或檢查文法嗎？需要註明嗎？」不同學校、不同課程，甚至不同作業，規定都可能不同。把老師的回覆記下來，跟草稿放在一起。\n\nAnthropic 給 Claude for Education 學生的使用指南也這樣寫：遵守學校的學術倫理規範，應該獨立完成的作業，不要交給 Claude 做。\n\n## 第二步：用 Claude 理解主題\n\n請 Claude 用白話說明背景，提出兩三種看這個問題的角度，列出你應該知道的名詞。接著去讀真正的資料：課本、圖書館資料庫、老師指定的文章。Claude 可能寫出看起來很真、其實不存在的參考文獻，所以你引用的每一筆資料，都必須是你自己找到、親自打開過的。請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第三步：大綱和初稿自己寫\n\n先用一句話寫出你的論點，再寫大綱，再寫初稿。寫得粗糙也沒關係。存成有日期的檔案，例如 報告_v1_1210.docx。每改一次，就另存新版本。草稿記錄了你的想法和進度，有人問你怎麼寫的，它就是證明。\n\n## 第四步：請它給回饋，不要代寫\n\n把草稿和下面的指令一起貼上。這段指令請 Claude 指出問題、提出疑問，文字留給你自己改。好的回饋會指出是哪一段、哪裡不清楚、哪個說法需要證據，或論證在哪裡跳太快。\n\n用自己的話修改。建議跟你的想法不合，就不要採用。作者是你。\n\n## 第五步：留一份簡短的 AI 紀錄\n\n在草稿旁邊留一份筆記：日期、你問了什麼、用了什麼。例如：「12/10 請 Claude 解釋邊際成本；12/12 請它檢查第二段的邏輯，我改寫了結論」。有些老師會要求這份紀錄，它也讓第六步變得簡單。\n\n## 第六步：註明你的 AI 使用方式\n\n在報告最後加一段簡短說明，格式照老師要求。一個簡單的例子：「本報告使用 Claude 協助理解背景知識並檢查段落邏輯，所有文字由我撰寫，參考資料皆由我查證。」如果老師要求 APA 或 MLA 等引用格式，問老師 AI 的使用要用哪種格式註明。\n\n相關食譜：[更快讀懂英文論文](/learn/students-reading-papers) · [練習英文口說與寫作](/learn/students-english-practice)"
+  },
+  "tryIt": {
+    "en": "Paste your own draft below the prompt.\n\n```\nYou are a writing tutor. Here is my draft for a class report. The assignment is: [one line].\nGive feedback only. Do not rewrite my sentences and do not write new paragraphs.\nFor each paragraph:\n- One thing that works.\n- One thing that is unclear or needs evidence, as a question I should answer.\nThen tell me:\n- Whether my thesis is clear in one sentence.\n- Where the argument jumps or repeats.\nKeep it short. Reply in Traditional Chinese.\n\nMy draft:\n[paste your draft]\n```",
+    "zh": "把你自己的草稿貼在指令下面。\n\n```\n你是寫作家教。下面是我課堂報告的草稿，作業題目是：[一句話]。\n只給回饋，不要改寫我的句子，也不要幫我寫新段落。\n每一段：\n- 一個寫得好的地方。\n- 一個不清楚或需要證據的地方，用一個我應該回答的問題來表達。\n最後告訴我：\n- 我的論點能不能用一句話說清楚。\n- 論證在哪裡跳太快或重複。\n簡短就好，用繁體中文回答。\n\n我的草稿：\n[貼上你的草稿]\n```"
+  },
+  "result": {
+    "en": "Feedback per paragraph with one strength and one question, a note on your thesis and on gaps in the argument, and none of your sentences rewritten. Check it by answering each question in your own words in the next draft, and by confirming that every source in your report is one you opened yourself.",
+    "zh": "每一段有一個優點和一個問題，另外針對論點和論證漏洞給意見，而且沒有改寫你的任何句子。查證方式：下一版草稿用自己的話回答每一個問題，並確認報告裡的每一筆資料都是你親自打開過的。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking Claude to write the report, then editing a few words. The work is no longer yours, and the references may not exist. Write the draft yourself, ask for feedback only, keep dated drafts and an AI log, and disclose your use the way your teacher asks.",
+    "zh": "最常見的錯誤，是請 Claude 直接寫報告，再改幾個字交出去。這樣作品就不是你的了，參考文獻也可能根本不存在。草稿自己寫，只請它給回饋，留下有日期的草稿和 AI 紀錄，並照老師的要求說明你怎麼用了 AI。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university",
+      "note": "Claude for Education accounts include Projects and file uploads; follow your university's academic integrity policies; check with your university for its own guidelines"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "note": "Claude can give incorrect or misleading answers, including quotes with no basis in fact; do not rely on it as a single source of truth"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "Use AI for a school report honestly, step by step",
+      "zh": "用 AI 寫報告：不抄襲的正確用法"
+    },
+    "description": {
+      "en": "Use AI for a school report without cheating: check your teacher's rules, write it yourself, get feedback from Claude, keep drafts and disclose AI use.",
+      "zh": "用 AI 寫報告先看老師規定，句子自己寫，請 Claude 只給回饋，保留草稿並註明 AI 使用方式。"
+    },
+    "queries": {
+      "en": [
+        "is it cheating to use ai for homework",
+        "how to use ai responsibly as a student",
+        "how to use ai ethically as a student",
+        "how to cite ai use",
+        "ai essay writing",
+        "is it cheating to use ai for ideas"
+      ],
+      "zh": [
+        "用ai寫報告",
+        "ai 寫報告",
+        "用ai寫報告 dcard",
+        "ai 寫作業",
+        "ai 寫報告 推薦",
+        "學生 ai"
+      ]
+    }
+  }
+}

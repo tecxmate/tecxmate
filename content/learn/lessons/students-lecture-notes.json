@@ -1,0 +1,85 @@
+{
+  "slug": "students-lecture-notes",
+  "track": "students",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Study notes from a lecture recording",
+    "zh": "把課堂錄音整理成讀書筆記"
+  },
+  "summary": {
+    "en": "Turn a lecture recording into study notes with AI: ask your teacher first, make a transcript, then have Claude sort it into notes, key terms and review questions.",
+    "zh": "上課錄音轉文字之後，用 AI 整理成讀書筆記：先問老師能不能錄，再把逐字稿交給 Claude，整理出重點、名詞和複習題。"
+  },
+  "who": {
+    "en": "High school and university students who review lectures",
+    "zh": "需要複習上課內容的高中生與大學生"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Projects are available on all plans; a Free account can have up to five.\n- Your teacher's permission to record the class.\n- A transcript of the recording as a text file. Claude's upload list covers documents and images, so you turn the audio into text first (Step 2).\n- The slides or handout as a PDF, if the teacher shares them.",
+    "zh": "- 任何 Claude 方案都可以。所有方案都能用專案（Projects），免費帳號最多五個。\n- 老師同意你錄音。\n- 錄音的逐字稿，存成文字檔。Claude 可以上傳的是文件和圖片，所以要先把錄音轉成文字（第二步）。\n- 老師有給投影片或講義的話，準備 PDF 檔。"
+  },
+  "body": {
+    "en": "This recipe shows how to turn a lecture recording into study notes with AI. You record with permission, make a transcript, and ask Claude to sort it into notes, key terms and questions you can review with. It works for a 高中 class, a university lecture or an online course video.\n\n## Step 1: Ask before you record\n\nAsk your teacher before the class, in person or by message. Some teachers say yes for personal study only. Some courses do not allow recording at all. Your classmates' voices are on the recording too, so keep it to yourself and never post it. Check your school's rules on recording and on AI use as well; they can differ from course to course.\n\n## Step 2: Turn the recording into text\n\nClaude reads documents and images, so you need a transcript first. Use a transcription tool your school allows. On a Mac, SkyTecx from TECXMATE turns an audio file (.mp3, .wav, .m4a or .mp4) into text with times, and the speech is handled on your Mac. Save the result as a .txt file named by course and date, such as 經濟學_1210.txt.\n\nRead the first minute of the transcript. Names, formulas and English terms are often misheard, such as 邊際效用 written with the wrong characters. Fix the ones you notice.\n\n## Step 3: Make one project per course\n\nCreate a project named after the course, such as 經濟學原理. Put the slides and the syllabus in the project's files, so every chat in it can use them. In the project instructions, say your level and the language you want: 「我是大一學生，筆記用繁體中文，專有名詞附英文」.\n\n## Step 4: Ask for notes in a fixed shape\n\nStart a chat in the project, upload the transcript and use the prompt below. A fixed shape makes every week's notes look the same, which helps when you review for 期中考.\n\nAsk Claude to add the transcript time beside each point. Then you can jump to that minute in the recording when a point looks odd.\n\n## Step 5: Check the notes against the class\n\n1. Compare the outline with the slides. Anything on the slides that is missing from the notes, ask about it.\n2. Listen again to any point you do not remember the teacher saying.\n3. Fix wrong terms in the notes and in the transcript.\n\nA transcript can mishear a word, and a summary can drop the one example your teacher stressed. Your own memory of the class is the best check.\n\n## Step 6: Study from the notes\n\nCover the answers and try the review questions yourself. Write your answer first, then compare. When you get one wrong, ask Claude to explain that point again with a different example. The notes are a tool for review; the learning happens when you answer on your own.\n\nRelated: [Practice questions for your next exam](/learn/students-exam-practice) · [Reading an English paper faster](/learn/students-reading-papers)",
+    "zh": "這份食譜教你用 AI 把課堂錄音整理成讀書筆記。先取得同意再錄音，把錄音轉成逐字稿，再請 Claude 整理成重點、名詞和可以拿來複習的題目。高中的課、大學的課或線上課程影片都適用。\n\n## 第一步：錄音前先問老師\n\n上課前當面或傳訊息問老師。有的老師同意你錄來自己複習，有的課完全不能錄。錄音裡也有同學的聲音，所以只留給自己用，不要上傳或分享。也看一下學校對錄音和 AI 使用的規定，不同課程可能不一樣。\n\n## 第二步：把錄音轉成文字\n\nClaude 讀的是文件和圖片，所以要先有逐字稿。用學校允許的轉文字工具就可以。用 Mac 的話，TECXMATE 的 SkyTecx 可以把錄音檔（.mp3、.wav、.m4a 或 .mp4）轉成附時間的文字，語音在你的 Mac 上處理。轉好存成 .txt 檔，用課名和日期命名，例如 經濟學_1210.txt。\n\n先讀逐字稿的第一分鐘。人名、公式和英文名詞常常被聽錯，例如「邊際效用」被寫成同音的錯字。看到就順手改掉。\n\n## 第三步：一門課開一個專案\n\n用課名建立專案，例如「經濟學原理」。把投影片和課程大綱放進專案的檔案區，這樣專案裡每個對話都用得到。專案指示裡寫清楚你的程度和想要的語言：「我是大一學生，筆記用繁體中文，專有名詞附英文」。\n\n## 第四步：請它照固定格式整理\n\n在專案裡開新對話，上傳逐字稿，貼上下面的指令。每週都用同一個格式，筆記看起來一致，準備期中考時比較好複習。\n\n請 Claude 在每個重點旁邊標上逐字稿的時間。哪個重點看起來怪怪的，就可以直接跳到錄音那一分鐘去聽。\n\n## 第五步：對照上課內容檢查\n\n1. 把大綱和投影片對一遍。投影片上有、筆記裡沒有的，就再問它。\n2. 你不記得老師講過的重點，回去重聽一次。\n3. 把筆記和逐字稿裡的錯字一起改掉。\n\n逐字稿可能聽錯字，摘要也可能漏掉老師特別強調的那個例子。你自己上課的記憶，是最好的檢查。\n\n## 第六步：用筆記讀書\n\n把答案遮起來，自己先作答複習題，寫完再對照。答錯的地方，請 Claude 換一個例子再解釋一次。筆記是複習的工具，真正學會是在你自己作答的時候。\n\n相關食譜：[為下一次考試出練習題](/learn/students-exam-practice) · [更快讀懂英文論文](/learn/students-reading-papers)"
+  },
+  "tryIt": {
+    "en": "Upload the transcript in a chat inside the course project, then send this.\n\n```\nThis is the transcript of today's lecture (attached). The slides are in the project files.\nMake study notes in Traditional Chinese, with English terms in brackets.\n1. An outline by topic, in the order the teacher taught it, with the transcript time beside each point.\n2. Key terms: each with a one-line meaning in plain words.\n3. Every example the teacher gave, in one or two lines each.\n4. Anything the teacher said to remember or review, quoted with its time.\n5. Eight review questions with answers at the very end.\nUse only what is in the transcript and slides. If a part of the transcript is unclear, mark it [聽不清楚] and do not guess.\n```",
+    "zh": "在課程專案裡開對話，上傳逐字稿，再送出這段。\n\n```\n附件是今天上課的逐字稿，投影片在專案檔案裡。\n請整理成讀書筆記，用繁體中文，專有名詞後面括號附英文。\n1. 依老師上課的順序列出大綱，每個重點旁邊標上逐字稿的時間。\n2. 重要名詞：每個用一句白話說明意思。\n3. 老師舉過的每個例子，各用一兩句話寫下來。\n4. 老師說要記住或要複習的地方，附時間引用原話。\n5. 八題複習題，答案統一放在最後面。\n只用逐字稿和投影片裡有的內容。逐字稿不清楚的地方標 [聽不清楚]，不要自己猜。\n```"
+  },
+  "result": {
+    "en": "An outline in the order of the class, with times you can check in the recording, a list of terms with short meanings, the teacher's examples, and review questions with answers at the end. Check it by comparing the outline with the slides and listening again to any point you do not remember. Any [聽不清楚] marks show where the transcript needs fixing.",
+    "zh": "一份依上課順序排列的大綱，附可以回去錄音裡查的時間，加上名詞與簡短說明、老師舉的例子，以及答案放在最後的複習題。查證方式：大綱跟投影片對一遍，不記得老師講過的重點就重聽。出現 [聽不清楚] 的地方，就是逐字稿要修的地方。"
+  },
+  "mistake": {
+    "en": "The common mistake is reading the summary and skipping the class, then finding that a misheard term or a missing example cost you points. Keep the transcript times in the notes, check them against the slides, and answer the review questions yourself before you look at the answers.",
+    "zh": "最常見的錯誤，是只看摘要、不管上課內容，結果因為一個聽錯的名詞或漏掉的例子被扣分。筆記裡保留逐字稿時間，對照投影片檢查，複習題先自己作答再看答案。"
+  },
+  "basics": [
+    "working-with-files",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "Supported upload types (PDF, DOCX, CSV, TXT and others; images); up to 20 files per chat; Claude reads visuals in PDFs of 100 pages or fewer and text only from 101 to 1000 pages; files can go in a project's Files section"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+      "note": "Projects available to all users, Free accounts up to five projects; project instructions apply only to chats in that project"
+    },
+    {
+      "url": "https://www.tecxmate.com/products/skytecx",
+      "note": "SkyTecx: Mac app; turns audio files (.mp3, .wav, .m4a, .mp4) into text with times (.txt, .srt); speech understood on the computer"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI lecture notes: a lecture recording to study notes",
+      "zh": "AI 筆記整理：上課錄音變成讀書筆記"
+    },
+    "description": {
+      "en": "Turn a lecture recording into study notes with AI: get permission, make a transcript, and ask Claude for an outline, key terms and review questions.",
+      "zh": "上課錄音轉文字後，用 Claude 整理成大綱、重要名詞和複習題。附可以直接複製的指令。"
+    },
+    "queries": {
+      "en": [
+        "ai lecture notes",
+        "ai notes from lecture recording",
+        "ai study notes generator",
+        "how to take notes from recorded lectures",
+        "ai lecture notes summarizer",
+        "ai study notes prompt"
+      ],
+      "zh": [
+        "上課錄音 轉文字",
+        "課堂錄音 ai",
+        "錄音整理成筆記",
+        "ai 筆記整理",
+        "ai 筆記 重點 整理",
+        "逐字稿 ai 整理",
+        "課堂錄音筆記"
+      ]
+    }
+  }
+}

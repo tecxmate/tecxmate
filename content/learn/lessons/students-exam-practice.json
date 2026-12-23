@@ -1,0 +1,94 @@
+{
+  "slug": "students-exam-practice",
+  "track": "students",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Practice questions for your next exam",
+    "zh": "為下一次考試出練習題"
+  },
+  "summary": {
+    "en": "Use AI to make practice questions from your own notes and textbook: Claude quizzes you one question at a time, explains your mistakes, and you check the answers in the book.",
+    "zh": "用 AI 出練習題：把自己的筆記和課本章節交給 Claude，讓它一次出一題考你、解釋錯在哪，答案再回課本查證。"
+  },
+  "who": {
+    "en": "Students preparing for a 期中考, 期末考, 會考 or 學測",
+    "zh": "準備期中考、期末考、會考或學測的學生"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- Your own study material: notes, a textbook chapter as PDF or photos, or a worksheet from your teacher.\n- The exam scope (範圍) your teacher gave.\n- Optional: an interactive quiz as an artifact. Artifacts work on every plan with code execution and file creation turned on in settings.",
+    "zh": "- 任何 Claude 方案都可以。\n- 你自己的讀書材料：筆記、課本章節的 PDF 或照片、老師發的講義或學習單。\n- 老師公布的考試範圍。\n- 選用：做成可以互動的測驗（Artifact）。所有方案都能用，需要在設定裡開啟程式碼執行與檔案建立。"
+  },
+  "body": {
+    "en": "This recipe shows how to use AI to make practice questions for an exam from your own material. Claude asks you one question at a time, waits for your answer and explains what you got wrong. You end up with a list of weak points to study, built from the chapters in your 範圍.\n\n## Step 1: Gather material for the scope\n\nCollect what the exam covers: your notes, the textbook pages and any worksheet from your teacher. Take clear photos of printed pages, one page per photo, or upload the PDF. Write down the scope in one line, such as 「第三章到第五章，期中考」.\n\nYour own material keeps the questions close to what your class learned. A question from general knowledge may use a method your teacher never taught.\n\n## Step 2: Make a project for the subject\n\nCreate a project per subject, such as 高二數學 or 普通化學. Upload the chapters to the project files. In the instructions, write your grade, the exam type and the language of the exam. A project keeps one subject's material and chats together through the semester.\n\n## Step 3: Ask to be quizzed one question at a time\n\nUse the prompt below. The key rule is one question at a time, with the answer held back until you reply. When Claude prints ten questions and answers at once, it is easy to read the answers and feel ready.\n\nMix the types your exam uses: multiple choice, short answer, calculation. For 學測 or 會考 practice, say the subject and ask for questions that use only your uploaded chapters. Claude knows nothing about what this year's exam will ask, so treat every question as practice on the topic.\n\n## Step 4: Answer, then read the explanation\n\nType your answer, even a guess. When you are wrong, ask Claude to explain the step you missed, then ask for a similar question to try again. When you are right but unsure, say so; that point needs review as well.\n\n## Step 5: Check answers against the book\n\nAI-made questions can have mistakes: a wrong answer key, two correct choices, or a value that does not match your textbook. For each question you got wrong, find the page in your book that covers it. If the book and Claude disagree, trust the book and ask your teacher.\n\n## Step 6: Keep a list of weak points\n\nAt the end, ask for a short list of topics you missed, with the textbook page for each. Study those, then come back on another day for a new round on only those topics.\n\nIf your school gives you a Claude for Education account, it includes a learning mode inside Projects. Anthropic describes it as guiding your reasoning with questions such as 「你會怎麼解這題？」 before giving an answer.\n\nRelated: [Study notes from a lecture recording](/learn/students-lecture-notes) · [Practising English conversation and writing](/learn/students-english-practice)",
+    "zh": "這份食譜教你用 AI 拿自己的讀書材料出考試練習題。Claude 一次問你一題，等你回答，再說明你錯在哪裡。做完之後，你會有一份從考試範圍裡整理出來的弱點清單。\n\n## 第一步：收集範圍內的材料\n\n把考試範圍的東西找齊：你的筆記、課本頁面和老師發的講義。紙本拍清楚，一張照片一頁，或直接上傳 PDF。用一行寫下範圍，例如「第三章到第五章，期中考」。\n\n用自己的材料，題目才會貼近你們班上教的內容。憑一般知識出的題目，可能用到老師沒教過的解法。\n\n## 第二步：每個科目開一個專案\n\n一科開一個專案，例如「高二數學」或「普通化學」。把章節上傳到專案檔案區。指示裡寫上你的年級、考試種類和考卷的語言。專案能讓同一科的材料和對話整學期放在一起。\n\n## 第三步：請它一次只考一題\n\n用下面的指令。最重要的規則是一次一題，等你回答之後才給答案。如果它一次印出十題加答案，很容易看一看就以為自己會了。\n\n題型照你的考試混合：選擇題、簡答題、計算題。練學測或會考，就寫明科目，並要求只用你上傳的章節出題。Claude 不知道今年考試會出什麼，每一題都當成那個主題的練習就好。\n\n## 第四步：先作答，再看解釋\n\n輸入你的答案，用猜的也可以。答錯了，請 Claude 解釋你漏掉的那一步，再請它出一題類似的讓你重做。答對但沒把握，也要說出來，那個觀念同樣需要複習。\n\n## 第五步：回課本核對答案\n\nAI 出的題目可能有錯：答案給錯、兩個選項都對，或數值跟課本不一樣。每一題答錯的，都找出課本裡講到它的那一頁。課本和 Claude 說法不同時，以課本為準，再去問老師。\n\n## 第六步：整理弱點清單\n\n最後請它列出你答錯的主題，每個附上課本頁數。先讀這些，改天再回來，只針對這些主題練一輪。\n\n如果學校提供 Claude for Education 帳號，專案裡有學習模式（Learning mode）。Anthropic 說明它會先用「你會怎麼解這題？」這類問題引導你思考，再給答案。\n\n相關食譜：[把課堂錄音整理成讀書筆記](/learn/students-lecture-notes) · [練習英文口說與寫作](/learn/students-english-practice)"
+  },
+  "tryIt": {
+    "en": "Send this in a chat inside the subject's project, with the chapters uploaded.\n\n```\nI am a [grade] student preparing for [exam, for example 期中考] in [subject].\nThe scope is [chapters]. Use only the uploaded chapters and my notes.\nQuiz me one question at a time. Mix multiple choice, short answer and calculation, from easy to hard.\nAfter I answer:\n- Say if I am right.\n- If I am wrong, explain the step I missed in plain words and give the textbook page.\n- Then give me a similar question.\nDo not show any answer before I reply. Write in Traditional Chinese.\nAfter 10 questions, list the topics I missed, each with its page number.\n```",
+    "zh": "在科目的專案裡開對話，章節先上傳好，再送出這段。\n\n```\n我是[年級]學生，正在準備[科目]的[考試，例如期中考]。\n範圍是[章節]。只用我上傳的章節和筆記出題。\n一次只考我一題。選擇題、簡答題、計算題混合，從簡單到難。\n我回答之後：\n- 告訴我對不對。\n- 答錯的話，用白話解釋我漏掉的那一步，並註明課本頁數。\n- 接著出一題類似的題目。\n我回答之前，不要給任何答案。用繁體中文。\n考完 10 題後，列出我答錯的主題，每個附頁數。\n```"
+  },
+  "result": {
+    "en": "One question at a time from your own chapters, no answer until you reply, a short explanation with a page number when you are wrong, and a list of weak topics after ten questions. Check it by opening the textbook at each page number: the explanation should match what the book says.",
+    "zh": "從你自己的章節一次出一題，你回答前不給答案，答錯時有簡短解釋和頁數，十題後有一份弱點主題清單。查證方式：照頁數翻開課本，解釋應該和課本寫的一致。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking for a full practice paper with answers, reading through it, and feeling ready without answering a single question. Ask for one question at a time, answer each one yourself, and check every wrong answer against the textbook.",
+    "zh": "最常見的錯誤，是請它出一整份附答案的考卷，從頭看到尾，一題都沒自己作答就覺得準備好了。請它一次出一題，每題自己回答，答錯的都回課本查證。"
+  },
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "artifacts"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "Supported upload types (PDF, DOCX, CSV, TXT and others; images); up to 20 files per chat; Claude reads visuals in PDFs of 100 pages or fewer and text only from 101 to 1000 pages; files can go in a project's Files section"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+      "note": "Projects available to all users, Free accounts up to five projects; project instructions apply only to chats in that project"
+    },
+    {
+      "url": "https://www.anthropic.com/news/introducing-claude-for-education",
+      "note": "Learning mode is part of Claude for Education, works within Projects and guides students' reasoning with questions"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "note": "Artifacts on all plans; need code execution and file creation turned on"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university",
+      "note": "Claude for Education accounts include Projects and file uploads; follow your university's academic integrity policies; check with your university for its own guidelines"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI practice exam: quiz yourself from your own notes",
+      "zh": "AI 出題：用自己的筆記做考試練習題"
+    },
+    "description": {
+      "en": "Use AI to make practice questions from your notes and textbook. Claude quizzes you one question at a time and explains mistakes; you check in the book.",
+      "zh": "用 Claude 從筆記和課本出練習題，一次考一題、解釋錯誤，再回課本核對。適合期中考、會考、學測複習。"
+    },
+    "queries": {
+      "en": [
+        "how to use ai to study for exams",
+        "ai practice exam generator",
+        "ai practice questions generator",
+        "ai practice test maker",
+        "ai exam practice",
+        "ai study notes prompt"
+      ],
+      "zh": [
+        "ai 出題",
+        "ai 出題 指令",
+        "ai 考試複習",
+        "ai 考試出題",
+        "ai 考試 重點 整理",
+        "期中考 ai",
+        "學測 ai"
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "admin-invoice-check",
+  "track": "admin",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Checking a month of 發票 in Excel",
+    "zh": "用 Excel 檢查一個月的發票"
+  },
+  "summary": {
+    "en": "發票 check with AI: upload a month of 統一發票 records to Claude and get an Excel check sheet that lists duplicate numbers, gaps in the number range, tax that does not match 5% and blank buyer fields.",
+    "zh": "發票檢查 AI 做法：把一個月的統一發票明細上傳到 Claude，拿到一份 Excel 檢查表，列出重複號碼、跳號、稅額不符 5% 和漏填的買方欄位。"
+  },
+  "seo": {
+    "title": {
+      "en": "AI for accounting: check a month of 發票 in Excel",
+      "zh": "AI 會計教學：用 Excel 檢查一個月的發票"
+    },
+    "description": {
+      "en": "Check a month of 統一發票 with AI: upload the records and get an Excel check sheet of duplicate numbers, number gaps, wrong 5% tax and blank buyer fields.",
+      "zh": "用 AI 檢查統一發票：上傳一個月的發票明細，拿到 Excel 檢查表，列出重複號碼、跳號、稅額不符和漏填欄位。"
+    },
+    "queries": {
+      "en": [
+        "ai for accounting",
+        "ai for accounting and finance",
+        "duplicate invoice check in excel",
+        "how to find duplicate invoice numbers in excel",
+        "invoice excel",
+        "ai invoice to excel"
+      ],
+      "zh": [
+        "ai 會計",
+        "ai 會計 應用",
+        "發票 excel",
+        "統一 發票 檢查",
+        "電子 發票 excel",
+        "三聯式發票計算"
+      ]
+    }
+  },
+  "who": {
+    "en": "Office admin and accounting staff who close the month's 發票 before handing them to the 會計師",
+    "zh": "每月整理發票、交給會計師之前先自己檢查一遍的行政與會計同仁"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Create and edit files** turned on in Settings > Capabilities, so Claude can read an .xlsx file and make one. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- A month of invoice records as .xlsx or .csv, exported from your invoicing system. To practise, download the sample below.\n- Your 會計師 for any question about tax or corrections.",
+    "zh": "- 任何 Claude 方案都可以。\n- 在 Settings > Capabilities 開啟 **Create and edit files**，Claude 才能讀 .xlsx 檔並產生 Excel 檔。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。\n- 從發票系統匯出的一個月發票明細（.xlsx 或 .csv）。想先練習，可以下載下面的範例檔。\n- 稅務或更正的問題，請問你的會計師。"
+  },
+  "body": {
+    "en": "This recipe uses AI for accounting work. You will give Claude a month of sales invoice (發票) records and get back a check sheet in Excel. Claude finds the rows that look wrong. You open each one and decide, with your 會計師, what to do. The sample file is a made-up month of 三聯式 invoices with a few problems planted in it.\n\n## Step 1: Export the month\n\n1. Export one row per invoice as .xlsx or .csv: 發票號碼, 開立日期, 買方名稱, 買方統編, 未稅銷售額, 稅額, 含稅總計.\n2. Include voided invoices (作廢) with a status column. If you leave them out, every voided number looks like a gap.\n3. Write down the number range you used this period: the 字軌 and the first and last number. Claude cannot work it out from the file alone.\n\n## Step 2: Mask the buyer numbers\n\nThe check only needs to know whether the 買方統編 field is filled in. Replace real 統一編號 with codes such as 客戶01 or 測試A, and keep the key in your own file. Use your company's work account for company records. [Privacy basics](/learn/privacy-basics) explains why.\n\n## Step 3: Ask for four checks\n\nClick **+**, add the file, and ask Claude for a check sheet with one tab per check:\n\n1. **Duplicate numbers.** The same 發票號碼 on more than one row.\n2. **Gaps.** Numbers missing inside the range you gave it.\n3. **Tax.** 稅額 compared with 未稅銷售額 × 5%, and 未稅 + 稅額 compared with 含稅總計. Tell it how you round.\n4. **Blank fields.** Any empty 買方名稱 or 買方統編 on a 三聯式 invoice.\n\nSome background, from official pages. The 統一發票使用辦法 says invoices are issued in time order (第 8 條). Its 第 9 條 lists what an invoice states, including the 字軌號碼, the 銷售額, the 稅額 and the total, and says a 三聯式 invoice states the buyer's name and 統一編號. The Ministry of Finance tax portal states the current business tax rate is 5%. Zero-rated and tax-exempt sales follow other rules, so ask your 會計師 which rate applies to each kind of sale.\n\nAsk for Excel formulas such as COUNTIF in the check columns. Then you can click a cell and see how each flag was made.\n\n## Step 4: Check every flag yourself\n\n1. Open each flagged invoice in your invoicing system or on paper.\n2. For a gap, look first for a voided or unused number before you treat it as lost.\n3. Recalculate one tax line by hand.\n4. Ask Claude which rows it could not check and why.\n\nUse [Checking an answer](/learn/checking-answers) for a short routine.\n\n## Step 5: Fix it at the source\n\nAn issued invoice is corrected under the rules, for example by voiding it or with a 折讓 document. Ask your 會計師 how to handle each problem. Keep the check sheet with the month's records, and leave the export as it was so the trail stays clear.\n\nRead [Giving Claude your files](/learn/working-with-files) for file types and limits.\n\nRelated: [From receipt photos to an expense sheet](/learn/admin-receipts-to-expenses) · [Matching a bank statement to your books](/learn/admin-bank-reconciliation)",
+    "zh": "這份食譜用 AI 協助會計工作：把一個月的銷項發票明細交給 Claude，拿回一份 Excel 檢查表。Claude 負責找出看起來有問題的列，你逐筆打開確認，再和會計師決定怎麼處理。範例檔是虛構的一個月三聯式發票，裡面藏了幾個問題。\n\n## 第一步：匯出整個月的明細\n\n1. 從發票系統匯出 .xlsx 或 .csv，一張發票一列：發票號碼、開立日期、買方名稱、買方統編、未稅銷售額、稅額、含稅總計。\n2. 作廢的發票也要匯出，並加一欄狀態。少了它們，每張作廢發票的號碼都會看起來像跳號。\n3. 寫下這一期用的號碼區間：字軌和起訖號碼。光看檔案，Claude 無法知道這個區間。\n\n## 第二步：遮蔽買方統編\n\n檢查只需要知道「買方統編」有沒有填。把真實的統一編號換成「客戶01」或「測試A」這類代號，對照表留在你自己的檔案裡。公司資料請用公司的工作帳號，原因請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第三步：請它做四項檢查\n\n點 **+** 加入檔案，請 Claude 做一份檢查表，每項檢查一個工作表：\n\n1. **重複號碼**：同一個發票號碼出現在不只一列。\n2. **跳號**：你給的號碼區間裡缺少的號碼。\n3. **稅額**：稅額和「未稅銷售額 × 5%」比對，未稅加稅額和含稅總計比對。告訴它你的取整數方式。\n4. **漏填欄位**：三聯式發票的買方名稱或買方統編是空的。\n\n以下是官方頁面上的背景資料。《統一發票使用辦法》規定營業人應按時序開立統一發票（第 8 條）。第 9 條列出發票應載明的事項，包括字軌號碼、銷售額、稅額及總計，並規定使用三聯式統一發票應載明買受人名稱及統一編號。財政部稅務入口網說明目前營業稅稅率為 5%。零稅率和免稅的銷售另有規定，每一類銷售適用哪個稅率，請問你的會計師。\n\n請它在檢查欄位用 COUNTIF 這類 Excel 公式。這樣你點一下儲存格，就看得到每個標記怎麼來的。\n\n## 第四步：每個標記都自己確認\n\n1. 在發票系統或紙本上打開每一張被標記的發票。\n2. 遇到跳號，先找找是不是作廢或空白未用的號碼，再判斷是否遺失。\n3. 挑一行自己算一次稅額。\n4. 問 Claude 有哪些列它沒辦法檢查，原因是什麼。\n\n快速查證的步驟請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第五步：從源頭更正\n\n已開立的發票要依規定更正，例如作廢或開立折讓單。每個問題怎麼處理，請問你的會計師。檢查表和當月資料放在一起保存，匯出檔維持原樣，日後才查得到來龍去脈。\n\n檔案類型和限制請看[把檔案交給 Claude](/learn/working-with-files)。\n\n相關食譜：[從收據照片到報帳表](/learn/admin-receipts-to-expenses) · [銀行對帳單與帳冊核對](/learn/admin-bank-reconciliation)"
+  },
+  "tryIt": {
+    "en": "Download the sample file, upload it in a new chat, then send this.\n\n```\nThe attached file is a month of sales invoices (統一發票, 三聯式) for November 2026, in New Taiwan dollars.\nThe number range for this period is ZZ10000001 to ZZ10000030.\nThe 買方統編 column holds codes, not real numbers. Treat any blank cell as missing.\n\nMake a check sheet as an Excel file in Traditional Chinese, one tab per check:\n1. 重複號碼: every 發票號碼 that appears more than once, with all its rows.\n2. 跳號: every number in the range that is missing from the file.\n3. 稅額: rows where 稅額 is not 未稅銷售額 × 5% rounded to the nearest dollar, or where 未稅 + 稅額 is not 含稅總計. Show the expected tax next to the actual tax.\n4. 漏填: rows with a blank 買方名稱 or 買方統編.\nUse Excel formulas for the checks so I can follow them.\nAdd a summary tab with the number of problems per check and the month's totals for 未稅銷售額, 稅額 and 含稅總計.\nDo not change the original data. After the file, list each problem in the chat in one line.\n```",
+    "zh": "下載範例檔，在新對話中上傳，再送出下面這段。\n\n```\n附件是 2026 年 11 月的銷項統一發票明細（三聯式），金額為新臺幣。\n這一期的號碼區間是 ZZ10000001 到 ZZ10000030。\n「買方統編」欄放的是代號，不是真實號碼。空白的儲存格一律視為漏填。\n\n請做一份繁體中文的 Excel 檢查表，每項檢查一個工作表：\n1. 重複號碼：出現不只一次的發票號碼，列出它的所有列。\n2. 跳號：號碼區間內、檔案裡沒有的號碼。\n3. 稅額：稅額不等於「未稅銷售額 × 5%」四捨五入到元，或未稅加稅額不等於含稅總計的列。把應有稅額放在實際稅額旁邊。\n4. 漏填：買方名稱或買方統編是空白的列。\n檢查請用 Excel 公式，讓我看得懂怎麼算的。\n另加一個摘要工作表，列出每項檢查的問題數，以及本月未稅銷售額、稅額和含稅總計的合計。\n不要改動原始資料。檔案完成後，在對話中每個問題用一句話列出。\n```"
+  },
+  "result": {
+    "en": "A downloadable .xlsx with one tab per check and a summary tab. With the sample file, a correct answer finds exactly four problems:\n\n- **Duplicate:** ZZ10000012 appears twice, once for 範例企業乙 and once for 範例公司丁.\n- **Gap:** ZZ10000019 is missing between ZZ10000018 and ZZ10000020.\n- **Tax:** ZZ10000006 shows 稅額 1,500 on 未稅 24,000, where 5% is 1,200.\n- **Blank field:** ZZ10000025 (範例公司丁) has no 買方統編.\n\nThe file has 30 rows. As exported, the totals are 未稅 290,140, 稅額 14,807 and 含稅 304,947. If the sheet flags more or fewer problems, ask Claude to show the formula behind each flag, and open the rows yourself.",
+    "zh": "一份可以下載的 .xlsx，每項檢查一個工作表，外加摘要工作表。用範例檔試的話，正確答案剛好找到四個問題：\n\n- **重複號碼**：ZZ10000012 出現兩次，一次是範例企業乙，一次是範例公司丁。\n- **跳號**：ZZ10000018 和 ZZ10000020 之間少了 ZZ10000019。\n- **稅額**：ZZ10000006 未稅 24,000，稅額卻是 1,500，5% 應為 1,200。\n- **漏填**：ZZ10000025（範例公司丁）的買方統編是空白。\n\n檔案共 30 列，照原樣加總為未稅 290,140、稅額 14,807、含稅 304,947。如果檢查表標出的問題比這多或少，請 Claude 說明每個標記背後的公式，再自己打開那幾列確認。"
+  },
+  "mistake": {
+    "en": "The common mistake is leaving voided invoices out of the export. Every voided number then shows up as a gap, and a real gap hides among them. Export voided invoices with a status column and give Claude the exact number range for the period.",
+    "zh": "最常見的錯誤，是匯出時漏掉作廢發票。結果每張作廢發票都變成跳號，真正的跳號反而混在裡面看不出來。匯出時把作廢發票一起帶出來並加上狀態欄，再把這一期確切的號碼區間告訴 Claude。"
+  },
+  "sample": "/learn/samples/invoices-sample.xlsx",
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ > Add files or photos; CSV and XLSX supported; XLSX needs code execution and file creation on; up to 20 files per chat; 500MB per file"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "File creation on Free, Pro, Max, Ultra, Team and Enterprise; Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; creates .xlsx, .docx, .pptx, PDF, .csv"
+    },
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340082",
+      "note": "統一發票使用辦法 (amended 2024-12-12): 第 8 條 invoices issued in time order (按時序開立); 第 9 條 fields an invoice states (字軌號碼、交易日期、品名、數量、單價、金額、銷售額、課稅別、稅額及總計) and 三聯式 invoices state the buyer's name and 統一編號"
+    },
+    {
+      "url": "https://www.etax.nat.gov.tw/etwmain/tax-info/innotative-tax-e-reference/filing/business-tax/wMDMRl7",
+      "note": "財政部稅務入口網: business tax rate between 5% and 10% as set by the Executive Yuan; the current rate is 5%"
+    }
+  ]
+}

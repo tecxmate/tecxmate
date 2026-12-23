@@ -11,6 +11,33 @@
     "en": "How to prepare for a customer visit with AI: use Claude with web search, your own notes and BizMap's listed-company results to write a one-page brief with sources.",
     "zh": "拜訪客戶前怎麼準備：用 Claude 的網頁搜尋、你自己的筆記和商業地圖的上市櫃公司資料，整理一頁附來源的拜訪簡報。"
   },
+  "seo": {
+    "title": {
+      "en": "Customer visit preparation with AI: a one-page brief",
+      "zh": "拜訪客戶前的準備：用 AI 整理一頁簡報"
+    },
+    "description": {
+      "en": "Prepare for a customer visit with AI: Claude's web search, your notes and BizMap listed-company results in a one-page brief with a source for every fact.",
+      "zh": "用 AI 準備拜訪客戶：結合網頁搜尋、你的筆記和上市櫃公司資料，整理一頁附來源的拜訪簡報。"
+    },
+    "queries": {
+      "en": [
+        "customer visit preparation checklist",
+        "client visit preparation",
+        "customer meeting preparation template",
+        "sales call prep",
+        "sales call preparation"
+      ],
+      "zh": [
+        "拜訪客戶",
+        "拜訪客戶 話術",
+        "拜訪客戶開場白",
+        "業務 拜訪 流程",
+        "業務 拜訪 技巧",
+        "如何 整理 客戶 資料"
+      ]
+    }
+  },
   "who": {
     "en": "Sales reps preparing for a first or follow-up visit to a company",
     "zh": "準備第一次或再次拜訪一家公司的業務"
@@ -20,8 +47,8 @@
     "zh": "- 可以使用網頁搜尋的 Claude 方案。網頁版或桌面版點 **+** 再選 **Web search** 開啟；新版 Claude 介面會在需要時自動搜尋。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。\n- 你自己對這位客戶的筆記：以前的拜訪、還沒結案的報價、這次要見誰。\n- 選用：商業地圖（BizMap）連接器，可以查上市、上櫃、興櫃公司的每月營收和每季財報。"
   },
   "body": {
-    "en": "You will put together a one-page brief the night before a visit: who the company is, what is new, what they may care about, and the questions you will ask. Every fact on the page has a link, so you can check it in the car park.\n\n## Step 1: Name the company exactly\n\nUse the full registered name, such as 某某工業股份有限公司, plus its website. Many Taiwan companies share similar names. The full name keeps the search on the right one.\n\n## Step 2: Write your own notes first\n\nThree to five lines are enough: when you last met, what you quoted, what they said, who will be in the room. Keep phone numbers and personal details out. Your notes are the part no search can find, and they make the brief useful.\n\n## Step 3: Search with sources\n\nTurn on web search. Every response with web search includes citations. Ask Claude to use the company's own website and news from the last 12 months, and to put a link after each fact. Ask it to say when it found nothing, so it does not fill gaps with guesses.\n\n## Step 4: Add results for listed companies\n\nIf the company is on the 上市, 上櫃 or 興櫃 market, turn on BizMap too. Its listed-company results bring monthly revenue and quarterly results, with the source and date in each answer. Ask for the last few months of revenue in a small table. For a private company, skip this step and rely on the website and news.\n\n## Step 5: Fit it on one page\n\nAsk for five short parts:\n\n1. 公司概況: what they make or sell, where, roughly how big.\n2. 近期消息: two to four items, each with a date and link.\n3. 可能關心的事: what the news and your notes suggest.\n4. 要問的三個問題: open questions for the meeting.\n5. 要帶的資料: samples, quotes, a case from a similar customer.\n\n## Step 6: Check before you leave\n\nOpen every link. Check that each date is recent and that the news is about the same company. Delete anything you cannot confirm. A short brief you trust is better than a long one you have to defend.\n\nRead [Checking an answer](/learn/checking-answers) for more on checking citations.\n\nRelated: [A lead list for one district with BizMap and Claude](/learn/sales-lead-list-by-district) · [Emails to overseas buyers in English and Japanese](/learn/sales-overseas-buyer-email)",
-    "zh": "這份食譜帶你在拜訪前一晚整理一頁簡報：這家公司是誰、最近有什麼消息、他們可能關心什麼，以及你要問的問題。頁面上每個事實都附連結，在停車場就能再確認一次。\n\n## 第一步：寫出公司全名\n\n用完整的登記名稱，例如「某某工業股份有限公司」，再加上官網。台灣很多公司名字很像，寫全名搜尋才不會找錯。\n\n## 第二步：先寫你自己的筆記\n\n三到五行就夠：上次什麼時候見面、報過什麼價、對方說了什麼、這次誰會出席。電話和個人資料不要放進去。這些筆記是搜尋找不到的部分，也是簡報真正有用的地方。\n\n## 第三步：開啟網頁搜尋，附上來源\n\n開啟網頁搜尋，使用網頁搜尋的回答都會附上引用來源。請 Claude 以公司官網和最近 12 個月的新聞為主，每個事實後面附連結。也請它找不到就直說，不要用猜的補空白。\n\n## 第四步：上市櫃公司加上營運數字\n\n如果這家公司是上市、上櫃或興櫃公司，也一起開啟 BizMap。它的上市櫃公司資料有每月營收和每季財報，每個答案都註明來源和日期。請它把最近幾個月的營收做成小表格。非上市櫃公司就跳過這一步，以官網和新聞為主。\n\n## 第五步：濃縮成一頁\n\n請它分成五個短段落：\n\n1. 公司概況：做什麼、賣什麼、在哪裡、大概多大。\n2. 近期消息：兩到四則，每則附日期和連結。\n3. 可能關心的事：從新聞和你的筆記推想。\n4. 要問的三個問題：會議上可以問的開放式問題。\n5. 要帶的資料：樣品、報價、類似客戶的案例。\n\n## 第六步：出門前查證\n\n每個連結都點開看。確認日期夠新，新聞講的是同一家公司。無法確認的內容就刪掉。一頁你信得過的簡報，比一份需要替它辯護的長報告好用。\n\n查證引用來源的方法，請看[先查證，再相信答案](/learn/checking-answers)。\n\n相關食譜：[用商業地圖與 Claude 整理一個行政區的開發名單](/learn/sales-lead-list-by-district) · [寫給海外買家的英文與日文信](/learn/sales-overseas-buyer-email)"
+    "en": "This recipe uses AI for customer visit preparation. You will put together a one-page brief the night before a visit: who the company is, what is new, what they may care about, and the questions you will ask. Every fact on the page has a link, so you can check it in the car park.\n\n## Step 1: Name the company exactly\n\nUse the full registered name, such as 某某工業股份有限公司, plus its website. Many Taiwan companies share similar names. The full name keeps the search on the right one.\n\n## Step 2: Write your own notes first\n\nThree to five lines are enough: when you last met, what you quoted, what they said, who will be in the room. Keep phone numbers and personal details out. Your notes are the part no search can find, and they make the brief useful.\n\n## Step 3: Search with sources\n\nTurn on web search. Every response with web search includes citations. Ask Claude to use the company's own website and news from the last 12 months, and to put a link after each fact. Ask it to say when it found nothing, so it does not fill gaps with guesses.\n\n## Step 4: Add results for listed companies\n\nIf the company is on the 上市, 上櫃 or 興櫃 market, turn on BizMap too. Its listed-company results bring monthly revenue and quarterly results, with the source and date in each answer. Ask for the last few months of revenue in a small table. For a private company, skip this step and rely on the website and news.\n\n## Step 5: Fit it on one page\n\nAsk for five short parts:\n\n1. 公司概況: what they make or sell, where, roughly how big.\n2. 近期消息: two to four items, each with a date and link.\n3. 可能關心的事: what the news and your notes suggest.\n4. 要問的三個問題: open questions for the meeting.\n5. 要帶的資料: samples, quotes, a case from a similar customer.\n\n## Step 6: Check before you leave\n\nOpen every link. Check that each date is recent and that the news is about the same company. Delete anything you cannot confirm. A short brief you trust is better than a long one you have to defend.\n\nRead [Checking an answer](/learn/checking-answers) for more on checking citations.\n\nRelated: [A lead list for one district with BizMap and Claude](/learn/sales-lead-list-by-district) · [Emails to overseas buyers in English and Japanese](/learn/sales-overseas-buyer-email)",
+    "zh": "這份食譜帶你用 AI 準備拜訪客戶，在拜訪前一晚整理一頁簡報：這家公司是誰、最近有什麼消息、他們可能關心什麼，以及你要問的問題。頁面上每個事實都附連結，在停車場就能再確認一次。\n\n## 第一步：寫出公司全名\n\n用完整的登記名稱，例如「某某工業股份有限公司」，再加上官網。台灣很多公司名字很像，寫全名搜尋才不會找錯。\n\n## 第二步：先寫你自己的筆記\n\n三到五行就夠：上次什麼時候見面、報過什麼價、對方說了什麼、這次誰會出席。電話和個人資料不要放進去。這些筆記是搜尋找不到的部分，也是簡報真正有用的地方。\n\n## 第三步：開啟網頁搜尋，附上來源\n\n開啟網頁搜尋，使用網頁搜尋的回答都會附上引用來源。請 Claude 以公司官網和最近 12 個月的新聞為主，每個事實後面附連結。也請它找不到就直說，不要用猜的補空白。\n\n## 第四步：上市櫃公司加上營運數字\n\n如果這家公司是上市、上櫃或興櫃公司，也一起開啟 BizMap。它的上市櫃公司資料有每月營收和每季財報，每個答案都註明來源和日期。請它把最近幾個月的營收做成小表格。非上市櫃公司就跳過這一步，以官網和新聞為主。\n\n## 第五步：濃縮成一頁\n\n請它分成五個短段落：\n\n1. 公司概況：做什麼、賣什麼、在哪裡、大概多大。\n2. 近期消息：兩到四則，每則附日期和連結。\n3. 可能關心的事：從新聞和你的筆記推想。\n4. 要問的三個問題：會議上可以問的開放式問題。\n5. 要帶的資料：樣品、報價、類似客戶的案例。\n\n## 第六步：出門前查證\n\n每個連結都點開看。確認日期夠新，新聞講的是同一家公司。無法確認的內容就刪掉。一頁你信得過的簡報，比一份需要替它辯護的長報告好用。\n\n查證引用來源的方法，請看[先查證，再相信答案](/learn/checking-answers)。\n\n相關食譜：[用商業地圖與 Claude 整理一個行政區的開發名單](/learn/sales-lead-list-by-district) · [寫給海外買家的英文與日文信](/learn/sales-overseas-buyer-email)"
   },
   "tryIt": {
     "en": "Turn on web search (and BizMap, for a listed company) in a new chat, then send this. Replace the brackets with your own details.\n\n```\nI am visiting [full company name] ([website]) on [date]. I sell [your product].\nMy notes:\n- [last visit, what was quoted, what they said]\n- [who I will meet and their role]\n\nWrite a one-page visit brief in English with five parts:\n1. Company overview (3 lines)\n2. Recent news from the last 12 months (2 to 4 items, each with date and link)\n3. What they may care about, based on the news and my notes\n4. Three open questions to ask\n5. What I should bring\nRules: use the company's own website and news sources, and put a link after each fact.\nIf the company is listed, add its last 6 months of revenue from BizMap with the source and date.\nIf you cannot find something, write \"not found\". Do not guess.\n```",

@@ -1,0 +1,78 @@
+{
+  "slug": "factory-shift-handover",
+  "track": "factory",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "A shift handover log the next shift can act on",
+    "zh": "下一班看得懂的交接紀錄"
+  },
+  "summary": {
+    "en": "How to write a shift handover report with AI: turn a voice note or rough notes into a handover log with line status, open issues, safety items and actions with an owner.",
+    "zh": "交接班紀錄怎麼寫：把語音或隨手筆記交給 Claude，整理成有產線狀況、未結問題、安全事項和負責人的交接紀錄。"
+  },
+  "who": {
+    "en": "Shift leaders and line supervisors who hand over to the next shift",
+    "zh": "要交接給下一班的班長與產線主管"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- Your notes from the shift, typed or dictated. On a Mac, [SkyTecx](https://www.tecxmate.com/products/skytecx) types what you say into any app, with the speech recognized on your own computer. Your phone's voice typing works too.\n- Your plant's handover form, if it has one.",
+    "zh": "- 任何 Claude 方案都可以。\n- 這一班的筆記，打字或用說的都可以。用 Mac 的話，[SkyTecx](https://www.tecxmate.com/products/skytecx) 可以把你說的話直接打進任何 App，語音在你自己的電腦上辨識。手機的語音輸入也可以。\n- 工廠既有的交接表（如果有的話）。"
+  },
+  "body": {
+    "en": "A shift handover log tells the next shift what is running, what is broken, what is unsafe and who does what next. At the end of a long shift, notes come out in the order you remember them. This recipe uses AI to turn a voice note or rough text into a shift handover report with a fixed structure, so the next shift can act on it without calling you.\n\n## Step 1: Fix the structure once\n\nUse your plant's handover form if it has one. If not, this order works:\n\n1. **安全:** anything unsafe, first, even if you mentioned it last.\n2. **各線狀況:** each line running or stopped, output against plan, the reason for any gap.\n3. **未結問題:** machines down, lots on hold, materials short.\n4. **待辦:** each action with an owner and a time.\n5. **交接事項:** visits, deliveries, tools or keys handed over.\n\n## Step 2: Talk or type at the end of the shift\n\nSay it the way you would tell a colleague: line, machine number, part number, lot number, what happened, what is still open. Rough is fine. If you dictate, read the text once for wrong machine numbers before you send it.\n\n## Step 3: Ask Claude to sort it and mark the gaps\n\nAsk Claude to put your notes into the structure, keep every number as you said it, and add nothing you did not say. Any action without an owner or a time gets 「待確認」. Ask it to list what it could not place. The gaps are what the next shift would otherwise have to call you about.\n\n## Step 4: Fill the gaps and read it once\n\nAdd the missing owners and times yourself. Check machine numbers, lot numbers and quantities against the board or the system. The shift leader stays responsible for what the log says. See [Checking an answer before you trust it](/learn/checking-answers).\n\n## Step 5: Share it where the next shift looks\n\nPaste it into the team's LINE group, print it for the board, or save it in your system. Keep injury details and personal health information out of group chats. Those go through your plant's incident report. See [Privacy basics](/learn/privacy-basics).\n\n## Step 6: Reuse the same request every shift\n\nSave the request as a note, or put it in a Project with your handover form, and paste only the new notes each time. The same structure every shift lets the next shift find things in the same place.\n\nWhen a defect from the handover turns into a customer complaint, the same notes help with the [8D report](/learn/factory-8d-report).\n\nRelated: [A first draft of an 8D report from your notes](/learn/factory-8d-report) · [A defect Pareto chart from inspection data](/learn/factory-defect-pareto)",
+    "zh": "交接紀錄要讓下一班知道：什麼在跑、什麼壞了、哪裡不安全、接下來誰要做什麼。上完一整班，筆記通常是想到什麼寫什麼。這份食譜用 AI 把語音筆記或隨手寫的文字，整理成固定格式的交接班紀錄，下一班不用打電話問你就能接手。\n\n## 第一步：先定好固定格式\n\n工廠有交接表就用交接表。沒有的話，可以用這個順序：\n\n1. **安全：**不安全的事放最前面，就算你最後才提到。\n2. **各線狀況：**每條線在跑還是停機、產量對照計畫、差異原因。\n3. **未結問題：**停機的設備、隔離中的批次、缺料。\n4. **待辦：**每件事都有負責人和時間。\n5. **交接事項：**來訪、到貨、交接的工具或鑰匙。\n\n## 第二步：下班前用說的或用打的\n\n像跟同事講話一樣說出來：線別、機台編號、料號、批號、發生什麼事、還有什麼沒處理完。講得亂也沒關係。用說的話，送出前先看一遍，確認機台編號沒有聽錯。\n\n## 第三步：請 Claude 分類並標出缺漏\n\n請 Claude 把筆記放進固定格式，數字照你說的寫，你沒說的不要加。沒有負責人或時間的待辦，一律寫「待確認」。也請它列出放不進格式的內容。這些缺漏，就是下一班原本得打電話問你的地方。\n\n## 第四步：補上缺漏，看過一遍\n\n自己補上負責人和時間。對照看板或系統，核對機台編號、批號和數量。交接紀錄的內容由班長負責。請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第五步：放到下一班會看的地方\n\n貼到團隊的 LINE 群組、印出來貼在看板，或存進系統。受傷細節和個人健康資料不要放進群組，請走工廠的事故通報流程。請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第六步：每一班用同一段請求\n\n把請求存成筆記，或和交接表一起放進一個 Project，每次只貼上新的筆記。每一班格式都一樣，下一班就知道去哪裡找。\n\n交接時發現的不良如果變成客訴，同一份筆記也能用在 [8D 報告](/learn/factory-8d-report)。\n\n相關食譜：[從筆記草擬 8D 報告](/learn/factory-8d-report) · [用檢驗資料做不良柏拉圖](/learn/factory-defect-pareto)"
+  },
+  "tryIt": {
+    "en": "Start a new chat and send this. The notes at the bottom are made up for practice; replace them with yours.\n\n```\nTurn my shift notes below into a handover log for the next shift. Write it in English.\nStructure, in this order:\n1. Safety\n2. Line status: each line, running or stopped, output against plan, reason for any gap\n3. Open issues\n4. Actions: a table with action, owner, by when\n5. Handover items\nRules:\n- Put anything about safety first, wherever it appears in my notes.\n- Keep every number exactly as I said it. Add nothing I did not say.\n- Where an action has no owner or time, write \"TBC\".\n- At the end, list anything you could not place.\n\nMy notes (sample notes, made up):\nNight shift 12/22. Line A normal, running BRK-2207, plan 1,200, made 1,150, short 50 because we waited 20 minutes for material. Line B press no. 3 made a noise at 22:40, we stopped it. Maintenance looked, maybe the bearing, not fixed yet, line B was down about 2 hours. Lot L2611-047 with missing screws is still in the hold area, waiting for QA. Oh and forklift no. 2 brakes feel loose, we hung the do-not-use tag. Morning shift: Customer A audit at 9.\n```",
+    "zh": "開一個新對話，送出下面這段。最下面的筆記是練習用的虛構內容，請換成你自己的。\n\n```\n請把下面的交接筆記整理成給下一班的交接紀錄，用繁體中文。\n格式依序是：\n1. 安全\n2. 各線狀況：每條線在跑或停機、產量對照計畫、差異原因\n3. 未結問題\n4. 待辦：表格，欄位是事項、負責人、期限\n5. 交接事項\n規則：\n- 跟安全有關的事放最前面，不管它出現在筆記哪裡。\n- 數字照我說的寫，我沒說的不要加。\n- 沒有負責人或時間的待辦，寫「待確認」。\n- 最後列出放不進格式的內容。\n\n我的筆記（練習用虛構內容）：\n夜班交接 12/22。A線正常，做 BRK-2207，計畫 1,200 做了 1,150，少 50 因為換料等了 20 分鐘。B線 3 號沖床 22:40 有異音，我們先停機，維修組來看過說可能是軸承，還沒修，B線大概停了 2 小時。漏鎖那批 L2611-047 還在隔離區，等品保判定。對了 2 號堆高機煞車有點鬆，已經掛停用牌。早班記得 9 點 A 客戶來稽核。\n```"
+  },
+  "result": {
+    "en": "A log in the five sections, with safety on top: forklift no. 2 brakes loose, do-not-use tag hung, repair owner TBC. Line status shows line A at 1,150 of 1,200 with the 20-minute material wait, and line B press no. 3 stopped at 22:40 for about 2 hours with a suspected bearing. Open issues list press no. 3 not yet repaired and lot L2611-047 on hold for QA. The actions table has the press repair, the lot decision and the forklift repair, with owners and times TBC where the notes give none, and the 9:00 Customer A audit under handover items. Check it by finding each number from your notes in the log. No number should appear that you did not say.",
+    "zh": "一份分成五段、安全放最前面的交接紀錄：2 號堆高機煞車鬆，已掛停用牌，維修負責人待確認。各線狀況寫出 A線計畫 1,200、實際 1,150，換料等了 20 分鐘；B線 3 號沖床 22:40 停機約 2 小時，維修組初判軸承。未結問題列出 3 號沖床還沒修好、L2611-047 隔離中等品保判定。待辦表有沖床維修、批次判定和堆高機維修，筆記沒寫到的負責人和期限都是「待確認」；交接事項寫出早上 9 點 A 客戶稽核。查證方式：在紀錄裡逐一找到筆記裡的每個數字，不應該出現你沒說過的數字。"
+  },
+  "mistake": {
+    "en": "The common mistake is letting the log fill in owners and times nobody agreed on, so the next shift trusts an action no one has taken on. Ask for 「待確認」 wherever the notes are silent, then fill those in yourself before you share the log.",
+    "zh": "最常見的錯誤，是讓紀錄自己補上沒人答應過的負責人和時間，下一班以為有人在處理，其實沒有。筆記沒寫到的地方請它寫「待確認」，分享之前由你自己補上。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://www.tecxmate.com/products/skytecx",
+      "note": "SkyTecx: you talk, it types in any app; speech recognized on your own computer; macOS 14 or later on Apple silicon"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "Files can be uploaded to a project's Files section for reference across conversations"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI shift handover report from a voice note",
+      "zh": "AI 交接班紀錄：語音筆記整理成交接表"
+    },
+    "description": {
+      "en": "Write a shift handover log with AI: turn a voice note or rough notes into safety items, line status, open issues and actions with an owner.",
+      "zh": "用 AI 寫交接班紀錄：把語音或隨手筆記整理成安全事項、產線狀況、未結問題和有負責人的待辦。"
+    },
+    "queries": {
+      "en": [
+        "shift handover",
+        "shift handover template",
+        "shift handover log",
+        "shift handover checklist",
+        "shift handover report example"
+      ],
+      "zh": [
+        "交接班",
+        "交接 紀錄",
+        "交接 紀錄 表",
+        "交接 紀錄 簿"
+      ]
+    }
+  }
+}
