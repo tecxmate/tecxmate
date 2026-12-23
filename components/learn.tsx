@@ -32,6 +32,8 @@ const PROSE =
   "prose max-w-none dark:prose-invert text-[17px] leading-[1.65] prose-p:text-[17px] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-p:text-foreground/80 prose-li:text-foreground/80 " +
   "prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg prose-h3:mt-8 prose-h3:mb-2 " +
   "prose-strong:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:text-foreground " +
+  // a wide table scrolls inside the page
+  "[&_table]:block [&_table]:overflow-x-auto [&_table]:text-[15px] [&_th]:whitespace-nowrap [&_th]:text-foreground [&_td]:text-foreground/80 " +
   "[&_pre]:relative [&_pre]:my-5 [&_pre]:whitespace-pre-wrap [&_pre]:break-words [&_pre]:border [&_pre]:border-border [&_pre]:bg-muted [&_pre]:p-4 [&_pre]:pt-12 [&_pre]:text-[15px] [&_pre]:leading-relaxed [&_pre]:text-foreground [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code:not([class])]:font-sans"
 
 /** Lesson text. Every code block gets a Copy button, since prompts are written in code blocks. */
