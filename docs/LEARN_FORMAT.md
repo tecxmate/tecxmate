@@ -1,12 +1,18 @@
 # TECXMATE Learn: lesson format
 
-TECXMATE Learn (/learn) is a free AI course, simple to advanced, in English and Traditional Chinese. Lessons are files in
-git, so an agent can write them quickly and Niko can fix any of them by hand at /cms.
+TECXMATE Learn (/learn) is a free library of AI recipes for work in Taiwan, in English and Traditional Chinese: one job
+done with AI, step by step, with the exact prompt to copy. A short Basics track holds the skills every recipe uses and
+links to Anthropic's own courses for the full detail. Lessons and recipes are files in git, so an agent can write them
+quickly and Niko can fix any of them by hand at /cms.
 
 ## Files
-- `content/learn/curriculum.json`: the levels in order, each with its title, audience and lesson slugs in order. The
-  left sidebar is built from it. To move or add a lesson, edit this list.
-- `content/learn/lessons/<slug>.json`: one lesson.
+- `content/learn/curriculum.json`: the tracks in order (Basics, then one track per job: Sales, Owners and managers, …),
+  each with its title, audience and slugs in order. The left sidebar is built from it. To move or add a page, edit
+  this list.
+- `content/learn/lessons/<slug>.json`: one Basics lesson or one recipe (same format; a recipe has `"track"` set to its
+  job and the recipe fields below).
+- `public/learn/samples/<file>`: sample files a recipe lets the reader download and try (made-up data, marked as a
+  sample inside the file).
 
 ## A lesson
 ```json
@@ -28,6 +34,22 @@ git, so an agent can write them quickly and Niko can fix any of them by hand at 
 - `checkedOn` is the day every fact was last checked against the `sources`. The page shows it.
 - `draft: true` hides a lesson from the public site until Niko approves it.
 - Lesson length: 300 to 800 English words in `body`. One idea per lesson.
+
+## A recipe (extra fields)
+```json
+{
+  "track": "sales",
+  "who":     { "en": "Sales reps who cover a district", "zh": "負責一個區域的業務" },
+  "needs":   { "en": "Markdown list: plan or tools needed (Claude plan, BizMap connector, Excel…)", "zh": "…" },
+  "result":  { "en": "Markdown: what a good result looks like, so the reader can check theirs", "zh": "…" },
+  "sample":  "/learn/samples/price-list.xlsx",
+  "basics":  ["writing-a-clear-request", "checking-answers"]
+}
+```
+- `body` holds the steps. `tryIt` holds the exact prompt to copy. `sample` is optional. `basics` links the Basics
+  lessons the recipe relies on.
+- A recipe names one TECXMATE product only where it does the job (BizMap for lead lists and locations, SkyTecx for
+  dictation, VoiceTecx Enterprise or CoreTecx when data must stay in-house).
 
 ## Rules
 - Product facts come only from official pages (docs.claude.com, code.claude.com, support.claude.com, claude.com,
