@@ -1,0 +1,36 @@
+{
+  "slug": "writing-in-two-languages",
+  "level": "everyday",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Writing in Chinese and English",
+    "zh": "中英文寫作"
+  },
+  "summary": {
+    "en": "How to use Claude to write and translate between Traditional Chinese and English for work, with Taiwan wording and the right tone.",
+    "zh": "用 Claude 寫中文和英文、做中英翻譯：怎麼寫出台灣用語、語氣合適的工作文件。"
+  },
+  "body": {
+    "en": "In this lesson you will write work messages in Traditional Chinese and English with Claude, so that each version reads as if a native speaker wrote it. You will also set a standing instruction so you do not have to repeat yourself.\n\n## Name both languages and the reader\n\nClaude works in most of the world's languages. Its own documentation says that stating the input and output languages makes the result more reliable, and that you can ask for idiomatic wording as a native speaker would write it. For work in Taiwan that means three things in every request:\n\n- **The language and the variant.** Write \"Traditional Chinese as used in Taiwan\", so you get 軟體 and 資料 in Taiwan usage.\n- **The reader.** A buyer in Germany, a long-time customer in Kaohsiung, or your own manager each need a different tone.\n- **The purpose.** A price increase notice, a reply to a complaint, or a delivery update.\n\nPaste your source text in its original script. Claude's documentation recommends native script over romanization.\n\n## Rewrite for the reader\n\nA word-for-word translation keeps the Chinese sentence order and politeness, which often reads stiff in English. The reverse is also true. Ask Claude to rewrite for the reader:\n\n1. Paste your notes in either language. Rough notes are fine.\n2. Say who will read it and what you want them to do.\n3. Ask for the finished message in the target language, written natively.\n4. Ask Claude to list the terms it was unsure of: product names, technical terms, anything with two possible translations.\n5. Check names, numbers, dates and prices against your source.\n\nDates and numbers deserve a second look. 2026/12/24 in Taiwan becomes December 24, 2026 in an English email. 1 萬 2 千 becomes 12,000. Model numbers and part codes should stay exactly as written.\n\n## Set your language once\n\nIf you always want Traditional Chinese with Taiwan wording, save it as an instruction:\n\n1. Click your initials in the lower left corner and choose **Settings**.\n2. Open **Your Claude** (**Account** in older layouts) and find **Instructions**.\n3. Add a line such as \"When I write in Chinese, reply in Traditional Chinese with Taiwan wording and full-width punctuation.\"\n\nThese instructions apply to all your conversations. For one customer or one project only, put the rule in the project instructions instead.\n\n## Keep a short glossary\n\nMost companies have words that must always be translated the same way: product names, department names, the name of a process. Keep a short two-column list and paste it in, or add it to a project's knowledge. Claude will then use your terms every time, and your English and Chinese documents will match.\n\n## Check the important ones\n\nFor a contract, a price notice or anything public, have a colleague who writes that language well read the final version. Claude gives you a strong draft quickly. A native reader catches the one word that changes the meaning.\n\n[Next: Meeting notes and transcripts](/learn/meetings-and-transcripts)",
+    "zh": "這一課教你用 Claude 寫繁體中文和英文的工作訊息，讓每個語言的版本讀起來都像母語人士寫的。你也會設定一條固定指示，不必每次重講。\n\n## 說清楚兩種語言和讀者\n\nClaude 能處理世界上大多數語言。官方文件提到，明確寫出輸入和輸出的語言，結果會更穩定；也可以要求它用母語人士的自然說法來寫。在台灣工作，每次提出需求時最好寫清楚三件事：\n\n- **語言和用語習慣**：寫「台灣使用的繁體中文」，用詞才會是台灣慣用的軟體、資料。\n- **讀者**：德國的採購、合作多年的高雄客戶、你的主管，各需要不同的語氣。\n- **目的**：漲價通知、客訴回覆，還是出貨進度更新。\n\n原文請用原本的文字貼上。Claude 的文件建議使用原生文字，比用拼音或羅馬字效果好。\n\n## 依讀者重寫\n\n逐字翻譯會保留中文的句型和客套話，換成英文常常顯得生硬，反過來也一樣。請 Claude 依讀者重寫：\n\n1. 貼上你的筆記，中英文都可以，草稿也沒關係。\n2. 說明誰會讀、你希望對方做什麼。\n3. 請它用目標語言寫出完整訊息，要像母語人士寫的。\n4. 請它列出沒把握的詞：產品名稱、專業術語、有兩種譯法的字。\n5. 對照原文檢查人名、數字、日期和金額。\n\n日期和數字要多看一眼。台灣寫的 2026/12/24，在英文信裡要寫成 December 24, 2026；「1 萬 2 千」要寫成 12,000。型號和料號則要原封不動。\n\n## 語言只設定一次\n\n如果你一直都要台灣用語的繁體中文，就把它存成指示：\n\n1. 點左下角你的名字縮寫，選 **Settings**。\n2. 打開 **Your Claude**（舊版介面是 **Account**），找到 **Instructions**。\n3. 加上一句，例如：「我用中文寫時，請用台灣用語的繁體中文回覆，標點使用全形。」\n\n這裡的指示會套用到你所有的對話。只想用在某位客戶或某個專案，就寫進那個專案的專案指示。\n\n## 準備一份小詞彙表\n\n多數公司都有一些詞必須固定翻法：產品名稱、部門名稱、流程名稱。整理一份兩欄的對照表，每次貼上，或放進專案知識。Claude 就會一直用你的譯法，中英文件也會一致。\n\n## 重要文件請人再看一次\n\n合約、價格通知或任何要公開的內容，請一位該語言寫得好的同事讀過定稿。Claude 能很快給你一份好的草稿，母語讀者能抓到那個會改變意思的字。\n\n[下一課：會議紀錄與逐字稿](/learn/meetings-and-transcripts)"
+  },
+  "tryIt": {
+    "en": "Paste this into a chat and replace the notes with your own.\n\n```\nWrite an email in English to Mr. Weber, purchasing manager at a German distributor we have worked with for three years.\nPurpose: tell him our prices for the M8 series rise 4% from March 1, 2027, because raw material costs went up. Orders confirmed before February 15 keep the old price.\nTone: polite and direct, written natively for a German business reader. No exaggerated apologies.\nMy notes in Chinese: 原物料上漲，M8 系列 2027/3/1 起調漲 4%，2/15 前確認的訂單維持原價，有問題可以約視訊。\nAfter the email, list any terms you were unsure how to translate.\n```\n\nCheck that the dates, the 4% and the product name match your notes exactly.",
+    "zh": "貼到對話裡，把筆記換成你自己的內容。\n\n```\n請用英文寫一封 email 給 Weber 先生，他是合作三年的德國經銷商採購經理。\n目的：通知 M8 系列自 2027 年 3 月 1 日起調漲 4%，原因是原物料成本上漲；2 月 15 日前確認的訂單維持原價。\n語氣：客氣、直接，用德國商務讀者習慣的自然英文，不要過度道歉。\n我的筆記：原物料上漲，M8 系列 2027/3/1 起調漲 4%，2/15 前確認的訂單維持原價，有問題可以約視訊。\n寫完後，列出你不確定該怎麼翻的詞。\n```\n\n檢查日期、4% 和產品名稱是否和筆記完全一致。"
+  },
+  "mistake": {
+    "en": "The most common mistake is typing only \"translate this\" and sending the result unchecked. You get correct words in the wrong tone, and sometimes Simplified characters or wording from outside Taiwan. Name the reader, the purpose and the variant (Traditional Chinese, Taiwan wording), then check every name, number and date yourself.",
+    "zh": "最常見的錯誤，是只打「翻譯這段」，結果沒檢查就送出。字都對，語氣卻不對，有時還會出現簡體字或非台灣的用語。寫清楚讀者、目的和用語習慣（台灣用語的繁體中文），人名、數字和日期再自己核對一次。"
+  },
+  "sources": [
+    {
+      "url": "https://docs.claude.com/en/docs/build-with-claude/multilingual-support",
+      "note": "Claude works in most languages; state input and output languages, ask for idiomatic native wording, use native scripts, consider cultural context"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "note": "Account-wide Instructions under Settings > Your Claude (Account in older layout); project instructions apply only to that project"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "meetings-and-transcripts",
+  "level": "everyday",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Meeting notes and transcripts",
+    "zh": "會議紀錄與逐字稿"
+  },
+  "summary": {
+    "en": "How to use Claude to turn a meeting transcript into minutes, decisions and action items you can send the same day.",
+    "zh": "用 Claude 把會議逐字稿整理成會議紀錄、決議和待辦事項，當天就能寄出。"
+  },
+  "body": {
+    "en": "In this lesson you will turn a meeting transcript into clear minutes: decisions, action items with owners and dates, and open questions. You will also learn to check the result against the transcript before you send it.\n\n## Start with a transcript\n\nMost video call tools can save a transcript, and many recording apps produce one as a text file. Whatever tool you use, two rules come first:\n\n- **Ask for consent.** Tell everyone on the call that it will be recorded or transcribed, and check they agree.\n- **Check the policy.** A meeting with a customer or supplier may include prices and terms your company treats as confidential. Follow your company's rules before you upload it.\n\nIf your company is on a Team or Enterprise plan, Claude Meetings (currently in beta) can join a Google Meet call as a visible participant. It saves a transcript, a summary and descriptions of shared screens. It does not save the audio. The steps below work the same with any transcript file.\n\n## Turn the transcript into minutes\n\n1. Upload the transcript file, or paste the text into a chat. The lesson on giving Claude your files covers uploads.\n2. Tell Claude who was there and their roles. Transcripts often say \"Speaker 1\" and \"Speaker 2\", and names in mixed Chinese and English are easy to mishear.\n3. Ask for a fixed format: decisions, action items (owner, task, due date), open questions, and numbers mentioned.\n4. Ask Claude to quote the line from the transcript behind each decision and each number.\n5. Read the quotes. Correct anything the transcript misheard: part numbers, prices, dates, names.\n6. Ask for the follow-up message in the language of the reader: an email to the supplier in English, a LINE message to your team in Chinese.\n\n## Keep the format the same every time\n\nIf you hold the same meeting every week, such as a production meeting or a sales review, put your minutes format in a project's instructions. Add last week's minutes to the project knowledge. Claude can then mark which action items from last week were discussed and which were not mentioned.\n\n## Numbers need extra care\n\nTranscription software can turn \"fifteen\" into \"fifty\", or 1.5 萬 into 15 萬. A wrong number in minutes becomes a wrong number in a purchase order. For every quantity, price and date, compare Claude's minutes with the quoted line, and listen to the recording if the line is unclear.\n\nIf you prefer to speak your own notes right after the meeting, a voice typing app such as SkyTecx on a Mac turns them into text you can paste into the same prompt.\n\n[Next: Research with sources](/learn/research-with-sources)",
+    "zh": "這一課教你把會議逐字稿整理成清楚的會議紀錄：決議、有負責人和期限的待辦事項，以及尚未解決的問題。你也會學到寄出前，怎樣對照逐字稿檢查結果。\n\n## 先準備逐字稿\n\n大多數視訊會議工具都能存下逐字稿，很多錄音 App 也能輸出文字檔。不論用哪一種工具，先做兩件事：\n\n- **先取得同意**：告訴所有與會者這場會議會被錄音或轉成文字，確認大家都同意。\n- **確認公司規定**：和客戶、供應商開的會，可能談到公司視為機密的價格和條件。上傳之前，先遵守公司的規定。\n\n如果公司用的是 Team 或 Enterprise 方案，Claude Meetings（目前為測試版）可以用可見的與會者身分加入 Google Meet 會議。它會存下逐字稿、摘要和共用畫面的說明，不會存下錄音。下面的步驟用任何逐字稿檔案都一樣。\n\n## 把逐字稿整理成會議紀錄\n\n1. 上傳逐字稿檔案，或把文字貼進對話。上傳方式請看「把檔案交給 Claude」那一課。\n2. 告訴 Claude 有哪些人出席、各自的角色。逐字稿常寫成「講者 1」、「講者 2」，中英夾雜的名字也很容易聽錯。\n3. 指定固定格式：決議、待辦事項（負責人、工作、期限）、待解決問題、提到的數字。\n4. 請 Claude 為每一項決議和每一個數字，引用逐字稿裡的原句。\n5. 讀過這些引用，把逐字稿聽錯的地方改正：料號、價格、日期、人名。\n6. 依讀者的語言寫後續訊息：給供應商的英文 email、給團隊的中文 LINE 訊息。\n\n## 每次都用同一套格式\n\n每週固定開的會，例如生產會議或業務檢討，可以把會議紀錄格式寫進專案指示，再把上週的會議紀錄放進專案知識。Claude 就能標出上週的待辦事項哪些有討論到、哪些沒有被提起。\n\n## 數字要特別小心\n\n轉文字軟體可能把「十五」聽成「五十」，把 1.5 萬寫成 15 萬。會議紀錄裡錯一個數字，採購單上就會跟著錯。每個數量、價格和日期，都要對照 Claude 引用的原句；原句不清楚時，回去聽錄音。\n\n如果你習慣會後直接用說的整理重點，可以用 Mac 上的語音輸入 App，例如 SkyTecx，把口述轉成文字，再貼進同一個提示裡。\n\n[下一課：附來源的研究](/learn/research-with-sources)"
+  },
+  "tryIt": {
+    "en": "Upload or paste your transcript, then send this.\n\n```\nThis is the transcript of today's meeting with our supplier.\nAttendees: Lin (our purchasing), Chen (our production), and Mr. Tanaka (supplier sales).\nWrite the minutes in Traditional Chinese with these sections:\n1. Decisions\n2. Action items as a table: owner, task, due date\n3. Open questions\n4. Every quantity, price and date mentioned\nFor each decision and each number, quote the transcript line it comes from.\nThen draft a short follow-up email in English to Mr. Tanaka confirming the decisions.\n```\n\nLook at the quoted lines: every number in the minutes should appear in the transcript exactly as written.",
+    "zh": "上傳或貼上逐字稿，再送出下面這段。\n\n```\n這是今天和供應商開會的逐字稿。\n出席者：林（我方採購）、陳（我方生產）、田中先生（供應商業務）。\n請用繁體中文寫會議紀錄，分成以下段落：\n1. 決議\n2. 待辦事項，用表格列出：負責人、工作、期限\n3. 待解決問題\n4. 會中提到的所有數量、價格和日期\n每一項決議和每一個數字，都請引用逐字稿裡的原句。\n最後用英文寫一封簡短的 email 給田中先生，確認這些決議。\n```\n\n看看引用的原句：會議紀錄裡的每個數字，都應該和逐字稿寫的一模一樣。"
+  },
+  "mistake": {
+    "en": "The most common mistake is sending AI minutes without checking them against the transcript. The summary reads well, so wrong numbers, misheard names and decisions nobody made slip through. Ask Claude to quote the source line for every decision and number, and check those lines before you send.",
+    "zh": "最常見的錯誤，是沒對照逐字稿就把 AI 整理的會議紀錄寄出去。摘要讀起來很順，錯的數字、聽錯的人名、沒人做過的決議就這樣混過去。請 Claude 為每項決議和數字引用原句，寄出前逐一檢查。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/18325154-use-claude-meetings",
+      "note": "Claude Meetings beta on Team and Enterprise, joins Google Meet as a visible participant, saves transcript, summary and screen descriptions but not audio, consent advice"
+    },
+    {
+      "url": "https://claude.com/resources/articles/claude-meetings",
+      "note": "Claude Meetings announcement"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "two-person-company",
+  "level": "business",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Case study: two people run TECXMATE",
+    "zh": "案例：兩個人經營 TECXMATE"
+  },
+  "summary": {
+    "en": "Draft outline, waiting for Niko's facts: how a two-person company runs its work with AI agents, from tools and a normal day to guardrails and costs.",
+    "zh": "草稿大綱，待 Niko 補上內容：兩個人的公司如何用 AI Agent 經營日常工作，從工具、一天的流程，到安全規則與成本。"
+  },
+  "body": {
+    "en": "[Niko: two sentences on what the reader will learn from this case study and use in their own company.]\n\n## TECXMATE in one paragraph\n\n[Niko: what TECXMATE does, who the two people are, and what each of you is responsible for.]\n\n## The tools\n\n[Niko: the AI tools and plans you use, and what each one is for.]\n\n## A normal day\n\n[Niko: walk through one ordinary working day, from the morning to the evening.]\n\n## The work agents do\n\n[Niko: the tasks you hand to agents, how often they run, and how the results come back to you.]\n\n## The work people still do\n\n[Niko: the decisions and work that stay with the two of you, and the reason for each.]\n\n## Guardrails\n\n[Niko: how agent work is reviewed, and what agents are never allowed to do on their own.]\n\n## The monthly cost\n\n[Niko: monthly spend per tool, or a range you are comfortable sharing.]\n\n## Lessons learned\n\n[Niko: three things you learned, each told as what you found and what you changed.]\n\n[Back to the course](/learn)",
+    "zh": "[Niko：用兩句話說明讀者能從這個案例學到什麼、可以怎麼用在自己的公司。]\n\n## 一段話認識 TECXMATE\n\n[Niko：TECXMATE 做什麼、兩個人是誰、各自負責哪些事。]\n\n## 使用的工具\n\n[Niko：使用的 AI 工具與方案，以及各自的用途。]\n\n## 平常的一天\n\n[Niko：從早到晚，描述一個普通的工作日。]\n\n## Agent 負責的工作\n\n[Niko：交給 Agent 的任務、多久執行一次、結果用什麼方式回到你們手上。]\n\n## 仍由人負責的工作\n\n[Niko：留給你們兩人的決定與工作，以及每一項的理由。]\n\n## 安全規則\n\n[Niko：Agent 的成果怎麼審查，以及 Agent 絕對不能自己做的事。]\n\n## 成本\n\n[Niko：每項工具的每月花費，或你願意公開的範圍。]\n\n## 學到的事\n\n[Niko：三件學到的事，每件說明你們發現了什麼、改了什麼。]\n\n[回到課程](/learn)"
+  },
+  "tryIt": {
+    "en": "[Niko: one real prompt or scheduled task you use every week, in a fenced block, plus one sentence on what to look for in the result.]",
+    "zh": "[Niko：一段你們每週實際使用的提示詞或排程任務，放在程式碼區塊裡，再加一句說明要注意結果的哪個地方。]"
+  },
+  "mistake": {
+    "en": "[Niko: the most common mistake a small team makes when it starts running work on AI, and the fix, in 2 to 4 sentences.]",
+    "zh": "[Niko：小團隊開始用 AI 經營工作時最常犯的錯誤與解決方法，2 到 4 句。]"
+  },
+  "sources": []
+}

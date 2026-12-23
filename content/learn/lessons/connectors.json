@@ -1,0 +1,40 @@
+{
+  "slug": "connectors",
+  "level": "everyday",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Connectors: Claude inside your other apps",
+    "zh": "連接器：讓 Claude 用上你的其他 App"
+  },
+  "summary": {
+    "en": "How to use Claude connectors: add one from the Connectors Directory, turn it on in a chat, and keep access under control.",
+    "zh": "Claude Connectors（連接器）怎麼用：從連接器目錄加入、在對話中開啟，並管好存取權限。"
+  },
+  "body": {
+    "en": "In this lesson you will add a connector to Claude and use it in a chat, so Claude can read from or act in another app you use at work. You will also set it up so Claude only reaches what it needs.\n\n## A connector links Claude to an app\n\nConnectors let Claude access your apps and services, retrieve your data and take actions in them. With a calendar connector, Claude can check your schedule. With a task tracker, it can create a task for you. Claude inherits your permissions from the connected service, so it can only reach what your own account can already reach.\n\nWeb connectors are available for all users on Claude, Cowork, Claude Desktop and Claude Mobile.\n\n## Add a connector\n\n1. In a chat, click the **+** button in the lower left corner (or type `/`).\n2. Hover over **Connectors** and choose **Manage connectors**.\n3. Click the **+** next to **Connectors** to open the Connectors Directory, and browse by category or scroll the list.\n4. Open a connector and read its page: what it does and whether it can only read or can also write.\n5. Click **Connect** or **Install**, sign in when asked, and review the access it requests.\n\nOn Team and Enterprise plans, an Owner or Primary Owner has to enable a connector for the organization first. Then each person connects with their own account.\n\n## Use it in a chat\n\n1. Click **+**, hover over **Connectors** and turn on only the services you want for this conversation.\n2. Ask your question. Claude uses a connector when it is relevant to your request.\n3. When Claude asks to use a tool, read what it is about to do before you approve, especially for anything that sends, changes or deletes.\n\n## An example from Taiwan\n\nBizMap (商業地圖, `map.tecxmate.com`) is in Claude's Connectors Directory. It lets Claude answer questions about businesses registered in Taiwan, using about 1.7 million business registrations, district data from government open datasets and listed-company results. Its sources include the Ministry of Finance business-tax register (財政部稅籍登記). Each answer names its source and date. A sales manager planning visits in Taichung could ask Claude how many registrations in one industry are in each district, then check the source and date in the answer.\n\n## Keep access under control\n\n- Connect only services you trust and need.\n- Turn on only the connectors that the current conversation needs.\n- Disconnect services you no longer use. Disconnecting does not delete your account with that service.\n- On Team and Enterprise plans, owners can set each tool to **Always allow**, **Always ask** or **Blocked**. Limiting write actions you do not need is a good default.\n- For custom connectors, use servers only from organizations you trust. Anthropic has not verified them.\n\nThe Building with AI level explains the technology behind connectors, MCP, and how to build your own.\n\n[Next: Claude Code and your first session](/learn/claude-code-first-session)",
+    "zh": "這一課教你在 Claude 加入一個 Connector（連接器），並在對話中使用，讓 Claude 能讀取你工作上用的其他 App，或在裡面幫你做事。你也會學到怎麼設定，讓 Claude 只碰得到需要的部分。\n\n## 連接器把 Claude 和 App 連起來\n\n連接器讓 Claude 存取你的 App 和服務、讀取資料，並在裡面執行動作。接上行事曆，Claude 就能查你的行程；接上工作管理工具，它就能幫你建立一項任務。Claude 沿用你在該服務的權限，所以它只碰得到你自己帳號原本就看得到的東西。\n\n所有使用者都能在 Claude、Cowork、Claude Desktop 和 Claude Mobile 使用網頁連接器。\n\n## 加入連接器\n\n1. 在對話中，點左下角的 **+** 按鈕（或輸入 `/`）。\n2. 把游標移到 **Connectors**，選 **Manage connectors**。\n3. 點 **Connectors** 旁邊的 **+**，打開連接器目錄（Connectors Directory），可以依分類瀏覽或直接往下看清單。\n4. 打開一個連接器，讀它的說明頁：它能做什麼，只能讀取還是也能寫入。\n5. 點 **Connect** 或 **Install**，依提示登入，並確認它要求的存取權限。\n\nTeam 和 Enterprise 方案要先由 Owner 或 Primary Owner 替組織啟用連接器，之後每個人再用自己的帳號連接。\n\n## 在對話中使用\n\n1. 點 **+**，移到 **Connectors**，只開啟這段對話需要的服務。\n2. 提出問題。和你的需求有關時，Claude 就會使用連接器。\n3. Claude 要求使用某個工具時，先看清楚它要做什麼再同意，尤其是寄出、修改或刪除的動作。\n\n## 台灣的例子\n\n商業地圖（BizMap，`map.tecxmate.com`）已列在 Claude 的連接器目錄。它讓 Claude 能回答台灣登記商業的問題，資料包括約 170 萬筆商業登記、其他政府開放資料的行政區資料，以及上市櫃公司的營運數字，來源包括財政部稅籍登記。每個答案都會註明來源和日期。例如要規劃台中拜訪行程的業務主管，可以請 Claude 列出某個行業在各區的登記家數，再看答案裡的來源和日期。\n\n## 管好存取權限\n\n- 只連接你信任、也真的需要的服務。\n- 每段對話只開啟用得到的連接器。\n- 不再使用的服務就中斷連接。中斷連接不會刪除你在該服務的帳號。\n- Team 和 Enterprise 方案的 Owner 可以把每個工具設為 **Always allow**（一律允許）、**Always ask**（每次詢問）或 **Blocked**（封鎖）。用不到的寫入動作，預設先限制住比較穩當。\n- 自訂連接器只使用你信任的組織提供的伺服器，Anthropic 沒有驗證過這些伺服器。\n\n「用 AI 開發」那一級會介紹連接器背後的技術 MCP，以及怎麼自己做一個。\n\n[下一課：Claude Code 與第一次使用](/learn/claude-code-first-session)"
+  },
+  "tryIt": {
+    "en": "Add the BizMap connector from the Connectors Directory, turn it on in a new chat, then send this. Change the city and industry to your own.\n\n```\nUsing BizMap, how many businesses registered under restaurant industries are in each district of Taichung City?\nShow a table sorted from most to fewest.\nUnder the table, give the data source and the date of the data.\n```\n\nLook for the source and date under the table before you use the numbers in a plan.",
+    "zh": "從連接器目錄加入 BizMap（商業地圖），在新對話中開啟它，再送出下面這段。城市和行業換成你自己的。\n\n```\n請用 BizMap 查詢臺中市各區登記為餐飲業的商業家數。\n用表格呈現，由多到少排序。\n表格下方請註明資料來源和資料日期。\n```\n\n把數字用進計畫之前，先確認表格下方有來源和日期。"
+  },
+  "mistake": {
+    "en": "The most common mistake is turning on every connector with full write access and approving each action without reading it. Claude then has more reach than the task needs. Turn on only the connectors you need for this conversation, read each action before you approve it, and disconnect apps you no longer use.",
+    "zh": "最常見的錯誤，是把所有連接器都開著、給完整的寫入權限，Claude 每個動作都直接按同意。這樣 Claude 能碰到的範圍遠超過工作需要。每段對話只開需要的連接器，同意之前先讀過每個動作，不用的 App 就中斷連接。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "note": "What connectors do, + or / menu, Manage connectors, permissions inherited, Team/Enterprise owner enablement, Always allow / Always ask / Blocked, security advice, availability"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11724452-use-the-connectors-directory-to-extend-claude-s-capabilities",
+      "note": "Opening the Connectors Directory, Connect or Install, toggling connectors per conversation"
+    },
+    {
+      "url": "https://www.tecxmate.com/blog/bizmap-in-claude-connector-directory",
+      "note": "BizMap in Claude's connector directory: data sources, about 1.7 million registrations, each answer names source and date"
+    }
+  ]
+}

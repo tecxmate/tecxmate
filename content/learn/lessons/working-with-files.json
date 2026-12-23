@@ -1,0 +1,32 @@
+{
+  "slug": "working-with-files",
+  "level": "start",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Giving Claude your files",
+    "zh": "把檔案交給 Claude"
+  },
+  "summary": {
+    "en": "How to upload PDF, Word, Excel and image files to Claude, which file types and sizes work, and how to ask about a file so the answer comes from what is in it.",
+    "zh": "Claude 可以上傳檔案嗎？教你上傳 PDF、Word、Excel 和圖片，支援的檔案類型與大小，以及怎麼提問才能讓答案來自檔案內容。"
+  },
+  "body": {
+    "en": "In this lesson you will add a file to a chat and ask Claude about it. You will also learn which files work, the size limits, and how to word your question so the answer is based on the file.\n\n## Add a file to a chat\n\n1. In the chat box, click the **+** button in the lower left corner.\n2. Choose **Add files or photos**, then pick the file from your computer.\n3. Or drag the file from your desktop straight into the chat window.\n4. On your phone, tap **+** and choose **Camera**, **Photos** or **Files**. The camera is handy for a printed 報價單 or a handwritten note from a meeting.\n5. Type your question in the same message and send it.\n\n## Files that work\n\nAccording to Anthropic's help center, Claude can read:\n\n- **Documents:** PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON and XLSX.\n- **Images:** JPEG, PNG, GIF and WebP.\n\nExcel files (XLSX) need one setting: code execution and file creation must be turned on in your account. If an Excel upload does not work, check that setting first, or save the sheet as CSV.\n\n## Limits worth knowing\n\n- Up to **20 files** per chat, each up to **500MB**. If your company is on an Enterprise plan that checks uploads, the limit may be 30MB or lower.\n- PDFs can be up to **1,000 pages**. For PDFs of 100 pages or fewer, Claude also reads charts, tables and images. For longer PDFs it reads the text only, so a chart on page 240 of an annual report will be skipped.\n\nFor a long report, upload only the chapters you need. You get faster answers and Claude sees the charts.\n\n## Ask about the file in a useful way\n\nThe file gives Claude the facts. Your question still needs the four parts from the last lesson: situation, task, details and format. Three habits help most:\n\n1. **Say what the file is.** \"This is our 2026 sales sheet. Each row is one order. Column D is revenue in NT$, before tax.\"\n2. **Point to the part you mean.** \"Use only the November tab\" or \"Look at section 4, the payment terms.\"\n3. **Ask where each answer came from.** \"For each point, give the page number\" or \"quote the row.\" Then you can check it in seconds.\n\n## Good uses at work\n\n- A supplier's 20-page contract: list the payment terms, the penalty clauses and anything unusual, with page numbers.\n- A photo of a competitor's price list from a trade show: turn it into a table you can paste into Excel.\n- Monthly sales in Excel: find the three product lines that changed most from October to November.\n- A customer's spec sheet in English: summarise it in Traditional Chinese for your factory team.\n\nBefore you upload, take a moment to think about what is in the file. Customer names, ID numbers and contracts deserve care, and the privacy lesson covers this.\n\n[Next: Checking an answer before you trust it](/learn/checking-answers)",
+    "zh": "這一課你會把檔案加進對話，並請 Claude 回答跟檔案有關的問題。你也會知道哪些檔案可以用、大小限制，以及怎麼提問才能讓答案以檔案內容為根據。\n\n## 把檔案加進對話\n\n1. 在對話框左下角，按 **+** 按鈕。\n2. 選 **Add files or photos**（加入檔案或照片），再從電腦裡選檔案。\n3. 也可以直接把檔案從桌面拖進對話視窗。\n4. 用手機時，點 **+**，再選 **Camera**（相機）、**Photos**（照片）或 **Files**（檔案）。紙本報價單或開會時的手寫筆記，直接拍照很方便。\n5. 在同一則訊息裡輸入你的問題，然後送出。\n\n## 可以用的檔案\n\n依照 Anthropic 說明中心的資料，Claude 可以讀取：\n\n- **文件**：PDF、DOCX、CSV、TXT、HTML、ODT、RTF、EPUB、JSON 和 XLSX。\n- **圖片**：JPEG、PNG、GIF 和 WebP。\n\nExcel 檔（XLSX）需要一個設定：帳號裡必須開啟程式碼執行與檔案建立（code execution and file creation）功能。如果 Excel 上傳不成功，先檢查這個設定，或把工作表另存成 CSV。\n\n## 值得知道的限制\n\n- 每個對話最多 **20 個檔案**，每個檔案最大 **500MB**。如果公司使用的是會檢查上傳檔案的 Enterprise 方案，上限可能是 30MB 或更低。\n- PDF 最多 **1,000 頁**。100 頁以內的 PDF，Claude 也會讀圖表、表格和圖片；超過 100 頁時只讀文字，所以年報第 240 頁的圖表會被略過。\n\n長篇報告只上傳需要的章節就好。答案出來得比較快，Claude 也看得到圖表。\n\n## 用有效的方式問檔案\n\n檔案提供了事實，但你的問題仍需要上一課的四個部分：情境、任務、細節和格式。最有幫助的是這三個習慣：\n\n1. **說明這是什麼檔案**：「這是我們 2026 年的銷售表，每一列是一筆訂單，D 欄是未稅營業額（新台幣）。」\n2. **指出你要的部分**：「只看 11 月的工作表」或「看第 4 節的付款條件」。\n3. **請它說明答案的出處**：「每一點都附上頁碼」或「引用那一列」。這樣你幾秒鐘就能核對。\n\n## 工作上的好用法\n\n- 供應商的 20 頁合約：列出付款條件、罰則和任何不尋常的條款，附上頁碼。\n- 在展覽拍下的競爭對手價目表：整理成可以貼進 Excel 的表格。\n- Excel 裡的每月業績：找出 10 月到 11 月變化最大的三條產品線。\n- 客戶的英文規格書：用繁體中文摘要給工廠同仁看。\n\n上傳之前，花一點時間想想檔案裡有什麼。客戶姓名、身分證字號和合約都需要小心處理，隱私那一課會說明。\n\n[下一課：先查證，再相信答案](/learn/checking-answers)"
+  },
+  "tryIt": {
+    "en": "Upload your monthly sales sheet (as XLSX or CSV) and send this, changing the column names to match your file:\n\n```\nThis file is our 2026 monthly sales. Each row is one order. Columns: month, product line, region, units, revenue in NT$ before tax.\nFind the three product lines whose revenue changed most between October and November. For each one, give the October total, the November total and the change in percent, then one sentence on what might explain it.\nTell me if any rows look incomplete or odd, and list them.\n```\n\nPick two of the totals and check them yourself in Excel with a quick filter and sum.",
+    "zh": "上傳你的每月業績表（XLSX 或 CSV），送出這段話，並把欄位名稱改成你檔案裡的：\n\n```\n這個檔案是我們 2026 年的每月業績，每一列是一筆訂單。欄位：月份、產品線、地區、數量、未稅營業額（新台幣）。\n請找出 10 月到 11 月營業額變化最大的三條產品線。每一條請列出 10 月合計、11 月合計和變化百分比，再用一句話說明可能的原因。\n如果有資料不完整或看起來怪怪的列，也請告訴我並列出來。\n```\n\n挑其中兩個合計，自己在 Excel 用篩選加總核對一次。"
+  },
+  "mistake": {
+    "en": "Uploading a long PDF and writing only \"summarise this\". You get a general summary that may skip the part you care about, and charts past page 100 are not read. Upload the pages you need, say what you are looking for, and ask for page numbers so you can check each point.",
+    "zh": "上傳一份很長的 PDF，只寫「幫我摘要」。你會得到一份很籠統的摘要，可能剛好略過你在意的部分，而且超過 100 頁的圖表不會被讀取。請只上傳需要的頁面，說明你要找什麼，並要求附上頁碼，方便逐點核對。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ button and Add files or photos; drag and drop; mobile Camera, Photos, Files; supported document and image types; XLSX needs code execution and file creation; 20 files per chat, 500MB per file, Enterprise may be 30MB or lower; PDFs up to 1000 pages, visuals read for 100 pages or fewer"
+    }
+  ]
+}

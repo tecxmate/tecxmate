@@ -1,0 +1,44 @@
+{
+  "slug": "checking-answers",
+  "level": "start",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Checking an answer before you trust it",
+    "zh": "先查證，再相信答案"
+  },
+  "summary": {
+    "en": "Why AI answers can be wrong (hallucination), and a quick routine for checking numbers, facts and sources from Claude before you use them at work.",
+    "zh": "AI 會亂講嗎？說明 AI 為什麼會出錯（幻覺），以及在工作上使用 Claude 的答案前，快速核對數字、事實和來源的步驟。"
+  },
+  "body": {
+    "en": "In this lesson you will learn a short routine for checking Claude's answers before you send them to a customer or your boss. It takes a few minutes and catches the errors that matter most.\n\n## Answers can be wrong and still sound right\n\nAnthropic says plainly that Claude can sometimes give answers that are incorrect or misleading. This is called \"hallucination\". It can produce quotes that look authoritative and are not grounded in fact, and in some subjects it may not have the most up-to-date information. Anthropic's advice is clear: do not rely on Claude as your single source of truth, and check high-stakes advice carefully.\n\nThe tone of an answer tells you nothing about whether it is right. A wrong number in a 報價單 reads just as smoothly as a correct one.\n\n## Match the check to the stakes\n\nAsk one question first: what happens if this is wrong?\n\n- **Low stakes:** a draft LINE message to a regular customer. Read it once and fix anything odd.\n- **Medium stakes:** a meeting summary or a translated email. Compare it with the original for names, dates and numbers.\n- **High stakes:** prices, contracts, tax, legal or medical matters. Check every fact against the original source, and ask a qualified person when the decision is important.\n\n## A five-step check\n\n1. **Check the numbers.** Recalculate totals, discounts and tax yourself, in Excel or on a calculator. If Claude says the quote total is NT$157,500, add up the lines.\n2. **Check names, dates and quantities** against your own file or email. These are the details that slip most easily.\n3. **Ask for the source of each claim.** \"For each point, quote the line from my file, or say it is your own estimate.\" Anthropic's guidance for reducing hallucinations recommends exactly this: ask for quotes and citations, and let Claude say \"I don't know.\"\n4. **Open the links.** When Claude searches the web, its answer includes citations. Open the cited pages and read the original, since the full page may hold context the summary left out. For important decisions, use an authoritative source such as the government agency or the company's own website.\n5. **Be suspicious of actions.** If Claude says it \"sent the email\" or \"saved the file\" but no tool for that is connected to your chat, nothing happened. Anthropic notes that Claude can sometimes misstate its own abilities.\n\n## Give Claude room to be unsure\n\nYou get fewer confident mistakes when you write this into the request:\n\n> Use only the information in the attached file. If something is not in the file, say \"not in the file\" instead of guessing.\n\nAnthropic's documentation says techniques like this significantly reduce hallucinations, and also that they do not remove them entirely. So keep the five-step check for anything important.\n\n## Tell Anthropic when an answer is wrong\n\nUse the thumbs-down button under a reply to flag an answer that was wrong or unhelpful. Then correct Claude in the same chat with the right fact, and ask it to redo the answer.\n\n[Next: Privacy basics for AI at work](/learn/privacy-basics)",
+    "zh": "這一課你會學到一套簡短的查證步驟，在把 Claude 的答案交給客戶或主管之前先檢查。只要幾分鐘，就能抓到最要緊的錯誤。\n\n## 答案可能是錯的，卻聽起來很對\n\nAnthropic 明白說明，Claude 有時會給出錯誤或誤導的答案，這種情況稱為「幻覺」（hallucination）。它可能寫出看起來很有權威、卻沒有事實根據的引文；某些主題它也可能沒有最新的資訊。Anthropic 的建議很清楚：不要把 Claude 當成唯一的資訊來源，攸關重大的建議要仔細查證。\n\n答案的語氣和對錯無關。報價單上寫錯的數字，讀起來跟正確的一樣通順。\n\n## 依照影響程度決定查證多少\n\n先問自己一件事：如果這是錯的，會怎樣？\n\n- **影響小**：要傳給老客戶的 LINE 訊息草稿。讀一遍，修掉奇怪的地方。\n- **影響中等**：會議摘要或翻譯好的信件。和原文比對人名、日期和數字。\n- **影響大**：價格、合約、稅務、法律或醫療相關的事。每個事實都要對照原始來源，重要的決定請教專業人士。\n\n## 五個查證步驟\n\n1. **核對數字**：折扣、稅金和總額自己用 Excel 或計算機再算一次。如果 Claude 說報價總額是 157,500 元，就把每一行加起來看看。\n2. **核對人名、日期和數量**：和你自己的檔案或信件比對。這些細節最容易出錯。\n3. **要求每一點都附出處**：「每一點都引用我檔案裡的那一行，或註明是你自己的推估。」Anthropic 降低幻覺的指南正是這樣建議：要求引文與來源，並允許 Claude 說「我不知道」。\n4. **打開連結看**：Claude 搜尋網路時，答案會附上引用來源。請打開那些網頁閱讀原文，完整的網頁可能有摘要沒提到的背景。重要的決定，請使用權威來源，例如政府機關或該公司的官方網站。\n5. **對「動作」保持懷疑**：如果 Claude 說它「已經寄出信件」或「已經存好檔案」，但你的對話根本沒有連接這類工具，那就是什麼都沒發生。Anthropic 提到，Claude 有時會說錯自己能做的事。\n\n## 讓 Claude 可以說不確定\n\n在請求裡加上這句話，有把握的錯誤會少很多：\n\n> 只使用附件檔案裡的資訊。如果檔案裡沒有，請回答「檔案中沒有」，不要用猜的。\n\nAnthropic 的文件說，這類技巧能大幅減少幻覺，但沒辦法完全消除。所以重要的事情，還是要走完五個查證步驟。\n\n## 答案錯了就告訴 Anthropic\n\n在回覆下方按倒讚（thumbs-down）按鈕，標記錯誤或沒幫助的答案。接著在同一個對話裡告訴 Claude 正確的事實，請它重新回答。\n\n[下一課：工作上使用 AI 的隱私基本功](/learn/privacy-basics)"
+  },
+  "tryIt": {
+    "en": "After Claude answers a question about one of your files, send this in the same chat:\n\n```\nCheck your last answer. For every number, date and name in it, tell me where it came from: quote the exact line or cell from my file, or say \"my own estimate\". If you are not sure about something, say so. Then list anything you would correct.\n```\n\nLook at the items marked \"my own estimate\" or \"not sure\". Those are the ones to check by hand before you use the answer.",
+    "zh": "Claude 回答完跟你的檔案有關的問題後，在同一個對話裡送出這段話：\n\n```\n請檢查你剛才的回答。裡面每個數字、日期和名字，都說明出處：引用我檔案中確切的那一行或那一格，或註明「我自己的推估」。不確定的地方請直接說。最後列出你會修正的地方。\n```\n\n注意標成「我自己的推估」或「不確定」的項目，使用答案前要先自己核對這些。"
+  },
+  "mistake": {
+    "en": "Checking only whether the answer sounds right. Fluent, confident writing is what Claude does best, so a wrong total or date reads just as well as a correct one. Check the facts against the original file or source, starting with the numbers.",
+    "zh": "只看答案「聽起來對不對」。流暢、有自信的文字正是 Claude 最擅長的，所以錯的總額或日期，讀起來跟對的一樣順。請拿原始檔案或來源核對事實，先從數字開始。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "note": "Hallucination; convincing ungrounded quotes; may lack up-to-date information; do not rely on Claude as a single source of truth; scrutinise high-stakes advice; check cited sources; thumbs-down feedback"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "note": "Allow Claude to say I don't know; use direct quotes; verify with citations; restrict to provided documents; techniques reduce but do not eliminate hallucinations"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "note": "Web search responses include citations; cross-reference cited sources; use authoritative sources for critical decisions"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+      "note": "Claude can hallucinate its capabilities, such as claiming it sent an email"
+    }
+  ]
+}

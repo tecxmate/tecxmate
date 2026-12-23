@@ -1,0 +1,36 @@
+{
+  "slug": "first-conversation-with-claude",
+  "level": "start",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Your first conversation with Claude",
+    "zh": "和 Claude 的第一次對話"
+  },
+  "summary": {
+    "en": "How to use Claude for the first time: where to open it, how to send a message, and how follow-up replies turn a rough first answer into one you can use.",
+    "zh": "Claude 怎麼用？第一次使用的步驟：在哪裡開啟、怎麼送出訊息，以及怎麼用追問把第一個回答改成能直接用的版本。"
+  },
+  "body": {
+    "en": "In this lesson you will open Claude, send your first message and improve the answer with a few short follow-ups. It takes about ten minutes, and you will finish with a real message you can send to a customer.\n\n## Three places to use Claude\n\nYou can use Claude in three places. Pick the one that suits you:\n\n- **Web:** go to `claude.ai` in any browser.\n- **Desktop:** the Claude desktop app for Mac or Windows.\n- **Mobile:** the Claude app for iOS or Android.\n\nYou need to be at least 18 and in a supported country or region. Taiwan is on Anthropic's list of supported regions.\n\n## Start your first chat\n\n1. Open `claude.ai` (or the app) and create an account, then sign in.\n2. Find the chat box. Type your request in it, the way you would write to a colleague.\n3. Click the submit button. Claude writes its reply below your message.\n4. Read the reply. Then write back in the same chat to change it: \"Shorter\", \"More formal\", \"Use Traditional Chinese\", \"Add our phone number at the end\".\n5. When you move to a different task, start a new chat. One topic per chat keeps answers focused.\n\nThe **+** button next to the chat box (you can also type `/`) opens more options, such as adding files. You will use it in a later lesson.\n\n## Follow-ups do most of the work\n\nYour first message rarely gets the perfect answer, and that is normal. The real skill is the second and third message. Here is a typical example from a trading company in Taipei:\n\n- **You:** Write a short LINE message to a customer. Their order will arrive Friday instead of Wednesday because our supplier shipped late.\n- **Claude:** writes a polite message.\n- **You:** Good. Use Traditional Chinese, keep it under 80 characters, and offer a 5% discount on the next order.\n- **Claude:** rewrites it with your changes.\n- **You:** Make the apology a little warmer.\n\nEach follow-up keeps everything Claude already knows from the chat, so you only say what to change. Three short follow-ups usually work better than one very long first message.\n\n## Free and paid plans\n\nYou can start on the Free plan. It has a usage limit that resets every five hours. Paid plans give you more usage. If you reach the limit, wait for the reset or look at the plans in the app.\n\n## Good habits from the first day\n\n- Write in full sentences and give the facts Claude needs (dates, quantities, names).\n- Say who the message is for and what tone you want.\n- Read the answer before you copy it. You are the one who sends it.\n\n[Next: Writing a clear request](/learn/writing-a-clear-request)",
+    "zh": "這一課你會打開 Claude、送出第一則訊息，再用幾句簡短的追問把答案改好。大約十分鐘，最後你會得到一則可以真的傳給客戶的訊息。\n\n## 三個使用 Claude 的地方\n\n你可以在三個地方使用 Claude，選你方便的就好：\n\n- **網頁**：用任何瀏覽器開啟 `claude.ai`。\n- **桌面版**：Mac 或 Windows 的 Claude 桌面 App。\n- **手機**：iOS 或 Android 的 Claude App。\n\n使用者需年滿 18 歲，並且位於支援的國家或地區。臺灣在 Anthropic 的支援地區清單上。\n\n## 開始第一段對話\n\n1. 開啟 `claude.ai`（或 App），建立帳號並登入。\n2. 找到對話框，像寫訊息給同事一樣，輸入你的請求。\n3. 按下送出。Claude 會在你的訊息下方回覆。\n4. 看完回覆後，在同一個對話裡直接回它要改的地方：「再短一點」「正式一點」「改用繁體中文」「最後加上我們的電話」。\n5. 換到另一件工作時，就開一個新對話。一個對話只談一件事，回答會比較集中。\n\n對話框旁邊的 **+** 按鈕（也可以輸入 `/`）會打開更多選項，例如加入檔案。後面的課程會用到它。\n\n## 追問才是重點\n\n第一則訊息很少一次就得到完美的答案，這很正常。真正的功夫在第二、第三則訊息。以下是台北一家貿易公司常見的例子：\n\n- **你**：幫我寫一則簡短的 LINE 訊息給客戶。因為供應商出貨晚了，客戶的訂單會從週三延到週五才到。\n- **Claude**：寫出一則有禮貌的訊息。\n- **你**：不錯。改用繁體中文，80 個字以內，並提供下一筆訂單 95 折。\n- **Claude**：依照你的要求重寫。\n- **你**：道歉的語氣再溫暖一點。\n\n每次追問，Claude 都記得這個對話裡已經談過的內容，所以你只要說要改哪裡。三次簡短的追問，通常比一開始寫一大段還有效。\n\n## 免費方案與付費方案\n\n你可以先從免費方案（Free）開始。免費方案有使用量上限，每五小時重置一次。付費方案提供更多使用量。用到上限時，可以等重置，或在 App 裡查看方案。\n\n## 第一天就養成的好習慣\n\n- 用完整的句子，給 Claude 需要的事實（日期、數量、名字）。\n- 說明訊息是給誰看的，想要什麼語氣。\n- 複製之前先看過一遍。最後送出的人是你。\n\n[下一課：寫出清楚的請求](/learn/writing-a-clear-request)"
+  },
+  "tryIt": {
+    "en": "Send this first message, then try the two follow-ups one at a time:\n\n```\nWrite a short LINE message to our customer, Mr. Chen. His order of 200 stainless steel bolts will arrive on Friday instead of Wednesday because our supplier shipped late. Polite and warm, under 80 Chinese characters, in Traditional Chinese.\n```\n\n```\nMake it a little more formal, and say we will call him on Thursday to confirm the delivery time.\n```\n\n```\nGive me two more versions so I can choose.\n```\n\nCheck that every reply keeps the facts right: 200 bolts, Friday, and the reason for the delay.",
+    "zh": "先送出第一則訊息，再一次一則試試後面兩個追問：\n\n```\n幫我寫一則簡短的 LINE 訊息給客戶陳先生。他訂的 200 支不鏽鋼螺栓，因為供應商出貨延遲，會從週三延到週五才到。語氣有禮貌、溫暖，80 個字以內，用繁體中文。\n```\n\n```\n再正式一點，並說我們週四會打電話跟他確認送貨時間。\n```\n\n```\n再給我兩個版本讓我挑。\n```\n\n檢查每個回覆的事實是否都正確：200 支、週五，以及延遲的原因。"
+  },
+  "mistake": {
+    "en": "Starting a brand-new chat every time the first answer is not right, and typing the whole request again. Stay in the same chat and say only what to change, for example \"shorter\" or \"mention the discount\". Claude keeps the earlier details, so each fix takes one line.",
+    "zh": "第一個答案不滿意，就開新對話、把整個請求從頭再打一次。請留在同一個對話裡，只說要改的地方，例如「再短一點」或「加上折扣」。Claude 記得前面的細節，每次修改只要一句話。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+      "note": "Web, desktop (Mac, Windows) and mobile (iOS, Android) access; type a prompt and submit; + button or / for more options; supported locations; age 18+; Free plan usage limit resets every five hours; paid plans offer more usage"
+    },
+    {
+      "url": "https://www.anthropic.com/legal/supported-regions",
+      "note": "Taiwan is on the list of supported regions (effective November 12, 2026)"
+    }
+  ]
+}

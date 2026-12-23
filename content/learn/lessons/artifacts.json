@@ -1,0 +1,32 @@
+{
+  "slug": "artifacts",
+  "level": "everyday",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Artifacts: reports, calculators and small tools",
+    "zh": "Artifacts：報告、計算機與小工具"
+  },
+  "summary": {
+    "en": "How to use Claude artifacts: ask for a report, a dashboard or a small calculator, test it, edit it and share it.",
+    "zh": "Claude Artifacts 怎麼用：請 Claude 做報告、儀表板或小計算機，測試、修改再分享。"
+  },
+  "body": {
+    "en": "In this lesson you will ask Claude for an artifact, such as a one-page report or a quote calculator, and then test, change and export it. You can use the same steps for any document or small tool you want to keep.\n\n## An artifact is work you can keep\n\nAnthropic describes an artifact as anything Claude makes for you that you would put in front of someone. It opens beside your conversation, and you can edit it, come back to it later and share it. Examples:\n\n- A one-page summary for a meeting with a supplier.\n- A dashboard built from your monthly sales Excel file.\n- A slide deck for a short internal update.\n- A small calculator: enter a quantity and get the unit price, the discount and the 5% business tax.\n\nEverything you make is saved on your Artifacts page at `claude.ai/artifacts` (on some plans it is called \"Your library\"). You can find it again from any conversation.\n\n## Make your first artifact\n\n1. Check the setting. Claude needs **Cloud code execution and file creation** turned on, under **Settings > Capabilities**. On Team and Enterprise plans an admin manages it under **Organization settings > Capabilities**.\n2. Ask in any chat. Say what it is, who will use it and what goes in it. \"Make a quote calculator for my sales team\" works better with the price tiers written out.\n3. The artifact opens beside the chat. Use it straight away: type in numbers, read every section.\n4. Ask for changes one at a time: \"Add a field for shipping cost.\" \"Make the total bigger.\" In a document you can also highlight text and choose **Edit with Claude** to change only that part.\n5. If you want to try a different direction, ask for a new artifact in a new message. Your first version stays as it was.\n6. Export or share it. Documents can be exported to Word, PDF, Markdown, HTML, plain text or Google Docs. Decks can go to PowerPoint, PDF or Google Slides.\n\nYou can also start from a template in the Artifacts tab: Docs, Slides, Design, Sheets and Whiteboards are on every plan, and some templates need a paid plan. In template artifacts you can type and edit directly, the way you would in a normal document.\n\n## Sharing starts private\n\nA new artifact is private to you. You choose when to share it and with whom. Before you send a calculator to colleagues or customers, test it with a case you can work out by hand. A quick check like 100 units at NT$45 with a 5% discount tells you whether the formula is right.\n\n## Good first artifacts at work\n\n- **A quote calculator** for your price tiers, so a colleague can answer a LINE message without opening the price list.\n- **A monthly sales summary**: upload the Excel file, ask for a one-page dashboard with totals by region and the three biggest changes from last month.\n- **A meeting brief**: one page with the supplier's background, open issues and the questions you want answered.\n\nCreating artifacts in chat is available on Free, Pro, Max, Ultra, Team and Enterprise plans.\n\n[Next: Writing in Chinese and English](/learn/writing-in-two-languages)",
+    "zh": "這一課教你請 Claude 做一個 Artifact（可以保存、修改、分享的成品），例如一頁報告或報價計算機，然後測試、修改並匯出。任何想留下來的文件或小工具，都可以照同樣的步驟做。\n\n## Artifact 是可以留下來的成品\n\nAnthropic 對 artifact 的說明是：Claude 替你做出、你會拿給別人看的東西。它會開在對話旁邊，你可以編輯、之後再回來用，也可以分享。例如：\n\n- 和供應商開會前的一頁摘要。\n- 用每月業績 Excel 做成的儀表板。\n- 內部簡短報告用的簡報。\n- 小型計算機：輸入數量，算出單價、折扣和 5% 營業稅。\n\n你做的每一份都會存在 Artifacts 頁面 `claude.ai/artifacts`（部分方案稱為「Your library」），從任何一段對話都找得到。\n\n## 做出第一個 Artifact\n\n1. 先確認設定。Claude 需要開啟 **Settings > Capabilities** 裡的 **Cloud code execution and file creation**。Team 和 Enterprise 方案由管理員在 **Organization settings > Capabilities** 設定。\n2. 在任何對話裡提出需求。說清楚是什麼、誰要用、裡面要放什麼。「幫業務做一個報價計算機」，最好把價格級距一起寫出來。\n3. Artifact 會開在對話旁邊。馬上實際用用看：輸入數字，把每個區塊讀一遍。\n4. 一次提一個修改：「加一個運費欄位。」「總金額的字放大。」文件類的 artifact 也可以先反白文字，再選 **Edit with Claude**，只改那一段。\n5. 想換個方向，就在新訊息裡要求做一個新的 artifact，原本的版本會保留。\n6. 匯出或分享。文件可以匯出成 Word、PDF、Markdown、HTML、純文字或 Google 文件；簡報可以匯出成 PowerPoint、PDF，或傳到 Google 簡報。\n\n你也可以從 Artifacts 分頁的範本開始：Docs、Slides、Design、Sheets 和 Whiteboards 所有方案都能用，有些範本需要付費方案。範本做出的 artifact 可以直接打字修改，就像一般文件一樣。\n\n## 一開始只有你看得到\n\n新的 artifact 只有你自己看得到，要不要分享、分享給誰由你決定。把計算機傳給同事或客戶之前，先用一個你能手算的例子測試。例如 100 個、單價新台幣 45 元、打 95 折，算一次就知道公式對不對。\n\n## 適合上班族的第一批 Artifact\n\n- **報價計算機**：照你的價格級距做，同事回覆客戶的 LINE 訊息時，不必再翻價目表。\n- **每月業績摘要**：上傳 Excel，請 Claude 做一頁儀表板，列出各區總額和比上個月變化最大的三項。\n- **會議簡報**：一頁整理供應商背景、待解決的問題，和你想得到答案的提問。\n\n所有方案（Free、Pro、Max、Ultra、Team、Enterprise）都能在對話中建立 artifact。\n\n[下一課：中英文寫作](/learn/writing-in-two-languages)"
+  },
+  "tryIt": {
+    "en": "Paste this into a new chat. Change the prices to your own.\n\n```\nMake a quote calculator as an artifact for my sales team.\nInputs: product (M8-30 or M10-40) and quantity.\nUnit prices: M8-30 is NT$12, M10-40 is NT$18.\nDiscount: 3% for 500 units or more, 5% for 1,000 units or more.\nShow: unit price, subtotal, discount, 5% business tax, and total, all in NT$ with no decimals.\nLabels in Traditional Chinese. Keep it to one screen.\n```\n\nTest it with 1,000 units of M8-30: the subtotal should be NT$12,000, the discount NT$600, and the total NT$11,970.",
+    "zh": "貼到新對話裡，把價格換成你自己的。\n\n```\n請用 artifact 幫業務團隊做一個報價計算機。\n輸入：品項（M8-30 或 M10-40）和數量。\n單價：M8-30 新台幣 12 元，M10-40 新台幣 18 元。\n折扣：500 個以上 97 折，1,000 個以上 95 折。\n顯示：單價、小計、折扣、5% 營業稅、總計，全部以新台幣顯示，不要小數。\n介面文字用繁體中文，畫面控制在一頁內。\n```\n\n用 M8-30 1,000 個測試：小計應該是 12,000 元，折扣 600 元，總計 11,970 元。"
+  },
+  "mistake": {
+    "en": "The most common mistake is sharing a calculator or dashboard without testing it. An artifact can look finished and still apply a discount at the wrong step. Before you share, run one or two cases you have worked out by hand, and ask Claude to show the formula it used.",
+    "zh": "最常見的錯誤，是沒測試就把計算機或儀表板分享出去。Artifact 看起來很完整，折扣卻可能算錯步驟。分享之前，先用一兩個手算過的例子測試，也請 Claude 列出它用的公式。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "note": "Definition, the Cloud code execution and file creation setting, Artifacts page, editing, Edit with Claude, export formats, private by default, templates and plan availability"
+    }
+  ]
+}
