@@ -20,7 +20,7 @@ const DEFAULT_TEAM: TeamMember[] = [
     photo: "/avatars/niko_ava_color.jpg",
     linkedin: "https://www.linkedin.com/in/nikolasdoan/",
     twitter:
-      "https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AH8HC4wBT4T5k1ixLLhNjPNv_RVi-PwijNu8oMXqf4mh7nL21PUT5zluCMjJkZyOBmcdy1_51pRTnYe7erhljl_XOl2nQ3XXV8TW7isW6-0&user=ffn9iV8AAAAJ",
+      "https://scholar.google.com/citations?user=ffn9iV8AAAAJ&hl=en",
     socialIcon: "academic",
   },
   {

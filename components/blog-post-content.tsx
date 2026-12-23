@@ -111,7 +111,7 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
 
   return (
     <article className="overflow-x-hidden w-full">
-      <div className="container px-4 py-8 md:px-6 md:py-12 w-full max-w-full">
+      <div className="container px-4 py-8 md:px-6 md:py-12 w-full max-w-7xl">
         {/* grid-cols-1: a track that cannot grow past the screen, or a long line eats the right margin on phones */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           {/* Main Content - Left side */}

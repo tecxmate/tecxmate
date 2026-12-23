@@ -79,7 +79,7 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
             ? // Reserve the row's height while loading so the sections below
               // it do not jump once the posts arrive.
               Array.from({ length: POSTS_PER_ROW }, (_, i) => (
-                <div key={i} className="h-[26rem] bg-card border border-border max-sm:border-x-0 animate-pulse" />
+                <div key={i} className="h-[26rem] bg-card border border-border max-sm:border-0 animate-pulse" />
               ))
             : posts.map((post) => <PostCard key={post.id} post={post} />)}
         </div>
