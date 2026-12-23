@@ -1,0 +1,79 @@
+{
+  "levels": [
+    {
+      "id": "start",
+      "title": {
+        "en": "Start here",
+        "zh": "從這裡開始"
+      },
+      "audience": {
+        "en": "Anyone, no experience needed",
+        "zh": "任何人，不需要經驗"
+      },
+      "lessons": [
+        "ai-in-plain-words",
+        "first-conversation-with-claude",
+        "writing-a-clear-request",
+        "working-with-files",
+        "checking-answers",
+        "privacy-basics"
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": {
+        "en": "Everyday work",
+        "zh": "日常工作"
+      },
+      "audience": {
+        "en": "Office work, writing and research",
+        "zh": "辦公、寫作與研究"
+      },
+      "lessons": [
+        "projects",
+        "artifacts",
+        "writing-in-two-languages",
+        "meetings-and-transcripts",
+        "research-with-sources",
+        "connectors"
+      ]
+    },
+    {
+      "id": "building",
+      "title": {
+        "en": "Building with AI",
+        "zh": "用 AI 開發"
+      },
+      "audience": {
+        "en": "Power users and developers",
+        "zh": "進階使用者與開發者"
+      },
+      "lessons": [
+        "claude-code-first-session",
+        "claude-md",
+        "permissions-and-safe-habits",
+        "claude-api-first-call",
+        "mcp",
+        "skills-and-workflows"
+      ]
+    },
+    {
+      "id": "business",
+      "title": {
+        "en": "Running a business on AI",
+        "zh": "用 AI 經營公司"
+      },
+      "audience": {
+        "en": "Managers and founders",
+        "zh": "主管與創辦人"
+      },
+      "lessons": [
+        "agents",
+        "parallel-agents-and-review",
+        "securing-company-ai",
+        "ai-costs",
+        "two-person-company"
+      ]
+    }
+  ]
+}
