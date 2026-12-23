@@ -18,7 +18,7 @@ const SIDEBAR_STRINGS = {
   zh: { all: "全部", activeFilters: "目前篩選", clearAll: "全部清除" },
 }
 
-/** The posts in each language, read on the server (content/news/posts.json) so the cards are in the page's HTML. */
+/** The posts in each language, read on the server (content/news) so the cards are in the page's HTML. */
 export type BlogListingPosts = Record<"en" | "zh", BlogPost[]>
 
 /**
@@ -267,20 +267,20 @@ export function BlogListingView({
                 <ul className="space-y-4">
                   {displayPosts.slice(0, 3).map((post) => (
                     <li key={post.id}>
-                      <Link href={`/blog/${post.slug}`} className="group flex gap-3">
+                      <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60">
                         <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden">
                           <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="object-cover"
                             sizes="(min-width: 1024px) 96px, (min-width: 768px) 25vw, 96px"
                             quality={75}
                             loading="lazy"
                           />
                         </div>
                         <div>
-                          <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
+                          <h4 className="line-clamp-2 text-sm font-medium underline-offset-2 group-hover:underline">{post.title}</h4>
                           <p className="text-xs text-muted-foreground">{formatPostDate(post.date, language)}</p>
                         </div>
                       </Link>

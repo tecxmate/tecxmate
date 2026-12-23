@@ -43,6 +43,7 @@ const PAGE = `<!doctype html>
     <p class="err" role="alert"></p>
   </form>
 </div>
+<script src="/cms/preview.js"></script>
 <script src="/cms/config.js"></script>
 <script>
 (function () {

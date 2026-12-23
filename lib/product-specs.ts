@@ -49,7 +49,7 @@ export const VOICETECX_DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/r
 export const VOICETECX_WIN_ZIP = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx-Windows-Beta.zip"
 
 /** A product file as the editor saves it: rows are named fields, and optional parts may be missing or left empty. */
-type SpecFile = {
+export type SpecFile = {
   id: string
   name: string
   suffix?: string

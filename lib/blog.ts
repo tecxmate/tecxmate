@@ -1,7 +1,7 @@
 import { newsPost, newsPosts } from "./news"
 
 /**
- * The News section's posts. They live in this repository (content/news/posts.json, read by lib/news.ts) in English
+ * The News section's posts. They live in this repository (content/news, read by lib/news.ts) in English
  * and Chinese. WordPress (tecxmate.wordpress.com) used to be the source; it was removed entirely (Niko, 2026-12-01).
  */
 export type BlogPost = {
@@ -15,6 +15,13 @@ export type BlogPost = {
   coverImage: string
   /** the cover's dark-theme version, when it has one */
   coverImageDark?: string
+  /** what the cover shows, for people who cannot see it; the title when absent */
+  coverAlt?: string
+  coverCaption?: string
+  author?: string
+  /** the title and description in search results and link previews, when they differ from the post's own */
+  seoTitle?: string
+  seoDescription?: string
   content?: string
   tags?: string[]
   citations?: string

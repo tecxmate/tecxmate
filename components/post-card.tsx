@@ -16,27 +16,32 @@ export function formatPostDate(date: string, language: string) {
 }
 
 /**
- * Goes on the grid around PostCards. On phones the cards run edge to edge (Niko, 2026-12-24), so the grid steps out of
- * the page's 16px margin; the card's own text keeps to it.
+ * Goes on the grid around PostCards. On phones the cards run edge to edge, one straight after the other with no gap
+ * (Niko, 2026-12-24), so the grid steps out of the page's 16px margin; the card's own text keeps to it.
  */
-export const POST_GRID = "grid grid-cols-1 gap-6 sm:grid-cols-2 max-sm:-mx-4"
+export const POST_GRID = "grid grid-cols-1 gap-6 sm:grid-cols-2 max-sm:-mx-4 max-sm:gap-0"
 
-/** The one post card: home page rows, the News list and related posts (Niko, 2026-12-24: "unify the blog ui"). */
+/**
+ * The picture stays still, as on news sites: with a mouse only the headline reacts, and on a phone the card dims while
+ * it is pressed (Niko, 2026-12-24: the purple border and zoom felt unnatural).
+ *
+ * The one post card: home page rows, the News list and related posts (Niko, 2026-12-24: "unify the blog ui").
+ */
 export function PostCard({ post }: { post: BlogPost }) {
   const { language, t } = useLanguage()
   return (
     <Link
       href={`/blog/${post.slug}`}
       data-post-card
-      className="group flex h-full flex-col overflow-hidden border border-border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:border-primary hover:shadow-md max-sm:border-x-0"
+      className="group flex h-full flex-col overflow-hidden border border-border bg-card text-card-foreground shadow-sm transition-opacity duration-150 max-sm:border-0 max-sm:shadow-none [-webkit-tap-highlight-color:transparent] active:opacity-60"
     >
       <div className="relative aspect-video w-full overflow-hidden">
         <ThemedImage
           srcDark={post.coverImageDark}
           src={post.coverImage || "/placeholder.svg?height=200&width=400"}
-          alt={post.title}
+          alt={post.coverAlt || post.title}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           quality={75}
           loading="lazy"
@@ -55,7 +60,7 @@ export function PostCard({ post }: { post: BlogPost }) {
           <span>{formatPostDate(post.date, language)}</span>
           <span>{post.readTime}</span>
         </div>
-        <h3 className="mb-2 line-clamp-2 text-xl font-bold leading-tight tracking-tight transition-colors group-hover:text-primary">
+        <h3 className="mb-2 line-clamp-2 text-xl font-bold leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline">
           {post.title}
         </h3>
         <p className="mb-6 line-clamp-3 text-muted-foreground">{post.excerpt}</p>
@@ -65,5 +70,14 @@ export function PostCard({ post }: { post: BlogPost }) {
         </span>
       </div>
     </Link>
+  )
+}
+
+/** One card on its own, as wide as it is in the list (the preview at /cms). */
+export function SinglePostCard({ post }: { post: BlogPost }) {
+  return (
+    <div className="mx-auto max-w-[446px] sm:py-8">
+      <PostCard post={post} />
+    </div>
   )
 }
