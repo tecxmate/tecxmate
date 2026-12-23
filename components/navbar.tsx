@@ -230,7 +230,7 @@ export function Navbar() {
             languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
             size in both languages, so nothing beside it moves. */}
         {/* the SkyTecx bar holds four controls, so below 380px they sit closer and lose the globe */}
-        <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[380px]:gap-1" : "gap-1"}`}>
+        <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[400px]:gap-1" : "gap-1"}`}>
           {onVoiceTecx && (
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
@@ -241,14 +241,14 @@ export function Navbar() {
               <span className="hidden sm:inline">{t("sky_nav_download")}</span>
             </a>
           )}
-          {/* Language and theme as two icons to the right of Download, from the width where the links show; below it they are in
-              the phone menu (Niko, 2026-12-23). */}
+          {/* Language and theme as two icons to the right of Download, on phones too (Niko, 2026-12-24). Under 350px they
+              would touch the name, so there they stay in the phone menu. */}
           {onVoiceTecx && (
-            <div className="hidden items-center lg:flex">
+            <div className="hidden items-center min-[350px]:flex">
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9"
+                className="h-11 w-11 md:h-9 md:w-9"
                 onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
                 aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
                 title={mounted && language === "zh" ? "English" : "繁體中文"}
@@ -362,7 +362,7 @@ export function Navbar() {
               </Link>
             )}
             {onVoiceTecx && (
-              <div className="mt-2 flex items-center justify-between border-t border-border py-2">
+              <div className="mt-2 flex min-[350px]:hidden items-center justify-between border-t border-border py-2">
                 <Button
                   variant="ghost"
                   className="h-11 gap-2 px-0 text-base font-medium"
