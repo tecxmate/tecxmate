@@ -66,8 +66,15 @@ function Text({ html }: { html: string }) {
 
 function Menu({ tracks, current, onPick }: { tracks: LearnTrack[]; current?: string; onPick?: () => void }) {
   const { lang, w } = useWords()
+  const nav = useRef<HTMLElement>(null)
+  // a long menu opens with the current page in view; only the menu scrolls, never the page
+  useEffect(() => {
+    const box = nav.current?.parentElement
+    const item = nav.current?.querySelector<HTMLElement>("[aria-current]")
+    if (box && item) box.scrollTop += item.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2
+  }, [current])
   return (
-    <nav aria-label={w.menu} className="space-y-7">
+    <nav ref={nav} aria-label={w.menu} className="space-y-7">
       {tracks.map((track) => (
         <div key={track.id}>
           <p className="mb-1.5 px-3 text-sm font-semibold text-foreground">{track.title[lang]}</p>
@@ -161,8 +168,9 @@ export function LearnOverview({ tracks }: { tracks: LearnTrack[] }) {
 
 function Part({ title, html }: { title: string; html: string }) {
   if (!html) return null
+  // headings inside a part are one step smaller than the part's own
   return (
-    <section className="mt-10">
+    <section className="mt-10 [&_.prose_h2]:!mt-7 [&_.prose_h2]:!text-lg">
       <h2 className="mb-3 text-xl font-semibold tracking-tight md:text-2xl">{title}</h2>
       <Text html={html} />
     </section>
