@@ -9,6 +9,45 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
+    version: "1.0.8",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Taiwanese (台語) uses a smaller model: 1.08 GB instead of 1.66 GB.", "台語改用較小的模型：1.08 GB，原為 1.66 GB。"),
+      b("Settings shows who made each model, and explains privacy more clearly.", "「設定」標示每個模型的開發者，隱私說明也更清楚。"),
+    ],
+  },
+  {
+    version: "1.0.7",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Speak Taiwanese (台語), as a preview. It writes Mandarin characters.", "可以說台語了（預覽），會寫成華語文字。"),
+      b("While you record, the notch and the menu bar always show it, even when an agent is working.", "錄音時，瀏海和選單列一定會顯示，即使 AI 助理正在工作。"),
+      b("The •‿• icon is now purple.", "•‿• 圖示改為紫色。"),
+    ],
+  },
+  {
+    version: "1.0.6",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Voice Typing settings put Language, Model and Shortcut at the top.", "「語音輸入」設定把語言、模型與快捷鍵放在最上方。"),
+    ],
+  },
+  {
+    version: "1.0.5",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Sound Effects are easier to find, in the menu and in Settings.", "「音效」更容易找到，選單和設定裡都有。"),
+    ],
+  },
+  {
+    version: "1.0.4",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Fixed: models downloading again, losing the microphone, and Hey Sky's camera.", "修正：重複下載模型、麥克風中斷，以及 Hey Sky 的攝影機。"),
+      b("Feedback you send no longer includes your microphone's name.", "傳送意見回饋時，不再包含你的麥克風名稱。"),
+    ],
+  },
+  {
     version: "1.0.3",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [
