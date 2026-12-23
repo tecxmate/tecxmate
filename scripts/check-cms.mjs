@@ -45,10 +45,14 @@ const menu = (await read("content/learn/curriculum.json")).tracks.flatMap((t) =>
 const written = new Set(lessons.map((l) => l.slug))
 const waiting = menu.filter((slug) => !written.has(slug))
 const problems = []
+const samples = new Set(await readdir(`${root}public/learn/samples`))
 for (const l of lessons) {
   if (!menu.includes(l.slug)) problems.push(`${l.slug}: not in content/learn/curriculum.json, so nobody can open it`)
-  for (const slug of new Set([...JSON.stringify(l).matchAll(/\]\(\/learn\/([a-z0-9-]+)/g)].map((m) => m[1]).concat(l.basics ?? [])))
+  const text = JSON.stringify(l)
+  for (const slug of new Set([...text.matchAll(/\]\(\/learn\/(?!samples\/)([a-z0-9-]+)/g)].map((m) => m[1]).concat(l.basics ?? [])))
     if (!menu.includes(slug)) problems.push(`${l.slug}: links to /learn/${slug}, which does not exist`)
+  for (const file of new Set(text.match(/\/learn\/samples\/[\w.%-]+/g) ?? []))
+    if (!samples.has(file.split("/").pop())) problems.push(`${l.slug}: offers ${file}, which is not in public/learn/samples`)
 }
 if (waiting.length) console.log(`in the Learn menu, not written yet: ${waiting.join(", ")}`)
 if (problems.length) { console.error(`Learn:\n  ${problems.join("\n  ")}`); process.exitCode = 1 }
