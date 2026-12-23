@@ -2,7 +2,7 @@ import type { BlogPost } from "./blog"
 
 /**
  * The three sections News is split into. A post is shown under a tab when its
- * category (content/news/posts.json) matches that tab's `wpCategory` name.
+ * category (content/news) matches that tab's `wpCategory` name.
  */
 export const BLOG_CATEGORY_TABS = [
   {

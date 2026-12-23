@@ -28,8 +28,10 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 const LANGUAGE_STORAGE_KEY = 'tecxmate:lang'
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en')
+/** `fixed`: show this language and leave the visitor's own choice alone (the preview at /cms). */
+export function LanguageProvider({ children, fixed }: { children: ReactNode; fixed?: Language }) {
+  const [chosen, setLanguageState] = useState<Language>('en')
+  const language = fixed ?? chosen
 
   useEffect(() => {
     if (typeof window === 'undefined') {

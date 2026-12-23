@@ -171,9 +171,9 @@ export const STUDIES: Study[] = [
       { value: "368", label: { zh: "個鄉鎮市區", en: "districts" } },
     ],
     figure: {
-      image: { en: "/research/voicetecx-taiwan-en.png", zh: "/research/voicetecx-taiwan-zh.png" },
+      image: { en: "/research/voicetecx-taiwan-names-en.png", zh: "/research/voicetecx-taiwan-names-zh.png" },
       width: 1200,
-      height: 630,
+      height: 468,
       caption: {
         zh: "修正範例：地名、機關名、電話號碼與法條。",
         en: "Examples of corrections: place names, government offices, phone numbers and law articles.",

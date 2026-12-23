@@ -6,7 +6,7 @@ import staticAssets from "@opennextjs/cloudflare/overrides/incremental-cache/sta
  * News pages are served as they were built; every other page renders on each request, as before.
  *
  * Without an incremental cache, OpenNext renders even a page Next.js built ahead of time on every request, so /blog
- * and each post took about a second to start arriving. The posts live in this repository (content/news/posts.json),
+ * and each post took about a second to start arriving. The posts live in this repository (content/news),
  * so the pages built at deploy time are the current ones. This cache answers only /blog and /blog/<slug>, from the
  * built pages that `opennextjs-cloudflare deploy` copies into the Worker's static assets (it copies them because this
  * cache carries the static-assets cache's name). Every other key misses, exactly like OpenNext's default "dummy"
