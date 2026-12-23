@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { ArrowRight } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { useLanguage } from "@/components/language-provider"
 import { POST_GRID, PostCard } from "@/components/post-card"
 import { BLOG_CATEGORY_TABS, postsForTab, type BlogCategoryTab } from "@/lib/blog-categories"

@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import { Mail, MessageCircle } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -144,7 +145,7 @@ export function SkyTecxSupport() {
                     </ol>
                   )}
                   {it.a && <p>{it.a[l]}</p>}
-                  {it.link && <a href={it.link.href} className="mt-3 inline-block font-semibold text-primary hover:underline">{it.link.label[l]}</a>}
+                  {it.link && <a href={localPath(it.link.href, l)} className="mt-3 inline-block font-semibold text-primary hover:underline">{it.link.label[l]}</a>}
                 </AccordionContent>
               </AccordionItem>
             ))}

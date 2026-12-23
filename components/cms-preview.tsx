@@ -5,19 +5,21 @@ import { BlogPostContent } from "@/components/blog-post-content"
 import { SinglePostCard } from "@/components/post-card"
 import { LanguageProvider, type Language } from "@/components/language-provider"
 import { NewsSection, OurStoriesSection } from "@/components/campaigns-section"
+import { LearnLesson, LearnOverview } from "@/components/learn"
 import { CtaBlock, TextBlock } from "@/components/page-blocks"
 import { ProductStoryPage } from "@/components/product-story-page"
 import { ProductsHero } from "@/components/products-home"
 import { TeamSection } from "@/components/team-section"
 import { VoiceTecxEnterprise } from "@/components/voicetecx-enterprise"
-import { SkyTecxStoryPage } from "@/components/voicetecx-content"
+import { SkyTecxStory } from "@/components/skytecx-story"
+import { toLesson, type LearnTrack, type LessonFile } from "@/lib/learn-lesson"
 import { toBlogPost, type NewsPost } from "@/lib/news-post"
 import type { PageBlock } from "@/lib/page-blocks"
 import { toSpec, type SpecFile } from "@/lib/product-specs"
 
 type Message = {
   type: "tecxmate-preview"
-  kind: "news" | "home" | "product"
+  kind: "news" | "home" | "product" | "learn" | "curriculum"
   data: unknown
   language: Language
   dark: boolean
@@ -69,6 +71,23 @@ function Draft({ message }: { message: Message }) {
     if (message.view === "card") return <SinglePostCard post={posts[message.language]} />
     return <BlogPostContent slug={post.slug ?? ""} posts={posts} preview />
   }
+  if (message.kind === "learn") {
+    return (
+      <div className="px-4 py-8 md:px-6">
+        <LearnLesson lesson={toLesson(message.data as Partial<LessonFile>)} basics={[]} previous={null} next={null} />
+      </div>
+    )
+  }
+  if (message.kind === "curriculum") {
+    // the menu holds addresses only; titles come from the lessons themselves, so the preview shows the addresses
+    const named = (slug: string) => ({ slug, draft: false, title: { en: slug, zh: slug }, summary: { en: "", zh: "" } })
+    const tracks = (message.data as { tracks?: (Omit<LearnTrack, "lessons"> & { lessons?: string[] })[] }).tracks ?? []
+    return (
+      <div className="px-4 py-8 md:px-6">
+        <LearnOverview tracks={tracks.map((track) => ({ ...track, lessons: (track.lessons ?? []).map(named) }))} />
+      </div>
+    )
+  }
   if (message.kind === "home") {
     const blocks = ((message.data as { blocks?: PageBlock[] }).blocks ?? []).filter(Boolean)
     return blocks.map((block, i) => (
@@ -78,7 +97,7 @@ function Draft({ message }: { message: Message }) {
     ))
   }
   const spec = toSpec(message.data as SpecFile)
-  if (spec.id === "voicetecx") return <SkyTecxStoryPage spec={spec} />
+  if (spec.id === "voicetecx") return <SkyTecxStory spec={spec} />
   if (spec.id === "voicetecx-enterprise") return <VoiceTecxEnterprise spec={spec} />
   return <ProductStoryPage spec={spec} />
 }

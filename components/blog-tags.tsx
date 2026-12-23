@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { Tag } from "lucide-react"
 
 interface BlogTagsProps {

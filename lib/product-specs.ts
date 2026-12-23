@@ -42,6 +42,7 @@ export type ProductSpec = {
   summary: Bi
   groups: SpecGroup[]
   metaDescription: string
+  metaDescriptionZh?: string
 }
 
 export const VOICETECX_DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
@@ -68,6 +69,7 @@ export type SpecFile = {
     note?: Bi
   }[]
   metaDescription: string
+  metaDescriptionZh?: string
 }
 
 /** The editor writes empty strings for a part that is left blank; the pages expect it to be absent. */
@@ -103,6 +105,7 @@ export function toSpec(f: SpecFile): ProductSpec {
       }
     }),
     metaDescription: f.metaDescription,
+    metaDescriptionZh: f.metaDescriptionZh || undefined,
   }
 }
 

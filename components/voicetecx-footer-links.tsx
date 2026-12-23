@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { Mail, Phone } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { company } from "@/lib/company"
@@ -17,6 +17,7 @@ export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
     ["/products/skytecx/support", "vtf_support"],
+    ["/products/skytecx/specs", "vtf_specs"],
     ["/products/skytecx/whats-new", "vtf_new"],
     ["/products/skytecx#pricing", "vtf_pricing"],
     ["/products/skytecx/terms", "vtf_terms"],

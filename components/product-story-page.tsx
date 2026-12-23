@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import dynamic from "next/dynamic"
 import type { ComponentType, ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
@@ -34,6 +35,7 @@ const SCENES: Record<string, ComponentType> = {
 const isExternal = (href: string) => !/^[/#]/.test(href)
 
 function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string; dark?: boolean }) {
+  const { language } = useLanguage()
   return (
     <div className="flex flex-wrap gap-2.5">
       {spec.ctas.slice(0, 2).map((c, i) => {
@@ -42,7 +44,7 @@ function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string;
         return (
           <a
             key={c.href}
-            href={c.href}
+            href={localPath(c.href, language)}
             {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={pillButton(primary, dark)}
           >
@@ -267,7 +269,7 @@ export function StoryFaq({ id, title, items, after }: { id?: string; title: Reac
 }
 
 // The general specifications: a plain list, always open (as on the VoiceTecx page).
-function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: Bi) => string }) {
+export function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: Bi) => string }) {
   const list = (
     <dl className="grid grid-cols-1 sm:grid-cols-[2fr_3fr] sm:gap-x-6 border-b border-border">
       {group.rows.map(([k, v]) => (
@@ -341,7 +343,7 @@ function CustomClosing({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) =>
 }
 
 export function ProductStoryPage({
-  spec, hero, chapters, afterSpecs, closing,
+  spec, hero, chapters, afterSpecs, closing, brief,
 }: {
   spec: ProductSpec
   hero?: StoryHero
@@ -350,6 +352,8 @@ export function ProductStoryPage({
   /** After the specifications, before the closing band: pricing, questions. */
   afterSpecs?: ReactNode
   closing?: StoryClosing
+  /** Only the hero and the product's own chapters: the specifications live on their own page (SkyTecx). */
+  brief?: boolean
 }) {
   const { language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
@@ -360,12 +364,14 @@ export function ProductStoryPage({
     <>
       <Hero spec={spec} tx={tx} custom={hero} />
       {chapters}
+      {!brief && (<>
       {rest.map((g, i) => (
         <Chapter key={g.title.en} group={g} tone={tones[i % tones.length]} tx={tx} />
       ))}
       {general && <Specs group={general} title={lang === "zh" ? "規格" : "Specifications"} tx={tx} />}
       {afterSpecs}
       <Closing spec={spec} tx={tx} custom={closing} />
+      </>)}
     </>
   )
 }

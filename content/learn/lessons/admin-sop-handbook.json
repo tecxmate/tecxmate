@@ -1,0 +1,88 @@
+{
+  "slug": "admin-sop-handbook",
+  "track": "admin",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "An SOP your new colleague can follow",
+    "zh": "新同事看得懂的 SOP"
+  },
+  "summary": {
+    "en": "How to write an SOP with AI: turn a colleague's explanation or a recording into a numbered SOP with checks, roles and a version date that a new colleague can follow alone.",
+    "zh": "SOP 怎麼寫？把資深同事的口頭說明或錄音交給 Claude，整理成有步驟編號、檢查點、角色分工和版本日期的標準作業流程，新同事自己就能照著做。"
+  },
+  "seo": {
+    "title": {
+      "en": "Write an SOP with AI: a procedure new colleagues can follow",
+      "zh": "用 AI 寫 SOP：新同事看得懂的標準作業流程"
+    },
+    "description": {
+      "en": "Write an SOP with AI: turn a colleague's explanation or a recording into a standard operating procedure with steps, checks, roles and a version date.",
+      "zh": "用 AI 寫 SOP：把同事的口頭說明或錄音交給 Claude，整理成有步驟、檢查點、分工和版本日期的標準作業流程。"
+    },
+    "queries": {
+      "en": [
+        "how to write an sop",
+        "how to write an sop for work",
+        "sop template",
+        "standard operating procedure template",
+        "ai sop generator"
+      ],
+      "zh": [
+        "sop 怎麼寫",
+        "sop 範本",
+        "工作 sop 範本",
+        "標準作業流程範例",
+        "sop 製作 ai",
+        "sop ai 生成"
+      ]
+    }
+  },
+  "who": {
+    "en": "Admin and HR staff who keep the office's procedures, and anyone handing over a task",
+    "zh": "負責整理公司作業流程的行政、人事同仁，以及要交接工作的人"
+  },
+  "needs": {
+    "en": "- Any Claude plan. A project keeps all your SOPs and their rules in one place; projects are available on all plans.\n- **Create and edit files** turned on in Settings > Capabilities, for a Word file. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- The colleague who does the task now, and 20 minutes of their time.\n- Optional: SkyTecx on a Mac, to turn a recording of their explanation into text.",
+    "zh": "- 任何 Claude 方案都可以。用一個專案（Projects）把所有 SOP 和寫作規則放在一起，所有方案都能用專案。\n- 想拿到 Word 檔：在「設定 > 功能」打開「建立與編輯檔案」（Create and edit files）。Team 與 Enterprise 方案由擁有者在「組織設定 > 功能」管理。\n- 現在負責這件工作的同事，以及對方 20 分鐘的時間。\n- 選用：Mac 上的 SkyTecx，把同事口頭說明的錄音轉成文字。"
+  },
+  "body": {
+    "en": "Most office procedures live in one person's head. When that person is on leave, the task stops. This recipe uses AI to turn their explanation into an SOP (standard operating procedure) that a new colleague can follow without asking.\n\n## Step 1: Pick one task with a clear start and end\n\nGood first tasks: processing a supplier's monthly 請款單, ordering office supplies, sending a sample to a customer, setting up a new colleague's computer and accounts. One SOP covers one task. If the explanation keeps saying \"and then, if it is a different case\", split it into two SOPs.\n\n## Step 2: Capture the explanation\n\nAsk the colleague to explain the task while doing it, in their own words. Ask them first before you record. Three ways work:\n\n1. Record it on your phone, then turn the audio file into text. SkyTecx turns .mp3, .wav, .m4a and .mp4 files into text with times on a Mac.\n2. Sit beside them and type notes.\n3. Ask them to write rough bullet points.\n\nAlso collect screenshots of each screen they use, and the names of the forms and systems. Remove passwords, bank details and personal data. Read [Privacy basics](/learn/privacy-basics).\n\n## Step 3: Ask for a structured SOP\n\nUpload the text and use the prompt below. A useful SOP has:\n\n1. **目的** and **適用範圍**: one line each.\n2. **角色**: who does it (承辦), who checks it (覆核), who approves it (核准). Use job titles so the SOP survives staff changes.\n3. **事前準備**: forms, files, access rights.\n4. **步驟**: numbered, one action per step, starting with a verb. Each step says who does it.\n5. **檢查點**: after the steps where mistakes happen, a line that says what to check, such as 金額含稅 or 統一編號 matches the 發票.\n6. **常見問題** and who to ask.\n7. **版本**: version number, date, author, approver.\n\n## Step 4: Fill the gaps with the colleague\n\nThe prompt asks Claude to list questions where the explanation was unclear, such as \"Who approves amounts above a limit?\" Take that list back to the colleague. Ten minutes of answers usually closes it. Claude must leave gaps marked [待確認] and never fill them in itself.\n\n## Step 5: Test it with someone new\n\nGive the SOP to a colleague who has never done the task. Ask them to follow it alone while you watch. Each time they stop or ask a question, the SOP needs a line. Fix those places and test once more.\n\n## Step 6: Approve, store and date it\n\nHave the manager approve it. Save it as a Word file in the shared folder with the version in the file name, such as 請款單處理_SOP_v1.0_2027-01-15. Keep the source text in a Claude project named SOP, so the next update starts from the same material. When the process changes, update the steps, raise the version and change the date.\n\nRelated: [Meeting minutes with owners and due dates](/learn/admin-meeting-minutes) · [Drafting a reply to a 公文](/learn/admin-gongwen-reply)",
+    "zh": "很多公司的作業流程，只存在某一位同事的腦袋裡。這位同事一請假，事情就停了。這份食譜用 AI 把同事的口頭說明，整理成新同事不用問人也能照著做的 SOP 標準作業流程。\n\n## 第一步：挑一件有明確開頭和結尾的工作\n\n適合先做的例子：每月處理廠商請款單、訂購辦公用品、寄樣品給客戶、幫新同事開電腦和帳號。一份 SOP 只寫一件工作。說明裡一直出現「如果是另一種情況，就要……」，就拆成兩份。\n\n## 第二步：記下同事的說明\n\n請同事一邊做、一邊用自己的話說明。錄音前先問過對方。三種做法都可以：\n\n1. 用手機錄音，再把音檔轉成文字。SkyTecx 可以在 Mac 上把 .mp3、.wav、.m4a、.mp4 檔轉成附時間的文字。\n2. 坐在旁邊打筆記。\n3. 請同事自己寫下重點條列。\n\n每個用到的畫面都截圖，表單和系統的名稱也記下來。密碼、銀行帳號和個人資料要拿掉。請先讀[隱私基本功](/learn/privacy-basics)。\n\n## 第三步：請它整理成有結構的 SOP\n\n上傳文字，再用下面的提示。好用的 SOP 包含：\n\n1. **目的**和**適用範圍**：各一行。\n2. **角色**：誰承辦、誰覆核、誰核准。寫職稱，人員異動時 SOP 還能用。\n3. **事前準備**：表單、檔案、系統權限。\n4. **步驟**：編號，一步只做一個動作，用動詞開頭，每一步寫明由誰做。\n5. **檢查點**：放在容易出錯的步驟後面，寫清楚要檢查什麼，例如「金額是否含稅」「統一編號與發票是否相符」。\n6. **常見問題**，以及有問題找誰。\n7. **版本**：版本號、日期、制定人、核准人。\n\n## 第四步：和同事一起補齊缺口\n\n提示裡會請 Claude 列出說明不清楚的地方，例如「超過多少金額要誰核准？」。把這份問題清單拿回去問同事，通常十分鐘就能補完。缺的內容一律標 [待確認]，不能讓 Claude 自己補。\n\n## 第五步：找沒做過的人試用\n\n把 SOP 交給一位從沒做過這件事的同事，請對方自己照著做，你在旁邊看。對方每停下來一次、問一個問題，就代表 SOP 少了一行。補好之後再試一次。\n\n## 第六步：核准、存檔、標日期\n\n請主管核准。存成 Word 檔放在共用資料夾，檔名寫上版本，例如「請款單處理_SOP_v1.0_2027-01-15」。原始文字放在一個叫「SOP」的 Claude 專案裡，下次更新就從同一份資料開始。流程改了，就更新步驟、升版本號、改日期。\n\n相關食譜：[有負責人與期限的會議紀錄](/learn/admin-meeting-minutes) · [草擬公文回覆](/learn/admin-gongwen-reply)"
+  },
+  "tryIt": {
+    "en": "Upload the transcript or notes, then paste this.\n\n```\nThe attached text is my colleague explaining how they do one task at our company: [task name].\nTurn it into an SOP in Traditional Chinese, Taiwan wording, that a new colleague can follow alone.\n\nSections:\n1. 目的 and 適用範圍 (one line each)\n2. 角色: 承辦, 覆核, 核准, by job title\n3. 事前準備: forms, files, system access\n4. 步驟: numbered, one action per step, each starting with a verb and naming the role that does it\n5. 檢查點: after any step where a mistake is likely, one line on what to check\n6. 常見問題 and who to ask\n7. 版本: v1.0, date [YYYY-MM-DD], 制定人 [ ], 核准人 [ ]\n\nRules:\n- Use only what is in the text. Where something is missing or unclear, write [待確認].\n- After the SOP, list the questions I should ask my colleague to fill every [待確認].\n- Short sentences, everyday words. No passwords or account numbers.\n- Make it a Word file.\n```",
+    "zh": "上傳逐字稿或筆記，再貼上這段。\n\n```\n附件文字是我同事在說明自己怎麼做公司裡的一件工作：[工作名稱]。\n請整理成繁體中文、台灣說法的 SOP，要讓新同事自己就能照著做。\n\n段落：\n1. 目的、適用範圍（各一行）\n2. 角色：承辦、覆核、核准，寫職稱\n3. 事前準備：表單、檔案、系統權限\n4. 步驟：編號，一步一個動作，用動詞開頭，並寫明由哪個角色做\n5. 檢查點：放在容易出錯的步驟後面，一行寫清楚要檢查什麼\n6. 常見問題，以及有問題找誰\n7. 版本：v1.0，日期 [YYYY-MM-DD]，制定人 [ ]，核准人 [ ]\n\n規則：\n- 只能用文字裡有的內容。缺少或不清楚的地方寫 [待確認]。\n- SOP 後面，列出我要回去問同事的問題，把每個 [待確認] 補齊。\n- 句子簡短、用日常用語。不要寫密碼或帳號。\n- 做成 Word 檔。\n```"
+  },
+  "result": {
+    "en": "A Word file with the seven sections, numbered steps that each name a role and start with a verb, check lines after the risky steps, a version line with a date, and a short list of questions for your colleague. Check it by reading each step and asking: could someone on their first day do this with only this sheet? Then run the test in Step 5.",
+    "zh": "一份 Word 檔，有七個段落；每個步驟都有編號、寫明角色、用動詞開頭；容易出錯的步驟後面有檢查點；有標日期的版本欄；最後附一小份要問同事的問題。查證方式：每讀一步就問自己，第一天上班的人只靠這張紙做得到嗎？然後照第五步實際試一次。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking Claude to \"write an SOP for 請款\" from nothing. It writes a generic procedure that does not match your forms, systems or approval rules. Start from your colleague's own explanation, tell Claude to mark gaps as [待確認], and test the result with someone new before you file it.",
+    "zh": "最常見的錯誤，是什麼資料都沒給，就請 Claude「寫一份請款 SOP」。結果拿到一份通用的流程，和公司的表單、系統、核准規則都對不上。從同事自己的說明開始，要求缺的地方標 [待確認]，歸檔前先找沒做過的人試用。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "working-with-files",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+      "note": "Projects available to all users"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "Create and edit files setting in Settings > Capabilities; Team and Enterprise owners manage it in Organization settings > Capabilities; Claude can create .docx files"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "TXT, DOCX, PDF and image uploads"
+    },
+    {
+      "url": "https://www.tecxmate.com/products/skytecx",
+      "note": "SkyTecx turns .mp3, .wav, .m4a and .mp4 audio files into text with times on a Mac"
+    }
+  ]
+}

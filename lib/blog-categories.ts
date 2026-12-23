@@ -1,7 +1,7 @@
 import type { BlogPost } from "./blog"
 
 /**
- * The three sections News is split into. A post is shown under a tab when its
+ * The sections News is split into; one with no posts gets no tab. A post is shown under a tab when its
  * category (content/news) matches that tab's `wpCategory` name.
  */
 export const BLOG_CATEGORY_TABS = [
@@ -20,6 +20,13 @@ export const BLOG_CATEGORY_TABS = [
     // Product write-ups (TECXWORK, TECXNOTE, Vietnamy) are marked by tag
     // rather than by category.
     tags: ["projects"],
+  },
+  {
+    id: "ai-guides",
+    wpCategory: "AI Guides",
+    labelKey: "blog_tab_ai_guides",
+    aliases: [],
+    tags: [],
   },
   {
     id: "industry-news",

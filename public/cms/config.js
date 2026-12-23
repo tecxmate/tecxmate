@@ -91,7 +91,8 @@
         bi("note", "Note under the rows", { long: true, required: false, collapsed: true }),
       ],
     },
-    { name: "metaDescription", label: "Description in Google results", widget: "text" },
+    { name: "metaDescription", label: "Description in Google results, English", widget: "text" },
+    { name: "metaDescriptionZh", label: "Description in Google results, 繁體中文", widget: "text", required: false, hint: "80 characters or fewer. The opening sentence is used when empty." },
   ];
   const product = (id, label) => ({ name: id, label, file: `content/products/${id}.json`, fields: productFields(id === "voicetecx") });
 
@@ -102,18 +103,17 @@
     fields: [
       { name: "title", label: "Title", widget: "string" },
       { name: "body", label: "Text", widget: "markdown", modes: ["rich_text"], buttons: TEXT_BUTTONS, editor_components: ["image", "pair"], hint: "The + button adds a picture with its caption, or two pictures side by side." },
-      { name: "deck", label: "Summary", widget: "text", hint: "Shown on the card in the News list." },
+      { name: "deck", label: "Summary", widget: "text", hint: "Shown on the card in the TecxBlogs list." },
+      { name: "image", label: `Cover picture for ${label}`, widget: "image", required: false, hint: "Only when the cover has words in it. The shared cover picture below is used when empty." },
+      { name: "imageDark", label: `Cover picture for ${label}, dark mode`, widget: "image", required: false },
       { name: "imageCaption", label: "Caption under the cover picture", widget: "string", required: false },
       { name: "imageAlt", label: "What the cover picture shows", widget: "string", required: false, hint: "Read aloud to people who cannot see it. The title is used when empty." },
-      // a post has one address for both languages, and search engines read the English version
-      ...(name === "en" ? [
-        { name: "seoTitle", label: "Title in Google results", widget: "string", required: false, hint: "The post's title is used when empty." },
-        { name: "seoDescription", label: "Description in Google results", widget: "text", required: false, hint: "About 150 letters. The summary is used when empty." },
-      ] : []),
+      { name: "seoTitle", label: "Title in Google results", widget: "string", required: false, hint: "The post's title is used when empty." },
+      { name: "seoDescription", label: "Description in Google results", widget: "text", required: false, hint: name === "zh" ? "80 characters or fewer. The summary is used when empty." : "About 150 letters. The summary is used when empty." },
     ],
   });
   const news = {
-    name: "news", label: "News", label_singular: "post", folder: "content/news", create: true,
+    name: "news", label: "TecxBlogs", label_singular: "post", folder: "content/news", create: true,
     // deleting would write to the live branch directly; a post is taken off the list with "Hide" instead
     delete: false,
     extension: "json", format: "json", identifier_field: "slug", slug: "{{fields.slug}}",
@@ -124,7 +124,7 @@
       postText("en", "English"), postText("zh", "繁體中文"),
       { name: "image", label: "Cover picture", widget: "image", hint: "Wide, 16:9" },
       { name: "imageDark", label: "Cover picture in dark mode", widget: "image", required: false },
-      { name: "category", label: "Category", widget: "select", options: ["Our Stories", "Our Products", "Industry News"], default: "Our Stories" },
+      { name: "category", label: "Category", widget: "select", options: ["Our Stories", "Our Products", "AI Guides", "Industry News"], default: "Our Stories" },
       { name: "date", label: "Date", widget: "datetime", default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false },
       {
         name: "author", label: "Author", widget: "object", collapsed: true, summary: "{{fields.en}}", required: false,
@@ -134,14 +134,72 @@
         ],
       },
       { name: "slug", label: "Web address", widget: "string", hint: "The part after /blog/, such as tecxmate-joins-claude-startups. Keep it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
-      { name: "hidden", label: "Hide from the News list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
+      { name: "hidden", label: "Hide from the TecxBlogs list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
       { name: "order", label: "Order among posts of the same day", widget: "number", value_type: "int", min: 1, required: false, hint: "1 comes first." },
     ],
   };
 
+  // TECXMATE Learn (docs/LEARN_FORMAT.md): one entry per lesson or recipe
+  const learnText = (name, label, opt = {}) => ({
+    name, label, widget: "object", collapsed: opt.collapsed ?? true, required: false, ...(opt.hint ? { hint: opt.hint } : {}),
+    fields: [["en", "English"], ["zh", "繁體中文"]].map(([n, l]) => ({
+      name: n, label: l, widget: "markdown", modes: ["rich_text"], buttons: [...TEXT_BUTTONS, "code"], editor_components: ["image", "code-block"], required: false,
+    })),
+  });
+  const learn = {
+    name: "learn", label: "Learn", label_singular: "lesson", folder: "content/learn/lessons", create: true, delete: false,
+    extension: "json", format: "json", identifier_field: "slug", slug: "{{fields.slug}}", summary: "{{title.en}}", sortable_fields: ["slug", "checkedOn"],
+    view_filters: [{ label: "Drafts", field: "draft", pattern: true }, { label: "Public", field: "draft", pattern: false }],
+    description: "Lessons and recipes. A new one shows on the site after you also add it to the Learn menu.",
+    editor: { preview: true },
+    fields: [
+      { name: "draft", label: "Draft: keep it off the public site", widget: "boolean", default: true, required: false },
+      bi("title", "Title"), bi("summary", "Summary", { long: true, hint: "One sentence, for the lesson list and search results." }),
+      bi("who", "Who it is for (recipes)", { required: false, collapsed: true }),
+      learnText("needs", "What the reader needs (recipes)"),
+      learnText("body", "Lesson text, or the steps of a recipe", { collapsed: false }),
+      learnText("tryIt", "Prompt or example to copy", { collapsed: false, hint: "Put the prompt in a code block, so it gets a Copy button." }),
+      learnText("result", "A good result (recipes)"),
+      learnText("mistake", "Common mistake"),
+      { name: "sample", label: "Sample file to download", widget: "file", required: false, media_folder: "/public/learn/samples", public_folder: "/learn/samples", hint: "Made-up data only." },
+      { name: "basics", label: "Basics it uses (recipes)", widget: "relation", collection: "learn", multiple: true, required: false, value_field: "slug", search_fields: ["title.en", "title.zh"], display_fields: ["title.en"] },
+      {
+        name: "sources", label: "Sources", label_singular: "source", widget: "list", collapsed: true, required: false, summary: "{{fields.url}}",
+        fields: [{ name: "url", label: "Address", widget: "string" }, { name: "note", label: "What it supports", widget: "string", required: false }],
+      },
+      {
+        name: "seo", label: "Google results", widget: "object", collapsed: true, required: false,
+        fields: [
+          bi("title", "Title", { required: false, hint: "The lesson's title is used when empty." }),
+          bi("description", "Description", { long: true, required: false, hint: "The summary is used when empty." }),
+          {
+            name: "queries", label: "Searches this page answers", widget: "object", collapsed: true, required: false, hint: "Notes for the writer, never shown on the page.",
+            fields: [{ name: "en", label: "English", widget: "list", required: false }, { name: "zh", label: "繁體中文", widget: "list", required: false }],
+          },
+        ],
+      },
+      { name: "checkedOn", label: "Facts last checked on", widget: "datetime", default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false },
+      { name: "track", label: "Job (recipes)", widget: "string", required: false, hint: "The menu section's id, such as sales or owners. Leave empty for a Basics lesson." },
+      { name: "slug", label: "Web address", widget: "string", hint: "The part after /learn/. Keep it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
+      hidden("level"),
+    ],
+  };
+  const learnMenu = {
+    name: "curriculum", label: "Learn menu", file: "content/learn/curriculum.json",
+    fields: [{
+      name: "tracks", label: "Sections", label_singular: "section", widget: "list", collapsed: true, summary: "{{fields.title.en}}", hint: "Drag to reorder.",
+      fields: [
+        bi("title", "Title"), bi("audience", "Line under the title"),
+        { name: "lessons", label: "Lessons in order", widget: "relation", collection: "learn", multiple: true, required: false, value_field: "slug", search_fields: ["title.en", "title.zh"], display_fields: ["title.en"] },
+        { name: "id", label: "Id", widget: "string", pattern: ["^[a-z0-9-]+$", "Small letters, numbers and hyphens only"] },
+      ],
+    }],
+  };
+
   const collections = [
     news,
-    { name: "pages", label: "Pages", editor: { preview: true }, files: [home] },
+    learn,
+    { name: "pages", label: "Pages", editor: { preview: true }, files: [home, learnMenu] },
     {
       name: "products", label: "Products", editor: { preview: true },
       files: [

@@ -1,0 +1,82 @@
+{
+  "slug": "factory-8d-report",
+  "track": "factory",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "A first draft of an 8D report from your notes",
+    "zh": "從筆記草擬 8D 報告"
+  },
+  "summary": {
+    "en": "How to write an 8D report with AI: give Claude your complaint notes, containment actions and data, and get a first draft in the eight disciplines that your quality engineer then checks.",
+    "zh": "8D 報告怎麼寫：把客訴筆記、圍堵措施和數據交給 Claude，先拿到依八個步驟整理的初稿，再由品保工程師用數據確認根本原因。"
+  },
+  "who": {
+    "en": "Quality engineers and QA staff who answer customer complaints",
+    "zh": "要回覆客訴的品保工程師與品管人員"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- Your notes on the complaint: part number, lot numbers, quantities, dates and what you did so far.\n- Optional: photos of the defect (JPEG or PNG).\n- Optional: the customer's own 8D form as .docx or .xlsx. To read an .xlsx or fill in a file, turn on **Create and edit files** turned on in Settings > Capabilities. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.",
+    "zh": "- 任何 Claude 方案都可以。\n- 這次客訴的筆記：料號、批號、數量、日期，以及目前做了哪些處理。\n- 可選：不良品照片（JPEG 或 PNG）。\n- 可選：客戶自己的 8D 表單（.docx 或 .xlsx）。要讀 .xlsx 或把內容填進檔案，請在 Settings > Capabilities 開啟 **Create and edit files**。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。"
+  },
+  "body": {
+    "en": "An 8D report is the structured answer many customers ask for after a quality complaint. This recipe shows how to write an 8D report with AI: you give Claude your rough notes, it drafts the eight disciplines in order and marks what is still missing. The quality engineer then checks the root cause against real data before anything goes to the customer.\n\n## The eight disciplines in short\n\nCompanies word them a little differently, and many add a D0 for planning. A common version:\n\n1. **D1 Team:** who works on the problem, with one owner.\n2. **D2 Problem description:** what, where, when and how many, in facts the customer can check.\n3. **D3 Containment:** what you did right away to protect the customer, such as holding and sorting stock.\n4. **D4 Root cause:** why the defect happened, and why your checks let it out.\n5. **D5 Corrective action:** the permanent fix you chose, and the reason it should work.\n6. **D6 Implement and verify:** when the fix went in, and the data that shows it works.\n7. **D7 Prevent recurrence:** changes to the control plan, FMEA, work instructions and similar parts.\n8. **D8 Close:** thank the team and close the report with the customer.\n\n## Step 1: Collect your notes in one place\n\nPaste or upload what you have: the complaint, part number, lot numbers, quantities, dates, what the line found, and photos of the defect. Rough notes are fine. Write 「A 客戶」 in place of the customer's name and leave out phone numbers and 統一編號. See [Privacy basics](/learn/privacy-basics).\n\n## Step 2: Ask for a draft that marks the gaps\n\nAsk Claude to fill each discipline only from your notes and to write 「待確認」 where the notes say nothing. This rule matters most. A draft that reads well but invents a lot number or a test result does more harm than a blank line.\n\n## Step 3: Let Claude list causes, then test them with data\n\nFor D4, ask for possible causes grouped as 人、機、料、法、環、測 (the fishbone categories) and a 5 Why chain for the likeliest one. Treat this as a list of things to check. The quality engineer confirms the root cause with data: a measurement, a reproduction on the line, or a comparison of good and bad lots. If you have inspection records, a [defect Pareto](/learn/factory-defect-pareto) shows where to look first.\n\n## Step 4: Put the draft into the customer's form\n\nIf A 客戶 has its own 8D form, upload it and ask Claude to fill that form and keep its layout. Ask for an English version too when the customer reads English, then check that part numbers and quantities match in both languages.\n\n## Step 5: Review every line before you send\n\nRead the draft against your records. Dates should run in order: complaint, containment, fix, verification. Quantities should add up. D6 needs real verification data, such as lots made after the fix and their inspection results. Send only what the team has confirmed. For more on checking, see [Checking an answer before you trust it](/learn/checking-answers).\n\nRelated: [A defect Pareto chart from inspection data](/learn/factory-defect-pareto) · [A shift handover log the next shift can act on](/learn/factory-shift-handover)",
+    "zh": "8D 報告是許多客戶在品質客訴之後要求的正式回覆。這份食譜示範用 AI 寫 8D 報告：你把隨手記下的筆記交給 Claude，它依序草擬八個步驟，並標出還缺哪些資料。送出給客戶之前，品保工程師再用實際數據確認根本原因。\n\n## 八個步驟的重點\n\n各公司的寫法略有不同，很多公司還會加上規劃用的 D0。常見的版本是：\n\n1. **D1 成立小組：**誰負責處理，指定一位主要負責人。\n2. **D2 問題描述：**什麼不良、在哪裡、什麼時候、多少數量，用客戶能查證的事實寫。\n3. **D3 暫時圍堵：**為了保護客戶馬上做的處理，例如庫存隔離與全檢。\n4. **D4 根本原因：**不良為什麼發生，以及為什麼檢驗沒有攔下來。\n5. **D5 永久對策：**選定的長期對策，以及它為什麼有效。\n6. **D6 執行與驗證：**對策什麼時候導入，用哪些數據證明有效。\n7. **D7 預防再發：**修改管制計畫、FMEA、作業標準書，並檢查類似的零件。\n8. **D8 結案：**感謝小組成員，和客戶確認結案。\n\n## 第一步：把筆記集中在一起\n\n把手上的資料貼上或上傳：客訴內容、料號、批號、數量、日期、產線查到的狀況，以及不良品照片。筆記寫得亂也沒關係。客戶名稱請改成「A 客戶」，電話和統一編號不要放進去。請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第二步：請它草擬，並標出缺漏\n\n請 Claude 只根據你的筆記填寫每個步驟，筆記沒寫到的地方一律寫「待確認」。這條規則最重要。一份讀起來很完整、卻自己編出批號或測試結果的初稿，比留白更危險。\n\n## 第三步：讓 Claude 列出可能原因，再用數據驗證\n\nD4 的部分，請它依人、機、料、法、環、測（魚骨圖的六大類）列出可能原因，再針對最可能的原因寫一串 5 Why。把這些當成待查清單。根本原因要由品保工程師用數據確認，例如量測結果、在產線上重現不良，或比較良品批和不良批。手上有檢驗紀錄的話，先做一張[不良柏拉圖](/learn/factory-defect-pareto)，就知道該從哪裡查起。\n\n## 第四步：填進客戶的表單\n\nA 客戶有自己的 8D 表單的話，把表單上傳，請 Claude 照原本的版面填進去。客戶看英文的話，也請它做一份英文版，再核對兩個語言版本的料號和數量一致。\n\n## 第五步：送出前逐行檢查\n\n拿初稿對照你的紀錄。日期要依序排列：客訴、圍堵、對策、驗證。數量要加得起來。D6 一定要有實際的驗證數據，例如對策導入後生產的批次與檢驗結果。只送出小組已經確認的內容。查證方法請看[先查證，再相信答案](/learn/checking-answers)。\n\n相關食譜：[用檢驗資料做不良柏拉圖](/learn/factory-defect-pareto) · [下一班看得懂的交接紀錄](/learn/factory-shift-handover)"
+  },
+  "tryIt": {
+    "en": "Start a new chat and send this. The notes at the bottom are made up for practice; replace them with yours.\n\n```\nDraft an 8D report from my notes below. Write it in English.\nRules:\n- Use only facts from my notes. Where my notes say nothing, write \"TBC\" and add it to a list of open questions.\n- Do not invent lot numbers, quantities, dates, names or test results.\n- Call the customer \"Customer A\".\nFormat: D1 to D8 as headings, short bullet points under each.\nFor D4, list possible causes grouped as man, machine, material, method, environment and measurement, then write a 5 Why chain for the most likely cause. Label all of D4 \"to be verified with data\".\nEnd with the open questions for the quality engineer.\n\nMy notes (sample notes, made up):\n- 2026-11-20: Customer A incoming inspection found burrs on part BRK-2207, lot L2611-031. 120 of 500 pcs rejected.\n- Same day: we held lots L2611-029 to L2611-034 in our warehouse and sorted 2,400 pcs. 86 had burrs.\n- The burr is on the punched edge. All bad parts came from line B. Line A lots look fine.\n- The die on line B was last sharpened on 2026-10-15. The work instruction gives no sharpening interval.\n- Outgoing inspection checks 5 pcs per lot, visual only.\n```",
+    "zh": "開一個新對話，送出下面這段。最下面的筆記是練習用的虛構內容，請換成你自己的。\n\n```\n請根據下面的筆記草擬一份 8D 報告，用繁體中文。\n規則：\n- 只用筆記裡的事實。筆記沒寫到的地方寫「待確認」，並列進最後的待確認清單。\n- 不要自己編批號、數量、日期、人名或測試結果。\n- 客戶名稱寫「A 客戶」。\n格式：D1 到 D8 當標題，每個步驟下面用簡短的條列。\nD4 請依人、機、料、法、環、測列出可能原因，再針對最可能的原因寫一串 5 Why。D4 全部標註「待數據驗證」。\n最後列出要請品保工程師確認的問題。\n\n我的筆記（練習用虛構內容）：\n- 2026/11/20：A 客戶進料檢驗發現 BRK-2207 有毛邊，批號 L2611-031，500 pcs 中退回 120 pcs。\n- 同一天：我們把倉庫裡 L2611-029 到 L2611-034 的批次隔離，全檢 2,400 pcs，找到 86 pcs 有毛邊。\n- 毛邊在沖切邊。不良品全部來自 B線，A線的批次看起來正常。\n- B線的模具上次研磨是 2026/10/15，作業標準書沒有寫研磨週期。\n- 出貨檢驗每批抽 5 pcs，只做目視。\n```"
+  },
+  "result": {
+    "en": "A draft with D1 to D8 as headings, where every number comes from your notes. For the sample notes: D2 names BRK-2207, lot L2611-031, 120 of 500 pcs rejected by Customer A on 2026-11-20. D3 shows lots L2611-029 to L2611-034 held and 2,400 pcs sorted with 86 found. D1 team names, the D5 fix, and all D6 verification data are marked TBC, because the notes do not give them. D4 points to die wear on line B (no sharpening interval) and to a 5 pcs visual check that let the defect out, both labelled to be verified. Check it by searching the draft for any number or date that is not in your notes. There should be none.",
+    "zh": "一份以 D1 到 D8 為標題的初稿，每個數字都來自你的筆記。以練習筆記為例：D2 寫出 BRK-2207、批號 L2611-031、2026/11/20 A 客戶退回 500 pcs 中的 120 pcs。D3 寫出 L2611-029 到 L2611-034 已隔離、全檢 2,400 pcs 找到 86 pcs。D1 的成員、D5 的對策和 D6 的驗證數據都標成「待確認」，因為筆記裡沒有。D4 指向 B線模具磨耗（沒有研磨週期），以及每批只目視抽 5 pcs 讓不良流出，兩者都標註「待數據驗證」。查證方式：在初稿裡找有沒有筆記沒出現過的數字或日期，應該一個都沒有。"
+  },
+  "mistake": {
+    "en": "The common mistake is sending the root cause Claude suggested as if it were proven. Claude can only reason from your notes. Keep D4 labelled as a hypothesis until a measurement, a reproduction or a lot comparison confirms it, and fill D6 only with data from lots made after the fix.",
+    "zh": "最常見的錯誤，是把 Claude 推測的根本原因當成已經證實就送出去。Claude 只能根據你的筆記推論。D4 在量測、重現或批次比較確認之前，都要標成推測；D6 只填對策導入後生產批次的實際數據。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ button to upload; PDF, DOCX, CSV, XLSX and JPEG/PNG images supported; XLSX upload needs code execution and file creation turned on; up to 20 files per chat"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "Code execution and file creation on Free, Pro, Max, Ultra, Team and Enterprise; Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; makes Excel files with working formulas, Word and PDF files"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI 8D report: a first draft from your notes",
+      "zh": "AI 寫 8D 報告：從筆記草擬初稿"
+    },
+    "description": {
+      "en": "Write an 8D report with AI: turn complaint notes into a D1 to D8 draft that marks gaps, lists possible causes and leaves root cause to your data.",
+      "zh": "用 AI 寫 8D 報告：把客訴筆記整理成 D1 到 D8 初稿，標出缺漏、列出可能原因，根本原因由數據確認。"
+    },
+    "queries": {
+      "en": [
+        "8d report",
+        "8d report template",
+        "8d report example",
+        "8d report steps",
+        "8d report format",
+        "ai 8d report"
+      ],
+      "zh": [
+        "8d報告",
+        "8d報告怎麼寫",
+        "8d報告範本",
+        "8d報告格式",
+        "8d報告是哪8d",
+        "8d 報告 魚骨圖"
+      ]
+    }
+  }
+}

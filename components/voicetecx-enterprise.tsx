@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import { SkyFaceMark } from "@/components/skytecx-face"
 import {
   ArrowDown, ArrowRight, Building2, DatabaseZap, FileAudio, FileText, Landmark, Laptop, Mic,
@@ -160,7 +161,7 @@ function OfficeDiagram() {
  * (StoryChapter), staff per server as the hairline list, the questions, and the closing band.
  */
 export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")! }: { spec?: ProductSpec }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   return (
     <ProductStoryPage
       spec={spec}
@@ -231,7 +232,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
             </div>
             <p className="mt-6 text-center text-sm text-muted-foreground">{t("vte_dt_note")}</p>
             <p className="mt-4 text-center">
-              <a href="/products/coretecx" className="inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
+              <a href={localPath("/products/coretecx", language)} className="inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
             </p>
           </StoryChapter>
 

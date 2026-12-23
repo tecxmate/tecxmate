@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { ArrowLeft, Facebook, Linkedin, Link as LinkIcon, Check } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import type { BlogPost } from "@/lib/blog"
 import React from "react"
 import { formatPostDate } from "@/components/post-card"
@@ -33,7 +34,7 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
 
   const getPostUrl = () => {
     if (typeof window !== 'undefined') {
-      return `${window.location.origin}/blog/${slug}`
+      return window.location.origin + localPath(`/blog/${slug}`, language)
     }
     return ''
   }
