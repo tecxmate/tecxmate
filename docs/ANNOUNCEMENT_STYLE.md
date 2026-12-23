@@ -78,6 +78,6 @@ Learn more at www.tecxmate.com.
 
 ## Publishing a post
 
-Posts live in `content/news/posts.json`, one entry per post with `en` and `zh` versions (title, deck, HTML body), a
-date, a category (Our Stories, Our Products or Industry News) and a cover image in `public/news/`. A new post is a pull
+Posts live in `content/news`, one JSON file per post named after its `slug`, with `en` and `zh` versions (title, deck,
+Markdown body; see docs/PAGE_EDITOR.md for pictures), an author (Nikolas Doan / 段皇方), a date, a category (Our Stories, Our Products or Industry News) and a cover image in `public/news/`. A new post is a pull
 request: preview it, then it goes live with the next deploy. There is no WordPress (removed 2026-12-01).

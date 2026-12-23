@@ -19,9 +19,11 @@ interface BlogPostContentProps {
   slug: string
   /** The post in English and Chinese, read on the server so its text is in the page's HTML. */
   posts: Record<"en" | "zh", BlogPost>
+  /** Drawn in the editor at /cms: the visit is not counted, and the side column and related posts are left out. */
+  preview?: boolean
 }
 
-export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
+export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) {
   const [linkCopied, setLinkCopied] = useState(false)
   // the post follows the site's language switch, like every other page; both languages are already here, so
   // switching needs no request
@@ -99,15 +101,15 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
     }
 
     // Only track view once per page load
-    trackView()
-  }, [slug])
+    if (!preview) trackView()
+  }, [slug, preview])
 
   // Track blog post view for keyword analysis
   useEffect(() => {
-    if (post) {
+    if (post && !preview) {
       trackBlogPostView(slug, post.title, post.category, post.tags)
     }
-  }, [post, slug])
+  }, [post, slug, preview])
 
   return (
     <article className="overflow-x-hidden w-full">
@@ -132,11 +134,12 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
                 {post.title}
               </h1>
 
-              {/* Category, date and read time on one row below the title (Niko, 2026-12-23) */}
-              <div data-post-meta className="mt-5 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground">
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
+              {/* Category, author, date and read time on one row below the title (Niko, 2026-12-23 and 24) */}
+              <div data-post-meta className="mt-5 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground max-sm:gap-x-2 max-sm:text-[13px]">
+                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 font-medium text-primary max-sm:px-2">
                   {categoryLabel(post.category, t)}
                 </span>
+                {post.author && <span className="font-medium text-foreground/80">{post.author}</span>}
                 <span>{formatPostDate(post.date, language)}</span>
                 <span>{post.readTime}</span>
               </div>
@@ -149,7 +152,7 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={post.coverImage}
-                  alt={post.title}
+                  alt={post.coverAlt || post.title}
                   className={`w-full h-auto max-h-[480px] object-cover${post.coverImageDark ? " dark:hidden" : ""}`}
                   loading="eager"
                 />
@@ -158,11 +161,12 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={post.coverImageDark}
-                    alt={post.title}
+                    alt={post.coverAlt || post.title}
                     className="hidden dark:block w-full h-auto max-h-[480px] object-cover"
                     loading="eager"
                   />
                 )}
+                {post.coverCaption && <figcaption className="px-4 pt-3 text-sm text-muted-foreground md:px-0">{post.coverCaption}</figcaption>}
               </figure>
             )}
 
@@ -253,16 +257,18 @@ export function BlogPostContent({ slug, posts }: BlogPostContentProps) {
 
           {/* Sidebar - Right side; on phones it would sit between the article and the related posts */}
           <div className="hidden md:block md:col-span-1">
-            <BlogSidebar currentPostSlug={post.slug} />
+            {!preview && <BlogSidebar currentPostSlug={post.slug} />}
           </div>
         </div>
       </div>
       
-      <RelatedPosts 
-        currentPostSlug={post.slug} 
-        currentCategory={post.category}
-        currentTags={post.tags}
-      />
+      {!preview && (
+        <RelatedPosts 
+          currentPostSlug={post.slug} 
+          currentCategory={post.category}
+          currentTags={post.tags}
+        />
+      )}
     </article>
   )
 }

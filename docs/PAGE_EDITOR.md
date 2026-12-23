@@ -7,7 +7,7 @@ Both edit the same files, so neither overwrites the other's system.
 | Where | https://www.tecxmate.com/cms | the repository |
 | Homepage blocks | Pages → Home page | `content/pages/home.json` |
 | Product pages | Products | `content/products/<id>.json` |
-| News posts | News → News posts | `content/news/posts.json` |
+| News posts | News | `content/news/<slug>.json`, one file per post |
 
 **By hand:** sign in with the admin password, edit, **Save** (keeps a draft), set the status to **Ready**, then
 **Publish**. Publishing changes the live site after about 4 minutes. A draft is a pull request from a `cms/…` branch,
@@ -16,12 +16,24 @@ and this repository is public, so drafts can be read by others.
 **By agent:** edit the JSON, run `node scripts/check-cms.mjs`, read `docs/PRODUCT_COPY_NOTES.md` first, and open a pull
 request. Before starting, look for an open `cms/…` pull request on the same file: that is Niko's unfinished edit.
 
+**Preview:** the right-hand side shows the page as you type, with the site's own components: phone or computer, English
+or Chinese, light or dark, and for a post its card too. The eye button hides it.
+
+**A post** has a title, text, summary, cover caption and description, Google title and description, cover pictures,
+category, date, author and web address. In the text, **+** adds a picture with a caption, or two side by side. To take a
+post off the list, switch on **Hide from the News list**.
+
+**A post by agent:** the text (`body`) is Markdown. A picture is `![what it shows](/news/file.jpg "caption")` on its own
+line; two such lines together sit side by side. Raw HTML is removed. The file has the same name as its `slug`.
+
 ## How it works
+- The preview is `/cms/preview` in a frame (`components/cms-preview.tsx`); `public/cms/preview.js` sends it the words
+  being edited. The page shows nothing when opened on its own.
 - The editor is Decap CMS (MIT), as in tecxmate/webtecx; `app/cms/route.ts` is the login page, `public/cms/config.js`
   the fields. A new key in a content file needs a field there.
 - `/api/cms/login` checks `ADMIN_PASSWORD` and gives a 7-day session. Changing the password ends every session.
 - `/api/cms/github` forwards to GitHub within the limits of `lib/cms-guard.ts`: only `content/pages`,
-  `content/products`, `content/news/posts.json` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
+  `content/products`, `content/news` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
   published there.
 
 ## Setup (once)

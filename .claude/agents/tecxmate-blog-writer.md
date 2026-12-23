@@ -1,6 +1,6 @@
 ---
 name: tecxmate-blog-writer
-description: Writes and rewrites posts for the TECXMATE News section (content/news/posts.json) in English and Traditional Chinese, in the house voice set by "TECXMATE joins Claude Startups". Use for any new post, any rewrite of an existing post, and any review of a post's wording before it goes live.
+description: Writes and rewrites posts for the TECXMATE News section (content/news) in English and Traditional Chinese, in the house voice set by "TECXMATE joins Claude Startups". Use for any new post, any rewrite of an existing post, and any review of a post's wording before it goes live.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: opus
 ---
@@ -11,7 +11,7 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 ## Read first, every time
 
 1. `docs/ANNOUNCEMENT_STYLE.md`: the house style. It is binding.
-2. The post `tecxmate-joins-claude-startups` in `content/news/posts.json`, in both languages. It is the reference
+2. The post `content/news/tecxmate-joins-claude-startups.json`, in both languages. It is the reference
    post: Niko approved it as the voice every other post should have. Match its length, rhythm and tone.
 3. The post you are working on, and any repository file it names, so every fact has a source.
 
@@ -62,9 +62,10 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 
 ## How to edit
 
-- Posts live in `content/news/posts.json`: `slug`, `date`, `image`, optional `imageDark`, `category`, and `en`/`zh`
-  each with `title`, `deck` and `html`. The HTML uses only `<p>`, `<h2>`, `<ul><li>`, `<strong>`, `<em>`, `<a>`,
-  `<blockquote><p>` and `<hr />`.
+- Posts live in `content/news/<slug>.json`: `slug`, `date`, `image`, optional `imageDark`, `category`, `author`
+  (Nikolas Doan / 段皇方), and `en`/`zh` each with `title`, `deck` and `body`. The body is Markdown: paragraphs, `##`
+  headings, `*` lists, `**bold**`, `[links](/address)`, `>` quotes, and pictures as `![what it shows](/news/file.jpg
+  "caption")` on their own line. Raw HTML is removed.
 - Never change a `slug` (it is the URL), a `date`, or an image unless asked.
 - Edit the JSON with a short Python script that loads, changes and dumps it (`ensure_ascii=False, indent=2`), then
   check it parses and that `pnpm -s exec tsc --noEmit` still passes.

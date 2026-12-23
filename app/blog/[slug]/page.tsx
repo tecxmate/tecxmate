@@ -10,7 +10,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { notFound } from "next/navigation"
 
-// Every post is built ahead of time (posts live in content/news/posts.json, so a new post means a new deploy) and
+// Every post is built ahead of time (posts live in content/news, so a new post means a new deploy) and
 // served from the build on Cloudflare (open-next.config.ts). An address that is not a post is rendered on request and
 // answers the not-found page.
 export async function generateStaticParams() {
@@ -41,7 +41,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       "@type": "BlogPosting",
       "@id": `${baseUrl}/blog/${slug}`,
       "headline": post.title,
-      "description": post.excerpt.slice(0, 160),
+      "description": post.seoDescription || post.excerpt.slice(0, 160),
       "image": post.coverImage ? [
         {
           "@type": "ImageObject",
@@ -50,7 +50,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           "height": 630
         }
       ] : [],
-      "author": {
+      "author": post.author
+        ? { "@type": "Person", "name": post.author, "worksFor": { "@type": "Organization", "name": "TECXMATE", "url": baseUrl } }
+        : {
         "@type": "Organization",
         "name": "TECXMATE",
         "url": baseUrl,
@@ -130,12 +132,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       "@type": "Article",
       "@id": `${baseUrl}/blog/${slug}`,
       "headline": post.title,
-      "description": post.excerpt.slice(0, 160),
+      "description": post.seoDescription || post.excerpt.slice(0, 160),
       "image": post.coverImage,
-      "author": {
-        "@type": "Organization",
-        "name": "TECXMATE"
-      },
+      "author": post.author ? { "@type": "Person", "name": post.author } : { "@type": "Organization", "name": "TECXMATE" },
       "publisher": {
         "@type": "Organization",
         "name": "TECXMATE",
@@ -230,7 +229,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const baseUrl = siteUrl()
   const canonicalUrl = `${baseUrl}/blog/${slug}`
-  const description = post.excerpt.slice(0, 160)
+  const description = post.seoDescription || post.excerpt.slice(0, 160)
+  const title = post.seoTitle || post.title
 
   const publishedDate: string | undefined = new Date(post.date).toISOString()
   const modifiedDate: string | undefined = publishedDate
@@ -253,12 +253,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   ]
   
   return {
-    title: { absolute: `${post.title} | TECXMATE Blog` },
+    title: { absolute: `${title} | TECXMATE Blog` },
     description,
     keywords: generateCountryKeywords(baseKeywords),
     creator: 'TECXMATE',
     publisher: 'TECXMATE',
-    authors: [{ name: 'TECXMATE', url: baseUrl }],
+    authors: [{ name: post.author ?? 'TECXMATE', url: baseUrl }],
     applicationName: 'TECXMATE',
     category: post.category,
     classification: 'Technology Blog',
@@ -287,7 +287,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       },
     },
     openGraph: {
-      title: post.title,
+      title,
       description,
       url: canonicalUrl,
       siteName: 'TECXMATE',
@@ -296,7 +296,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
       publishedTime: publishedDate,
       modifiedTime: modifiedDate || publishedDate,
-      authors: ['TECXMATE'],
+      authors: [post.author ?? 'TECXMATE'],
       section: post.category,
       tags: post.tags && post.tags.length > 0 
         ? [post.category, ...post.tags, 'technology', 'business', 'consulting']
@@ -306,14 +306,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           url: post.coverImage,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: post.coverAlt || post.title,
           type: 'image/jpeg',
         }
       ] : [],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title,
       description,
       images: post.coverImage ? [post.coverImage] : [],
     },

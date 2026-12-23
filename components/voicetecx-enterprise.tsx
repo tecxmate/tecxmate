@@ -8,7 +8,7 @@ import {
 import { useLanguage } from "@/components/language-provider"
 import { pillButton } from "@/components/ui/pill-button"
 import { ProductStoryPage, StoryChapter, StoryFaq, StoryList } from "@/components/product-story-page"
-import { productSpec } from "@/lib/product-specs"
+import { productSpec, type ProductSpec } from "@/lib/product-specs"
 
 /**
  * VoiceTecx Enterprise (Niko, 2026-11-29): the office's own server does the recognition for every Mac in the office.
@@ -159,9 +159,8 @@ function OfficeDiagram() {
  * as BizMap): the hero lock-up with the office diagram, then the page's own chapters in the family's frame
  * (StoryChapter), staff per server as the hairline list, the questions, and the closing band.
  */
-export function VoiceTecxEnterprise() {
+export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")! }: { spec?: ProductSpec }) {
   const { t } = useLanguage()
-  const spec = productSpec("voicetecx-enterprise")!
   return (
     <ProductStoryPage
       spec={spec}

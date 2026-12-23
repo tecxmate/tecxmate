@@ -18,7 +18,7 @@ const SIDEBAR_STRINGS = {
   zh: { all: "全部", activeFilters: "目前篩選", clearAll: "全部清除" },
 }
 
-/** The posts in each language, read on the server (content/news/posts.json) so the cards are in the page's HTML. */
+/** The posts in each language, read on the server (content/news) so the cards are in the page's HTML. */
 export type BlogListingPosts = Record<"en" | "zh", BlogPost[]>
 
 /**

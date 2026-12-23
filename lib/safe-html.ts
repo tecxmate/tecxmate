@@ -20,7 +20,7 @@ export function safeHtml(html: string): string {
       const value: string = double ?? single ?? ""
       if (!ATTRS.has(attribute)) continue
       if ((attribute === "href" || attribute === "src") && !safeUrl(value)) continue
-      if (attribute === "style" && /url\(|expression|position|\\/i.test(value)) continue
+      if (attribute === "style" && /url\(|expression|(^|;)\s*position\s*:|\\/i.test(value)) continue
       out += ` ${attribute}="${value.replace(/"/g, "&quot;")}"`
     }
     return `<${tag}${out}${self ? " /" : ""}>`

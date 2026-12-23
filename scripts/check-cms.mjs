@@ -1,6 +1,6 @@
 // Checks that every key in the files edited at /cms has a field in public/cms/config.js. Decap can drop a key
 // it does not know when the file is saved.  Run: node scripts/check-cms.mjs
-import { readFile } from "node:fs/promises"
+import { readdir, readFile } from "node:fs/promises"
 import vm from "node:vm"
 
 const root = new URL("..", import.meta.url).pathname
@@ -25,6 +25,17 @@ function walk(value, fields, path) {
 }
 
 let files = 0
-for (const c of collections) for (const f of c.files) { walk(JSON.parse(await readFile(root + f.file, "utf8")), f.fields, f.file); files++ }
+for (const c of collections) {
+  // a collection is a list of files, or a folder where every file has the same fields
+  const entries = c.folder
+    ? (await readdir(root + c.folder)).filter((n) => n.endsWith(".json")).map((n) => ({ file: `${c.folder}/${n}`, fields: c.fields }))
+    : c.files
+  for (const f of entries) {
+    const data = JSON.parse(await readFile(root + f.file, "utf8"))
+    walk(data, f.fields, f.file)
+    if (c.folder && f.file !== `${c.folder}/${data.slug}.json`) missing.add(`${f.file}: its slug is "${data.slug}"; the file must have the same name`)
+    files++
+  }
+}
 if (missing.size) { console.error(`No field in public/cms/config.js for:\n  ${[...missing].join("\n  ")}`); process.exit(1) }
 console.log(`every key in ${files} content files has a field`)

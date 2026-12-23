@@ -95,37 +95,55 @@
   ];
   const product = (id, label) => ({ name: id, label, file: `content/products/${id}.json`, fields: productFields(id === "voicetecx") });
 
-  const HTML_HINT = "Change the words between the tags. <p>…</p> is a paragraph, <h2>…</h2> a heading, <strong>…</strong> bold. Scripts are removed.";
+  // One post, laid out like a WordPress post: title, text, summary, then the details of the cover and of search results.
+  const TEXT_BUTTONS = ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"];
   const postText = (name, label) => ({
     name, label, widget: "object", collapsed: name !== "en", summary: "{{fields.title}}",
     fields: [
       { name: "title", label: "Title", widget: "string" },
-      { name: "deck", label: "Summary on the card", widget: "text" },
-      { name: "html", label: "Text (HTML)", widget: "text", hint: HTML_HINT },
+      { name: "body", label: "Text", widget: "markdown", modes: ["rich_text"], buttons: TEXT_BUTTONS, editor_components: ["image", "pair"], hint: "The + button adds a picture with its caption, or two pictures side by side." },
+      { name: "deck", label: "Summary", widget: "text", hint: "Shown on the card in the News list." },
+      { name: "imageCaption", label: "Caption under the cover picture", widget: "string", required: false },
+      { name: "imageAlt", label: "What the cover picture shows", widget: "string", required: false, hint: "Read aloud to people who cannot see it. The title is used when empty." },
+      // a post has one address for both languages, and search engines read the English version
+      ...(name === "en" ? [
+        { name: "seoTitle", label: "Title in Google results", widget: "string", required: false, hint: "The post's title is used when empty." },
+        { name: "seoDescription", label: "Description in Google results", widget: "text", required: false, hint: "About 150 letters. The summary is used when empty." },
+      ] : []),
     ],
   });
   const news = {
-    name: "news", label: "News posts", file: "content/news/posts.json",
-    fields: [{
-      name: "posts", label: "Posts", label_singular: "post", widget: "list", collapsed: true, add_to_top: true,
-      summary: "{{fields.date}}  {{fields.en.title}}", hint: "The site sorts posts by date. Write every post in both languages.",
-      fields: [
-        postText("en", "English"), postText("zh", "繁體中文"),
-        { name: "date", label: "Date", widget: "string", hint: "Year-month-day, such as 2026-12-24", pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Write the date as 2026-12-24"] },
-        { name: "category", label: "Section", widget: "select", options: ["Our Stories", "Our Products", "Industry News"], default: "Our Stories" },
-        { name: "image", label: "Cover picture", widget: "image", hint: "Wide, 16:9" },
-        { name: "imageDark", label: "Cover picture in dark mode", widget: "image", required: false },
-        { name: "slug", label: "Web address", widget: "string", hint: "The part after /blog/. Do not change it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
-        { name: "hidden", label: "Hide from the News list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
-      ],
-    }],
+    name: "news", label: "News", label_singular: "post", folder: "content/news", create: true,
+    // deleting would write to the live branch directly; a post is taken off the list with "Hide" instead
+    delete: false,
+    extension: "json", format: "json", identifier_field: "slug", slug: "{{fields.slug}}",
+    summary: "{{date}}  {{en.title}}", sortable_fields: [{ field: "date", label: "Date", default_sort: "desc" }],
+    description: "Every post, in English and Chinese. Save keeps a draft; Publish puts it on the site.",
+    editor: { preview: true },
+    fields: [
+      postText("en", "English"), postText("zh", "繁體中文"),
+      { name: "image", label: "Cover picture", widget: "image", hint: "Wide, 16:9" },
+      { name: "imageDark", label: "Cover picture in dark mode", widget: "image", required: false },
+      { name: "category", label: "Category", widget: "select", options: ["Our Stories", "Our Products", "Industry News"], default: "Our Stories" },
+      { name: "date", label: "Date", widget: "datetime", default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false },
+      {
+        name: "author", label: "Author", widget: "object", collapsed: true, summary: "{{fields.en}}", required: false,
+        fields: [
+          { name: "en", label: "English", widget: "string", default: "Nikolas Doan", required: false },
+          { name: "zh", label: "繁體中文", widget: "string", default: "段皇方", required: false },
+        ],
+      },
+      { name: "slug", label: "Web address", widget: "string", hint: "The part after /blog/, such as tecxmate-joins-claude-startups. Keep it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
+      { name: "hidden", label: "Hide from the News list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
+      { name: "order", label: "Order among posts of the same day", widget: "number", value_type: "int", min: 1, required: false, hint: "1 comes first." },
+    ],
   };
 
   const collections = [
-    { name: "news", label: "News", editor: { preview: false }, files: [news] },
-    { name: "pages", label: "Pages", editor: { preview: false }, files: [home] },
+    news,
+    { name: "pages", label: "Pages", editor: { preview: true }, files: [home] },
     {
-      name: "products", label: "Products", editor: { preview: false },
+      name: "products", label: "Products", editor: { preview: true },
       files: [
         product("tecxmap", "BizMap"), product("voltecx", "Voltecx"), product("voicetecx", "SkyTecx"),
         product("voicetecx-enterprise", "VoiceTecx Enterprise"), product("coretecx", "CoreTecx"),
@@ -152,5 +170,8 @@
   });
 
   if (typeof module !== "undefined") module.exports = { config, collections };
-  else root.startTecxmateCms = (CMS) => CMS.init({ config: { ...config(location.origin), ...(root.TECXMATE_CMS_TEST || {}) } });
+  else root.startTecxmateCms = (CMS) => {
+    root.registerTecxmatePreview(CMS, collections);
+    CMS.init({ config: { ...config(location.origin), ...(root.TECXMATE_CMS_TEST || {}) } });
+  };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -39,7 +39,7 @@ export function PostCard({ post }: { post: BlogPost }) {
         <ThemedImage
           srcDark={post.coverImageDark}
           src={post.coverImage || "/placeholder.svg?height=200&width=400"}
-          alt={post.title}
+          alt={post.coverAlt || post.title}
           fill
           className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -70,5 +70,14 @@ export function PostCard({ post }: { post: BlogPost }) {
         </span>
       </div>
     </Link>
+  )
+}
+
+/** One card on its own, as wide as it is in the list (the preview at /cms). */
+export function SinglePostCard({ post }: { post: BlogPost }) {
+  return (
+    <div className="mx-auto max-w-[446px] sm:py-8">
+      <PostCard post={post} />
+    </div>
   )
 }
