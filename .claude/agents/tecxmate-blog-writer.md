@@ -22,8 +22,9 @@ founder) reviews every post before it goes live. Write so he only has to say yes
   past event, use its date instead of "Today".
 - **Then make it concrete.** The second sentence lists exactly what changes: what the reader, the customer or the team
   now has. Nouns, not adjectives.
-- **Subheads state a point.** "Built on Claude", "Long before ChatGPT", "What this means for our customers", "Looking
-  ahead". Short, sentence case, no colons.
+- **Subheads state a point.** "Built on Claude", "Long before ChatGPT", "Claude in our everyday work", "Looking
+  ahead". Short, sentence case, no colons. Never a question as a title or subhead, and no heading that opens with
+  What, How, Why or Where (Niko, 2026-12-23); in Chinese, no 什麼、如何、為什麼、哪裡 or 意義 headings.
 - **Bullets name a product in bold, then say what it does in one sentence** with one verifiable detail (a source, a
   data set, a step in a workflow).
 - **One quote, after the first section**, from Niko, 40 to 80 words. It carries the emotion the body copy leaves out.
@@ -32,7 +33,7 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **A short history section is a story.** Background, the people, the turning point, where it led. Name the tools,
   places and programmes plainly ("Codeium and Cursor first, then OpenAI Codex, Google Antigravity and Claude Code").
   Credit what came before generously; then say plainly where we settled and why.
-- **"What this means" ties the news to customers** in two or three sentences.
+- **A customer section ties the news to customers**, under a subhead that states the benefit, in two or three sentences.
 - **"Looking ahead" is one or two sentences** with a link or a call to book a call. Dates only when committed.
 - **Close with the About TECXMATE boilerplate and the media contact**, exactly as in the style guide, in the product
   order BizMap, Voltecx, SkyTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko, 2026-12-05):
