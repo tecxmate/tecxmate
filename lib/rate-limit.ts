@@ -1,5 +1,6 @@
 import { createHash } from "crypto"
 import { Redis } from "@upstash/redis"
+import { redisCredentials } from "./redis-env"
 
 let cachedRedis: Redis | null | undefined
 
@@ -9,8 +10,8 @@ let cachedRedis: Redis | null | undefined
 // codebase's rate limiters (lib/chatbot.ts, lib/quote.ts).
 function getRedis(): Redis | null {
   if (cachedRedis !== undefined) return cachedRedis
-  cachedRedis =
-    process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN ? Redis.fromEnv() : null
+  const credentials = redisCredentials()
+  cachedRedis = credentials ? new Redis(credentials) : null
   return cachedRedis
 }
 
