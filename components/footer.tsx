@@ -6,8 +6,6 @@ import { Wordmark } from "@/components/brand/logo"
 import { CalendarDays } from "lucide-react"
 import { SocialIconSvg } from "@/components/brand/social-icons"
 import { useLanguage } from "@/components/language-provider"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { Globe } from "lucide-react"
 import { useConsent } from "@/components/consent/consent-provider"
 import { company } from "@/lib/company"
 import { SHOW_LEARN } from "@/lib/features"
@@ -25,7 +23,7 @@ const CONTACT_LINKS = (co: { social: Record<string, string> }, bookLabel: string
 ]
 
 export function Footer() {
-  const { language, setLanguage, t } = useLanguage()
+  const { language, t } = useLanguage()
   const { openSettings } = useConsent()
   const cookieSettingsLabel =
     language === "zh" ? "Cookie 設定" : "Cookie settings"
@@ -162,21 +160,7 @@ export function Footer() {
         </div>
 
         {/* Cookie settings sits in the link list above; the admin pages have no link: open /admin directly. */}
-        <div className="mt-10 pt-6 text-sm text-white flex flex-wrap items-center gap-x-6 gap-y-3 sm:justify-between">
-          {/* Language and theme also live here, so pages whose bar has no room for them (SkyTecx) keep them. */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLanguage(language === "zh" ? "en" : "zh")}
-              className="inline-flex h-11 items-center gap-2 rounded-full px-3 text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
-            >
-              <Globe className="h-4 w-4" aria-hidden="true" />
-              {language === "zh" ? "English" : "繁體中文"}
-            </button>
-            <span className="text-white/80 [&_button]:text-white/80 [&_button:hover]:text-white [&_button:hover]:bg-white/10">
-              <ThemeToggle />
-            </span>
-          </div>
+        <div className="mt-10 pt-6 text-sm text-white">
           <p className="whitespace-nowrap text-white">
             © {new Date().getFullYear()} {co.name.toUpperCase()}. {t("all_rights_reserved")}
           </p>
