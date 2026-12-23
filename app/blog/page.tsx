@@ -154,7 +154,7 @@ export default async function BlogPage() {
           <NewsHeader />
 
           <section>
-            <div className="container px-4 md:px-6">
+            <div className="container px-4 max-sm:px-0 md:px-6 max-w-7xl">
               {/* The page is built ahead of time, when the address's ?category=/?tag=/?search= are unknown: the built
                   HTML holds the unfiltered list, and BlogListing applies the filters in the browser. */}
               <Suspense fallback={<BlogListingView posts={listing} />}>

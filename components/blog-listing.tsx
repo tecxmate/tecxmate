@@ -1,12 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Image from "next/image"
 import { ThemedImage } from "@/components/themed-image"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import { ArrowRight, Search, X } from "lucide-react"
+import { formatPostDate, POST_GRID, PostCard } from "@/components/post-card"
+import { Search, X } from "lucide-react"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
@@ -19,15 +18,7 @@ const SIDEBAR_STRINGS = {
   zh: { all: "全部", activeFilters: "目前篩選", clearAll: "全部清除" },
 }
 
-/** "Dec 17, 2026" / 「2026 年 12 月 17 日」, read as a calendar day (UTC) so it never shifts. */
-function shortPostDate(date: string, language: string) {
-  const day = new Date(`${date.slice(0, 10)}T00:00:00Z`)
-  if (!/^\d{4}-\d{2}-\d{2}/.test(date) || Number.isNaN(day.getTime())) return date
-  if (language === "zh") return `${day.getUTCFullYear()} 年 ${day.getUTCMonth() + 1} 月 ${day.getUTCDate()} 日`
-  return day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
-}
-
-/** The posts in each language, read on the server (content/news/posts.json) so the cards are in the page's HTML. */
+/** The posts in each language, read on the server (content/news) so the cards are in the page's HTML. */
 export type BlogListingPosts = Record<"en" | "zh", BlogPost[]>
 
 /**
@@ -129,7 +120,8 @@ export function BlogListingView({
 
   return (
     <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-clip w-full">
-      <div className="container px-4 md:px-6 w-full max-w-full">
+      {/* The phone margin sits inside the section, which clips, so the cards can reach the screen edge. */}
+      <div className="w-full max-sm:px-4">
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
             <div className="flex flex-wrap items-center gap-1 border-b border-border lg:col-span-3">
@@ -191,67 +183,10 @@ export function BlogListingView({
                     </p>
                         </div>
                 )}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {displayPosts.map((post) => (
-                <Card key={post.id} className="flex h-full flex-col overflow-hidden border border-border bg-card shadow-sm hover:border-primary hover:shadow-md transition-all duration-300 group">
-                  <Link
-                    href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
-                    className="block"
-                  >
-                    <div className="aspect-video w-full overflow-hidden relative">
-                      <ThemedImage srcDark={post.coverImageDark}
-                        src={post.coverImage || "/placeholder.svg?height=200&width=400"}
-                        alt={post.title}
-                        fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        quality={75}
-                        loading="lazy"
-                      />
-                    </div>
-                  </Link>
-                  <CardContent className="flex-1 p-6">
-                    {/* Category, date and read time on one line (Niko, 2026-12-23); no public views or likes.
-                        The row is one line high, so on a narrow card the read time drops out whole instead of cutting. */}
-                    <div data-card-meta className="mb-4 flex h-6 flex-wrap items-center gap-x-2.5 gap-y-2 overflow-hidden whitespace-nowrap text-[13px] leading-6 text-muted-foreground">
-                      <span className="inline-block shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-                        {categoryLabel(post.category, t)}
-                      </span>
-                      <span>{shortPostDate(post.date, language)}</span>
-                      <span>{post.readTime}</span>
-                    </div>
-                    <Link
-                      href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
-                      className="block"
-                    >
-                      <h3 className="mb-2 text-xl font-bold leading-tight tracking-tight line-clamp-2 group-hover:text-primary transition-colors">{post.title}</h3>
-                    </Link>
-                    <p className="mb-4 text-muted-foreground line-clamp-3">{post.excerpt}</p>
-                    {post.tags && post.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mb-4">
-                        {post.tags.slice(0, 3).map((tag: string) => (
-                          <Link
-                            key={tag}
-                            href={`/blog?tag=${encodeURIComponent(tag)}`}
-                            className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-foreground/80 hover:bg-primary/10 hover:text-primary transition-colors"
-                          >
-                            {tag}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                  <CardFooter className="p-6 pt-0">
-                    <Link
-                      href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
-                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                    >
-                      <span>{t("news_read_more")}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </CardFooter>
-                </Card>
-              ))}
+                <div className={POST_GRID}>
+                  {displayPosts.map((post) => (
+                    <PostCard key={post.id} post={post} />
+                  ))}
                 </div>
               </>
             )}
@@ -332,21 +267,21 @@ export function BlogListingView({
                 <ul className="space-y-4">
                   {displayPosts.slice(0, 3).map((post) => (
                     <li key={post.id}>
-                      <Link href={`/blog/${post.slug}`} className="group flex gap-3">
-                        <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden rounded-md">
+                      <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60">
+                        <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden">
                           <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="object-cover"
                             sizes="(min-width: 1024px) 96px, (min-width: 768px) 25vw, 96px"
                             quality={75}
                             loading="lazy"
                           />
                         </div>
                         <div>
-                          <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
-                          <p className="text-xs text-muted-foreground">{shortPostDate(post.date, language)}</p>
+                          <h4 className="line-clamp-2 text-sm font-medium underline-offset-2 group-hover:underline">{post.title}</h4>
+                          <p className="text-xs text-muted-foreground">{formatPostDate(post.date, language)}</p>
                         </div>
                       </Link>
                     </li>

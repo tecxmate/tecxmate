@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss"
 
 const config = {
+  // Phones have no hover: a tap leaves hover: styles stuck on. They apply only where there is a real pointer.
+  future: { hoverOnlyWhenSupported: true },
   darkMode: ["class"],
   content: [
     "./pages/**/*.{ts,tsx}",

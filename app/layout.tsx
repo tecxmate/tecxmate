@@ -1,3 +1,4 @@
+import { STALE_BUILD_RELOAD } from "@/lib/stale-build-reload"
 import { siteUrl } from "@/lib/site-url"
 import type React from "react"
 import type { Metadata } from "next"
@@ -127,6 +128,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={sora.variable} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: STALE_BUILD_RELOAD }} />
         <meta name="language" content="English" />
         <meta name="geo.region" content="VN" />
         <meta name="geo.placename" content="Ho Chi Minh City" />
