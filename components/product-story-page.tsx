@@ -1,5 +1,6 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import dynamic from "next/dynamic"
 import type { ComponentType, ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
@@ -34,6 +35,7 @@ const SCENES: Record<string, ComponentType> = {
 const isExternal = (href: string) => !/^[/#]/.test(href)
 
 function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string; dark?: boolean }) {
+  const { language } = useLanguage()
   return (
     <div className="flex flex-wrap gap-2.5">
       {spec.ctas.slice(0, 2).map((c, i) => {
@@ -42,7 +44,7 @@ function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string;
         return (
           <a
             key={c.href}
-            href={c.href}
+            href={localPath(c.href, language)}
             {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={pillButton(primary, dark)}
           >

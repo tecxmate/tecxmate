@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
