@@ -109,7 +109,7 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
             {t(tab ? tab.labelKey : "nav_news")}
           </h2>
           <Link
-            href="/blog"
+            href={tab ? `/blog?category=${encodeURIComponent(tab.wpCategory)}` : "/blog"}
             className="inline-flex items-center text-primary font-semibold hover:underline group"
           >
             {t("view_all_posts")}
@@ -133,9 +133,14 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
   )
 }
 
-/** The home page's row under the hero: the three newest News posts from every category (Niko, 2026-12-23). */
-export function StoriesSection() {
-  return <BlogCategoryRow tab={null} className="bg-background py-20 md:py-24" />
+/** Our Stories, right under the hero: Claude Startups, Harvard, where we started (Niko, 2026-12-23). */
+export function OurStoriesSection() {
+  return <BlogCategoryRow tab={tabById("our-stories")} className="bg-background py-20 md:py-24" />
+}
+
+/** The three newest News posts from every category (Niko, 2026-12-23). */
+export function NewsSection() {
+  return <BlogCategoryRow tab={null} className="bg-muted py-20 md:py-24" />
 }
 
 function ProductCard({ product, post }: { product: Product; post: BlogPost | undefined }) {

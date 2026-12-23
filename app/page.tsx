@@ -12,8 +12,11 @@ import { HOME_BLOCKS } from "@/lib/page-blocks"
 // The homepage frames TECXMATE as a product company. Its blocks, their order and their
 // words come from content/pages/home.json, edited at /cms or by an agent in git.
 const TeamSection = dynamic(() => import("@/components/team-section").then((mod) => ({ default: mod.TeamSection })))
-const StoriesSection = dynamic(() =>
-  import("@/components/campaigns-section").then((mod) => ({ default: mod.StoriesSection })),
+const OurStoriesSection = dynamic(() =>
+  import("@/components/campaigns-section").then((mod) => ({ default: mod.OurStoriesSection })),
+)
+const NewsSection = dynamic(() =>
+  import("@/components/campaigns-section").then((mod) => ({ default: mod.NewsSection })),
 )
 
 const SITE_URL = siteUrl()
@@ -98,8 +101,10 @@ export default function Home() {
         switch (block.type) {
           case "hero":
             return <ProductsHero key={i} />
+          case "stories":
+            return <OurStoriesSection key={i} />
           case "news":
-            return <StoriesSection key={i} />
+            return <NewsSection key={i} />
           case "team":
             return <TeamSection key={i} />
           case "text":

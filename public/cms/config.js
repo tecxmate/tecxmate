@@ -33,6 +33,7 @@
       hint: "Drag to reorder. Open a block to edit it or hide it. Add a Text block for something new.",
       types: [
         { name: "hero", label: "Top: product line-up", widget: "object", summary: "Top: product line-up", fields: [show] },
+        { name: "stories", label: "Our Stories", widget: "object", summary: "Our Stories", fields: [show] },
         { name: "news", label: "Latest news", widget: "object", summary: "Latest news", fields: [show] },
         { name: "team", label: "Team", widget: "object", summary: "Team", fields: [show] },
         {
