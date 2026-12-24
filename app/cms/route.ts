@@ -29,6 +29,9 @@ const PAGE = `<!doctype html>
   #login input:focus-visible { outline: 2px solid #8551f3; outline-offset: 1px; }
   #login button { width: 100%; margin-top: 16px; padding: 14px; border: 0; border-radius: 999px; background: #8551f3; color: #fff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
   #login button:disabled { opacity: .6; }
+  #login a.go { display: block; margin-top: 18px; box-sizing: border-box; width: 100%; padding: 14px; border-radius: 999px; background: #8551f3; color: #fff; font-weight: 600; font-size: 16px; text-align: center; text-decoration: none; }
+  #login a.go[hidden] { display: none; }
+  #login details { margin-top: 22px; font-size: 15px; } #login summary { color: #6e6e73; cursor: pointer; margin-bottom: 14px; }
   #login .err { color: #b3261e; margin: 12px 0 0; min-height: 1.5em; font-size: 14px; }
 </style>
 </head>
@@ -36,10 +39,12 @@ const PAGE = `<!doctype html>
 <div id="login" hidden>
   <form>
     <h1>Edit tecxmate.com</h1>
-    <p>Sign in with the admin password.</p>
-    <label for="p">Password</label>
-    <input id="p" type="password" autocomplete="current-password" required>
-    <button type="submit">Sign in</button>
+    <a class="go" hidden href="/api/admin/session/login?back=/cms">Sign in with TECXMATE</a>
+    <details open><summary>Use the admin password</summary>
+      <label for="p">Password</label>
+      <input id="p" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </details>
     <p class="err" role="alert"></p>
   </form>
 </div>
@@ -49,7 +54,12 @@ const PAGE = `<!doctype html>
 (function () {
   var KEY = "decap-cms-user", REPO = ${JSON.stringify(CMS_REPO)};
   var box = document.getElementById("login"), form = box.querySelector("form"), err = box.querySelector(".err"), btn = form.querySelector("button");
-  function show(message) { box.hidden = false; btn.disabled = false; err.textContent = message || ""; document.getElementById("p").focus(); }
+  function show(message) { box.hidden = false; btn.disabled = false; err.textContent = message || "";
+    // The account button only when that way in is set up on this server.
+    fetch("/api/admin/session").then(function (r) { return r.json(); }).then(function (d) {
+      box.querySelector("a.go").hidden = !d.ready; if (d.ready && !message) box.querySelector("details").open = false;
+    }).catch(function () {});
+  }
   function saved() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function live(u) { try { return JSON.parse(atob(u.token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp > Date.now(); } catch (e) { return false; } }
   function start() {
@@ -62,6 +72,10 @@ const PAGE = `<!doctype html>
     s.onload = function () { box.hidden = true; window.startTecxmateCms(window.CMS); };
     s.onerror = function () { show("The editor could not load. Check the connection and try again."); };
     document.body.appendChild(s);
+  }
+  function enter(token) {
+    localStorage.setItem(KEY, JSON.stringify({ token: token, backendName: "github", login: "tecxmate-editor", name: "TECXMATE editor" }));
+    check(token);
   }
   // Check the content connection first, so a problem is explained here.
   function check(token) {
@@ -77,12 +91,17 @@ const PAGE = `<!doctype html>
       .then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); })
       .then(function (x) {
         if (!x.r.ok) return show(x.d.error === "not_configured" ? "ADMIN_PASSWORD is not set on the server." : "Wrong password.");
-        localStorage.setItem(KEY, JSON.stringify({ token: x.d.token, backendName: "github", login: "tecxmate-editor", name: "TECXMATE editor" }));
-        check(x.d.token);
+        enter(x.d.token);
       }).catch(function () { show("No connection. Try again."); });
   });
   var u = saved();
-  if (u && live(u)) check(u.token); else { localStorage.removeItem(KEY); show(); }
+  if (u && live(u)) check(u.token); else {
+    localStorage.removeItem(KEY);
+    // Already signed in with an admin account: straight to the editor.
+    fetch("/api/cms/login", { method: "POST" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.token) enter(d.token); else show();
+    }).catch(function () { show(); });
+  }
 })();
 </script>
 </body>

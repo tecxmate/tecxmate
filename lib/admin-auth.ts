@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "crypto"
 import { Redis } from "@upstash/redis"
 import type { NextRequest } from "next/server"
+import { adminOf, isAccountSignInReady } from "./account-admin"
 import { clientIp } from "./rate-limit"
 import { redisCredentials } from "./redis-env"
 
@@ -13,7 +14,7 @@ function getAllowlist(): string[] {
 }
 
 export function isAdminConfigured(): boolean {
-  return getAllowlist().length > 0
+  return getAllowlist().length > 0 || isAccountSignInReady()
 }
 
 // Hashing to a fixed-length digest before comparing means every candidate is
@@ -73,7 +74,14 @@ async function recordFailedAttempt(request: NextRequest): Promise<void> {
   }
 }
 
+/** A signed-in admin account (lib/account-admin.ts), or the shared password until it is retired. */
 export async function isAdmin(request: NextRequest): Promise<boolean> {
+  const sub = await adminOf(request)
+  if (sub) {
+    // Who changed what. The account ID only; it opens nothing by itself.
+    if (request.method !== "GET") console.log(JSON.stringify({ message: "admin change", admin: sub, method: request.method, path: request.nextUrl.pathname }))
+    return true
+  }
   return isAdminPassword(request, request.headers.get("x-admin-password"))
 }
 
