@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { formatPostDate } from "@/components/post-card"
-import { categoryLabel } from "@/lib/blog-categories"
+import { categoryLabel, ownNewsFirst } from "@/lib/blog-categories"
 
 interface BlogSidebarProps {
   currentPostSlug?: string
@@ -60,9 +60,9 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
     }
   }
 
-  // Get recent posts (excluding current post, limit to 3)
+  // Recent posts: three, our own news first, without the one being read
   const excludeSlugValue = currentPostSlug || excludeSlug
-  const recentPosts = allPosts
+  const recentPosts = ownNewsFirst(allPosts)
     .filter(post => !excludeSlugValue || post.slug !== excludeSlugValue)
     .slice(0, 3)
 

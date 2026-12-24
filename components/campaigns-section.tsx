@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 import Link from "@/components/local-link"
 import { useLanguage } from "@/components/language-provider"
 import { POST_GRID, PostCard } from "@/components/post-card"
-import { BLOG_CATEGORY_TABS, postsForTab, type BlogCategoryTab } from "@/lib/blog-categories"
+import { BLOG_CATEGORY_TABS, ownNewsFirst, postsForTab, type BlogCategoryTab } from "@/lib/blog-categories"
 import type { BlogPost } from "@/lib/blog"
 
 /** Posts shown per row before the visitor is sent to the full blog listing. */
@@ -42,8 +42,8 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
   useEffect(() => {
     let mounted = true
     loadPosts(language).then((all) => {
-      // No tab: the newest posts from every category, newest first (the home page's News row).
-      const list = tab ? postsForTab(all, tab) : [...all].sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      // No tab: the newest of our own posts, guides only when there are too few (the home page's TecxBlogs row).
+      const list = tab ? postsForTab(all, tab) : ownNewsFirst([...all].sort((a, b) => String(b.date).localeCompare(String(a.date))))
       if (mounted) setPosts(list.slice(0, POSTS_PER_ROW))
     })
     return () => {
@@ -93,7 +93,7 @@ export function OurStoriesSection() {
   return <BlogCategoryRow tab={tabById("our-stories")} className="bg-background py-20 md:py-24" />
 }
 
-/** The three newest News posts from every category (Niko, 2026-12-23). */
+/** The three newest posts from Our Stories and Our Products (Niko, 2026-12-24). */
 export function NewsSection() {
   return <BlogCategoryRow tab={null} className="bg-muted py-20 md:py-24" />
 }
