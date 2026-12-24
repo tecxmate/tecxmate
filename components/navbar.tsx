@@ -14,7 +14,7 @@ import type { SectionVisibility } from "@/lib/site-content"
 import { englishPath, localPath } from "@/lib/local-path"
 import { SHOW_LEARN, SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
-import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
+import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED } from "@/lib/product-specs"
 
 const DEFAULT_SECTIONS: SectionVisibility = {
   hero: true,
@@ -230,7 +230,7 @@ export function Navbar() {
             size in both languages, so nothing beside it moves. */}
         {/* the SkyTecx bar holds four controls, so below 380px they sit closer and lose the globe */}
         <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[400px]:gap-1" : "gap-1"}`}>
-          {onVoiceTecx && (
+          {onVoiceTecx && !(onWindows && WINDOWS_PAUSED) && (
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
               aria-label={t("sky_nav_download")}

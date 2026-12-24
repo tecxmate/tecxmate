@@ -48,6 +48,10 @@ export type ProductSpec = {
 export const VOICETECX_DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
 // The Windows early preview (Niko, 2026-12-05: public now, called an early preview): an unsigned zip, on-device.
 export const VOICETECX_WIN_ZIP = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx-Windows-Beta.zip"
+// Windows is paused (Niko, 2026-12-24): the public 0.2.6 freezes when text is copied. No page links to the Windows file
+// while this is true. Set it to false when 0.2.8 is out and checked; every button and help text comes back by itself.
+export const WINDOWS_PAUSED: boolean = true
+export const WINDOWS_PAUSED_LINE: Bi = { en: "Windows: a new version is coming shortly", zh: "Windows 版：新版即將推出" }
 
 /** A product file as the editor saves it: rows are named fields, and optional parts may be missing or left empty. */
 export type SpecFile = {
