@@ -5,6 +5,7 @@ import { Mail, MessageCircle } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { company } from "@/lib/company"
+import { WINDOWS_PAUSED } from "@/lib/product-specs"
 
 // The facts come from the app itself (tecxmate/voicetecx Settings and permission screens, NOTES-FOR-CLOUD.md 2026-12-22)
 // and the Windows zip's README.txt. When the app changes, change them here.
@@ -27,7 +28,12 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
           b("Click in any text box, press your shortcut, speak, and press it again.", "點進任何文字框，按快捷鍵、說話，再按一次。"),
         ],
       },
-      {
+      WINDOWS_PAUSED
+        ? {
+            q: b("SkyTecx for Windows", "Windows 版 SkyTecx"),
+            a: b("A new version is coming shortly, so the download is paused. If you have version 0.2.6, it can stop responding when you copy text. If that happens, close it in Task Manager, and update when the new version is out.", "新版即將推出，目前暫停下載。如果你正在使用 0.2.6 版，複製文字時可能會停止回應。遇到時請用「工作管理員」關閉它，等新版推出後再更新。"),
+          }
+        : {
         q: b("Install on Windows (beta)", "在 Windows 上安裝（測試版）"),
         steps: [
           b("Download the Windows beta and unzip the whole folder. Keep its files together.", "下載 Windows 測試版，把整個資料夾解壓縮，裡面的檔案要放在一起。"),
@@ -75,7 +81,9 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     items: [
       {
         q: b("Update SkyTecx", "更新 SkyTecx"),
-        a: b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. On Windows, download the beta again from the SkyTecx page.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 請從 SkyTecx 頁面重新下載測試版。"),
+        a: WINDOWS_PAUSED
+          ? b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. For Windows, a new version is coming shortly.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 版：新版即將推出。")
+          : b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. On Windows, download the beta again from the SkyTecx page.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 請從 SkyTecx 頁面重新下載測試版。"),
       },
       {
         q: b("Remove SkyTecx and its data from a Mac", "從 Mac 移除 SkyTecx 和資料"),

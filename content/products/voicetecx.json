@@ -94,8 +94,8 @@
               "zh": "正式版"
             },
             "right": {
-              "en": "Beta",
-              "zh": "測試版"
+              "en": "Beta, new version coming shortly",
+              "zh": "測試版，新版即將推出"
             }
           },
           {
@@ -188,8 +188,8 @@
               "zh": "會議錄音"
             },
             "left": {
-              "en": "Coming in the next update",
-              "zh": "下一版推出"
+              "en": "Coming soon",
+              "zh": "即將推出"
             },
             "right": {
               "en": "Not yet",
