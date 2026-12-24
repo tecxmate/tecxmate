@@ -23,9 +23,9 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
         steps: [
           b("Download SkyTecx for Mac. You need Apple silicon (M1 or later) and macOS 14 or later.", "下載 Mac 版 SkyTecx。需要 Apple 晶片（M1 或更新）與 macOS 14 或更新版本。"),
           b("Open the file you downloaded, drag the app to Applications, and open it.", "打開下載的檔案，把 App 拖到「應用程式」，再打開它。"),
-          b("Choose your language. The language files download once: about 2.5 GB for Chinese (English included), or about 0.9 GB for English only.", "選擇語言。語言檔只需下載一次：中文約 2.5 GB（含英文），只要英文約 0.9 GB。"),
+          b("Choose your language. The language files download once, while you set up: 2.53 GB for Chinese (English included), or 0.87 GB for English only.", "選擇語言。語言檔會在設定時下載，只需一次：中文 2.53 GB（含英文），只要英文 0.87 GB。"),
           b("Allow the two permissions it asks for: Microphone and Accessibility.", "允許 App 要求的兩個權限：「麥克風」與「輔助使用」。"),
-          b("Click in any text box, press your shortcut, speak, and press it again.", "點進任何文字框，按快捷鍵、說話，再按一次。"),
+          b("Try the short lesson with Sky: hold the shortcut, speak, and let go. It works the same in any app.", "跟著 Sky 練習一次：按住快捷鍵、說話、放開。在任何 App 都一樣。"),
         ],
       },
       WINDOWS_PAUSED
