@@ -21,11 +21,11 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       {
         q: b("Install on a Mac", "在 Mac 上安裝"),
         steps: [
-          b("Download SkyTecx for Mac. You need Apple silicon (M1 or later) and macOS 14 or later.", "下載 Mac 版 SkyTecx。需要 Apple 晶片（M1 或更新）與 macOS 14 或更新版本。"),
-          b("Open the file you downloaded, drag the app to Applications, and open it.", "打開下載的檔案，把 App 拖到「應用程式」，再打開它。"),
+          b("Download SkyTecx for Mac, drag the app to Applications, and open it. You need Apple silicon (M1 or later) and macOS 14 or later.", "下載 Mac 版 SkyTecx，把 App 拖到「應用程式」，再打開它。需要 Apple 晶片（M1 或更新）與 macOS 14 或更新版本。"),
           b("Choose your language. The language files download once: about 2.5 GB for Chinese (English included), or about 0.9 GB for English only.", "選擇語言。語言檔只需下載一次：中文約 2.5 GB（含英文），只要英文約 0.9 GB。"),
-          b("Allow the two permissions it asks for: Microphone and Accessibility.", "允許 App 要求的兩個權限：「麥克風」與「輔助使用」。"),
-          b("Click in any text box, press your shortcut, speak, and press it again.", "點進任何文字框，按快捷鍵、說話，再按一次。"),
+          b("Say hello to Sky, your guide, and pick a colour.", "跟 Sky 打招呼，它會帶你開始，再選一個顏色。"),
+          b("Turn on the two permissions: Microphone first, then Accessibility.", "打開兩個權限：先「麥克風」，再「輔助使用」。"),
+          b("Try your first sentence: hold the shortcut on the screen, speak, and let go. It works the same in any app.", "試說第一句話：按住畫面上的快捷鍵，說話，再放開。在任何 App 都一樣。"),
         ],
       },
       WINDOWS_PAUSED
@@ -42,6 +42,10 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
           b("If you can't find SkyTecx, look behind the ^ next to the clock.", "找不到 SkyTecx 時，看看時鐘旁邊的 ^ 裡面。"),
           b("Tap Right Ctrl + Right Alt to start, and again to finish. Esc cancels.", "按一下「右 Ctrl + 右 Alt」開始，再按一下結束。Esc 取消。"),
         ],
+      },
+      {
+        q: b("See the lessons again", "再看一次教學"),
+        a: b("On your Mac, click the •‿• icon in the menu bar and choose Lessons….", "在 Mac 點選單列上的 •‿• 圖示，選「教學⋯」。"),
       },
       {
         q: b("Why does it need Microphone and Accessibility?", "為什麼需要「麥克風」和「輔助使用」？"),

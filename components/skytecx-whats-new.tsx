@@ -9,6 +9,21 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
+    version: "1.0.10",
+    date: b("25 December 2026", "2026 年 12 月 25 日"),
+    notes: [
+      b("A new first run: Sky helps you choose a language, turn on the two permissions, and type your first sentence. To see it again, choose Lessons… in the menu bar.", "全新的開始畫面：Sky 陪你選語言、打開兩個權限，並打出第一句話。想再看一次，請在選單列選「教學⋯」。"),
+      b("Sky has a new look, and its cat ears stand up while it listens. Choose the colour you like.", "Sky 換了新造型，聽你說話時會豎起貓耳朵，還可以選你喜歡的顏色。"),
+      b("Chinese needs a smaller first download: about 2.5 GB, with English included.", "中文的第一次下載變小了：約 2.5 GB，含英文。"),
+      b("Room noise is no longer typed. When a recording is very quiet, SkyTecx shows the text with a Copy button.", "不會再把環境噪音打成字。聲音很小時，SkyTecx 會先顯示文字，讓你自己按「複製」。"),
+      b("If the microphone disconnects while you speak, the words you already said are kept.", "說話途中麥克風斷線時，已經說的內容會保留下來。"),
+      b("If the speech engine stops, it starts again, and Try again writes the same recording.", "語音引擎停止時會自動重新啟動，按「再試一次」就能重寫同一段錄音。"),
+      b("Text you speak into a password field is never typed there, and stays out of History.", "在密碼欄位說的內容不會打進去，也不會存進歷史紀錄。"),
+      b("Clipboard history is off until you turn it on. If your Mac already has a list, it stays on.", "剪貼簿紀錄預設關閉，由你決定是否開啟。如果 Mac 裡已有紀錄，則會維持開啟。"),
+      b("Fixed: the app could freeze while AirPods were connecting.", "修正：連接 AirPods 時，App 可能會停住。"),
+    ],
+  },
+  {
     version: "1.0.9",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [

@@ -1,6 +1,6 @@
 # SkyTecx Privacy Policy
 
-Effective 23 December 2026 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
+Effective 25 December 2026 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
 
 SkyTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. SkyTecx was formerly named VoiceTecx; VoiceTecx is now the name of its speech models.
 
@@ -10,7 +10,7 @@ Sections 1 to 3 describe SkyTecx for Mac. SkyTecx for Windows is a beta: it also
 
 - **Voice typing and file transcription** are done by models running on your computer. The audio goes only to SkyTecx's own engine on the same computer, and is **not sent to us or anyone else**. The audio of your voice typing is held in memory and is not saved.
 - **History** (the text you dictated, the app it went into and the time) is stored only on your Mac, for as long as you choose in Settings: 30 days unless you change it, or not at all. You can delete it at any time.
-- **Clipboard history** (if you turn it on) keeps your last 30 copied items on your Mac. Items that password managers mark as concealed are never kept.
+- **Clipboard history** is off by default. If you turn it on, it keeps the last 150 texts you copied, only on your Mac. If your Mac already has a list from an earlier version, it stays on until you turn it off in Settings. Items that password managers mark as concealed are never kept.
 - **Meeting recordings:** the audio is saved on your Mac until you delete it. Transcripts of files are saved only where you choose to save them.
 - **Starting by voice** (off unless you turn it on): Apple's on-device speech recognition listens for the wake word, and nothing it hears is kept. If you set up **Your voice**, only a voice print (a list of numbers, not a recording) is stored on your Mac. Remove in Settings deletes it.
 - **Camera** (only when you start by voice, or turn on "keep listening while I look at the screen"): the app checks on your Mac whether a face is turned to the screen. No image is saved or sent.
