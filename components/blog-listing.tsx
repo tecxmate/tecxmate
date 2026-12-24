@@ -10,7 +10,7 @@ import Link from "@/components/local-link"
 import { localPath } from "@/lib/local-path"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
-import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
+import { BLOG_CATEGORY_TABS, categoryLabel, ownNewsFirst, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
 // sidebar strings that have no key in the site dictionaries
@@ -103,7 +103,9 @@ export function BlogListingView({
     )
   }
 
-  const displayPosts: BlogPost[] = filteredPosts
+  // the whole list puts our own news first; a section, tag or search keeps the newest first
+  const filtered = Boolean((selectedCategory && selectedCategory !== "All") || selectedTag || searchQuery || searchParam)
+  const displayPosts: BlogPost[] = filtered ? filteredPosts : ownNewsFirst(filteredPosts)
 
   // Extract unique categories
   const categories = ["All", ...Array.from(new Set(allPosts.map((post) => post.category)))]
@@ -266,7 +268,7 @@ export function BlogListingView({
               <div>
                 <h3 className="mb-4 text-lg font-semibold">{t("news_recent")}</h3>
                 <ul className="space-y-4">
-                  {displayPosts.slice(0, 3).map((post) => (
+                  {ownNewsFirst(allPosts).slice(0, 3).map((post) => (
                     <li key={post.id}>
                       <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60">
                         <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden">
