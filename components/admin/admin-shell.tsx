@@ -33,9 +33,10 @@ const TOOLS: NavItem[] = [
   { href: "/admin/vcards", label: "vCards", ready: true },
 ]
 
-function LoginGate({ onLogin }: { onLogin: (pw: string) => Promise<{ ok: boolean; error?: string }> }) {
+type Login = (pw: string) => Promise<{ ok: boolean; error?: string }>
+
+function PasswordForm({ onLogin }: { onLogin: Login }) {
   const [value, setValue] = useState("")
-  const [show, setShow] = useState(false)
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
 
@@ -49,44 +50,58 @@ function LoginGate({ onLogin }: { onLogin: (pw: string) => Promise<{ ok: boolean
   }
 
   return (
+    <form onSubmit={submit} className="space-y-3">
+      <input
+        type="password"
+        aria-label="Admin password"
+        autoComplete="current-password"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Password"
+        className="w-full rounded-md border px-3 py-2 text-base sm:text-sm bg-background"
+      />
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      <button
+        type="submit"
+        disabled={busy || !value}
+        className="w-full rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50"
+      >
+        {busy ? "Signing in…" : "Sign in with the password"}
+      </button>
+    </form>
+  )
+}
+
+function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: Login }) {
+  const pathname = usePathname()
+  return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-lg border bg-card p-6 shadow-sm space-y-4">
-        <div>
-          <h1 className="text-lg font-semibold">TECXMATE Admin</h1>
-          <p className="text-sm text-muted-foreground">Enter the admin password to continue.</p>
-        </div>
-        <div className="flex gap-2">
-          <input
-            type={show ? "text" : "password"}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder="Password"
-            autoFocus
-            className="flex-1 rounded-md border px-3 py-2 text-sm bg-background"
-          />
-          <button
-            type="button"
-            onClick={() => setShow((s) => !s)}
-            className="rounded-md border px-3 text-sm text-muted-foreground hover:bg-muted"
-          >
-            {show ? "Hide" : "Show"}
-          </button>
-        </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={busy || !value}
-          className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
-        >
-          {busy ? "Signing in…" : "Sign in"}
-        </button>
-      </form>
+      <div className="w-full max-w-sm rounded-lg border bg-card p-6 shadow-sm space-y-4">
+        <h1 className="text-lg font-semibold">TECXMATE Admin</h1>
+        {accountReady ? (
+          <>
+            {/* A plain link: the sign-in leaves this site and comes back. */}
+            <a
+              href={`/api/admin/session/login?back=${encodeURIComponent(pathname)}`}
+              className="block w-full rounded-md bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              Sign in with TECXMATE
+            </a>
+            <details className="text-sm">
+              <summary className="cursor-pointer pb-3 text-muted-foreground">Use the admin password</summary>
+              <PasswordForm onLogin={onLogin} />
+            </details>
+          </>
+        ) : (
+          <PasswordForm onLogin={onLogin} />
+        )}
+      </div>
     </div>
   )
 }
 
 export function AdminShell({ title, children }: { title: string; children: ReactNode }) {
-  const { authenticated, checking, login, logout, authedFetch } = useAdminAuth()
+  const { authenticated, checking, accountReady, expired, login, logout, authedFetch } = useAdminAuth()
   const pathname = usePathname()
 
   if (checking) {
@@ -94,7 +109,7 @@ export function AdminShell({ title, children }: { title: string; children: React
   }
 
   if (!authenticated) {
-    return <LoginGate onLogin={login} />
+    return <LoginGate accountReady={accountReady} onLogin={login} />
   }
 
   return (
@@ -143,6 +158,23 @@ export function AdminShell({ title, children }: { title: string; children: React
       </aside>
       <main className="flex-1 p-6 lg:p-8">
         <h1 className="mb-6 text-xl font-semibold">{title}</h1>
+        {expired && (
+          <div role="alert" className="mb-6 rounded-md border border-primary bg-card px-4 py-3 text-sm">
+            Your sign-in has ended. Your work is still on this page.{" "}
+            {accountReady ? (
+              <>
+                <a href="/api/admin/session/login" target="_blank" rel="noopener" className="font-medium text-primary underline">
+                  Sign in again
+                </a>
+                , then come back here and save.
+              </>
+            ) : (
+              <div className="mt-3 max-w-sm">
+                <PasswordForm onLogin={login} />
+              </div>
+            )}
+          </div>
+        )}
         <AdminAuthContext.Provider value={{ authedFetch }}>{children}</AdminAuthContext.Provider>
       </main>
     </div>

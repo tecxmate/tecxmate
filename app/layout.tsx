@@ -6,9 +6,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { BackToTop } from "@/components/back-to-top"
-import { GoogleAnalytics } from "@/components/google-analytics"
-import { FirebaseAnalytics } from "@/components/firebase-analytics"
-import { GoogleTagManager } from "@/components/consent/google-tag-manager"
+import { Trackers } from "@/components/consent/trackers"
 import { ConsentProvider } from "@/components/consent/consent-provider"
 import { CookieConsent } from "@/components/consent/cookie-consent"
 import { Analytics } from '@vercel/analytics/react'
@@ -151,10 +149,7 @@ export default function RootLayout({
       </head>
       <body>
         <ConsentProvider>
-          {/* Non-essential trackers below only load after cookie consent. */}
-          <GoogleTagManager />
-          <GoogleAnalytics />
-          <FirebaseAnalytics />
+          <Trackers />
           {/* Vercel Analytics is cookieless, so it needs no consent gate. Only on Vercel. */}
           {process.env.VERCEL && <Analytics />}
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

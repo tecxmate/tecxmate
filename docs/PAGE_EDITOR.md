@@ -9,7 +9,7 @@ Both edit the same files, so neither overwrites the other's system.
 | Product pages | Products | `content/products/<id>.json` |
 | News posts | TecxBlogs | `content/news/<slug>.json`, one file per post |
 
-**By hand:** sign in with the admin password, edit, **Save** (keeps a draft), set the status to **Ready**, then
+**By hand:** sign in with your TECXMATE account (or the admin password until it is retired), edit, **Save** (keeps a draft), set the status to **Ready**, then
 **Publish**. Publishing changes the live site after about 4 minutes. A draft is a pull request from a `cms/…` branch,
 and this repository is public, so drafts can be read by others.
 
@@ -39,10 +39,13 @@ language has its own Google title and description.
   being edited. The page shows nothing when opened on its own.
 - The editor is Decap CMS (MIT), as in tecxmate/webtecx; `app/cms/route.ts` is the login page, `public/cms/config.js`
   the fields. A new key in a content file needs a field there.
-- `/api/cms/login` checks `ADMIN_PASSWORD` and gives a 7-day session. Changing the password ends every session.
+- `/api/cms/login` gives a session to an admin account (one day; `ADMIN_ACCOUNT_IDS` is checked on every use, so taking
+  an ID off the list ends it) or for `ADMIN_PASSWORD` (7 days; changing the password ends these). Signing out of `/admin` or the editor
+  signs out of both. When someone leaves, take the ID off the list and change the password.
 - `/api/cms/github` forwards to GitHub within the limits of `lib/cms-guard.ts`: only `content/pages`,
   `content/products`, `content/news`, `content/learn` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
-  published there.
+  published there. Uploads are pictures, films, PDF and Office files. When a draft is saved and again when it is published, the server
+  compares every file with main.
 
 ## Setup (once)
 Worker secret `CMS_GITHUB_TOKEN`: a fine-grained GitHub token for `tecxmate/tecxmate` only, with **Contents** and
