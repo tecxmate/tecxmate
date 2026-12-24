@@ -51,6 +51,8 @@ export const VOICETECX_WIN_ZIP = "https://huggingface.co/tecxmate/SkyTecx-releas
 // Windows is paused (Niko, 2026-12-24): the public 0.2.6 freezes when text is copied. No page links to the Windows file
 // while this is true. Set it to false when 0.2.8 is out and checked; every button and help text comes back by itself.
 export const WINDOWS_PAUSED: boolean = true
+/** While Windows is paused, the file's address is swapped for this one, so the page does not carry it at all. */
+export const WINDOWS_PAUSED_HREF = "/products/skytecx/download#windows"
 export const WINDOWS_PAUSED_LINE: Bi = { en: "Windows: a new version is coming shortly", zh: "Windows 版：新版即將推出" }
 
 /** A product file as the editor saves it: rows are named fields, and optional parts may be missing or left empty. */
@@ -92,7 +94,7 @@ export function toSpec(f: SpecFile): ProductSpec {
     line: f.line,
     status: f.status,
     statusLink: link?.href && linkLabel ? { label: linkLabel, href: link.href, joiner: link.joiner === "at" ? "at" : "dot" } : undefined,
-    ctas: f.buttons.map((c) => ({ label: c.label, href: c.href, primary: c.primary || undefined })),
+    ctas: f.buttons.map((c) => ({ label: c.label, href: WINDOWS_PAUSED && c.href === VOICETECX_WIN_ZIP ? WINDOWS_PAUSED_HREF : c.href, primary: c.primary || undefined })),
     summary: f.summary,
     groups: (f.groups ?? []).map((g) => {
       const left = filled(g.compare?.left)
