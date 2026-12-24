@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { ArrowLeft, Facebook, Linkedin, Link as LinkIcon, Check } from "lucide-react"
 import Link from "@/components/local-link"
 import { localPath } from "@/lib/local-path"
@@ -14,6 +14,7 @@ import { BlogCitations } from "@/components/blog-citations"
 import { useToast } from "@/hooks/use-toast"
 import { trackBlogPostView } from "@/lib/keyword-tracking"
 import { useLanguage } from "@/components/language-provider"
+import { CODE_BLOCKS, useCopyButtons } from "@/components/use-copy-buttons"
 import { categoryLabel } from "@/lib/blog-categories"
 
 interface BlogPostContentProps {
@@ -31,6 +32,8 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
   const { language, t } = useLanguage()
   const post = posts[language === "zh" ? "zh" : "en"]
   const { toast } = useToast()
+  const text = useRef<HTMLDivElement>(null)
+  useCopyButtons(text, post?.content ?? "", language === "zh" ? "zh" : "en")
 
   const getPostUrl = () => {
     if (typeof window !== 'undefined') {
@@ -174,8 +177,9 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
             {/* Main Content */}
             <div>
               <div
+                ref={text}
                 // -mx-4 px-4: the text keeps its margin while a figure can reach the screen's edges (app/globals.css)
-                className="wp-content -mx-4 px-4 md:mx-0 md:px-0 prose prose-lg dark:prose-invert max-w-none text-[17px] leading-[1.65] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-2 prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-img:mx-auto prose-img:w-full prose-img:max-w-none prose-img:max-h-[36rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal prose-blockquote:not-italic [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none"
+                className={`${CODE_BLOCKS} wp-content -mx-4 px-4 md:mx-0 md:px-0 prose prose-lg dark:prose-invert max-w-none text-[17px] leading-[1.65] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-2 prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-img:mx-auto prose-img:w-full prose-img:max-w-none prose-img:max-h-[36rem] prose-img:object-contain prose-li:text-foreground/80 prose-blockquote:border-primary prose-blockquote:text-foreground/90 prose-blockquote:font-normal prose-blockquote:not-italic [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none [&_table]:text-[15px] [&_td:first-child]:break-keep [&_td]:tabular-nums`}
                 dangerouslySetInnerHTML={{ __html: post.content || "" }} 
               />
             </div>
