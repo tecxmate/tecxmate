@@ -4,7 +4,7 @@ import { localPath } from "@/lib/local-path"
 import { Fragment, useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { pillButton } from "@/components/ui/pill-button"
-import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_LINE, type Bi, type ProductSpec } from "@/lib/product-specs"
+import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_HREF, WINDOWS_PAUSED_LINE, type Bi, type ProductSpec } from "@/lib/product-specs"
 
 /**
  * Helpers for the SkyTecx page. The hero itself is the family's (components/product-story-page.tsx, Niko, 2026-12-23);
@@ -50,7 +50,7 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
         {ctas.slice(2).map((c, i) => (
           <Fragment key={c.href}>
             {i > 0 && <span aria-hidden="true"> · </span>}
-            {WINDOWS_PAUSED && c.href.includes("SkyTecx-Windows") ? tx(WINDOWS_PAUSED_LINE) : <a href={localPath(c.href, language)} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
+            {c.href === WINDOWS_PAUSED_HREF ? tx(WINDOWS_PAUSED_LINE) : <a href={localPath(c.href, language)} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
               {tx(c.label)}
             </a>}
           </Fragment>
