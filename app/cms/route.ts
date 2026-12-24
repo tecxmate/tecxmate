@@ -57,7 +57,7 @@ const PAGE = `<!doctype html>
   function show(message) { box.hidden = false; btn.disabled = false; err.textContent = message || "";
     // The account button only when that way in is set up on this server.
     fetch("/api/admin/session").then(function (r) { return r.json(); }).then(function (d) {
-      box.querySelector("a.go").hidden = !d.ready; if (d.ready && !message) box.querySelector("details").open = false;
+      box.querySelector("a.go").hidden = !d.ready; var more = box.querySelector("details"); more.hidden = d.ready && !d.password; if (d.ready && !message) more.open = false;
     }).catch(function () {});
   }
   function saved() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }

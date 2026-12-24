@@ -10,7 +10,7 @@ export type ProbeResult = { ok: true } | { ok: false; error: string }
 const EDITOR_KEY = "decap-cms-user"
 
 /** null: no answer, which says nothing about the password. */
-async function session(password?: string): Promise<{ signedIn: boolean; ready: boolean } | null> {
+async function session(password?: string): Promise<{ signedIn: boolean; ready: boolean; password: boolean } | null> {
   const res = await fetch("/api/admin/session", { cache: "no-store", headers: password ? { "x-admin-password": password } : {} }).catch(() => null)
   return res?.ok ? res.json() : null
 }
@@ -21,6 +21,7 @@ export function useAdminAuth() {
   const [authenticated, setAuthenticated] = useState(false)
   const [checking, setChecking] = useState(true)
   const [accountReady, setAccountReady] = useState(false)
+  const [passwordOn, setPasswordOn] = useState(true)
   /** The session ended while someone was working. The page stays, so nothing typed is lost. */
   const [expired, setExpired] = useState(false)
 
@@ -30,6 +31,7 @@ export function useAdminAuth() {
       const account = await session()
       if (!live) return
       setAccountReady(account?.ready ?? false)
+      setPasswordOn(account?.password ?? true)
       if (account?.signedIn) setAuthenticated(true)
       else {
         const stored = window.sessionStorage.getItem(STORAGE_KEY)
@@ -87,5 +89,5 @@ export function useAdminAuth() {
     [password],
   )
 
-  return { authenticated, checking, accountReady, expired, login, logout, authedFetch }
+  return { authenticated, checking, accountReady, passwordOn, expired, login, logout, authedFetch }
 }

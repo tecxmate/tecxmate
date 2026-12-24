@@ -13,8 +13,11 @@ function getAllowlist(): string[] {
     .filter(Boolean)
 }
 
+/** The shared password works only while ADMIN_PASSWORD is set. Setting it again is the way in if TECXMATE Account is ever down. */
+export const isPasswordOn = () => getAllowlist().length > 0
+
 export function isAdminConfigured(): boolean {
-  return getAllowlist().length > 0 || isAccountSignInReady()
+  return isPasswordOn() || isAccountSignInReady()
 }
 
 // Hashing to a fixed-length digest before comparing means every candidate is

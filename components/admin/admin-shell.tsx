@@ -72,7 +72,7 @@ function PasswordForm({ onLogin }: { onLogin: Login }) {
   )
 }
 
-function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: Login }) {
+function LoginGate({ accountReady, passwordOn, onLogin }: { accountReady: boolean; passwordOn: boolean; onLogin: Login }) {
   const pathname = usePathname()
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
@@ -87,10 +87,12 @@ function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: 
             >
               Sign in with TECXMATE
             </a>
-            <details className="text-sm">
-              <summary className="cursor-pointer pb-3 text-muted-foreground">Use the admin password</summary>
-              <PasswordForm onLogin={onLogin} />
-            </details>
+            {passwordOn && (
+              <details className="text-sm">
+                <summary className="cursor-pointer pb-3 text-muted-foreground">Use the admin password</summary>
+                <PasswordForm onLogin={onLogin} />
+              </details>
+            )}
           </>
         ) : (
           <PasswordForm onLogin={onLogin} />
@@ -101,7 +103,7 @@ function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: 
 }
 
 export function AdminShell({ title, children }: { title: string; children: ReactNode }) {
-  const { authenticated, checking, accountReady, expired, login, logout, authedFetch } = useAdminAuth()
+  const { authenticated, checking, accountReady, passwordOn, expired, login, logout, authedFetch } = useAdminAuth()
   const pathname = usePathname()
 
   if (checking) {
@@ -109,7 +111,7 @@ export function AdminShell({ title, children }: { title: string; children: React
   }
 
   if (!authenticated) {
-    return <LoginGate accountReady={accountReady} onLogin={login} />
+    return <LoginGate accountReady={accountReady} passwordOn={passwordOn} onLogin={login} />
   }
 
   return (

@@ -92,7 +92,7 @@ export async function login(request: Request): Promise<Response> {
   const as = await server(s).catch(() => null)
   if (!as) {
     console.error(JSON.stringify({ message: "TECXMATE Account does not answer" }))
-    return page(`<p>TECXMATE Account does not answer right now. Try again in a minute, or <a href="${back}">go back</a> and use the admin password.</p>`, 503)
+    return page(`<p>TECXMATE Account does not answer right now. <a href="${back}">Go back</a> and try again in a minute.</p>`, 503)
   }
   const pending: Pending = {
     state: oauth.generateRandomState(), nonce: oauth.generateRandomNonce(), verifier: oauth.generateRandomCodeVerifier(),

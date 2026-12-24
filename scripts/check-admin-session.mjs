@@ -1,4 +1,4 @@
-// Admin sign-in, end to end in a browser: this website and the real TECXMATE Account server, both on this machine.
+// Admin sign-in, end to end in a browser: this website and the real TECXMATE Account server, both on this machine. NO_PASSWORD=1 checks the site after the password is retired.
 //   ACCOUNTS_DIR=../accounts node scripts/check-admin-session.mjs      (tecxmate/accounts with `npm ci` done; Playwright installed)
 import { execFileSync, spawn } from "node:child_process"
 import { randomBytes } from "node:crypto"
@@ -22,7 +22,7 @@ const ID = "annAdminAccountId000000000000001", now = new Date().toISOString()
 s.sql(`INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") VALUES ('${ID}', 'Ann', 'ann@example.com', 1, '${now}', '${now}')`)
 
 const web = spawn("node_modules/.bin/next", ["dev", "-H", "127.0.0.1", "-p", String(PORT)], { detached: true, stdio: ["ignore", "pipe", "pipe"], env: {
-  ...process.env, ADMIN_PASSWORD: PASSWORD, ACCOUNT_SITE_URL: site, ACCOUNT_ISSUER: s.base, ACCOUNT_CLIENT_SECRET: readFileSync(out, "utf8"),
+  ...process.env, ADMIN_PASSWORD: process.env.NO_PASSWORD ? "" : PASSWORD, ACCOUNT_SITE_URL: site, ACCOUNT_ISSUER: s.base, ACCOUNT_CLIENT_SECRET: readFileSync(out, "utf8"),
   ACCOUNT_COOKIE_SECRET: randomBytes(32).toString("base64"), ADMIN_ACCOUNT_IDS: ID, UPSTASH_REDIS_REST_URL: "", KV_REST_API_URL: "",
 } })
 let log = ""; for (const o of [web.stdout, web.stderr]) o.on("data", (d) => (log += d))
@@ -97,16 +97,25 @@ try {
   check("another account is refused and sees its ID", /[\w-]{20,}/.test(await other.textContent("code")))
   check("and has no session", !(await bob.cookies(site)).some((c) => c.name === "admin" && c.value))
 
-  await other.goto(`${site}/admin`)
-  await other.click("text=Use the admin password")
-  await other.fill("input[type=password]", "wrong")
-  await other.click("text=Sign in with the password")
-  await other.waitForSelector("text=Invalid password")
-  check("a wrong password is refused", true)
-  await other.fill("input[type=password]", PASSWORD)
-  await other.click("text=Sign in with the password")
-  await other.waitForSelector("aside >> text=Sign out")
-  check("the password still works until it is retired", true)
+  if (process.env.NO_PASSWORD) {
+    for (const at of ["/admin", "/cms"]) {
+      await other.goto(site + at)
+      await other.waitForSelector("a:visible >> text=Sign in with TECXMATE")
+      check(`${at} shows no password form`, (await other.locator("input[type=password]:visible, summary:visible").count()) === 0)
+    }
+    check("the old password opens nothing", !(await (await other.request.get(`${site}/api/admin/session`, { headers: { "x-admin-password": PASSWORD } })).json()).signedIn)
+  } else {
+    await other.goto(`${site}/admin`)
+    await other.click("text=Use the admin password")
+    await other.fill("input[type=password]", "wrong")
+    await other.click("text=Sign in with the password")
+    await other.waitForSelector("text=Invalid password")
+    check("a wrong password is refused", true)
+    await other.fill("input[type=password]", PASSWORD)
+    await other.click("text=Sign in with the password")
+    await other.waitForSelector("aside >> text=Sign out")
+    check("the password still works until it is retired", true)
+  }
   if (process.argv[2]) {
     const c = await (await person()).newPage()
     for (const [p, n] of [["/admin", "admin"], ["/cms", "cms"]]) { await c.goto(site + p); await c.waitForSelector("text=Sign in with TECXMATE"); await c.waitForTimeout(500); await c.screenshot({ path: `${process.argv[2]}/login-${n}.png` }) }
