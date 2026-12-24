@@ -79,7 +79,7 @@ export async function isAdmin(request: NextRequest): Promise<boolean> {
   const sub = await adminOf(request)
   if (sub) {
     // Who changed what. The account ID only; it opens nothing by itself.
-    if (request.method !== "GET") console.log(JSON.stringify({ message: "admin change", admin: sub, method: request.method, path: request.nextUrl.pathname }))
+    if (!["GET", "HEAD"].includes(request.method)) console.log(JSON.stringify({ message: "admin change", admin: sub, method: request.method, path: request.nextUrl.pathname }))
     return true
   }
   return isAdminPassword(request, request.headers.get("x-admin-password"))

@@ -6,9 +6,13 @@ const STORAGE_KEY = "tecxmate:admin-pw"
 
 export type ProbeResult = { ok: true } | { ok: false; error: string }
 
-async function session(password?: string): Promise<{ signedIn: boolean; ready: boolean }> {
+/** The editor's token (app/cms/route.ts), which outlives the admin session. */
+const EDITOR_KEY = "decap-cms-user"
+
+/** null: no answer, which says nothing about the password. */
+async function session(password?: string): Promise<{ signedIn: boolean; ready: boolean } | null> {
   const res = await fetch("/api/admin/session", { cache: "no-store", headers: password ? { "x-admin-password": password } : {} }).catch(() => null)
-  return res?.ok ? res.json() : { signedIn: false, ready: false }
+  return res?.ok ? res.json() : null
 }
 
 /** Two ways in: a TECXMATE account (a cookie the page cannot read), or the shared password until it is retired. */
@@ -25,15 +29,16 @@ export function useAdminAuth() {
     ;(async () => {
       const account = await session()
       if (!live) return
-      setAccountReady(account.ready)
-      if (account.signedIn) setAuthenticated(true)
+      setAccountReady(account?.ready ?? false)
+      if (account?.signedIn) setAuthenticated(true)
       else {
         const stored = window.sessionStorage.getItem(STORAGE_KEY)
-        if (stored && (await session(stored)).signedIn) {
-          if (!live) return
+        const withPassword = stored ? await session(stored) : null
+        if (!live) return
+        if (stored && withPassword?.signedIn) {
           setPassword(stored)
           setAuthenticated(true)
-        } else window.sessionStorage.removeItem(STORAGE_KEY)
+        } else if (withPassword) window.sessionStorage.removeItem(STORAGE_KEY)
       }
       if (live) setChecking(false)
     })()
@@ -45,21 +50,25 @@ export function useAdminAuth() {
   // Back from signing in again in the other window.
   useEffect(() => {
     if (!expired) return
-    const check = () => session().then((account) => account.signedIn && setExpired(false))
+    const check = () => session(password).then((account) => account?.signedIn && setExpired(false))
     window.addEventListener("focus", check)
     return () => window.removeEventListener("focus", check)
-  }, [expired])
+  }, [expired, password])
 
   const login = useCallback(async (candidate: string): Promise<ProbeResult> => {
-    if (!(await session(candidate)).signedIn) return { ok: false, error: "Invalid password" }
+    const answer = await session(candidate)
+    if (!answer) return { ok: false, error: "The server did not answer. Try again." }
+    if (!answer.signedIn) return { ok: false, error: "Invalid password" }
     window.sessionStorage.setItem(STORAGE_KEY, candidate)
     setPassword(candidate)
+    setExpired(false)
     setAuthenticated(true)
     return { ok: true }
   }, [])
 
   const logout = useCallback(async () => {
     window.sessionStorage.removeItem(STORAGE_KEY)
+    window.localStorage.removeItem(EDITOR_KEY)
     await fetch("/api/admin/session/logout", { method: "POST" }).catch(() => null)
     setPassword("")
     setExpired(false)

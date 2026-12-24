@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { isCmsToken } from "@/lib/cms-auth"
-import { CMS_BRANCH, CMS_REPO, checkCmsRequest } from "@/lib/cms-guard"
+import { cmsSession } from "@/lib/cms-auth"
+import { CMS_BRANCH, CMS_REPO, checkCmsRequest, isWritablePath } from "@/lib/cms-guard"
 
 export const dynamic = "force-dynamic"
 
@@ -10,7 +10,8 @@ const deny = (status: number, message: string) => NextResponse.json({ message },
 /** Forwards the editor's GitHub calls with the server's token, inside the limits of lib/cms-guard.ts. */
 async function handle(request: NextRequest) {
   const auth = (request.headers.get("authorization") ?? "").replace(/^(token|bearer)\s+/i, "")
-  if (!isCmsToken(auth)) return deny(401, "Bad credentials")
+  const session = cmsSession(auth)
+  if (!session) return deny(401, "Bad credentials")
   const token = process.env.CMS_GITHUB_TOKEN?.trim()
   if (!token) return deny(503, "CMS_GITHUB_TOKEN is not set on the server")
 
@@ -22,7 +23,7 @@ async function handle(request: NextRequest) {
   } catch {
     return deny(400, "Bad path")
   }
-  const text = ["GET", "HEAD"].includes(request.method) ? "" : await request.text()
+  let text = ["GET", "HEAD"].includes(request.method) ? "" : await request.text()
   let body = null
   try {
     body = text ? JSON.parse(text) : null
@@ -49,8 +50,21 @@ async function handle(request: NextRequest) {
     const data = pr.ok ? await pr.json() : null
     const own = data?.head?.repo?.full_name === CMS_REPO && data?.head?.ref?.startsWith("cms/") && data?.base?.ref === CMS_BRANCH
     if (!own) return deny(403, "Not allowed: that draft was not made in the editor")
+    // A branch can point at any commit, also one made outside the editor. So look at what is really being published,
+    // and publish exactly the version that was looked at.
+    if (path.endsWith("/merge")) {
+      const list = await fetch(`${API}/repos/${CMS_REPO}/pulls/${verdict.checkMerge}/files?per_page=100`, { headers, cache: "no-store" })
+      const files: { filename: string; previous_filename?: string }[] = list.ok ? await list.json() : []
+      const fine = files.length > 0 && files.length === data.changed_files &&
+        files.every((f) => isWritablePath(f.filename) && (!f.previous_filename || isWritablePath(f.previous_filename)))
+      if (!fine) return deny(403, "Not allowed: that draft changes more than content files")
+      text = JSON.stringify({ ...(body ?? {}), sha: data.head.sha })
+      headers["Content-Type"] = "application/json"
+    }
   }
 
+  if (!["GET", "HEAD"].includes(request.method))
+    console.log(JSON.stringify({ message: "editor change", admin: session.sub ?? "password", method: request.method, path }))
   const res = await fetch(API + raw + url.search, {
     method: request.method,
     headers,

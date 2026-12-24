@@ -8,8 +8,12 @@ const BASE = `/repos/${CMS_REPO}`
 /** Folders the editor may write to. Everything else in the repository is code. */
 const WRITABLE = ["content/pages/", "content/products/", "content/news/", "content/learn/", "public/uploads/", "public/learn/samples/"]
 
+/** Files under public/ are served from our own address, so nothing there may be able to run a script (html, svg, xml). */
+const PUBLIC_TYPES = /\.(png|jpe?g|gif|webp|avif|pdf|mp4|webm|csv|xlsx|docx|pptx|txt)$/i
+
 export const isWritablePath = (path: string) =>
-  WRITABLE.some((dir) => path.startsWith(dir)) && !path.split("/").includes("..") && !path.includes("\\")
+  WRITABLE.some((dir) => path.startsWith(dir)) && !path.split("/").includes("..") && !path.includes("\\") &&
+  (!path.startsWith("public/") || PUBLIC_TYPES.test(path))
 
 type Verdict = { ok: true; checkMerge?: number } | { ok: false; reason: string }
 const no = (reason: string): Verdict => ({ ok: false, reason })

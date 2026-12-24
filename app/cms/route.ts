@@ -63,9 +63,12 @@ const PAGE = `<!doctype html>
   function saved() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function live(u) { try { return JSON.parse(atob(u.token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp > Date.now(); } catch (e) { return false; } }
   function start() {
-    // Decap's own log-out clears the session; come back to this form, not to its GitHub button.
+    // Decap's own log-out clears the session. End the admin session too, or this page would sign the person in again.
     var proto = Storage.prototype.removeItem;
-    Storage.prototype.removeItem = function (k) { proto.call(this, k); if (this === localStorage && k === KEY) location.replace("/cms"); };
+    Storage.prototype.removeItem = function (k) { proto.call(this, k); if (this === localStorage && k === KEY) {
+      var back = function () { location.replace("/cms"); };
+      fetch("/api/admin/session/logout", { method: "POST", redirect: "manual" }).then(back, back);
+    } };
     window.CMS_MANUAL_INIT = true;
     var s = document.createElement("script");
     s.src = ${JSON.stringify(DECAP)}; s.integrity = ${JSON.stringify(DECAP_HASH)}; s.crossOrigin = "anonymous";

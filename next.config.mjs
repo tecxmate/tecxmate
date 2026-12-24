@@ -88,8 +88,8 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // /media sets its own, stricter policy (app/media/[...path]/route.ts)
-        source: '/((?!media/).*)',
+        // /media and the admin sign-in pages set their own, stricter policies (app/media/[...path]/route.ts, lib/account-admin.ts)
+        source: '/((?!media/|api/admin/session/).*)',
         headers: [{ key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" }],
       },
       {
@@ -102,6 +102,10 @@ const nextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
         ],
       },
+      // Nobody frames the admin or the editor. /cms/preview is framed by /cms itself.
+      ...['/cms', '/admin/:path*', '/api/admin/:path*'].map((source) => ({ source, headers: [{ key: 'X-Frame-Options', value: 'DENY' }] })),
+      // These answer differently to a signed-in admin.
+      ...['/api/admin/:path*', '/api/vcards'].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: 'private, no-store' }] })),
     ]
   },
 }

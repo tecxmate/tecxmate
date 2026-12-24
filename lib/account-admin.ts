@@ -11,16 +11,18 @@ interface AdminSession { sub: string; exp: number }
 
 function settings() {
   const e = process.env
-  const site = e.ACCOUNT_SITE_URL ?? "https://www.tecxmate.com"
-  const issuer = e.ACCOUNT_ISSUER ?? "https://accounts.tecxmate.com"
-  const local = new URL(site).hostname === "127.0.0.1"
   if (!e.ACCOUNT_CLIENT_SECRET || (e.ACCOUNT_COOKIE_SECRET ?? "").length < 43) return null
+  const home = URL.parse(e.ACCOUNT_SITE_URL || "https://www.tecxmate.com")
+  const issuer = URL.parse(e.ACCOUNT_ISSUER || "https://accounts.tecxmate.com")
+  // A mistyped address turns account sign-in off. It must not break the password or the rest of the admin.
+  if (!home || !issuer) { console.error(JSON.stringify({ message: "ACCOUNT_SITE_URL or ACCOUNT_ISSUER is not an address" })); return null }
+  const site = home.origin, local = home.hostname === "127.0.0.1"
   return {
-    site, local, issuer: new URL(issuer), client: { client_id: e.ACCOUNT_CLIENT_ID ?? "website" } as oauth.Client,
+    site, local, issuer, client: { client_id: e.ACCOUNT_CLIENT_ID || "website" } as oauth.Client,
     secret: e.ACCOUNT_CLIENT_SECRET, cookieSecret: e.ACCOUNT_COOKIE_SECRET!,
     // Account IDs, not email addresses: an address can change hands. An empty list admits nobody.
     admins: new Set((e.ADMIN_ACCOUNT_IDS ?? "").split(/[\s,]+/).filter(Boolean)),
-    http: local ? { [oauth.allowInsecureRequests]: true } : {},
+    http: { signal: () => AbortSignal.timeout(8000), ...(local ? { [oauth.allowInsecureRequests]: true } : {}) },
     redirectUri: `${site}/api/admin/session/callback`,
   }
 }
@@ -76,14 +78,24 @@ const go = (location: string, ...cookies: string[]) => {
 /** Only our own admin pages. Anything else, such as //evil.example, becomes /admin. */
 const safeBack = (value: string | null) => (value && /^\/(admin|cms)(\/[a-z0-9/-]*)?$/.test(value) ? value : "/admin")
 
+/** Sign-in is a page the person sees. A hidden frame or a script on another page must not start or finish one. */
+const isPageVisit = (request: Request) => ["document", null].includes(request.headers.get("sec-fetch-dest"))
+const notAPage = () => page("<p>Open this page in its own window.</p>", 403)
+
 /** GET /api/admin/session/login?back=/admin/leads */
 export async function login(request: Request): Promise<Response> {
+  if (!isPageVisit(request)) return notAPage()
   const s = settings()
   if (!s) return page("<p>Admin sign-in is not set up yet.</p>", 503)
-  const as = await server(s)
+  const back = safeBack(new URL(request.url).searchParams.get("back"))
+  const as = await server(s).catch(() => null)
+  if (!as) {
+    console.error(JSON.stringify({ message: "TECXMATE Account does not answer" }))
+    return page(`<p>TECXMATE Account does not answer right now. Try again in a minute, or <a href="${back}">go back</a> and use the admin password.</p>`, 503)
+  }
   const pending: Pending = {
     state: oauth.generateRandomState(), nonce: oauth.generateRandomNonce(), verifier: oauth.generateRandomCodeVerifier(),
-    back: safeBack(new URL(request.url).searchParams.get("back")), exp: Date.now() + PENDING_LIFE * 1000,
+    back, exp: Date.now() + PENDING_LIFE * 1000,
   }
   const target = new URL(as.authorization_endpoint!)
   target.search = new URLSearchParams({
@@ -95,6 +107,7 @@ export async function login(request: Request): Promise<Response> {
 
 /** GET /api/admin/session/callback */
 export async function callback(request: Request): Promise<Response> {
+  if (!isPageVisit(request)) return notAPage()
   const s = settings()
   if (!s) return page("<p>Admin sign-in is not set up yet.</p>", 503)
   const clear = cookie(s, "admin_pending", "", 0)

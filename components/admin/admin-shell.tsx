@@ -33,8 +33,9 @@ const TOOLS: NavItem[] = [
   { href: "/admin/vcards", label: "vCards", ready: true },
 ]
 
-function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: (pw: string) => Promise<{ ok: boolean; error?: string }> }) {
-  const pathname = usePathname()
+type Login = (pw: string) => Promise<{ ok: boolean; error?: string }>
+
+function PasswordForm({ onLogin }: { onLogin: Login }) {
   const [value, setValue] = useState("")
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
@@ -48,7 +49,7 @@ function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: 
     setBusy(false)
   }
 
-  const passwordForm = (
+  return (
     <form onSubmit={submit} className="space-y-3">
       <input
         type="password"
@@ -69,7 +70,10 @@ function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: 
       </button>
     </form>
   )
+}
 
+function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: Login }) {
+  const pathname = usePathname()
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
       <div className="w-full max-w-sm rounded-lg border bg-card p-6 shadow-sm space-y-4">
@@ -85,11 +89,11 @@ function LoginGate({ accountReady, onLogin }: { accountReady: boolean; onLogin: 
             </a>
             <details className="text-sm">
               <summary className="cursor-pointer pb-3 text-muted-foreground">Use the admin password</summary>
-              {passwordForm}
+              <PasswordForm onLogin={onLogin} />
             </details>
           </>
         ) : (
-          passwordForm
+          <PasswordForm onLogin={onLogin} />
         )}
       </div>
     </div>
@@ -155,13 +159,21 @@ export function AdminShell({ title, children }: { title: string; children: React
       <main className="flex-1 p-6 lg:p-8">
         <h1 className="mb-6 text-xl font-semibold">{title}</h1>
         {expired && (
-          <p role="alert" className="mb-6 rounded-md border border-primary bg-card px-4 py-3 text-sm">
+          <div role="alert" className="mb-6 rounded-md border border-primary bg-card px-4 py-3 text-sm">
             Your sign-in has ended. Your work is still on this page.{" "}
-            <a href="/api/admin/session/login" target="_blank" rel="noopener" className="font-medium text-primary underline">
-              Sign in again
-            </a>
-            , then come back here and save.
-          </p>
+            {accountReady ? (
+              <>
+                <a href="/api/admin/session/login" target="_blank" rel="noopener" className="font-medium text-primary underline">
+                  Sign in again
+                </a>
+                , then come back here and save.
+              </>
+            ) : (
+              <div className="mt-3 max-w-sm">
+                <PasswordForm onLogin={login} />
+              </div>
+            )}
+          </div>
         )}
         <AdminAuthContext.Provider value={{ authedFetch }}>{children}</AdminAuthContext.Provider>
       </main>

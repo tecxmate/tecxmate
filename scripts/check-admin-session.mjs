@@ -63,15 +63,28 @@ try {
   const answer = await token
   check("the editor opens without a second sign-in", answer.status() === 200 && (await answer.json()).token.startsWith("cma."))
 
+  // The editor's own log-out: with a pretend GitHub and no Decap, removing its session is the same thing it does.
+  await cms.route("**/api/cms/github/**", (r) => r.fulfill({ json: {} }))
+  await cms.route("https://unpkg.com/**", (r) => r.abort())
+  await cms.goto(`${site}/cms`)
+  await cms.waitForSelector("text=The editor could not load")
+  await cms.evaluate(() => localStorage.removeItem("decap-cms-user"))
+  await cms.waitForSelector("a.go:visible")
+  check("logging out of the editor stays logged out", !(await ann.cookies(site)).some((c) => c.name === "admin" && c.value) && !(await cms.evaluate(() => localStorage.getItem("decap-cms-user"))))
+
   await ann.clearCookies({ name: "admin" })
-  await page.evaluate(() => fetch("/api/admin/leads"))
   check("without the cookie the server refuses", (await page.evaluate(() => fetch("/api/admin/leads").then((r) => r.status))) === 401)
+  await page.goto(`${site}/robots.txt`)
+  await page.evaluate(() => new Promise((done) => { const f = document.createElement("iframe"); f.src = "/api/admin/session/login"; f.onload = () => setTimeout(done, 3000); document.documentElement.append(f) }))
+  check("a hidden frame cannot sign in", !(await ann.cookies(site)).some((c) => c.name.startsWith("admin") && c.value))
   await page.goto(`${site}/admin`)
   await page.click("text=Sign in with TECXMATE")
   await page.waitForSelector("aside >> text=Sign out")
   check("signing in again is instant while the TECXMATE account is signed in", true)
+  await page.evaluate(() => localStorage.setItem("decap-cms-user", "{}"))
   await page.locator("aside >> text=Sign out").dispatchEvent("click") // Next's own dev button lies on top of it.
   await page.waitForSelector("text=Sign in with TECXMATE")
+  check("signing out also leaves the editor", (await page.evaluate(() => localStorage.getItem("decap-cms-user"))) === null)
   check("signing out clears the session", !(await ann.cookies(site)).some((c) => c.name === "admin" && c.value))
 
   const bob = await person(), other = await bob.newPage()

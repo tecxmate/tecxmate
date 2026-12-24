@@ -25,18 +25,21 @@ export function makeCmsToken(sub: string | null, now = Date.now()): string | nul
   return `${kind}.${payload}.${sign(k, payload)}`
 }
 
-export function isCmsToken(token: string, now = Date.now()): boolean {
+/** Who holds this token (`sub` is null for the shared password), or null when it is not valid. */
+export function cmsSession(token: string, now = Date.now()): { sub: string | null } | null {
   const [prefix, payload, sig] = token.split(".")
-  if ((prefix !== "cms" && prefix !== "cma") || !payload || !sig) return false
+  if ((prefix !== "cms" && prefix !== "cma") || !payload || !sig) return null
   const k = key(prefix)
-  if (!k) return false
+  if (!k) return null
   const expected = Buffer.from(sign(k, payload))
   const given = Buffer.from(sig)
-  if (expected.length !== given.length || !timingSafeEqual(expected, given)) return false
+  if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null
   try {
     const { exp, sub } = JSON.parse(Buffer.from(payload, "base64url").toString())
-    return exp > now && (prefix === "cms" || (typeof sub === "string" && isAdminAccount(sub)))
+    if (!(exp > now)) return null
+    if (prefix === "cms") return { sub: null }
+    return typeof sub === "string" && isAdminAccount(sub) ? { sub } : null
   } catch {
-    return false
+    return null
   }
 }
