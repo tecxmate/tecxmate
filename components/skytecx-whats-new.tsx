@@ -9,6 +9,18 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
+    version: "1.0.10",
+    date: b("25 December 2026", "2026 年 12 月 25 日"),
+    notes: [
+      b("A new, shorter first run: Sky helps you set up, then teaches you to speak and type in one lesson.", "全新、更短的初次設定：Sky 帶你完成設定，再用一堂課教你用說的打字。"),
+      b("Sky has a new look, with cat ears that stand up while it listens.", "Sky 有了新造型，聆聽時會豎起貓耳朵。"),
+      b("A smaller download for Chinese: 2.53 GB instead of 4.47 GB, English included.", "中文下載檔變小了：2.53 GB（原為 4.47 GB），含英文。"),
+      b("Room noise is no longer typed as words, and what you said is kept if the microphone disconnects.", "環境噪音不再被打成字；麥克風中斷時，會保留你已經說的內容。"),
+      b("Nothing is pasted into or kept from password fields.", "不會在密碼欄位貼上文字，也不會保留其中的內容。"),
+      b("Clipboard history is off on new installs until you turn it on.", "新安裝時，剪貼簿紀錄預設為關閉，由你決定是否開啟。"),
+    ],
+  },
+  {
     version: "1.0.9",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [
