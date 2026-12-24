@@ -28,6 +28,8 @@ export type NewsPost = {
   /** Left out of the News list and the sitemap; the post still opens at its URL (a hidden product's post). */
   hidden?: boolean
   author?: { en?: string; zh?: string }
+  /** Kept in its category's row on the home page; the newest posts fill the other places. */
+  home?: boolean
   /** Which post comes first among posts of the same day: 1, then 2. */
   order?: number
   en: NewsText
@@ -58,6 +60,7 @@ export function toBlogPost(p: NewsPost, i: number, lang: NewsLang): BlogPost {
     date: String(p.date ?? "").slice(0, 10),
     readTime: readTime(html, lang),
     category: p.category ?? "Our Stories",
+    home: p.home || undefined,
     coverImage: cover.image ?? "",
     coverImageDark: cover.imageDark || undefined,
     coverAlt: text.imageAlt || undefined,
