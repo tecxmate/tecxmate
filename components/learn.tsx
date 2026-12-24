@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "@/components/local-link"
+import { CODE_BLOCKS, useCopyButtons } from "@/components/use-copy-buttons"
 import { ArrowLeft, ArrowRight, Download, List } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { formatPostDate } from "@/components/post-card"
@@ -13,13 +14,13 @@ const WORDS = {
     title: "TECXMATE Learn", intro: "Free recipes for doing real work with AI, step by step, with the exact prompt to copy.",
     menu: "All lessons", close: "Close", draft: "Draft", who: "For", needs: "You need", steps: "Steps", prompt: "The prompt", tryIt: "Try it",
     result: "A good result", mistake: "Common mistake", sample: "Download the sample file", basics: "Basics this recipe uses",
-    sources: "Sources", checked: (d: string) => `Checked on ${d}`, copy: "Copy", copied: "Copied", previous: "Previous", next: "Next",
+    sources: "Sources", checked: (d: string) => `Checked on ${d}`, previous: "Previous", next: "Next",
   },
   zh: {
     title: "TECXMATE 學習", intro: "用 AI 完成真實工作的免費食譜，一步一步做，附上可以直接複製的提示詞。",
     menu: "所有課程", close: "關閉", draft: "草稿", who: "適合對象", needs: "事前準備", steps: "步驟", prompt: "提示詞", tryIt: "動手試試",
     result: "好的成果", mistake: "常見錯誤", sample: "下載範例檔案", basics: "這份食譜用到的基本功",
-    sources: "資料來源", checked: (d: string) => `內容查證日期：${d}`, copy: "複製", copied: "已複製", previous: "上一課", next: "下一課",
+    sources: "資料來源", checked: (d: string) => `內容查證日期：${d}`, previous: "上一課", next: "下一課",
   },
 }
 
@@ -31,37 +32,17 @@ function useWords() {
 const PROSE =
   "prose max-w-none dark:prose-invert text-[17px] leading-[1.65] prose-p:text-[17px] prose-p:leading-[1.65] prose-li:leading-[1.65] prose-p:text-foreground/80 prose-li:text-foreground/80 " +
   "prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-lg prose-h3:mt-8 prose-h3:mb-2 " +
-  "prose-strong:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:text-foreground " +
+  "prose-strong:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline " +
   // a wide table scrolls inside the page
   "[&_table]:block [&_table]:overflow-x-auto [&_table]:text-[15px] [&_th]:whitespace-nowrap [&_th]:text-foreground [&_td]:text-foreground/80 " +
-  "[&_pre]:relative [&_pre]:my-5 [&_pre]:whitespace-pre-wrap [&_pre]:break-words [&_pre]:border [&_pre]:border-border [&_pre]:bg-muted [&_pre]:p-4 [&_pre]:pt-12 [&_pre]:text-[15px] [&_pre]:leading-relaxed [&_pre]:text-foreground [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code:not([class])]:font-sans"
+  CODE_BLOCKS
 
 /** Lesson text. Every code block gets a Copy button, since prompts are written in code blocks. */
 function Text({ html }: { html: string }) {
-  const { w } = useWords()
+  const { lang } = useWords()
   const box = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const buttons = [...(box.current?.querySelectorAll("pre") ?? [])].map((block) => {
-      const button = document.createElement("button")
-      button.type = "button"
-      button.textContent = w.copy
-      button.className = "absolute right-2 top-2 h-8 rounded-full border border-border bg-background px-3 font-sans text-xs font-medium text-foreground hover:border-primary hover:text-primary"
-      button.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText((block.querySelector("code")?.textContent ?? "").trimEnd())
-          button.textContent = w.copied
-          setTimeout(() => (button.textContent = w.copy), 2000)
-        } catch {
-          // no clipboard access: select the text, so a long press or Ctrl+C copies it
-          getSelection()?.selectAllChildren(block.querySelector("code") ?? block)
-        }
-      }
-      block.append(button)
-      return button
-    })
-    return () => buttons.forEach((button) => button.remove())
-  }, [html, w])
+  useCopyButtons(box, html, lang)
 
   return <div ref={box} className={PROSE} dangerouslySetInnerHTML={{ __html: html }} />
 }
