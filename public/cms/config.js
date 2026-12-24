@@ -135,6 +135,7 @@
       },
       { name: "slug", label: "Web address", widget: "string", hint: "The part after /blog/, such as tecxmate-joins-claude-startups. Keep it after publishing: old links would stop working.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Small letters, numbers and hyphens only"] },
       { name: "hidden", label: "Hide from the TecxBlogs list", widget: "boolean", default: false, required: false, hint: "The post still opens at its address." },
+      { name: "home", label: "Keep on the home page", widget: "boolean", default: false, required: false, hint: "Our Stories shows three posts: the kept ones, then the newest." },
       { name: "order", label: "Order among posts of the same day", widget: "number", value_type: "int", min: 1, required: false, hint: "1 comes first." },
     ],
   };
