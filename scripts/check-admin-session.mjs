@@ -68,7 +68,9 @@ try {
   await cms.route("https://unpkg.com/**", (r) => r.abort())
   await cms.goto(`${site}/cms`)
   await cms.waitForSelector("text=The editor could not load")
+  const reloaded = cms.waitForResponse((r) => r.url().endsWith("/api/cms/login"))
   await cms.evaluate(() => localStorage.removeItem("decap-cms-user"))
+  check("the reloaded editor asks for a sign-in", (await reloaded).status() === 401)
   await cms.waitForSelector("a.go:visible")
   check("logging out of the editor stays logged out", !(await ann.cookies(site)).some((c) => c.name === "admin" && c.value) && !(await cms.evaluate(() => localStorage.getItem("decap-cms-user"))))
 

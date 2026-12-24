@@ -44,7 +44,8 @@ language has its own Google title and description.
   signs out of both. When someone leaves, take the ID off the list and change the password.
 - `/api/cms/github` forwards to GitHub within the limits of `lib/cms-guard.ts`: only `content/pages`,
   `content/products`, `content/news`, `content/learn` and `public/uploads`, only through `cms/…` branches, and only the editor's own drafts can be
-  published there. Uploads are pictures, films, PDF and Office files. Before publishing, the server checks every file in the draft.
+  published there. Uploads are pictures, films, PDF and Office files. When a draft is saved and again when it is published, the server
+  compares every file with main.
 
 ## Setup (once)
 Worker secret `CMS_GITHUB_TOKEN`: a fine-grained GitHub token for `tecxmate/tecxmate` only, with **Contents** and

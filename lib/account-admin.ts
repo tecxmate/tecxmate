@@ -15,7 +15,8 @@ function settings() {
   const home = URL.parse(e.ACCOUNT_SITE_URL || "https://www.tecxmate.com")
   const issuer = URL.parse(e.ACCOUNT_ISSUER || "https://accounts.tecxmate.com")
   // A mistyped address turns account sign-in off. It must not break the password or the rest of the admin.
-  if (!home || !issuer) { console.error(JSON.stringify({ message: "ACCOUNT_SITE_URL or ACCOUNT_ISSUER is not an address" })); return null }
+  const usable = (u: URL | null) => u?.protocol === "https:" || (u?.protocol === "http:" && ["127.0.0.1", "localhost"].includes(u.hostname))
+  if (!home || !issuer || !usable(home) || !usable(issuer)) { console.error(JSON.stringify({ message: "ACCOUNT_SITE_URL or ACCOUNT_ISSUER is not an address" })); return null }
   const site = home.origin, local = home.hostname === "127.0.0.1"
   return {
     site, local, issuer, client: { client_id: e.ACCOUNT_CLIENT_ID || "website" } as oauth.Client,
@@ -78,8 +79,8 @@ const go = (location: string, ...cookies: string[]) => {
 /** Only our own admin pages. Anything else, such as //evil.example, becomes /admin. */
 const safeBack = (value: string | null) => (value && /^\/(admin|cms)(\/[a-z0-9/-]*)?$/.test(value) ? value : "/admin")
 
-/** Sign-in is a page the person sees. A hidden frame or a script on another page must not start or finish one. */
-const isPageVisit = (request: Request) => ["document", null].includes(request.headers.get("sec-fetch-dest"))
+/** Sign-in is a page the person sees. A hidden frame, a script or a page the browser loads ahead must not start or finish one. */
+const isPageVisit = (request: Request) => ["document", null].includes(request.headers.get("sec-fetch-dest")) && !request.headers.has("sec-purpose")
 const notAPage = () => page("<p>Open this page in its own window.</p>", 403)
 
 /** GET /api/admin/session/login?back=/admin/leads */
