@@ -19,8 +19,9 @@ lets a quote carry the praise. The copy itself stays calm and plain.
 3. **Deck.** One sentence under the headline that names the partner, programme or product and the main benefit.
 4. **Lead.** One or two sentences, 15 to 25 words each. Starts with "Today," when it is news. Who, what, and why it
    matters to the reader. Give the other party a short descriptor ("Anthropic, the company behind Claude").
-5. **Body.** Two to four short sections, each with a subhead that states a point ("What this means for our
-   customers", "Built on Claude"). Bullets for lists of products or benefits. One concrete fact or number per
+5. **Body.** Two to four short sections, each with a subhead that states a point ("Built on Claude", "Confidential work,
+   transcribed in-house"). Never a question as a title or subhead, and no headings that open with What, How,
+   Why or Where (Niko, 2026-12-23). In Chinese, no 什麼、如何、為什麼、哪裡、意義 headings. Bullets for lists of products or benefits. One concrete fact or number per
    section where we have one.
 6. **Quote.** One, from Niko (name and title), 40 to 80 words, placed after the first section. A partner quote
    only when the partner has written and approved it.
