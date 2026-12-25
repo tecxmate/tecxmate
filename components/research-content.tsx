@@ -15,7 +15,7 @@ export function ResearchContent() {
   const [filter, setFilter] = useState<ResearchProject | "all">("all")
   const shown = filter === "all" ? studies : studies.filter((s) => s.project === filter)
   const chip = (active: boolean) =>
-    `h-11 whitespace-nowrap rounded-full px-5 text-[15px] font-medium border transition-colors ${
+    `h-11 whitespace-nowrap rounded-[11px] px-5 text-base font-medium border transition-colors ${
       active ? "bg-primary text-white border-primary" : "bg-card text-foreground border-border-medium hover:border-primary"
     }`
 

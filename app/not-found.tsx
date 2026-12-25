@@ -19,10 +19,10 @@ export default function NotFound() {
           {t("nf_body")}
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
-          <Button asChild className="h-11 rounded-full px-6">
+          <Button asChild className="h-12 rounded-lg px-6 text-base">
             <Link href="/">{t("nf_home")}</Link>
           </Button>
-          <Button asChild variant="outline" className="h-11 rounded-full px-6">
+          <Button asChild variant="outline" className="h-12 rounded-lg px-6 text-base">
             <Link href="/quote">{t("nf_quote")}</Link>
           </Button>
         </div>

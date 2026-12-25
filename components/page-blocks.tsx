@@ -1,7 +1,7 @@
 "use client"
 
 import { localPath } from "@/lib/local-path"
-import { Button } from "@/components/ui/button"
+import { pageButton } from "@/components/ui/page-button"
 import { useLanguage } from "@/components/language-provider"
 import type { BlockButton, PageBlock } from "@/lib/page-blocks"
 import type { Bi } from "@/lib/product-specs"
@@ -24,19 +24,7 @@ export function CtaBlock({ block }: { block: Extract<PageBlock, { type: "cta" }>
         <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">{tx(block.body)}</p>
         <div className="flex flex-wrap justify-center gap-3">
           {(block.buttons ?? []).map((b: BlockButton, i) => (
-            <Button
-              key={i}
-              size="lg"
-              variant={b.primary ? "default" : "outline"}
-              className={
-                b.primary
-                  ? "bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg whitespace-nowrap"
-                  : "text-base px-8 py-6 rounded-full bg-transparent text-white border-white/40 hover:bg-white/10 hover:text-white whitespace-nowrap"
-              }
-              asChild
-            >
-              <a href={localPath(b.href, language)} {...external(b.href)}>{tx(b.label)}</a>
-            </Button>
+            <a key={i} href={localPath(b.href, language)} {...external(b.href)} className={pageButton(!!b.primary, true)}>{tx(b.label)}</a>
           ))}
         </div>
       </div>
@@ -60,9 +48,7 @@ export function TextBlock({ block }: { block: Extract<PageBlock, { type: "text" 
           {!!block.buttons?.length && (
             <div className="mt-8 flex flex-wrap gap-3">
               {block.buttons.map((b, i) => (
-                <Button key={i} size="lg" variant={b.primary ? "default" : "outline"} className="rounded-full px-8 whitespace-nowrap" asChild>
-                  <a href={localPath(b.href, language)} {...external(b.href)}>{tx(b.label)}</a>
-                </Button>
+                <a key={i} href={localPath(b.href, language)} {...external(b.href)} className={pageButton(!!b.primary)}>{tx(b.label)}</a>
               ))}
             </div>
           )}

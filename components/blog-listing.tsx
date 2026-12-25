@@ -226,7 +226,7 @@ export function BlogListingView({
                   </div>
                   <div className="space-y-2">
                     {selectedCategory && selectedCategory !== "All" && (
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-[8px] text-sm">
                         <span className="text-primary">{categoryLabel(selectedCategory, t)}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />
@@ -234,7 +234,7 @@ export function BlogListingView({
                       </div>
                     )}
                     {selectedTag && (
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-[8px] text-sm">
                         <span className="text-primary">{selectedTag}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />

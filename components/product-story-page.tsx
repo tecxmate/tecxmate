@@ -5,7 +5,7 @@ import dynamic from "next/dynamic"
 import type { ComponentType, ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
-import { ExternalIcon, pillButton } from "@/components/ui/pill-button"
+import { ExternalIcon, pageButton } from "@/components/ui/page-button"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import type { Bi, ProductSpec, SpecCompare, SpecGroup } from "@/lib/product-specs"
 
@@ -46,7 +46,7 @@ function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string;
             key={c.href}
             href={localPath(c.href, language)}
             {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={pillButton(primary, dark)}
+            className={pageButton(primary, dark)}
           >
             {tx(c.label)}
             {ext && <ExternalIcon />}
@@ -82,7 +82,7 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
   const Scene = SCENES[spec.id]
   const line = spec.tagline ?? spec.sub
   return (
-    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[820px]">
+    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-3rem)] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[820px]">
       {Scene && (
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           {/* phones: the scene fills the top and fades out before the text; wider screens: the whole frame */}
@@ -92,7 +92,7 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
         </div>
       )}
       <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="container relative px-4 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+      <div className="container relative px-4 md:px-8 max-w-7xl min-h-[calc(100svh-3rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
         <div className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-12 before:-inset-y-12 md:before:-inset-x-24 md:before:-inset-y-20 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.95)_0%,rgb(var(--hero-bg)/0.85)_60%,transparent_100%)] before:content-['']">
           <h1 className="text-5xl md:text-7xl">
             <ProductWordmark name={spec.name} className="block h-[0.78em] w-auto max-w-full" />
@@ -118,7 +118,7 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
 function ArtHero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; custom: StoryHero }) {
   const line = spec.tagline ?? spec.sub
   return (
-    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[820px]">
+    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[820px]">
       <div className="container relative px-4 md:px-8 max-w-7xl md:h-full pt-6 pb-12 md:pt-10 md:pb-14 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-12">
         <div className="hero-scene-in min-w-0 self-center md:col-start-2 md:row-start-1 md:pl-4 lg:pl-10">{custom.art}</div>
         <div className="hero-text min-w-0 self-end md:col-start-1 md:row-start-1 text-left">

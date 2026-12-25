@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { pageButton } from "@/components/ui/page-button"
 import { useLanguage } from "@/components/language-provider"
 import { salesDeck, pickLocale } from "@/lib/sales-deck"
 import { useSiteContent } from "@/lib/use-site-content"
@@ -27,15 +27,9 @@ export function CtaSection() {
         <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
           {body}
         </p>
-        <Button
-          size="lg"
-          className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-200"
-          asChild
-        >
-          <a href={url} target="_blank" rel="noopener noreferrer">
-            {buttonLabel}
-          </a>
-        </Button>
+        <a href={url} target="_blank" rel="noopener noreferrer" className={pageButton(true, true)}>
+          {buttonLabel}
+        </a>
       </div>
     </section>
   )

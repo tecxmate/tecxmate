@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { useState, type ReactNode } from "react"
 import { ChevronDown } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -83,11 +84,7 @@ export function ProductSpecPage({
                 key={c.href + c.label.en}
                 href={c.href}
                 {...ext(c.href)}
-                className={
-                  c.primary
-                    ? "whitespace-nowrap px-6 py-3.5 font-semibold border-[1.5px] border-primary bg-primary text-white hover:bg-[#6b3fcc] hover:border-[#6b3fcc] transition-colors"
-                    : "whitespace-nowrap px-6 py-3.5 font-semibold border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
-                }
+                className={pageButton(!!c.primary)}
               >
                 {tx(c.label)}
               </a>
@@ -110,7 +107,7 @@ export function ProductSpecPage({
           {!single && <button
             type="button"
             onClick={() => setOpen(spec.groups.map(() => !allOpen))}
-            className={`mb-4 px-3 py-2 text-sm font-semibold border border-foreground text-foreground ${customHero ? "rounded-full px-4" : ""}`}
+            className="mb-4 relative h-10 rounded-[10px] bg-[#ebebee] px-4 text-base font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background dark:bg-[#303030] after:absolute after:inset-x-0 after:-inset-y-0.5"
           >
             {allOpen ? L.collapse : L.expand}
           </button>}

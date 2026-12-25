@@ -54,7 +54,7 @@ export function PostCard({ post }: { post: BlogPost }) {
           data-card-meta
           className="mb-4 flex h-6 flex-wrap items-center gap-x-2.5 gap-y-2 overflow-hidden whitespace-nowrap text-[13px] leading-6 text-muted-foreground"
         >
-          <span className="inline-block shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+          <span className="inline-block shrink-0 rounded-[6px] bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
             {categoryLabel(post.category, t)}
           </span>
           <span>{formatPostDate(post.date, language)}</span>

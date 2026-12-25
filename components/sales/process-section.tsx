@@ -31,7 +31,7 @@ export function ProcessSection() {
                 onClick={() => setActive(i)}
                 aria-pressed={isActive}
                 title={pickLocale(e.body, language)}
-                className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+                className={`rounded-[10px] border px-3.5 py-1.5 text-sm transition-colors ${
                   isActive
                     ? "border-primary bg-primary text-white font-medium"
                     : "border-border bg-card text-foreground hover:border-primary/50 hover:text-primary"

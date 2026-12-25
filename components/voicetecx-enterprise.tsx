@@ -7,7 +7,7 @@ import {
   Monitor, Scale, ServerCog, ShieldCheck, Stethoscope, Trash2, Type, Users, type LucideIcon,
 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { pillButton } from "@/components/ui/pill-button"
+import { pageButton } from "@/components/ui/page-button"
 import { ProductStoryPage, StoryChapter, StoryFaq, StoryList } from "@/components/product-story-page"
 import { productSpec, type ProductSpec } from "@/lib/product-specs"
 
@@ -279,7 +279,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
             </div>
             <p className="mt-8 text-center text-base text-white/60">{t("vte_price")}</p>
             <div className="mt-8 flex justify-center">
-              <a href={PILOT} className={pillButton(true)}>{t("vte_cta_pilot")}</a>
+              <a href={PILOT} className={pageButton(true, true)}>{t("vte_cta_pilot")}</a>
             </div>
           </StoryChapter>
         </>

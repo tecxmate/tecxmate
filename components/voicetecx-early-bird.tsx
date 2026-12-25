@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { useState, type FormEvent } from "react"
 import { Check, Download, Loader2, Mail, Tag } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -20,7 +21,7 @@ const field =
   "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 const chip = (on: boolean) =>
-  `rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+  `rounded-[8px] border px-3.5 py-1.5 text-sm transition-colors ${
     on ? "border-primary bg-primary text-white" : "border-border bg-card text-foreground hover:border-primary"
   }`
 
@@ -156,7 +157,7 @@ export function VoiceTecxEarlyBird() {
               <button
                 type="submit"
                 disabled={state === "sending"}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                className={`w-full ${pageButton(true)}`}
               >
                 {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {t(state === "sending" ? "vt_eb_sending" : "vt_eb_submit")}

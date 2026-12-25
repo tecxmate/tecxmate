@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { localPath } from "@/lib/local-path"
 import dynamic from "next/dynamic"
 import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react"
@@ -287,7 +288,7 @@ export function HeroLineup() {
             href={a.href}
             // the intro's "Explore" shows the first product (the Products section below is off, Niko 2026-11-30)
             onClick={!p ? (e) => { e.preventDefault(); feature(1) } : undefined}
-            className="inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className={pageButton(true)}
           >
             {a.label}
             <span aria-hidden="true">→</span>
@@ -302,7 +303,7 @@ export function HeroLineup() {
   return (
     <section
       ref={sectionRef}
-      className={`${userPaused || !onScreen ? "hero-paused " : ""}relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
+      className={`${userPaused || !onScreen ? "hero-paused " : ""}relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-3rem)] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
       {/* On phones the scenes fill the top of the frame and fade out before the text (the TecxMap island runs a little
           under it). On wider screens every scene fills the whole frame, its main subject on the right; what runs
