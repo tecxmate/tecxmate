@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { localPath } from "@/lib/local-path"
 import { Mail, MessageCircle } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -130,11 +131,11 @@ export function SkyTecxSupport() {
     <div className="container px-4 md:px-6 max-w-3xl pt-28 pb-20 md:pt-32 md:pb-24">
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "SkyTecx 支援" : "SkyTecx support"}</h1>
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a href={`mailto:${company.contactEmail}?subject=SkyTecx`} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-white hover:bg-primary/90">
+        <a href={`mailto:${company.contactEmail}?subject=SkyTecx`} className={pageButton(true)}>
           <Mail className="h-4 w-4" aria-hidden="true" />
           {l === "zh" ? "寫信給我們" : "Email us"}
         </a>
-        <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 font-semibold text-foreground hover:border-primary">
+        <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className={pageButton(false)}>
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           LINE
         </a>

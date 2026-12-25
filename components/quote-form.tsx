@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -213,7 +214,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className={pageButton(true)}
       >
         {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
         {status === "sending" ? c.sending : c.submit}

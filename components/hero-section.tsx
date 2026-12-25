@@ -42,7 +42,7 @@ export function HeroSection() {
           </p>
           <Button
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-white text-base px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 self-start"
+            className="bg-primary hover:bg-primary/90 text-white self-start"
             asChild
           >
           <a href={ctaUrl} target="_blank" rel="noopener noreferrer">

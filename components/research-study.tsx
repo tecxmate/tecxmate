@@ -45,7 +45,7 @@ function CopyBlock({ text, label, t, mono }: { text: string; label: string; t: T
         type="button"
         onClick={copy}
         aria-label={`${t("rs_copy")}: ${label}`}
-        className="mt-3 h-11 rounded-full border border-border-medium bg-card px-5 text-[15px] font-medium text-foreground hover:border-primary"
+        className="mt-3 h-11 rounded-[11px] bg-[#ebebee] px-5 text-base font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background dark:bg-[#303030]"
       >
         <span aria-live="polite">{copied ? t("rs_copied") : t("rs_copy")}</span>
       </button>

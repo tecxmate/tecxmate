@@ -109,7 +109,7 @@
         overflow-x: clip;
         width: 100%;
         /* keep anchor jumps clear of the sticky navbar */
-        scroll-padding-top: 5rem;
+        scroll-padding-top: 4rem;
       }
   
       body {
