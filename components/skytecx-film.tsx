@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { keepPlaying } from "@/components/skytecx-play"
 import { SkyStage } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
@@ -29,6 +30,8 @@ export function SkyFilm({ src, width, height, className = "", mediaClassName = "
   const video = useRef<HTMLVideoElement>(null)
   const [film, setFilm] = useState(false)
   const [paused, setPaused] = useState(false)
+  /** What the film really does, which is what the button shows. */
+  const [playing, setPlaying] = useState(false)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -37,17 +40,14 @@ export function SkyFilm({ src, width, height, className = "", mediaClassName = "
     const io = new IntersectionObserver(([e]) => {
       setVisible(e.isIntersecting)
       if (e.isIntersecting) setFilm(true)
-    }, { threshold: 0.25 })
+    }, { threshold: 0.5 })
     io.observe(el)
     return () => io.disconnect()
   }, [])
 
   useEffect(() => {
     const v = video.current
-    if (!v) return
-    // some browsers refuse to play by themselves (low power mode): the picture stays
-    if (visible && !paused) v.play().catch(() => {})
-    else v.pause()
+    if (v && visible && !paused) return keepPlaying(v)
   }, [film, visible, paused, src])
 
   return (
@@ -56,14 +56,14 @@ export function SkyFilm({ src, width, height, className = "", mediaClassName = "
       <img src={`${src}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" className={`block ${mediaClassName}`} />
       {film && (
         <>
-          <video ref={video} key={src} src={`${src}.mp4`} muted loop playsInline preload="auto" onLoadedMetadata={(e) => { e.currentTarget.currentTime = PICTURE_AT }} aria-hidden="true" tabIndex={-1} className={`absolute inset-0 ${mediaClassName}`} />
+          <video ref={video} key={src} src={`${src}.mp4`} onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} muted loop playsInline preload="auto" onLoadedMetadata={(e) => { e.currentTarget.currentTime = PICTURE_AT }} aria-hidden="true" tabIndex={-1} className={`absolute inset-0 ${mediaClassName}`} />
           <button
             type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? (zh ? "播放動畫" : "Play the animation") : zh ? "暫停動畫" : "Pause the animation"}
+            onClick={() => setPaused(playing)}
+            aria-label={!playing ? (zh ? "播放動畫" : "Play the animation") : zh ? "暫停動畫" : "Pause the animation"}
             className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
           >
-            {paused ? <Play className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
+            {!playing ? <Play className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
           </button>
         </>
       )}

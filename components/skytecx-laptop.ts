@@ -214,6 +214,27 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
   const centre = HINGE.clone().addScaledVector(up, screenY)
   const near = [centre.clone(), centre]
   const eyeAt = new Vector3(), lookAt = new Vector3()
+  const pin = new Vector3(), side = new Vector3()
+  /** Where the hinge is in the window with the camera as it stands: its height (0 top, 1 bottom) and its half width. */
+  const hinge = () => {
+    pin.copy(HINGE).project(camera)
+    side.copy(HINGE).setX(W / 2).project(camera)
+    return { y: (1 - pin.y) / 2, w: side.x }
+  }
+  const stand = (p: number, half: number, aspect: number, far: number) => {
+    const a = ease(p / 0.5), b = ease((p - 0.42) / 0.56)
+    near[0].copy(centre).addScaledVector(out, far)
+    eyeAt.lerpVectors(from[0], middle[0], a).lerp(near[0], b)
+    lookAt.lerpVectors(from[1], middle[1], a).lerp(near[1], b)
+    camera.position.copy(eyeAt)
+    camera.lookAt(lookAt)
+    camera.fov = (Math.atan(half / aspect) * 360) / Math.PI
+    camera.aspect = aspect
+    camera.zoom = 1
+    camera.clearViewOffset() // also brings the projection up to date
+    camera.updateMatrixWorld()
+    return b
+  }
   let width = 1, height = 1
   let playing = false
 
@@ -234,22 +255,26 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
       light.color.setScalar(0.06 + 0.94 * wake)
       shine.opacity = 0.42 * wake
 
-      const a = ease(p / 0.5), b = ease((p - 0.42) / 0.56)
       // half the picture's width at distance 1. A tall window is measured by its width, a wide one by its height.
-      let half = tall ? HALF_W / mix(2.1, 1.75, a) : HALF_W * (9 / 16) * aspect
+      let half = tall ? HALF_W / 1.9 : HALF_W * (9 / 16) * aspect
       if (room !== undefined) half = Math.max(tall ? HALF_W / 1.7 : 0, (HALF_W * 9 / 16) * aspect * 0.8 / (1 - room))
       // the distance at which the screen fills nine tenths of the window, across or down
       const far = Math.max(SCREEN_W / 2 / half, (SCREEN_H / 2 / half) * aspect) / (tall ? 0.95 : 0.9)
-      near[0].copy(centre).addScaledVector(out, far)
-      eyeAt.lerpVectors(from[0], middle[0], a).lerp(near[0], b)
-      lookAt.lerpVectors(from[1], middle[1], a).lerp(near[1], b)
-      camera.position.copy(eyeAt)
-      camera.lookAt(lookAt)
-      camera.fov = (Math.atan(half / aspect) * 360) / Math.PI
-      camera.aspect = aspect
-      // move the picture down: under the text at first, then to the middle
-      const drop = room !== undefined ? room / 2 : tall ? mix(-0.06, 0, a) : 0
-      camera.setViewOffset(width, height, 0, -drop * height, width, height)
+
+      // The hinge is the anchor (Niko, 2026-12-27: it "changes the anchor point"). While the lid opens it stays on one
+      // point of the window at one size, so only the lid moves; then it goes straight to its place in the last view.
+      stand(1, half, aspect, far)
+      const end = hinge()
+      const b = stand(p, half, aspect, far)
+      const here = hinge()
+      const open = room !== undefined ? { y: room + (1 - room) * 0.7, w: here.w } : { y: tall ? 0.64 : 0.66, w: tall ? 0.74 : (0.8 * HALF_W * 9 / 16) / half }
+      const zoom = (open.w * Math.pow(end.w / open.w, b)) / here.w
+      // how far along the hinge's own growth is, so its height and its size move as one
+      const way = room !== undefined ? 0 : (here.w * zoom - open.w) / (end.w - open.w)
+      const y = mix(open.y, end.y, way)
+      camera.zoom = zoom
+      camera.updateProjectionMatrix()
+      camera.setViewOffset(width, height, 0, (hinge().y - y) * height, width, height)
       renderer.render(scene, camera)
     },
     dispose() {

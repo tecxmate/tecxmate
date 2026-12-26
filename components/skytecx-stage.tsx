@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { keepPlaying } from "@/components/skytecx-play"
 
 /**
  * The SkyTecx opening follows the scroll (Niko, 2026-12-27: "make the laptop react to the scroll of the people? so it
@@ -27,13 +28,16 @@ export function SkyStage({ children }: { children: ReactNode }) {
   const [state, setState] = useState<"wait" | "live" | "still" | "flat">("wait")
   const [paused, setPaused] = useState(false)
   const pausedRef = useRef(false)
+  const stop = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     pausedRef.current = paused
     const v = video.current
     if (!v) return
+    stop.current?.()
+    stop.current = null
     if (paused) v.pause()
-    else if (v.dataset.on) v.play().catch(() => {})
+    else if (v.dataset.on) stop.current = keepPlaying(v)
   }, [paused])
 
   useEffect(() => {
@@ -54,6 +58,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
       // the last part of the scroll holds the final view, so the film can be watched
       return clamp((st.getBoundingClientRect().top - el.getBoundingClientRect().top) / (el.offsetHeight - st.offsetHeight) / 0.82)
     }
+    const hush = () => { delete v.dataset.on; stop.current?.(); stop.current = null; v.pause() }
     const tick = (time: number) => {
       raf = 0
       const t = still ? STILL : target()
@@ -79,12 +84,15 @@ export function SkyStage({ children }: { children: ReactNode }) {
         const id = [w, h, ratio].join()
         if (id !== size) { size = id; laptop.resize(w, h, ratio) }
         laptop.draw(now, still ? tx.offsetHeight / h : undefined)
+        // The film belongs to the lid (Niko, 2026-12-27): it starts from its beginning each time the laptop is opened, and
+        // is wound back when the laptop is shut.
+        if (laptop.awake(now) < 0.02 && v.currentTime > 0 && !v.seeking) v.currentTime = 0
         // The film waits while the laptop moves: putting its pictures on the screen would cost the movement frames.
         const play = inView && !still && laptop.awake(now) > 0.5 && !moving && time - moved > 140
         clearTimeout(rest)
         if (!play && !moving && laptop.awake(now) > 0.5) rest = window.setTimeout(wake, 160)
         if (!!v.dataset.on !== play) {
-          if (play) { v.dataset.on = "1"; if (!pausedRef.current) v.play().catch(() => {}) } else { delete v.dataset.on; v.pause() }
+          if (play) { v.dataset.on = "1"; if (!pausedRef.current) stop.current = keepPlaying(v) } else hush()
         }
       }
       if (moving) wake()
@@ -100,6 +108,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
 
     ;(async () => {
       try {
+        if (still) im.src = `/products/skytecx/screen-mail-${l}.webp` // the words already written
         const [{ makeLaptop }] = await Promise.all([import("@/components/skytecx-laptop"), im.decode().catch(() => {})])
         if (gone) return
         laptop = makeLaptop(cv, v, im, small)
@@ -114,7 +123,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
 
     const io = new IntersectionObserver(([e]) => {
       inView = e.isIntersecting
-      if (inView) { last = 0; wake() } else { delete v.dataset.on; v.pause() }
+      if (inView) { last = 0; wake() } else hush()
     })
     io.observe(st)
     window.addEventListener("scroll", wake, { passive: true })
@@ -122,6 +131,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
     wake()
     return () => {
       gone = true
+      hush()
       cancelAnimationFrame(raf)
       clearTimeout(rest)
       if ("cancelVideoFrameCallback" in v && frameCb) v.cancelVideoFrameCallback(frameCb)
@@ -147,7 +157,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
         {/* the film and its first picture feed the laptop's screen; they are not shown themselves */}
         <div className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={`i${l}`} ref={poster} src={`/products/skytecx/screen-mail-${l}.webp`} alt="" width={1440} height={900} />
+          <img key={`i${l}`} ref={poster} src={`/products/skytecx/screen-mail-${l}-start.webp`} alt="" width={1440} height={900} />
           <video key={l} ref={video} muted loop playsInline preload="auto" tabIndex={-1} />
         </div>
         {state === "live" && (
