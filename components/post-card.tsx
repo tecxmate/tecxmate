@@ -62,7 +62,7 @@ export function PostCard({ post }: { post: BlogPost }) {
           <span>{formatPostDate(post.date, language)}</span>
           <span>{post.readTime}</span>
         </div>
-        <h3 className="mb-2 line-clamp-2 text-xl font-bold leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline">
+        <h3 className="mb-2 line-clamp-2 text-xl font-bold leading-snug tracking-tight decoration-2 underline-offset-[3px] group-hover:underline">
           {post.title}
         </h3>
         <p className="mb-6 line-clamp-3 text-muted-foreground">{post.excerpt}</p>
