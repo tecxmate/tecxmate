@@ -14,7 +14,7 @@ import type { SectionVisibility } from "@/lib/site-content"
 import { englishPath, localPath } from "@/lib/local-path"
 import { SHOW_LEARN, SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
-import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED } from "@/lib/product-specs"
+import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, isLinuxDesktop } from "@/lib/product-specs"
 
 const DEFAULT_SECTIONS: SectionVisibility = {
   hero: true,
@@ -58,10 +58,12 @@ export function Navbar() {
   // On the SkyTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
   // the Mac app everywhere else.
   const [onWindows, setOnWindows] = useState(false)
+  const [onLinux, setOnLinux] = useState(false)
 
   useEffect(() => {
     setMounted(true)
     setOnWindows(/Windows/i.test(navigator.userAgent))
+    setOnLinux(isLinuxDesktop(navigator.userAgent))
   }, [])
 
   useEffect(() => {
@@ -217,7 +219,7 @@ export function Navbar() {
             (Niko, 2026-12-24). With only two languages the button switches straight to the other one. */}
         {/* the last icon, not its tap area, stands on the edge of the column */}
         <div className="-mr-3 flex shrink-0 items-center md:-mr-2.5">
-          {onVoiceTecx && !(onWindows && WINDOWS_PAUSED) && (
+          {onVoiceTecx && !onLinux && !(onWindows && WINDOWS_PAUSED) && (
             // the bar's one action: purple text, since the logo square is its only solid purple
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
