@@ -90,7 +90,7 @@ def setf(i):
     P_=[o.matrix_world@o.data.vertices[k].co for k in ix]; nn=(o.matrix_world.to_3x3()@Vector((0,0,1))).normalized(); f=nn.dot((L-P_[0]).normalized())
     pr=[w2c(sc,co,p) for p in P_]; res[n]=dict(q=[[round(p.x,5),round(1-p.y,5)] for p in pr],f=round(f,3))
   return res
-json.dump([setf(i) for i in range(N)],open('seq.json','w'))
+json.dump([setf(i) for i in range(N)],open('seq142.json','w'))
 for i in FR:
   out=f'{D}seq/{i:03d}.png'
   if os.path.exists(out) and len(sys.argv)<6: continue
