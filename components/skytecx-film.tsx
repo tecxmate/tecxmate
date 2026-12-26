@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { SkyStage } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
 /**
@@ -14,14 +15,13 @@ import { ProductWordmark } from "@/components/brand/product-wordmark"
 // The picture is this moment of the film, in seconds: the words have just been written.
 const PICTURE_AT = 4.9
 
-export function SkyFilm({ src, width, height, className = "", mediaClassName = "", eager }: {
+export function SkyFilm({ src, width, height, className = "", mediaClassName = "" }: {
   /** Without the extension: `${src}.webp` is the picture and `${src}.mp4` the film. */
   src: string
   width: number
   height: number
   className?: string
   mediaClassName?: string
-  eager?: boolean
 }) {
   const { language } = useLanguage()
   const zh = language === "zh"
@@ -53,7 +53,7 @@ export function SkyFilm({ src, width, height, className = "", mediaClassName = "
   return (
     <div ref={box} className={`relative ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${src}.webp`} alt="" width={width} height={height} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" className={`block ${mediaClassName}`} />
+      <img src={`${src}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" className={`block ${mediaClassName}`} />
       {film && (
         <>
           <video ref={video} key={src} src={`${src}.mp4`} muted loop playsInline preload="auto" onLoadedMetadata={(e) => { e.currentTarget.currentTime = PICTURE_AT }} aria-hidden="true" tabIndex={-1} className={`absolute inset-0 ${mediaClassName}`} />
@@ -118,23 +118,21 @@ export function SkyColours() {
   )
 }
 
-/** The white opening: the name, one big line, the buttons, then three computers with SkyTecx at work. White in both themes. */
+/** The white opening: the name, one big line and the buttons over a laptop that opens as you scroll, then Sky's colours. */
 export function SkyHero({ line, ctas }: { line: string; ctas: ReactNode }) {
-  const { language } = useLanguage()
-  const l = language === "zh" ? "zh" : "en"
   return (
-    <section className="light-island overflow-hidden bg-white pb-20 pt-14 text-[#1d1d1f] md:pb-28 md:pt-20">
-      <div className="container max-w-5xl px-4 text-center md:px-6">
-        <h1>
-          <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
-          <span className="sr-only">SkyTecx – </span>
-          <span className="mt-6 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
-        </h1>
-        <div className="mt-8 flex justify-center">{ctas}</div>
-      </div>
-      {/* phones: the middle computer fills the screen, its neighbours reach past the edges */}
-      <SkyFilm eager src={`/products/skytecx/film-hero-${l}`} width={1920} height={680} className="relative left-1/2 mt-10 w-[250%] -translate-x-1/2 sm:w-[170%] md:mt-14 md:w-full md:max-w-[1760px] [&>button]:right-[31%] sm:[&>button]:right-[22%] md:[&>button]:right-4" mediaClassName="h-auto w-full [&:is(video)]:[filter:brightness(1.015)]" />
-      <div className="mt-14 px-4 md:mt-20"><SkyColours /></div>
+    <section className="light-island bg-white text-[#1d1d1f]">
+      <SkyStage>
+        <div className="container max-w-5xl px-4 text-center md:px-6">
+          <h1>
+            <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
+            <span className="sr-only">SkyTecx – </span>
+            <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
+          </h1>
+          <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
+        </div>
+      </SkyStage>
+      <div className="px-4 pb-20 pt-16 md:pb-28 md:pt-24"><SkyColours /></div>
     </section>
   )
 }

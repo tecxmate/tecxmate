@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;position:relative;font-family:Inter,"Noto Sans CJK TC","Noto Sans TC",sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;
+background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff}
+.menubar{height:34px;background:rgba(255,255,255,.42);display:flex;align-items:center;padding:0 20px;font-size:16px;gap:24px}
+.menubar b{font-weight:700}.menubar .r{margin-left:auto;display:flex;gap:18px;align-items:center}
+.win{position:absolute;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 40px 90px rgba(50,30,110,.28);overflow:hidden}
+.bar{height:56px;display:flex;align-items:center;padding:0 22px;gap:10px;border-bottom:1px solid #ececf0;font-size:20px;font-weight:600}
+.dot{width:15px;height:15px;border-radius:50%}.bar .t{margin-left:16px}
+.pill{position:absolute;left:50%;top:50px;height:84px;border-radius:42px;background:var(--b);color:var(--i);display:flex;align-items:center;gap:20px;padding:0 34px 0 26px;box-shadow:0 18px 44px rgba(60,40,130,.32),inset 0 0 0 1px rgba(59,42,115,.1);transform-origin:50% 0;white-space:nowrap}
+.pill svg{height:37px;width:auto}.wave{display:flex;gap:5px;align-items:center;height:48px}.wave i{display:block;width:6px;border-radius:3px;background:var(--i)}
+.lab{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:11px;min-width:104px}.rec{width:14px;height:14px;border-radius:50%;background:#ff3b30}
+.caret{display:inline-block;width:3px;height:1.15em;background:#7c3aed;margin-left:3px;vertical-align:-.2em;border-radius:2px}
+.new{color:#6d28d9}
+.av{border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+/* chat */
+.msgs{position:absolute;left:0;right:0;top:56px;bottom:104px;overflow:hidden;background:#f7f7fa}.msgs>div{padding:26px 30px;display:flex;flex-direction:column;gap:14px}
+.in,.out{font-size:28px;line-height:1.4;padding:13px 22px;border-radius:26px;max-width:600px}.in{background:#e7e7ec;align-self:flex-start}.out{background:#8c52ff;color:#fff;align-self:flex-end}
+.type{position:absolute;left:0;right:0;bottom:0;height:104px;border-top:1px solid #ececf0;padding:18px 24px;display:flex;align-items:center;background:#fff}
+.type>div{flex:1;min-height:62px;border:2px solid #dedee4;border-radius:31px;padding:10px 24px;font-size:27px;line-height:1.4;display:flex;align-items:center}
+/* mail */
+.fld{display:flex;gap:16px;padding:17px 36px;border-bottom:1px solid #f0f0f3;font-size:27px}.fld b{color:#86868b;font-weight:500;min-width:96px}
+.chip{background:#efe8ff;color:#5b21b6;border-radius:16px;padding:0 14px}.mb{padding:28px 36px;font-size:32px;line-height:1.6}
+.send{margin-left:auto;background:#8c52ff;color:#fff;font-size:19px;font-weight:600;padding:8px 24px;border-radius:20px}
+.toast{position:absolute;left:50%;top:50%;width:300px;margin-left:-150px;margin-top:-110px;height:230px;border-radius:34px;background:rgba(255,255,255,.92);box-shadow:0 30px 80px rgba(50,30,110,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:30px;font-weight:650}
+/* social */
+.url{margin-left:18px;flex:1;height:36px;border-radius:18px;background:#f2f2f5;font-size:17px;color:#86868b;display:flex;align-items:center;justify-content:center;font-weight:500}
+.post{padding:20px 60px}.ph{display:flex;gap:14px;align-items:center;font-size:22px;font-weight:650}.ph span{display:block;font-size:17px;color:#86868b;font-weight:400}
+.pt{font-size:25px;line-height:1.4;padding:12px 0}.pi{height:214px;border-radius:18px;background:linear-gradient(135deg,#ffe0b8,#fff3c9 45%,#d5f4d0);display:flex;align-items:center;justify-content:center;font-size:104px;gap:24px}
+.lk{font-size:18px;color:#86868b;padding:12px 0}.cm{display:flex;gap:14px;align-items:flex-start}.cb{flex:1;background:#f2f2f5;border-radius:24px;padding:12px 22px;font-size:25px;line-height:1.4;min-height:60px}
+/* dev */
+.dev{background:#17142a;color:#ece8fb}.dev .bar{border-color:#2c2747;background:#211d38;color:#aaa2cc;font-size:18px;font-weight:500}
+.tb{position:absolute;left:0;right:0;top:56px;bottom:92px;overflow:hidden}.tb>div{padding:24px 34px;font:500 27px/1.55 "DejaVu Sans Mono","Noto Sans CJK TC",monospace;white-space:pre-wrap}
+.tb .d{color:#8179a6}.tb .a{color:#b99cff}.tb .g{color:#7ee2a0}.tb .y{color:#ffd36b}
+.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid #2c2747;background:#17142a;padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:#b99cff;margin-right:12px}.dev .new{color:#d9c8ff}.dev .caret{background:#b99cff}
+</style></head><body><div id="root"></div><script>
+const q=new URLSearchParams(location.search),sc=q.get('s'),L=q.get('l')=='zh'?0:1,T=(a)=>a[L];
+const COL={purple:['#cfc1ff','#3b2a73'],blue:['#b7d8fa','#1f3f6b'],mint:['#b9e3d8','#1c4f4a'],peach:['#ffcdb0','#6e3320'],pink:['#f5c6dc','#66294f']},[BODY,INK]=COL[q.get('c')||'purple'];
+document.documentElement.style.setProperty('--b',BODY);document.documentElement.style.setProperty('--i',INK);
+const FACE=(m,bl)=>`<svg viewBox="110 372 804 280"><g fill="${INK}" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round">${m=='happy'?'<path d="M150 545L235 440L320 545M704 545L789 440L874 545" fill="none" stroke-width="46"/>':`<g stroke="none" transform="translate(0 ${492*(1-bl)}) scale(1 ${bl})"><path d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/><path transform="translate(553.4 0)" d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/></g>`}${m=='write'?'<path d="M440 572H584" fill="none" stroke-width="34"/>':'<path stroke-width="12" d="M403.0 522.3 Q405.7 548.9 421.2 568.2 Q436.7 587.5 460.7 598.5 Q484.6 609.5 512.1 609.5 Q539.4 609.5 563.5 598.5 Q587.5 587.5 602.8 568.2 Q618.1 548.9 620.8 522.3 L640.7 522.3 Q638.3 557.8 620.6 582.1 Q602.8 606.4 572.5 620.7 Q542.3 635.0 512.1 635.0 Q481.7 635.0 451.3 620.7 Q421.0 606.4 403.2 582.0 Q385.5 557.6 383.3 522.3 Z"/>'}</g></svg>`;
+const D={chat:{app:['聊天','Chat'],say:['先去赤崁樓附近吃 brunch，我想喝 oat latte','Brunch near the old fort, I want an oat latte']},
+mail:{app:['郵件','Mail'],say:['下週二的 meeting 可以改到週四下午嗎？我會先把 proposal 寄給您 review，謝謝！',"Could we move Tuesday's meeting to Thursday afternoon? I'll send you the proposal to review first. Thanks!"]},
+social:{app:['瀏覽器','Browser'],say:['看起來好好吃！下次去台南一定要 check 一下，請問要先 booking 嗎？','That looks so good! Next time I am in Tainan I will check it out. Do I need to book?']},
+dev:{app:['終端機','Terminal'],say:['好，先開一個 PR，title 寫 fix coupon rounding，然後幫我 tag 阿哲 review','Yes, open a PR titled fix coupon rounding, and tag Jay for review']}}[sc];
+const say=T(D.say),dots='<i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},spring=(t,a)=>{const x=Math.max(0,t-a);return t<a?0:1-Math.exp(-9*x)*Math.cos(11*x)};
+const caret=t=>`<i class="caret" style="opacity:${t%1<.55?1:0}"></i>`;
+const typed=t=>say.slice(0,Math.round(say.length*cl((t-4.0)/.75)));
+const V={
+chat(t){const s=t>=5.9,k=spring(t,5.9),r=t>=7.0,rk=spring(t,7.0);return `<div class="win" style="left:320px;top:158px;width:800px;height:690px"><div class="bar">${dots}<span class="t">${T(['阿哲','Jay'])}</span></div>
+<div class="msgs"><div id="in"><p class="in">${T(['週六去台南要搭幾點的高鐵？','What time is the train to Tainan on Saturday?'])}</p><p class="out">${T(['9:10 好了，早點出發 OK 嗎？',"Let's take the 9:10, OK?"])}</p><p class="in">${T(['OK！到了先吃什麼？','OK! Where do we eat first?'])}</p>${s?`<p class="out" style="transform:scale(${.7+.3*k});transform-origin:100% 100%;opacity:${cl(k*2)}">${say}</p>`:''}${r?`<p class="in" style="transform:scale(${.7+.3*rk});transform-origin:0 100%;opacity:${cl(rk*2)}">${T(['好耶，我來訂位！',"Yes! I'll book a table."])}</p>`:''}</div></div>
+<div class="type"><div><span class="new">${s?'':typed(t)}</span>${caret(t)}</div></div></div>`},
+mail(t){const p=e(t,5.7,5.85)-e(t,5.85,6),f=e(t,6,6.6),k=spring(t,6.5);return `<div class="win" style="left:150px;top:158px;width:1140px;height:680px;transform:translateY(${-f*700}px) scale(${1-f*.35});opacity:${1-f}"><div class="bar">${dots}<span class="t">${T(['新郵件','New message'])}</span><span class="send" style="transform:scale(${1-p*.12});filter:brightness(${1-p*.2})">${T(['傳送','Send'])}</span></div>
+<div class="fld"><b>${T(['收件人','To'])}</b><span class="chip">${T(['王經理','Ms. Wang'])}</span></div><div class="fld"><b>${T(['主旨','Subject'])}</b><span>${T(['下週 meeting 改期',"Moving next week's meeting"])}</span></div>
+<div class="mb">${T(['王經理您好，','Hi Ms. Wang,'])}<br><span class="new">${typed(t)}</span>${caret(t)}</div></div>
+${t>6.5?`<div class="toast" style="transform:scale(${.6+.4*k});opacity:${cl(k*2)}"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="43" fill="#8c52ff"/><path d="M27 47l13 13 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="${60*(1-e(t,6.65,7.05))}"/></svg>${T(['已傳送','Sent'])}</div>`:''}`},
+social(t){const s=t>=5.9,h=spring(t,6.9);return `<div class="win" style="left:250px;top:158px;width:940px;height:${710}px"><div class="bar">${dots}<span class="url">social.example.com</span></div><div class="post"><div class="ph"><div class="av" style="width:54px;height:54px;font-size:23px;background:linear-gradient(135deg,#7cc4ff,#4f7cff)">${T(['佳','M'])}</div><div>${T(['林佳穎','Mia Lin'])}<span>${T(['2 小時前 · 台南','2 hours ago · Tainan'])}</span></div></div>
+<div class="pt">${T(['週末在台南找到超好吃的 brunch，鬆餅跟 oat latte 都很推！','Found the best brunch in Tainan. The pancakes are a must!'])}</div><div class="pi"><span>🥞</span><span>☕</span></div><div class="lk">👍 128　·　${s?T(['留言 24 則','24 comments']):T(['留言 23 則','23 comments'])}</div>
+<div class="cm"><div class="av" style="width:46px;height:46px;font-size:19px;margin-top:6px;background:linear-gradient(135deg,#c4b5fd,#8c52ff)">${T(['我','Me'])}</div><div><div class="cb" style="width:744px;color:${s?'#1d1d1f':'#6d28d9'}">${typed(t)}${s?'':caret(t)}${t<4&&!s?`<span style="color:#a1a1a6">${T(['留言⋯','Write a comment…'])}</span>`:''}</div>${s?`<div style="font-size:17px;color:#86868b;padding:7px 22px;opacity:${e(t,5.9,6.2)}">${T(['剛剛','Just now'])}${t>6.9?`<span style="display:inline-block;margin-left:14px;transform:scale(${h})">❤️ ${T(['佳穎','Mia'])}</span>`:''}</div>`:''}</div></div></div></div>`},
+dev(t){const s=t>=5.9;return `<div class="win dev" style="left:90px;top:158px;width:1260px;height:712px"><div class="bar">${dots}<span class="t">~/shop-web — agent</span></div><div class="tb"><div id="in"><span class="d">$</span> agent
+<span class="a">●</span> Found it: the discount is rounded before tax.
+<span class="a">●</span> Fixed the coupon bug in the cart.
+<span class="d">  ⎿</span> src/checkout/Cart.tsx  <span class="g">+42</span> <span class="y">-7</span>
+<span class="d">  ⎿</span> npm test  <span class="g">✓ 128 passed</span>
+<span class="a">●</span> Tests pass. Push to main and open a PR?${s?`
+<span class="d">&gt;</span> <span class="new">${say}</span>`:''}${t>6.5?`
+<span class="a">●</span> Opening the pull request…`:''}${t>7.3?`
+<span class="d">  ⎿</span> <span class="g">✓ PR #128 opened, ${T(['阿哲','Jay'])} asked to review</span>`:''}</div></div><div class="ti"><b>&gt;</b><span class="new">${s?'':typed(t)}</span>${caret(t)}</div></div>`}};
+window.setT=t=>{const inn=spring(t,.3),out=e(t,5.0,5.35),lis=t<3.4,wr=t>=3.4&&t<4.75,sec=Math.max(0,Math.floor((t-.55)*1.0));
+const amp=i=>{if(lis&&t>.6){const env=.45+.55*Math.abs(Math.sin(t*2.3)*Math.cos(t*1.1+.4));return 8+40*env*Math.abs(Math.sin(t*(7+i*1.3)+i*1.9))}return wr?8+8*Math.max(0,Math.sin(t*9-i*.7)):7};
+const pill=t>.3&&t<5.35?`<div class="pill" style="transform:translateX(-50%) translateY(${-140*(1-inn)-150*out}px) scale(${.8+.2*inn});opacity:${cl(inn*2)*(1-out)}">${FACE(lis?'':wr?'write':'happy',Math.abs(t-1.55)<.09||Math.abs(t-2.9)<.09?.12:1)}<span class="wave">${[...Array(11)].map((_,i)=>`<i style="height:${amp(i)}px;opacity:${lis?1:.55}"></i>`).join('')}</span><span class="lab">${lis?`<i class="rec" style="opacity:${.65+.35*Math.cos(t*6)}"></i>0:0${sec}`:T(['轉成文字⋯','Writing…'])}</span></div>`:'';
+root.innerHTML=`<div class="menubar"><b>${T(D.app)}</b><span>${T(['檔案','File'])}</span><span>${T(['編輯','Edit'])}</span><span>${T(['顯示方式','View'])}</span><div class="r"><span>${T(['週六 上午 9:41','Sat 9:41 AM'])}</span></div></div>`+V[sc](t)+pill;
+const inn2=document.getElementById('in');if(inn2){const o=inn2.scrollHeight-inn2.parentNode.clientHeight;if(o>0)inn2.style.transform=`translateY(${-o}px)`}
+};setT(+q.get('t')||0)</script></body></html>
