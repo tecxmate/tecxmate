@@ -801,3 +801,39 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
   animation-play-state: running !important;
 }
 @keyframes hbg-rise { from { opacity: 0; transform: translateY(24px) scaleY(0.6); } to { opacity: 1; transform: none; } }
+
+/* A part that stays white in both themes (the SkyTecx opening): the light theme's own colours, repeated. */
+.light-island {
+  color-scheme: light;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 11%;
+  --panel: 240 11% 96.5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 11%;
+  --text-primary: 0 0% 11%;
+  --text-secondary: 0 0% 43%;
+  --text-tertiary: 0 0% 53%;
+  --secondary: 240 11% 96.5%;
+  --secondary-foreground: 0 0% 11%;
+  --muted: 240 11% 96.5%;
+  --muted-foreground: 0 0% 43%;
+  --accent: 240 11% 96.5%;
+  --accent-foreground: 0 0% 11%;
+  --border: 0 0% 90%;
+  --border-medium: 0 0% 82%;
+  --border-dark: 0 0% 53%;
+  --input: 0 0% 82%;
+  --ring: 271 76% 53%;
+  --divider: 0 0% 96%;
+}
+
+/* Sky's pill on the SkyTecx page: the sound bars and the blink. */
+@keyframes sky-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes sky-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.sky-bar { animation: sky-bar 0.9s ease-in-out infinite; }
+.sky-blink { animation: sky-blink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .sky-bar, .sky-blink { animation: none; } }
+.dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
+.dark .light-island .dark\:bg-\[\#303030\]:hover { background-color: #1d1d1f; color: #fff; }

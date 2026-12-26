@@ -71,6 +71,8 @@ function Wordmark({ spec, className }: { spec: ProductSpec; className: string })
 const fullName = (spec: ProductSpec) => (spec.suffix ? `${spec.name} ${spec.suffix}` : spec.name)
 
 export type StoryHero = {
+  /** The whole opening, drawn by the product itself (SkyTecx). */
+  full?: ReactNode
   /** The product's own picture, in place of a home-page scene: beside the lock-up on wide screens, above it on phones. */
   art?: ReactNode
   /** The buttons, in place of the first two of spec.ctas. */
@@ -78,6 +80,7 @@ export type StoryHero = {
 }
 
 function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; custom?: StoryHero }) {
+  if (custom?.full) return <>{custom.full}</>
   if (custom?.art) return <ArtHero spec={spec} tx={tx} custom={custom} />
   const Scene = SCENES[spec.id]
   const line = spec.tagline ?? spec.sub

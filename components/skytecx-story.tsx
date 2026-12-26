@@ -6,7 +6,7 @@ import { localPath } from "@/lib/local-path"
 import { SkyFace } from "@/components/skytecx-face"
 import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product-story-page"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
-import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
+import { SkyFilm, SkyHero } from "@/components/skytecx-film"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
@@ -69,15 +69,14 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
     <ProductStoryPage
       spec={spec}
       brief
-      hero={{ art: <VoiceTecxHeroArt />, ctas: <SkyTecxCtas ctas={spec.ctas} className="items-start" rowClassName="justify-start" /> }}
+      hero={{ full: <SkyHero line={(spec.tagline ?? spec.sub)[l]} ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />} /> }}
       chapters={
         <>
           <StoryChapter id="overview" title={phrases(t("vt_fn_any_t"))} lead={t("sky_any_l")}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
               {SCENES.map((s) => (
                 <figure key={s.key} className={`${CARD} overflow-hidden`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/products/skytecx/scene-${s.key}-${l}.webp`} alt="" width={2400} height={1600} loading="lazy" decoding="async" className="block aspect-[3/2] w-full object-cover" />
+                  <SkyFilm src={`/products/skytecx/film-${s.key}-${l}`} width={1440} height={960} mediaClassName="aspect-[3/2] h-auto w-full object-cover" />
                   <figcaption className="px-6 py-5 text-lg font-semibold text-foreground">{t(s.title)}</figcaption>
                 </figure>
               ))}
