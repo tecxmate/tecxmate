@@ -32,7 +32,9 @@ type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boole
 // punctuation from its "without the fitted fixes" table (the one to put next to Apple's), seconds on battery in Low
 // Power Mode (Apple's conditions). The original MediaTek and OpenAI rows and Apple's: the 2026-11-27 run on the same
 // recordings in the same conditions (eval/results-latency-apple.md, eval/results-apple-niko.md).
-const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[] = [
+const COMPARE: { label: Row["label"]; acc: number; punct: number; sec?: number }[] = [
+  // The one model SkyTecx for Mac uses since 1.0.10; same recordings, December 2026 (voicetecx docs/beta/MODEL-RELEASE.md).
+  { label: "vt_m_zhtw", acc: 92.3, punct: 84 },
   { label: "vt_m_std", acc: 92.8, punct: 85, sec: 1.92 },
   { label: "vt_m_speed", acc: 92.5, punct: 85, sec: 1.40 },
   { label: "vt_c_light_test", acc: 92.8, punct: 86, sec: 1.16 },
@@ -47,11 +49,11 @@ const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[
 // model's own score, then tecxmate's add-on (the merge and B2) as the purple end: Standard and Speed first start from
 // Whisper's 74, Light from Breeze's 9, Fast from Whisper's 74 (eval/results-modes-niko.md, results-latency-apple.md).
 const ACC_BY: Partial<Record<Row["label"], Maker>> = {
-  vt_m_std: "mtk", vt_m_speed: "mtk", vt_c_light_test: "mtk", vt_c_breeze: "mtk", vt_c_fast_test: "oai", vt_c_whisper: "oai",
+  vt_m_zhtw: "mtk", vt_m_std: "mtk", vt_m_speed: "mtk", vt_c_light_test: "mtk", vt_c_breeze: "mtk", vt_c_fast_test: "oai", vt_c_whisper: "oai",
   vt_c_macos: "apple", vt_c_apple_sa: "apple",
 }
 const PUNCT_BASE: Partial<Record<Row["label"], [Maker, number]>> = {
-  vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
+  vt_m_zhtw: ["mtk", 9], vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
 }
 const CHARTS: Chart[] = [
   // Punctuation first (Niko, 2026-12-08): it is where VoiceTecx leads.
@@ -217,7 +219,7 @@ function BarChart({ title, scale, max, unit = "", lower, rows, legend, tie = 0, 
 /** Our Benchmarks, Apple-style: two headline numbers, the three charts as tiles, the details folded away. */
 export function VoiceTecxResults() {
   const { t } = useLanguage()
-  const std = COMPARE.find((c) => c.label === "vt_m_std")!
+  const std = COMPARE.find((c) => c.label === "vt_m_zhtw")!
   const apple = COMPARE.find((c) => c.label === "vt_c_macos")!
   const HEAD: [string, Key, number][] = [
     [String(std.punct), "vt_hl_punct", apple.punct], // punctuation first (Niko, 2026-12-08)

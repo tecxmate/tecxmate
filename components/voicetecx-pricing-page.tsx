@@ -94,7 +94,7 @@ export function SkyTecxPricing() {
   const { t } = useLanguage()
   return (
     // The family's chapter (Niko, 2026-12-23), centred, with the same heading size as the other chapters.
-    <StoryChapter id="pricing" title={t("skp_title")} lead={t("skp_lead")}>
+    <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
       <div className="mx-auto max-w-4xl">
         {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together (公平交易法). */}
         <p className="-mt-6 md:-mt-10 mb-8 text-center text-sm text-muted-foreground">{t("skp_price_line")}</p>

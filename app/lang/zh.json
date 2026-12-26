@@ -156,7 +156,7 @@
   "vt_f6_d": "聲音與文字留在你的 Mac，不需帳號。錄音從不保留，每個語言檔下載時都會比對固定的指紋。",
   "vt_num_title": "我們的評測",
   "vt_n3": "每句，在 M5 MacBook Pro（16 GB 統一記憶體）上",
-  "vt_num_note": "正確率 = 100 減去每 100 字的錯字數。標點分數 = 標點放對的程度（F1）。一位說話者、25 句，MacBook Pro M5 16 GB，用電池、省電模式，2026 年 11 月。所有 VoiceTecx 的數字來自同一次測試（11 月 28 日），沒有針對這批錄音調整。聯發科、OpenAI 與 Apple 的數字來自同一批錄音、同樣條件的前一次測試（11 月 27 日）。插電時 VoiceTecx 更快：標準 1.31 秒，快速 0.49 秒。Apple 邊說邊寫，所以幾乎立刻完成；VoiceTecx 說完才寫，錯字更少，標點完整。之後會加入更多說話者。",
+  "vt_num_note": "正確率 = 100 減去每 100 字的錯字數。標點分數 = 標點放對的程度（F1）。一位說話者、25 句，MacBook Pro M5 16 GB，用電池、省電模式，2026 年 11 月。VoiceTecx-zh-TW 於 2026 年 12 月用同一批錄音測試。其他 VoiceTecx 的數字來自同一次測試（11 月 28 日），沒有針對這批錄音調整。聯發科、OpenAI 與 Apple 的數字來自同一批錄音、同樣條件的前一次測試（11 月 27 日）。插電時 VoiceTecx 更快：標準 1.31 秒，快速 0.49 秒。Apple 邊說邊寫，所以幾乎立刻完成；VoiceTecx 說完才寫，錯字更少，標點完整。之後會加入更多說話者。",
   "vt_status": "公開測試中 · 搭載 Apple 晶片的 Mac",
   "vt_n3_cmp": "引擎處理時間，從錄音到文字",
   "vt_c1_title": "字元正確率",
@@ -208,7 +208,7 @@
   "vt_c_pending": "測量中",
   "vt_modes_title": "VoiceTecx 的各種模式",
   "vt_modes_lead": "選適合你的 Mac 和工作的模式。全部用同一批錄音測試。",
-  "vt_m_std": "VoiceTecx 標準（預設）",
+  "vt_m_std": "VoiceTecx 標準（1.0.10 之前）",
   "vt_m_words": "VoiceTecx 加上你的詞彙",
   "vt_m_speed": "VoiceTecx 速度優先",
   "vt_m_light": "VoiceTecx 輕量（測試中）",
@@ -452,7 +452,7 @@
   "vt_hl_acc": "字的正確率（滿分 100）",
   "vt_hl_punct": "標點分數（滿分 100）",
   "vt_hl_vs": "Apple macOS 內建聽寫：",
-  "vt_hl_note": "VoiceTecx 標準模式。一位說話者、25 句，我們的測試。",
+  "vt_hl_note": "VoiceTecx-zh-TW，SkyTecx Mac 版使用的模型。一位說話者、25 句，我們的測試。",
   "vt_hl_more": "查看所有模式與測試方式",
   "vt_cta_t": "開始使用 SkyTecx",
   "vt_cta_d": "適用搭載 Apple 晶片（M1 或更新）的 Mac，以及 Windows 10 或 11。",
@@ -716,5 +716,10 @@
   "sky_pv_l": "你的聲音不會離開你的電腦。",
   "sky_pv_voice": "你的聲音",
   "sky_ag_t": "跟你的 AI 說話",
-  "sky_ag_l": "你的 coding agent 說給你聽，你開口回答，不用動手。"
+  "sky_ag_l": "你的 coding agent 說給你聽，你開口回答，不用動手。",
+  "sky_rs_t": "實測結果",
+  "sky_rs_l": "同樣 25 段臺灣華語錄音，在同一台 Mac 上交給每套系統辨識。",
+  "sky_rs_n": "我們自己的測試，2026 年 11 月與 12 月：一位說話者、25 句。SkyTecx Mac 版使用 VoiceTecx-zh-TW 模型，以聯發科 Breeze-ASR-25 為基礎。",
+  "sky_rs_cta": "查看所有測試與測試方式",
+  "vt_m_zhtw": "VoiceTecx-zh-TW（SkyTecx 目前使用）"
 }
