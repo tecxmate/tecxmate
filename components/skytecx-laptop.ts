@@ -1,5 +1,5 @@
 import {
-  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh, LinearFilter,
+  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh, LinearMipmapLinearFilter,
   Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Scene, Shape, ShapeGeometry,
   SRGBColorSpace, TorusGeometry, Vector3, VideoTexture, WebGLRenderer, type BufferGeometry, type Material, type Texture,
 } from "three"
@@ -82,13 +82,14 @@ export type Laptop = {
   dispose(): void
 }
 
-export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, poster: HTMLImageElement): Laptop {
+export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, poster: HTMLImageElement, small: boolean): Laptop {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "default" })
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = NoToneMapping
   renderer.setClearColor(0xffffff, 1)
   const scene = new Scene()
   const env = studio(renderer)
+  const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy())
   const camera = new PerspectiveCamera(22.5, 16 / 9, 1, 300)
   const trash: (BufferGeometry | Material | Texture)[] = [env]
   const keep = <T extends BufferGeometry | Material | Texture>(x: T) => { trash.push(x); return x }
@@ -123,11 +124,27 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
   }
   let at = -5.85
   for (const w of [0.83, 0.83, 0.83, 1.05, 4.35, 1.05, 0.83, 0.64, 0.64, 0.64]) { keys.push([at + w / 2, -0.14, w - 0.1, 0.61]); at += w }
-  // one cap, stretched for each key, so the whole keyboard is a single draw
-  const caps = new InstancedMesh(keep(plate(0.75, 0.62, 0.05, 0.07, 0.012, 3, 2)), key, keys.length)
-  const m4 = new Matrix4()
-  keys.forEach(([x, y, w, h], i) => caps.setMatrixAt(i, m4.makeScale(w / 0.75, h / 0.62, 1).setPosition(x, y, 0.462)))
-  base.add(caps)
+  let caps: InstancedMesh | null = null
+  if (small) {
+    // On a phone the gaps between the keys are about a pixel wide and flicker while the laptop moves: there the
+    // keyboard is a picture, which the graphics chip can soften.
+    const board = keep(drawn(1024, 392, (c) => {
+      const u = 1024 / 11.9
+      c.fillStyle = "#0a0a0b"; c.fillRect(0, 0, 1024, 392)
+      for (const [x, y, w, h] of keys) {
+        c.fillStyle = "#2c2c2f"
+        c.beginPath(); c.roundRect((x - w / 2 + 5.95) * u, (2.275 - (y - 1.65) - h / 2) * u, w * u, h * u, 0.07 * u); c.fill()
+      }
+    }))
+    board.anisotropy = sharp
+    add(new PlaneGeometry(11.8, 4.45), keep(new MeshBasicMaterial({ map: board })), base, 0, 1.65, 0.468)
+  } else {
+    // one cap, stretched for each key, so the whole keyboard is a single draw
+    caps = new InstancedMesh(keep(plate(0.75, 0.62, 0.05, 0.07, 0.012, 3, 2)), key, keys.length)
+    const m4 = new Matrix4()
+    keys.forEach(([x, y, w, h], i) => caps!.setMatrixAt(i, m4.makeScale(w / 0.75, h / 0.62, 1).setPosition(x, y, 0.462)))
+    base.add(caps)
+  }
 
   // the lid turns on the hinge; its own y runs from the hinge to the top, its front faces +z
   const lid = new Group()
@@ -147,7 +164,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
   for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / SCREEN_W + 0.5, pos.getY(i) / SCREEN_H + 0.5)
   const still = keep(new CanvasTexture(poster))
   const film = keep(new VideoTexture(video))
-  for (const t of [still, film]) { t.colorSpace = SRGBColorSpace; t.minFilter = LinearFilter; t.generateMipmaps = false }
+  for (const t of [still, film]) { t.colorSpace = SRGBColorSpace; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = sharp } // or small text flickers as it grows
   const light = keep(new MeshBasicMaterial({ map: still }))
   const screenY = LID - 0.24 - SCREEN_H / 2
   const screen = new Mesh(face, light)
@@ -237,7 +254,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
     },
     dispose() {
       for (const x of trash) x.dispose()
-      caps.dispose()
+      caps?.dispose()
       renderer.dispose()
     },
   }

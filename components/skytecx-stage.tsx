@@ -41,12 +41,14 @@ export function SkyStage({ children }: { children: ReactNode }) {
     const el = outer.current, st = stage.current, cv = canvas.current, tx = text.current, v = video.current, im = poster.current
     if (!el || !st || !cv || !tx || !v || !im) return
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    // a finger or a trackpad moves the page evenly; a wheel jumps, and only then the move is smoothed a little
-    const touch = window.matchMedia("(pointer: coarse)").matches
+    const small = Math.min(window.innerWidth, window.innerHeight) < 600
+    // The laptop is drawn towards the scroll like a heavy thing on a soft spring: phones report the scroll unevenly, and
+    // following it exactly makes the laptop shake. It trails by about 2 / PULL seconds.
+    const PULL = small ? 20 : 26
     // the film goes onto the screen picture by picture, so a small window gets a smaller film
-    v.src = `/products/skytecx/screen-mail-${l}${Math.min(window.innerWidth, window.innerHeight) < 600 ? "-small" : ""}.mp4`
+    v.src = `/products/skytecx/screen-mail-${l}${small ? "-small" : ""}.mp4`
     let laptop: import("@/components/skytecx-laptop").Laptop | null = null
-    let gone = false, raf = 0, now = -1, last = 0, inView = true, size = "", frameCb = 0
+    let gone = false, raf = 0, now = -1, speed = 0, last = 0, moved = 0, rest = 0, inView = true, size = "", frameCb = 0
 
     const target = () => {
       // the last part of the scroll holds the final view, so the film can be watched
@@ -55,24 +57,38 @@ export function SkyStage({ children }: { children: ReactNode }) {
     const tick = (time: number) => {
       raf = 0
       const t = still ? STILL : target()
-      const dt = Math.min(64, time - last || 16)
+      let dt = last ? Math.min(0.1, (time - last) / 1000) : 1 / 60
       last = time
-      now = now < 0 || still || touch || Math.abs(t - now) < 0.0004 ? t : now + (t - now) * (1 - Math.exp(-dt / 45))
+      if (now < 0 || still) now = t
+      else {
+        for (; dt > 0; dt -= 1 / 240) {
+          const h = Math.min(dt, 1 / 240)
+          speed += (PULL * PULL * (t - now) - 2 * PULL * speed) * h
+          now += speed * h
+        }
+        if (Math.abs(t - now) < 0.0002 && Math.abs(speed) < 0.002) { now = t; speed = 0 }
+      }
+      const moving = now !== t
+      if (moving) moved = time
       const shown = still ? 1 : 1 - ease((now - 0.03) / 0.2)
       tx.style.opacity = String(shown)
       tx.style.transform = still ? "" : `translateY(${(-60 * (1 - shown)).toFixed(1)}px)`
       tx.style.visibility = shown < 0.02 ? "hidden" : "visible"
       if (laptop) {
-        const w = st.clientWidth, h = st.clientHeight, ratio = Math.min(2, window.devicePixelRatio || 1)
+        const w = st.clientWidth, h = st.clientHeight, ratio = Math.min(small ? 3 : 2, window.devicePixelRatio || 1)
         const id = [w, h, ratio].join()
         if (id !== size) { size = id; laptop.resize(w, h, ratio) }
         laptop.draw(now, still ? tx.offsetHeight / h : undefined)
-        const play = inView && !still && laptop.awake(now) > 0.5
+        // The film waits while the laptop moves: putting its pictures on the screen would cost the movement frames.
+        const play = inView && !still && laptop.awake(now) > 0.5 && !moving && time - moved > 140
+        clearTimeout(rest)
+        if (!play && !moving && laptop.awake(now) > 0.5) rest = window.setTimeout(wake, 160)
         if (!!v.dataset.on !== play) {
           if (play) { v.dataset.on = "1"; if (!pausedRef.current) v.play().catch(() => {}) } else { delete v.dataset.on; v.pause() }
         }
       }
-      if (now !== t) wake()
+      if (moving) wake()
+      else last = 0
     }
     const wake = () => { if (!raf && !gone && inView) raf = requestAnimationFrame(tick) }
 
@@ -86,7 +102,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
       try {
         const [{ makeLaptop }] = await Promise.all([import("@/components/skytecx-laptop"), im.decode().catch(() => {})])
         if (gone) return
-        laptop = makeLaptop(cv, v, im)
+        laptop = makeLaptop(cv, v, im, small)
         setState(still ? "still" : "live")
         wake()
       } catch {
@@ -107,6 +123,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
     return () => {
       gone = true
       cancelAnimationFrame(raf)
+      clearTimeout(rest)
       if ("cancelVideoFrameCallback" in v && frameCb) v.cancelVideoFrameCallback(frameCb)
       v.removeEventListener("timeupdate", timed)
       cv.removeEventListener("webglcontextlost", lost)
@@ -138,7 +155,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? (zh ? "播放動畫" : "Play the animation") : zh ? "暫停動畫" : "Pause the animation"}
-            className="absolute bottom-4 left-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+            className="absolute bottom-4 left-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
           >
             {paused ? <Play className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
           </button>
