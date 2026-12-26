@@ -595,6 +595,43 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
+/* The top bar's menus (components/navbar.tsx). One soft curve; closing is quicker than opening. */
+.nav-open { overflow: hidden; }
+.nav-menu {
+  position: absolute; inset: 100% 0 auto; height: calc(100dvh - 3rem); overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; transition: opacity 0.2s ease-in, visibility 0s 0.2s;
+}
+.nav-menu[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 0.25s ease-out; }
+.nav-menu nav > * { opacity: 0; transform: translateY(-12px); transition: opacity 0.16s ease-in, transform 0.2s ease-in; }
+.nav-menu[data-open="true"] nav > * {
+  opacity: 1; transform: none; transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(40ms + var(--n, 0) * 30ms);
+}
+.nav-menu nav > :nth-child(2) { --n: 1; } .nav-menu nav > :nth-child(3) { --n: 2; } .nav-menu nav > :nth-child(4) { --n: 3; }
+.nav-menu nav > :nth-child(5) { --n: 4; } .nav-menu nav > :nth-child(6) { --n: 5; } .nav-menu nav > :nth-child(n + 7) { --n: 6; }
+/* three lines that turn into a cross */
+.nav-burger { position: relative; display: block; width: 20px; height: 20px; }
+.nav-burger i {
+  position: absolute; left: 2px; top: 9.125px; width: 16px; height: 1.75px; border-radius: 1px; background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+}
+.nav-burger i:nth-child(1) { transform: translateY(-5px); }
+.nav-burger i:nth-child(3) { transform: translateY(5px); }
+.nav-burger[data-open="true"] i:nth-child(1) { transform: rotate(45deg); }
+.nav-burger[data-open="true"] i:nth-child(2) { opacity: 0; transform: scaleX(0.3); }
+.nav-burger[data-open="true"] i:nth-child(3) { transform: rotate(-45deg); }
+/* Products on a computer */
+.nav-pop.nav-pop { transform-origin: 40px top; }
+.nav-pop.nav-pop[data-state="open"] { animation: nav-pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-pop.nav-pop[data-state="closed"] { animation: nav-pop-out 0.18s ease-in forwards; }
+@keyframes nav-pop-in { from { opacity: 0; transform: translateY(-10px) scale(0.97); } }
+@keyframes nav-pop-out { to { opacity: 0; transform: translateY(-6px) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu nav > *, .nav-menu[data-open="true"] nav > * { transform: none; transition: none; }
+  .nav-burger i { transition: none; }
+  .nav-pop.nav-pop[data-state] { animation-duration: 0.01s; }
+}
+
 /* Dark theme: a card on a band has the colour of the page, as it is white on grey in the light theme. */
 .dark section.bg-muted, .dark nav.bg-muted { --card: 0 0% 8%; }
 section.bg-muted, nav.bg-muted { --panel: var(--background); }

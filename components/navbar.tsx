@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from "react"
 import Link from "@/components/local-link"
 import { BrandMark, Wordmark } from "@/components/brand/logo"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
-import { Menu, X, Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
+import { Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
@@ -98,6 +98,23 @@ export function Navbar() {
     setIsMenuOpen(false)
   }, [])
 
+  // While the phone menu is open the page behind it stands still. Escape, or a window as wide as a computer's, closes it.
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const root = document.documentElement
+    const wide = window.matchMedia("(min-width: 1024px)")
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMenuOpen(false)
+    const onWide = () => wide.matches && setIsMenuOpen(false)
+    root.classList.add("nav-open")
+    window.addEventListener("keydown", onKey)
+    wide.addEventListener("change", onWide)
+    return () => {
+      root.classList.remove("nav-open")
+      window.removeEventListener("keydown", onKey)
+      wide.removeEventListener("change", onWide)
+    }
+  }, [isMenuOpen])
+
   const handleLanguageSelect = useCallback(
     (lang: Language) => {
       setLanguage(lang)
@@ -111,8 +128,8 @@ export function Navbar() {
       {/* 48 high, without a line or a shadow, in the colour of the page. Its two ends stand exactly on the edges of the
           content column (Niko, 2026-12-26): the bar of a web app such as BizMap goes edge to edge, a website's does not. */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full md:backdrop-blur-xl md:backdrop-saturate-150 ${
-          isMenuOpen ? "bg-background" : "bg-background/95 md:bg-background/80"
+        className={`fixed top-0 left-0 right-0 w-full md:backdrop-blur-xl md:backdrop-saturate-150 ${
+          isMenuOpen ? "z-[60] bg-background" : "z-50 bg-background/95 md:bg-background/80"
         }`}
       >
         <div className="container relative flex h-12 max-w-7xl items-center justify-between px-4 md:px-6">
@@ -155,12 +172,12 @@ export function Navbar() {
             </Link>
           )}
           {SHOW_PRODUCTS && sections.products && (
-            <DropdownMenu>
-              <DropdownMenuTrigger className="inline-flex items-center gap-1 h-12 text-base underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-[#8c52ff]">
+            <DropdownMenu modal={false}>
+              <DropdownMenuTrigger className="group inline-flex items-center gap-1 h-12 text-base underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-[#8c52ff]">
                 {t("nav_products")}
-                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:rotate-180" aria-hidden="true" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-72 rounded-xl p-2">
+              <DropdownMenuContent align="start" className="nav-pop w-72 rounded-xl p-2">
                 {NAV_PRODUCTS.map((p) => (
                   <DropdownMenuItem key={p.id} asChild className="cursor-pointer flex-col items-start gap-0.5 rounded-[10px] px-3 py-2 text-left">
                     <a
@@ -246,15 +263,16 @@ export function Navbar() {
             </button>
             <ThemeToggle />
           </div>
-          <button type="button" className={`${BAR_CELL} lg:hidden`} onClick={toggleMenu} aria-expanded={isMenuOpen}>
-            {isMenuOpen ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Menu className="h-5 w-5" strokeWidth={1.75} />}
+          <button type="button" className={`${BAR_CELL} lg:hidden`} onClick={toggleMenu} aria-expanded={isMenuOpen} aria-controls="phone-menu">
+            <span className="nav-burger" data-open={isMenuOpen} aria-hidden="true"><i /><i /><i /></span>
             <span className="sr-only">Toggle menu</span>
           </button>
         </div>
       </div>
-      {isMenuOpen && (
-        <div className="container max-w-7xl max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain px-4 md:px-6 lg:hidden">
-          <nav className="flex flex-col px-0 py-2">
+        {/* Always in the page, so it can close as gently as it opens; hidden and out of reach while closed. It covers the
+            whole screen. The motion is in globals.css, .nav-menu. */}
+        <div id="phone-menu" className="nav-menu bg-background lg:hidden" data-open={isMenuOpen} inert={!isMenuOpen}>
+          <nav className="container flex max-w-7xl flex-col px-4 py-2 md:px-6">
             <Link
               href="/"
               className={`py-3 text-base font-medium transition-colors ${isActive("/") ? "text-primary" : "hover:text-primary"}`}
@@ -347,7 +365,6 @@ export function Navbar() {
             )}
           </nav>
         </div>
-      )}
       </header>
       {/* Spacer so page content is not hidden under fixed navbar */}
       <div className="h-12 shrink-0" aria-hidden />
