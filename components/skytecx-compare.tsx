@@ -116,7 +116,7 @@ export function SkyTecxCompare() {
     <StoryChapter
       id="compare"
       tone="muted"
-      title={l === "zh" ? "和其他語音與電腦操作 AI 比較" : "How SkyTecx compares"}
+      title={l === "zh" ? <>和其他語音與<span className="whitespace-nowrap">電腦操作 AI</span> 比較</> : "How SkyTecx compares"}
       lead={
         l === "zh"
           ? "SkyTecx 搭配你已經在用的 AI；其他工具多半是單一 AI 自己的功能。"
@@ -167,7 +167,7 @@ export function SkyTecxCompare() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-xs text-muted-foreground max-w-4xl">
+        <p className="mt-4 mx-auto text-center text-xs text-muted-foreground max-w-4xl">
           {l === "zh"
             ? "粗體彩色表示較好，淡色表示較弱或未公開。截至 2026 年 12 月 20 日，依各公司公告與媒體報導整理；未公開的項目標為「未公開」。各名稱為其所有者的商標，TECXMATE 與它們沒有合作或背書關係。"
             : "Bold and coloured: better; faint: weaker or not public. As of 20 December 2026, from each maker's announcements and press coverage; what isn't public is marked “Not stated”. Names are trademarks of their owners; TECXMATE is not affiliated with or endorsed by them."}

@@ -4,7 +4,7 @@ import { ArrowRight, FileText, Mic } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { localPath } from "@/lib/local-path"
 import { SkyFace } from "@/components/skytecx-face"
-import { ProductStoryPage, Specs, StoryChapter, StoryFaq } from "@/components/product-story-page"
+import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product-story-page"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
 import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
@@ -16,8 +16,9 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 /**
  * The SkyTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
  * One design for every section: a centred heading, one short line, one picture made of the same white cards. Five
- * sections, plus the test results (Niko, 2026-12-26: "bring back the testing results… now a bit too simple"). Anything
- * else new replaces something here, or goes to the details page.
+ * sections, plus what a careful buyer checks: the test results, the comparison and the specifications (Niko, 2026-12-26:
+ * "bring back the testing results… now a bit too simple", then "move the comparison table to the main page, and it used
+ * to have a specs table bring it back"). Anything else new replaces something here.
  */
 const CARD = "bg-panel"
 
@@ -144,27 +145,17 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             </div>
           </StoryChapter>
 
+          <SkyTecxCompare />
+
+          <StoryChapter id="specs" title={l === "zh" ? "規格" : "Specifications"}>
+            <div className={`${CARD} mx-auto max-w-4xl p-6 md:p-12`}>
+              <SpecsTable group={spec.groups[0]} tx={(v) => v[l]} />
+            </div>
+          </StoryChapter>
+
           <SkyTecxPricing />
         </>
       }
     />
-  )
-}
-
-/** Everything a careful buyer checks, on its own page: specifications, the comparison, questions, the research. */
-export function SkyTecxDetails({ spec }: { spec: ProductSpec }) {
-  const { t, language } = useLanguage()
-  const l = language === "zh" ? "zh" : "en"
-  return (
-    <>
-      <Specs group={spec.groups[0]} title={l === "zh" ? "規格" : "Specifications"} tx={(v) => v[l]} />
-      <SkyTecxCompare />
-      <StoryFaq
-        id="questions"
-        title={t("vt_faq_title")}
-        items={[{ q: t("vt_q10"), a: t("vt_q10_a") }, { q: t("vt_q9"), a: t("vt_q9_a") }]}
-        after={<a href={localPath("/research/voicetecx", language)} className="font-semibold text-primary hover:underline">{t("vt_rs_cta")}</a>}
-      />
-    </>
   )
 }
