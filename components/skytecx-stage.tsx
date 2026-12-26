@@ -8,19 +8,23 @@ import SEQ from "@/components/skytecx-stage.json"
 /**
  * The SkyTecx opening follows the scroll (Niko, 2026-12-27: "make the laptop react to the scroll of the people? so it
  * open and zoom in"; one laptop, "1 is enough"): it opens, its screen wakes, and the camera moves in. The move is a row
- * of rendered pictures drawn on a canvas; SEQ holds, for each picture, where the corners of the screen are, so the film
+ * of rendered pictures drawn on a canvas, dense while the lid turns; SEQ holds, for each picture, where the corners of the screen are, so the film
  * of the app sits exactly on it. With reduced motion it is one still picture of the open laptop, under the text.
  */
 type Quad = number[][]
 type Shot = { mail: { q: Quad; f: number } }
 const SHOTS = SEQ as Shot[]
+/** A picture for every step until the lid is open, then every third: from there the camera only moves in, and the
+ * pictures are stretched to follow it, so the zoom has no steps. */
+const OPEN = 74
+const PICTURES = SHOTS.map((_, i) => i).filter((i) => i <= OPEN || i % 3 === 0)
 const LAST = SHOTS.length - 1
 const FRAME_W = 1600
 const FRAME_H = 900
 const SCREEN_W = 1440
 const SCREEN_H = 900
 /** With reduced motion: open, before the camera moves in. */
-const STILL = 0.5
+const STILL = 74 / 141
 const TALL_END = 0.56
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
@@ -73,12 +77,11 @@ export function SkyStage({ children }: { children: ReactNode }) {
     if (!el || !st || !cv || !tx || !ctx) return
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     setMoving(!still)
-    // Phones, and computers with little memory or a data saver, get pictures of a third of the size and every second
-    // one: about 50 MB of memory in place of 270.
+    // Phones, and computers with little memory or a data saver, get pictures of a third of the size, and every second one
+    // of the opening.
     const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
     const small = Math.min(window.innerWidth, window.innerHeight) < 600 || (nav.deviceMemory ?? 8) <= 4 || !!nav.connection?.saveData
-    const step = small ? 2 : 1
-    const list = SHOTS.map((_, i) => i).filter((i) => i % step === 0 || i === LAST)
+    const list = small ? PICTURES.filter((i) => i % 2 === 0 || i > OPEN) : PICTURES
     const shots: (HTMLImageElement | undefined)[] = []
     let gone = false, raf = 0, now = -1, drawn = "", inView = true
 
@@ -93,20 +96,31 @@ export function SkyStage({ children }: { children: ReactNode }) {
       const vw = st.clientWidth, vh = st.clientHeight
       const tall = vw / vh < 1.1
       // a tall window stops where the whole laptop still fits its width; a wide one goes on into the screen
-      const want = Math.round(now * LAST * (tall ? TALL_END : 1))
-      let i = want
-      if (!shots[i]) for (let d = 1; d <= LAST; d++) { if (shots[want - d]) { i = want - d; break } if (shots[want + d]) { i = want + d; break } }
+      const at = now * LAST * (tall ? TALL_END : 1)
+      let i = -1
+      for (const k of list) if (shots[k] && (i < 0 || Math.abs(k - at) < Math.abs(i - at))) i = k
       const img = shots[i]
       if (!img) return
-      const u = i / LAST, zoom = ease((u - 0.42) / 0.56)
+      const u = at / LAST, zoom = ease((u - 0.42) / 0.56)
       const cover = Math.max(vw / FRAME_W, vh / FRAME_H)
       // still: the open laptop sits in the room under the text
       const under = tx.offsetHeight, room = vh - under
       const s = still ? Math.min((vw * (tall ? 1.7 : 1)) / FRAME_W, room / (FRAME_H * 0.8)) : tall ? (vw / FRAME_W) * mix(2.1, 1.75, ease(u / TALL_END)) : mix(cover, Math.min(cover, (vh / FRAME_H) * 1.02), zoom)
-      const w = FRAME_W * s, h = FRAME_H * s
-      const x = (vw - w) / 2
-      const y = still ? under - h * 0.13 : tall ? mix(vh * 0.68 - h * 0.7, vh * 0.47 - h * 0.5, ease(u / TALL_END)) : mix(Math.min(vh - h, (vh - h) * 0.7), (vh - h) / 2, zoom)
-      const id = [i, vw, vh].join()
+      let w = FRAME_W * s, h = FRAME_H * s
+      let x = (vw - w) / 2
+      let y = still ? under - h * 0.13 : tall ? mix(vh * 0.68 - h * 0.7, vh * 0.47 - h * 0.5, ease(u / TALL_END)) : mix(Math.min(vh - h, (vh - h) * 0.7), (vh - h) / 2, zoom)
+      if (at > OPEN - 1 && Math.abs(i - at) < 4) {
+        // between two pictures of the zoom: stretch the nearest one until its screen is where the screen should be now
+        const lo = Math.floor(at), t = at - lo, A = SHOTS[lo].mail.q, B = SHOTS[Math.min(LAST, lo + 1)].mail.q, Q = SHOTS[i].mail.q
+        const p = A.map((a, k) => [mix(a[0], B[k][0], t), mix(a[1], B[k][1], t)])
+        const g = (p[1][0] - p[0][0]) / (Q[1][0] - Q[0][0])
+        const cx = (q: Quad) => (q[0][0] + q[1][0]) / 2, cy = (q: Quad) => (q[0][1] + q[3][1]) / 2
+        x += (cx(p) - cx(Q) * g) * w
+        y += (cy(p) - cy(Q) * g) * h
+        w *= g
+        h *= g
+      }
+      const id = [i, vw, vh, x.toFixed(1), y.toFixed(1), w.toFixed(1)].join()
       if (id === drawn) return
       drawn = id
       const dpr = Math.min(1.5, window.devicePixelRatio || 1) // the pictures have no more detail than this
@@ -152,9 +166,10 @@ export function SkyStage({ children }: { children: ReactNode }) {
     })
     // the first picture, then every sixth so any scroll has something to show, then the rest
     ;(async () => {
-      if (still) return load(Math.round(STILL * LAST))
-      await load(Math.round(clamp(target()) * LAST))
-      const rough = list.filter((i) => i % 6 === 0 || i === LAST)
+      if (still) return load(OPEN)
+      const first = clamp(target()) * LAST
+      await load(list.reduce((a, b) => (Math.abs(b - first) < Math.abs(a - first) ? b : a)))
+      const rough = list.filter((_, n) => n % 6 === 0)
       await Promise.all(rough.map(load))
       const rest = list.filter((i) => !rough.includes(i))
       while (rest.length && !gone) await Promise.all(rest.splice(0, 6).map(load))
