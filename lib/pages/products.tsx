@@ -133,7 +133,7 @@ const skytecxApp = (lang: Lang) => ({
   inLanguage: ["zh-TW", "en"],
   downloadUrl: `${baseUrl}/products/skytecx/download`,
   offers: {
-    "@type": "Offer", name: lang === "zh" ? "免費，每月 300 分鐘" : "Free, 300 minutes a month", price: "0", priceCurrency: "TWD",
+    "@type": "Offer", name: lang === "zh" ? "免費，目前不限使用" : "Free, no limit for now", price: "0", priceCurrency: "TWD",
     url: baseUrl + localPath("/products/skytecx", lang),
   },
   publisher: { "@type": "Organization", name: "TECXMATE", legalName: "TECXMATE COMPANY LIMITED", alternateName: "特科盟", url: baseUrl },

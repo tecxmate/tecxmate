@@ -100,11 +100,6 @@ export function SkyTecxPricing() {
         {/* The planned price, in full: 「年繳」, NT$1,490 and the monthly price together (公平交易法). */}
         <p className="-mt-6 md:-mt-10 mb-8 text-center text-sm text-muted-foreground">{t("skp_price_line")}</p>
         <NotifyBox />
-        {/* For people who use up the 300 minutes before Premium opens (Niko, 2026-12-23). */}
-        <p className="mt-5 text-center text-base text-muted-foreground">
-          {t("skp_line_q")}{" "}
-          <a href="https://lin.ee/PHAOtCo" target="_blank" rel="noopener noreferrer" className="inline-block py-2 font-semibold text-primary hover:underline">{t("skp_line_a")}</a>
-        </p>
       </div>
     </StoryChapter>
   )

@@ -76,7 +76,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("The app says my free minutes are used up", "App 說我的免費時間用完了"),
-        a: b("SkyTecx has no limit for the first 7 days, then 300 free minutes of speech a month. If the app shows a smaller number, update it to get 300. Premium isn't for sale yet, so if you need more, write to us.", "SkyTecx 前 7 天不限時間，之後每月免費 300 分鐘語音。如果 App 顯示的數字比較少，更新後就是 300 分鐘。Premium 尚未開放購買，需要更多時間請寫信給我們。"),
+        a: b("There is no limit until Premium opens. If the app still shows one, it is an older version: open Settings › General and choose Updates.", "Premium 開放前不限使用。如果 App 仍顯示上限，表示版本較舊：請打開「設定 › 一般」，按「更新」。"),
       },
       {
         q: b("Report a problem", "回報問題"),
@@ -110,7 +110,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     items: [
       {
         q: b("Do I have to pay?", "需要付費嗎？"),
-        a: b("No. You get 300 free minutes a month after a first week with no limit. We will tell you 30 days before Premium opens, and a free plan stays.", "不用。第一週不限時間，之後每月免費 300 分鐘。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
+        a: b("No. SkyTecx is free, with no limit until Premium opens. We will tell you 30 days before, and a free plan stays.", "不用。SkyTecx 免費，Premium 開放前不限使用。開放前 30 天我們會通知你，之後仍有免費方案。"),
         link: { href: "/products/skytecx#pricing", label: b("See the planned price", "看規劃中的價格") },
       },
       {
