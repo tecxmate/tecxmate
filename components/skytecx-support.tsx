@@ -48,6 +48,14 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
         q: b("Why does it need Microphone and Accessibility?", "為什麼需要「麥克風」和「輔助使用」？"),
         a: b("Microphone lets SkyTecx hear you. Accessibility lets it type the text where your cursor is, in any app.", "「麥克風」讓 SkyTecx 聽到你說話。「輔助使用」讓它把文字打在你游標的位置，在任何 App 都可以。"),
       },
+      {
+        q: b("Which languages can I speak?", "可以說哪些語言？"),
+        a: b("Taiwan Mandarin in Traditional Chinese and English, alone or mixed in one sentence. On the Mac, 15 more languages are a preview, with no extra download: Japanese, Korean, Vietnamese, Indonesian, Malay, Spanish, French, German, Portuguese, Italian, Russian, Dutch, Swedish, Polish and Ukrainian. Preview means native speakers haven't checked them yet, they work for dictation but not yet for audio files, and Taiwan's place names, sound-alike fixes and number styles apply only to Chinese and English. Taiwanese (台語) is also a preview on the Mac; it downloads its own model and writes Mandarin characters.", "臺灣華語（寫成繁體中文）和英文，單獨說或一句話中英夾雜都可以。Mac 版另有 15 種語言試用，不必另外下載：日文、韓文、越南文、印尼文、馬來文、西班牙文、法文、德文、葡萄牙文、義大利文、俄文、荷蘭文、瑞典文、波蘭文與烏克蘭文。試用代表還沒有母語人士檢查過，目前只能聽寫、還不能轉錄音訊檔，臺灣地名、同音字修正和數字寫法也只用在中文和英文。Mac 版也可試用臺語，需另外下載模型，會寫成華語文字。"),
+      },
+      {
+        q: b("Does my voice leave the Mac?", "我的聲音會離開 Mac 嗎？"),
+        a: b("Your speech never does. When you talk to an AI agent you connected, your words go to that agent as text. The app's Privacy tab lists everything that leaves the Mac.", "語音不會。你跟自己連結的 AI agent 說話時，你的話會以文字傳給那個 agent。App 的「隱私」分頁列出所有會離開 Mac 的資料。"),
+      },
     ],
   },
   {

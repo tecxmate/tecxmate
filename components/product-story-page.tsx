@@ -269,8 +269,18 @@ export function StoryFaq({ id, title, items, after }: { id?: string; title: Reac
 }
 
 // The general specifications: a plain list, always open (as on the VoiceTecx page).
-export function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: Bi) => string }) {
-  const list = (
+/** The rows of a spec sheet, then Mac and Windows side by side when the product has both. */
+export function SpecsTable({ group, tx }: { group: SpecGroup; tx: (v: Bi) => string }) {
+  return (
+    <div className="min-w-0">
+      <SpecsList group={group} tx={tx} />
+      {group.compare && <CompareTable compare={group.compare} tx={tx} />}
+    </div>
+  )
+}
+
+function SpecsList({ group, tx }: { group: SpecGroup; tx: (v: Bi) => string }) {
+  return (
     <dl className="grid grid-cols-1 sm:grid-cols-[2fr_3fr] sm:gap-x-6 border-b border-border">
       {group.rows.map(([k, v]) => (
         <div key={k.en} className="contents">
@@ -280,19 +290,14 @@ export function Specs({ group, title, tx }: { group: SpecGroup; title: string; t
       ))}
     </dl>
   )
+}
+
+function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: Bi) => string }) {
   return (
     <section id="specs" className="py-20 md:py-24 scroll-mt-28">
       <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14">
         <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
-        {group.compare ? (
-          // SkyTecx: the list, then Mac and Windows side by side, in the same column
-          <div className="min-w-0">
-            {list}
-            <CompareTable compare={group.compare} tx={tx} />
-          </div>
-        ) : (
-          list
-        )}
+        <SpecsTable group={group} tx={tx} />
         {group.note && <p className="md:col-start-2 text-sm text-muted-foreground">{tx(group.note)}</p>}
       </div>
     </section>
