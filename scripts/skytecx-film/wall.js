@@ -1,1 +1,0 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});await p.goto(`file://${__dirname}/screen.html?s=mail&l=zh`);await p.evaluate(()=>{root.innerHTML=''});await p.screenshot({path:__dirname+'/wall.jpg',type:'jpeg',quality:95});await b.close()})()
