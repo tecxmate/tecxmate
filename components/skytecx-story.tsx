@@ -19,7 +19,7 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  * sections, plus the test results (Niko, 2026-12-26: "bring back the testing results… now a bit too simple"). Anything
  * else new replaces something here, or goes to the details page.
  */
-const CARD = "rounded-3xl border border-border bg-card"
+const CARD = "bg-panel"
 
 const SCENES: { key: string; title: Key }[] = [
   { key: "chat", title: "vt_ev_1_t" },
@@ -139,8 +139,8 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
 
           <StoryChapter id="agents" title={phrases(t("sky_ag_t"))} lead={t("sky_ag_l")}>
             <div className={`${CARD} mx-auto flex max-w-4xl flex-col gap-4 p-6 md:p-12`}>
-              <p className="max-w-[85%] self-start rounded-3xl bg-muted px-6 py-4 text-lg text-foreground">{t("vt_ag_says")}</p>
-              <p className="max-w-[85%] self-end rounded-3xl bg-primary px-6 py-4 text-lg text-white">{t("vt_ag_you")}</p>
+              <p className="max-w-[85%] self-start rounded-2xl bg-background px-6 py-4 text-lg text-foreground">{t("vt_ag_says")}</p>
+              <p className="max-w-[85%] self-end rounded-2xl bg-primary px-6 py-4 text-lg text-white">{t("vt_ag_you")}</p>
             </div>
           </StoryChapter>
 

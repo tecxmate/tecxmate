@@ -22,6 +22,8 @@ export function formatPostDate(date: string, language: string) {
 export const POST_GRID = "grid grid-cols-1 gap-6 sm:grid-cols-2 max-sm:-mx-4 max-sm:gap-0"
 
 /**
+ * Cards and pictures are sharp and have no outline; what one presses is rounded (Niko, 2026-12-27).
+ *
  * The picture stays still, as on news sites: with a mouse only the headline reacts, and on a phone the card dims while
  * it is pressed (Niko, 2026-12-24: the purple border and zoom felt unnatural).
  *
@@ -33,7 +35,7 @@ export function PostCard({ post }: { post: BlogPost }) {
     <Link
       href={`/blog/${post.slug}`}
       data-post-card
-      className="group flex h-full flex-col overflow-hidden border border-border bg-card text-card-foreground shadow-sm transition-opacity duration-150 max-sm:border-0 max-sm:shadow-none [-webkit-tap-highlight-color:transparent] active:opacity-60"
+      className="group flex h-full flex-col overflow-hidden bg-panel text-card-foreground transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] active:opacity-60"
     >
       <div className="relative aspect-video w-full overflow-hidden">
         <ThemedImage

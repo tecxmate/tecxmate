@@ -172,7 +172,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
           <StoryChapter title={t("vte_who_t")} lead={t("vte_who_d")} tone="muted">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {WHO.map(({ icon: Icon, title, body }) => (
-                <article key={title} className="rounded-3xl bg-card border border-border p-6">
+                <article key={title} className="bg-panel p-6">
                   <Icon className="h-7 w-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
                   <h3 className="text-lg font-semibold text-foreground mb-1">{t(title)}</h3>
                   <p className="text-sm text-muted-foreground">{t(body)}</p>
@@ -185,7 +185,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
           <StoryChapter title={t("vte_f_t")} lead={t("vte_f_d")}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {FEATURES.map(({ icon: Icon, title, body, soon }) => (
-                <article key={title} className={`rounded-3xl bg-muted p-6 ${soon ? "opacity-80" : ""}`}>
+                <article key={title} className={`bg-panel p-6 ${soon ? "opacity-80" : ""}`}>
                   <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </span>
@@ -205,7 +205,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
 
           {/* Part of CoreTecx: the voice input for the AI system on the same server */}
           <StoryChapter id="coretecx" title={t("vte_dt_t")} lead={t("vte_dt_d")} kicker={t("vte_part_of")} tone="muted">
-            <div className="rounded-3xl border-2 border-dashed border-primary/40 p-4 md:p-6">
+            <div className="border-2 border-dashed border-primary/40 p-4 md:p-6">
               <p className="mb-4 text-sm font-semibold text-primary">{t("vte_dt_box")}</p>
               <ol className="flex flex-col md:flex-row md:items-stretch gap-3">
                 {FLOW.map(({ icon: Icon, title, body, soon }, i) => (
@@ -216,7 +216,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
                         <ArrowRight className="hidden h-5 w-5 md:block" />
                       </span>
                     )}
-                    <div className={`flex-1 rounded-2xl border p-5 ${i === 2 ? "border-[#16151c] bg-black text-white" : "border-border bg-card"}`}>
+                    <div className={`flex-1 p-5 ${i === 2 ? "bg-black text-white" : "bg-panel"}`}>
                       <Icon className="h-7 w-7 mb-3 text-primary" strokeWidth={1.75} aria-hidden="true" />
                       <h3 className={`text-lg font-semibold mb-1 ${i === 2 ? "text-white" : "text-foreground"}`}>
                         {t(title)}
@@ -240,7 +240,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
           <StoryChapter title={t("vte_how_t")} lead={t("vte_how_d")}>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {STEPS.map(({ title, body }, i) => (
-                <li key={title} className="rounded-3xl bg-muted p-6 md:p-8">
+                <li key={title} className="bg-panel p-6 md:p-8">
                   <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white font-semibold tabular-nums">{i + 1}</span>
                   <h3 className="text-lg font-semibold text-foreground mb-1.5">{t(title)}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
@@ -267,12 +267,12 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
                 ["5", "vte_pilot_seats"],
                 ["30", "vte_pilot_days"],
               ] as const).map(([n, label]) => (
-                <div key={label} className="rounded-3xl bg-[#1f1f1f] p-6 md:p-8">
+                <div key={label} className="bg-[#1f1f1f] p-6 md:p-8">
                   <p className="text-5xl md:text-6xl font-semibold text-white tabular-nums">{n}</p>
                   <p className="mt-1 text-white/70">{t(label)}</p>
                 </div>
               ))}
-              <div className="col-span-2 md:col-span-1 flex items-center gap-3 rounded-3xl bg-[#1f1f1f] p-6 text-white/80">
+              <div className="col-span-2 md:col-span-1 flex items-center gap-3 bg-[#1f1f1f] p-6 text-white/80">
                 <ServerCog className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
                 <span className="text-sm">{t("vte_pilot_hw")}</span>
               </div>

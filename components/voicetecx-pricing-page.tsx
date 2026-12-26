@@ -46,12 +46,12 @@ function NotifyBox() {
   }
 
   return (
-    <div id="notify" className="scroll-mt-28 rounded-3xl border border-border bg-card p-6 md:p-12 text-foreground">
+    <div id="notify" className="scroll-mt-28 bg-panel p-6 md:p-12 text-foreground">
       <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("skp_notify_kicker")}</p>
       <h3 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-foreground">{t("skp_notify_t")}</h3>
       <p className="mt-2 max-w-2xl text-muted-foreground">{t("skp_notify_d")}</p>
       {state === "done" ? (
-        <p className="mt-6 inline-flex items-center gap-2 rounded-[10px] bg-muted px-4 py-2 text-sm font-semibold">
+        <p className="mt-6 inline-flex items-center gap-2 rounded-[10px] bg-background px-4 py-2 text-sm font-semibold">
           <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
           {t("skp_notify_done")}
         </p>

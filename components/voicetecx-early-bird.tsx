@@ -93,7 +93,7 @@ export function VoiceTecxEarlyBird() {
           </a>
         </div>
 
-        <div className="rounded-3xl bg-card border border-border shadow-sm p-6 md:p-8">
+        <div className="bg-panel p-6 md:p-8">
           {state === "done" ? (
             <div className="text-center py-8" role="status">
               <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">

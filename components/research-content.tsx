@@ -46,14 +46,14 @@ export function ResearchContent() {
               <li key={s.id} className="flex">
                 <Link
                   href={`/research/${s.id}`}
-                  className="group flex w-full flex-col bg-card border border-border p-6 transition-colors hover:border-primary focus-visible:border-primary"
+                  className="group flex w-full flex-col bg-panel p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
                 >
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <p className="text-xs font-semibold uppercase tracking-wider text-primary-dark dark:text-primary-light whitespace-nowrap overflow-hidden text-ellipsis">
                       {s.project} · {monthLabel(s.month, lang)}
                     </p>
                     {hasPdf && (
-                      <span className="shrink-0 border border-border-medium px-1.5 py-0.5 text-[11px] font-semibold tracking-wider text-muted-foreground">
+                      <span className="shrink-0 rounded-[5px] border border-border-medium px-1.5 py-0.5 text-[11px] font-semibold tracking-wider text-muted-foreground">
                         PDF
                       </span>
                     )}

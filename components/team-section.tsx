@@ -102,7 +102,7 @@ export function TeamSection() {
             {teamMembers.map((member) => (
               <div key={member.id} className="w-[calc(50%-0.5rem)] md:w-60">
                 <div
-                  className="rounded-none bg-card shadow-sm overflow-hidden h-full hover:shadow-xl md:hover:-translate-y-1 transition-[transform,box-shadow] duration-300 will-change-[transform]"
+                  className="rounded-none bg-card overflow-hidden h-full"
                 >
                   <div className="w-full aspect-[3/4] overflow-hidden bg-[#f5f5f7]">
                     <Image
@@ -121,7 +121,7 @@ export function TeamSection() {
                         <a
                           href={member.linkedin}
                           aria-label="LinkedIn"
-                          className="p-2 rounded-none bg-muted hover:bg-muted/80 transition-colors"
+                          className="p-2 rounded-[8px] bg-muted hover:bg-muted/80 transition-colors"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -132,7 +132,7 @@ export function TeamSection() {
                         <a
                           href={member.twitter}
                           aria-label={member.socialIcon === 'company' ? 'Company' : 'Academic'}
-                          className="p-2 rounded-none bg-muted hover:bg-muted/80 transition-colors"
+                          className="p-2 rounded-[8px] bg-muted hover:bg-muted/80 transition-colors"
                           target="_blank"
                           rel="noopener noreferrer"
                         >

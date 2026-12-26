@@ -55,7 +55,7 @@ export function TextBlock({ block }: { block: Extract<PageBlock, { type: "text" 
         </div>
         {block.image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={block.image} alt={tx(block.imageAlt)} loading="lazy" className="w-full rounded-2xl" />
+          <img src={block.image} alt={tx(block.imageAlt)} loading="lazy" className="w-full" />
         )}
       </div>
     </section>

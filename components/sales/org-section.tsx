@@ -31,7 +31,7 @@ export function OrgSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* In-house: one third — you, carrying seven obligations */}
-          <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
+          <div className="bg-panel p-5 md:p-6">
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {pickLocale(org.toggleBefore, language)}
             </p>
@@ -66,7 +66,7 @@ export function OrgSection() {
           </div>
 
           {/* TECXMATE: two thirds — the force propelling you toward product & revenue */}
-          <div className="lg:col-span-2 rounded-2xl border border-primary/40 bg-card p-5 md:p-6 shadow-[0_0_40px_rgba(139,92,246,0.10)]">
+          <div className="lg:col-span-2 bg-panel p-5 md:p-6">
             <p className="text-xs font-medium uppercase tracking-wider text-primary">
               {pickLocale(org.toggleAfter, language)}
             </p>

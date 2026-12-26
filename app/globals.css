@@ -40,6 +40,7 @@
     --foreground: 0 0% 11%; /* #1d1d1f */
     --card: 0 0% 100%; /* #ffffff */
     --card-foreground: 0 0% 11%;
+    --panel: 240 11% 96.5%; /* a card without an outline: grey on white, white on a grey band (rule for bands below) */
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 11%;
     
@@ -74,6 +75,7 @@
     --foreground: 0 0% 98%;
     --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
+    --panel: 0 0% 12%;
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
     
@@ -595,6 +597,7 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 
 /* Dark theme: a card on a band has the colour of the page, as it is white on grey in the light theme. */
 .dark section.bg-muted, .dark nav.bg-muted { --card: 0 0% 8%; }
+section.bg-muted, nav.bg-muted { --panel: var(--background); }
 
 /* The home hero follows the site theme: --hero-bg is its ground, --hero-fg its ink (text and scene lines), both as
    RGB triples so any alpha can be taken. */

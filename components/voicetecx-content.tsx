@@ -157,7 +157,7 @@ function BarChart({ title, scale, max, unit = "", lower, rows, legend, tie = 0, 
   const best = lower ? Math.min(...values) : Math.max(...values)
   const pending = rows.length - values.length
   return (
-    <figure className="m-0 h-full rounded-3xl border border-border bg-card p-6 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+    <figure className="m-0 h-full bg-panel p-6 md:bg-transparent md:p-0">
       <figcaption className="mb-5">
         <span className="block text-lg font-semibold text-foreground">{t(title)}</span>
         <span className="block text-sm text-muted-foreground">{t(scale)}</span>
@@ -229,7 +229,7 @@ export function VoiceTecxResults() {
     <Chapter id="results" title="vt_num_title" muted>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-4">
         {HEAD.map(([n, label, vs]) => (
-          <div key={label} className="rounded-3xl bg-card border border-border p-8 text-center">
+          <div key={label} className="bg-panel p-8 text-center">
             <p className="text-6xl md:text-7xl font-semibold tracking-tight text-primary tabular-nums">{n}</p>
             <p className="mt-2 text-base font-semibold text-foreground">{t(label)}</p>
             <p className="mt-1 text-sm text-muted-foreground tabular-nums">{t("vt_hl_vs")}{vs}</p>
