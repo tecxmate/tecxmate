@@ -4,12 +4,9 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 
-/**
- * A control in the top bar: as high as the bar and square, so it meets the edges of the screen (tecxmate/design,
- * BRAND.md). It keeps its size when pressed and only changes colour.
- */
+/** A control in the top bar: 44 to tap on a phone, 40 with a mouse. It keeps its size when pressed and only changes colour. */
 export const BAR_CELL =
-  "inline-flex h-12 min-w-12 shrink-0 items-center justify-center gap-2 text-base transition-colors hover:bg-[#ebebee] active:bg-foreground active:text-background dark:hover:bg-[#303030] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#8c52ff]"
+  "inline-flex h-11 min-w-11 md:h-10 md:min-w-10 shrink-0 items-center justify-center gap-2 rounded-[10px] text-base transition-colors hover:bg-[#ebebee] active:bg-foreground active:text-background dark:hover:bg-[#303030] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#8c52ff]"
 
 export function ThemeToggle() {
   // resolvedTheme is the theme actually applied — it collapses "system" to the

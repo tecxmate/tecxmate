@@ -360,7 +360,7 @@ export function HeroLineup() {
       >
         {Array.from({ length: slides }, (_, i) => (
           <div key={i} inert={i !== active} className="h-full w-full shrink-0 overflow-hidden snap-start [scroll-snap-stop:always]">
-            <div className="container h-full px-5 md:px-8 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+            <div className="container h-full px-4 md:px-6 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
               {pane(i)}
             </div>
           </div>

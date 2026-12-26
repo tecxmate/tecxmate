@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react"
 import Link from "@/components/local-link"
-import { BrandMark } from "@/components/brand/logo"
+import { BrandMark, Wordmark } from "@/components/brand/logo"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { Menu, X, Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -106,32 +106,35 @@ export function Navbar() {
 
   return (
     <>
-      {/* The bar of the design system (tecxmate/design, BRAND.md): 48 high, edge to edge, without a line or a shadow.
-          What meets the edge of the screen is square; the logo square is the only solid purple in it. */}
+      {/* 48 high, without a line or a shadow, in the colour of the page. Its two ends stand exactly on the edges of the
+          content column (Niko, 2026-12-26): the bar of a web app such as BizMap goes edge to edge, a website's does not. */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full md:backdrop-blur-xl md:backdrop-saturate-150 ${
-          isMenuOpen ? "bg-white dark:bg-[#1f1f1f]" : "bg-white/95 md:bg-white/80 dark:bg-[#1f1f1f]/95 md:dark:bg-[#1f1f1f]/85"
+          isMenuOpen ? "bg-background" : "bg-background/95 md:bg-background/80"
         }`}
       >
-        <div className="relative flex h-12 items-center justify-between">
-        {/* One rule on every page (Niko, 2026-12-23): the X square always sits top left and always goes home. The name
-            beside it is where you are: TECXMATE, or the section (Blogs, Research, SkyTecx), which links to its front page. */}
-        <div className="flex min-w-0 items-center gap-3 md:gap-4">
+        <div className="container relative flex h-12 max-w-7xl items-center justify-between px-4 md:px-6">
+        {/* One rule on every page (Niko, 2026-12-23): the logo always sits top left and always goes home. On a section
+            (Blogs, Research, SkyTecx) it is the X alone, and the section's name follows and links to its front page. */}
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
-            className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#8c52ff] text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            className="flex h-12 shrink-0 items-center text-2xl text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] dark:text-white"
             aria-label="TECXMATE home"
           >
-            <BrandMark className="block h-6 w-6" />
+            {onVoiceTecx || section ? <BrandMark className="block h-6 w-6" /> : <Wordmark className="block h-[0.78em] w-auto" />}
           </Link>
+          {(onVoiceTecx || section) && <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />}
           {onVoiceTecx ? (
-            <Link href="/products/skytecx" className="flex min-w-0 items-baseline text-lg" aria-label="SkyTecx">
+            <Link href="/products/skytecx" className="flex min-w-0 items-baseline text-lg md:text-xl" aria-label="SkyTecx">
               <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
             </Link>
           ) : (
-            <Link href={section?.href ?? "/"} className="truncate font-accent text-lg font-bold tracking-tight text-foreground">
-              {section ? t(section.label) : "TECXMATE"}
-            </Link>
+            section && (
+              <Link href={section.href} className="truncate font-accent text-lg font-bold tracking-tight text-foreground md:text-xl">
+                {t(section.label)}
+              </Link>
+            )
           )}
         </div>
         <nav className="hidden h-12 items-center lg:flex gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
@@ -212,13 +215,14 @@ export function Navbar() {
         </nav>
         {/* Language, then theme, on phones too, beside the menu button (Niko, 2026-11-29); on SkyTecx they follow Download
             (Niko, 2026-12-24). With only two languages the button switches straight to the other one. */}
-        <div className="flex shrink-0 items-center">
+        {/* the last icon, not its tap area, stands on the edge of the column */}
+        <div className="-mr-3 flex shrink-0 items-center md:-mr-2.5">
           {onVoiceTecx && !(onWindows && WINDOWS_PAUSED) && (
             // the bar's one action: purple text, since the logo square is its only solid purple
             <a
               href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
               aria-label={t("sky_nav_download")}
-              className={`${BAR_CELL} font-semibold text-[#6b3fcc] dark:text-[#c7a8ff] min-[430px]:px-4`}
+              className={`${BAR_CELL} font-semibold text-[#6b3fcc] dark:text-[#c7a8ff] min-[430px]:px-3`}
             >
               <Download className="h-5 w-5 min-[430px]:hidden" strokeWidth={1.75} aria-hidden="true" />
               <span className="hidden min-[430px]:inline">{t("sky_nav_download")}</span>
@@ -244,7 +248,7 @@ export function Navbar() {
         </div>
       </div>
       {isMenuOpen && (
-        <div className="container max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain px-4 lg:hidden">
+        <div className="container max-w-7xl max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain px-4 md:px-6 lg:hidden">
           <nav className="flex flex-col px-0 py-2">
             <Link
               href="/"

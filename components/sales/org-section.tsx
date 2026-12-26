@@ -20,7 +20,7 @@ export function OrgSection() {
   const org = salesDeck.visuals.org
 
   return (
-    <section id="org" className="bg-muted/30 py-20 md:py-24">
+    <section id="org" className="bg-muted py-20 md:py-24">
       <div className="container px-4 md:px-6 max-w-6xl">
         <h2 className="text-3xl font-semibold md:text-4xl lg:text-5xl tracking-tight text-foreground mb-3">
           {pickLocale(org.title, language)}

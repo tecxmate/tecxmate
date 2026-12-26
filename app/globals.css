@@ -34,7 +34,9 @@
     --info-foreground: 0 0% 100%;
     
     /* Background colors */
-    --background: 0 0% 98%; /* #fafafa */
+    /* Two surfaces only (Niko, 2026-12-26): white for the page, the top bar, the hero and the cards, and one soft grey
+       for every band and quiet box. No other pale shade. */
+    --background: 0 0% 100%;
     --foreground: 0 0% 11%; /* #1d1d1f */
     --card: 0 0% 100%; /* #ffffff */
     --card-foreground: 0 0% 11%;
@@ -47,11 +49,11 @@
     --text-tertiary: 0 0% 53%; /* #86868b */
     
     /* Secondary/Muted colors */
-    --secondary: 0 0% 96%;
+    --secondary: 240 11% 96.5%; /* #f5f5f7 */
     --secondary-foreground: 0 0% 11%;
-    --muted: 0 0% 96%;
+    --muted: 240 11% 96.5%; /* #f5f5f7 */
     --muted-foreground: 0 0% 43%;
-    --accent: 0 0% 96%;
+    --accent: 240 11% 96.5%; /* #f5f5f7 */
     --accent-foreground: 0 0% 11%;
     
     /* Border colors */
@@ -80,7 +82,7 @@
     
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
+    --muted: 0 0% 12%; /* the same as a card; see the rule for bands below */
     --muted-foreground: 0 0% 65%;
     --accent: 0 0% 15%;
     --accent-foreground: 0 0% 98%;
@@ -591,10 +593,13 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
+/* Dark theme: a card on a band has the colour of the page, as it is white on grey in the light theme. */
+.dark section.bg-muted, .dark nav.bg-muted { --card: 0 0% 8%; }
+
 /* The home hero follows the site theme: --hero-bg is its ground, --hero-fg its ink (text and scene lines), both as
    RGB triples so any alpha can be taken. */
-:root { --hero-bg: 250 249 253; --hero-fg: 14 12 30; }
-.dark { --hero-bg: 7 7 12; --hero-fg: 255 255 255; }
+:root { --hero-bg: 255 255 255; --hero-fg: 14 12 30; }
+.dark { --hero-bg: 20 20 20; --hero-fg: 255 255 255; }
 .hero-scrim { background: radial-gradient(ellipse 120% 60% at 0% 100%, rgb(var(--hero-bg) / 0.9) 0%, rgb(var(--hero-bg) / 0.65) 40%, rgb(var(--hero-bg) / 0.1) 75%, transparent 100%); }
 @media (min-width: 768px) { .hero-scrim { background: radial-gradient(ellipse 65% 75% at 0% 100%, rgb(var(--hero-bg) / 0.95) 0%, rgb(var(--hero-bg) / 0.7) 45%, transparent 80%); } }
 /* the glow sits behind the big x: centred above the text on phones, on the right on wider screens */

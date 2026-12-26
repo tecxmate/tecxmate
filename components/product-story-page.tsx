@@ -92,7 +92,7 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
         </div>
       )}
       <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="container relative px-4 md:px-8 max-w-7xl min-h-[calc(100svh-3rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+      <div className="container relative px-4 md:px-6 max-w-7xl min-h-[calc(100svh-3rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
         <div className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-12 before:-inset-y-12 md:before:-inset-x-24 md:before:-inset-y-20 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.95)_0%,rgb(var(--hero-bg)/0.85)_60%,transparent_100%)] before:content-['']">
           <h1 className="text-5xl md:text-7xl">
             <ProductWordmark name={spec.name} className="block h-[0.78em] w-auto max-w-full" />
@@ -119,7 +119,7 @@ function ArtHero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => strin
   const line = spec.tagline ?? spec.sub
   return (
     <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[820px]">
-      <div className="container relative px-4 md:px-8 max-w-7xl md:h-full pt-6 pb-12 md:pt-10 md:pb-14 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-12">
+      <div className="container relative px-4 md:px-6 max-w-7xl md:h-full pt-6 pb-12 md:pt-10 md:pb-14 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-12">
         <div className="hero-scene-in min-w-0 self-center md:col-start-2 md:row-start-1 md:pl-4 lg:pl-10">{custom.art}</div>
         <div className="hero-text min-w-0 self-end md:col-start-1 md:row-start-1 text-left">
           <h1 className="text-5xl md:text-7xl">
@@ -141,7 +141,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
   // every grid fills the same max-w-6xl frame, so the chapters share one left edge
   const cols = n === 1 ? "md:grid-cols-1" : n === 2 || n === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
   return (
-    <section className={`py-20 md:py-28 ${dark ? "bg-[#16151c]" : tone === "muted" ? "bg-muted" : ""}`}>
+    <section className={`py-20 md:py-28 ${dark ? "bg-black" : tone === "muted" ? "bg-muted" : ""}`}>
       <div className="container px-4 md:px-6 max-w-6xl">
         <h2 className={`mx-auto max-w-3xl text-center text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance] mb-12 md:mb-16 ${dark ? "text-white" : "text-foreground"}`}>
           {tx(group.title)}
@@ -150,7 +150,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
           {group.rows.map(([k, v]) => (
             <article
               key={k.en}
-              className={`rounded-3xl p-6 md:p-8 ${dark ? "bg-[#2a2833] text-white" : tone === "muted" ? "bg-card border border-border" : "bg-muted"}`}
+              className={`rounded-3xl p-6 md:p-8 ${dark ? "bg-[#1f1f1f] text-white" : tone === "muted" ? "bg-card" : "bg-muted"}`}
             >
               <p className={`text-sm font-medium ${dark ? "text-white/60" : "text-muted-foreground"}`}>{tx(k)}</p>
               <p className={`mt-2 text-lg md:text-xl font-semibold leading-snug [text-wrap:pretty] ${dark ? "text-white" : "text-foreground"}`}>{tx(v)}</p>
@@ -169,7 +169,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
 /** The chapter heading of the family: one centred size for every chapter on every product page. */
 const H2 = "text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance]"
 export type StoryTone = "plain" | "muted" | "dark"
-const TONE_BG: Record<StoryTone, string> = { plain: "", muted: "bg-muted", dark: "bg-[#16151c]" }
+const TONE_BG: Record<StoryTone, string> = { plain: "", muted: "bg-muted", dark: "bg-black" }
 
 /**
  * A product's own chapter, in the same frame as the spec chapters: the same padding, width, centred heading size and

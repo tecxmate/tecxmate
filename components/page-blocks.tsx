@@ -18,7 +18,7 @@ export function CtaBlock({ block }: { block: Extract<PageBlock, { type: "cta" }>
   const tx = useBi()
   const { language } = useLanguage()
   return (
-    <section id="cta" className="bg-gray-950 py-24 md:py-32">
+    <section id="cta" className="bg-black py-24 md:py-32">
       <div className="container px-4 md:px-6 max-w-4xl text-center">
         <h2 className="text-4xl font-semibold md:text-5xl lg:text-6xl tracking-tight text-white mb-6">{tx(block.title)}</h2>
         <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">{tx(block.body)}</p>
