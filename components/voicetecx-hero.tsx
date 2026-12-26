@@ -4,7 +4,7 @@ import { localPath } from "@/lib/local-path"
 import { Fragment, useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { pageButton } from "@/components/ui/page-button"
-import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_HREF, WINDOWS_PAUSED_LINE, type Bi, type ProductSpec } from "@/lib/product-specs"
+import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_HREF, WINDOWS_PAUSED_LINE, MAC_ONLY_LINE, isLinuxDesktop, type Bi, type ProductSpec } from "@/lib/product-specs"
 
 /**
  * Helpers for the SkyTecx page. The hero itself is the family's (components/product-story-page.tsx, Niko, 2026-12-23);
@@ -36,17 +36,22 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
   // Download gives the file for this computer, as the top bar's button does.
   const [onWindows, setOnWindows] = useState(false)
-  useEffect(() => setOnWindows(/Windows/i.test(navigator.userAgent)), [])
+  const [onLinux, setOnLinux] = useState(false)
+  useEffect(() => {
+    setOnWindows(/Windows/i.test(navigator.userAgent))
+    setOnLinux(isLinuxDesktop(navigator.userAgent))
+  }, [])
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
       <div className={`flex flex-wrap gap-2 sm:gap-2.5 ${rowClassName}`}>
-        {ctas.slice(0, 2).filter((c) => !(WINDOWS_PAUSED && onWindows && c.primary)).map((c) => (
+        {ctas.slice(0, 2).filter((c) => !(c.primary && (onLinux || (WINDOWS_PAUSED && onWindows)))).map((c) => (
           <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : localPath(c.href, language)} className={pageButton(!!c.primary)}>
             {tx(c.label)}
           </a>
         ))}
       </div>
       <p className="text-sm text-muted-foreground">
+        {onLinux && <>{tx(MAC_ONLY_LINE)}<span aria-hidden="true"> · </span></>}
         {ctas.slice(2).map((c, i) => (
           <Fragment key={c.href}>
             {i > 0 && <span aria-hidden="true"> · </span>}
