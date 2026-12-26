@@ -28,8 +28,9 @@ export function phrases(text: string) {
 }
 
 /**
- * SkyTecx's calls to action, in the hero and the closing band: one Download button and the waitlist, then the other
- * ways in as small text links. `ctas` is spec.ctas: the first two are buttons, the rest links.
+ * SkyTecx's calls to action in the opening: one Download button, then the other ways in as small text links. The
+ * Premium waitlist is not here (Niko, 2026-12-27: "put the premium button somewhere else"): its box is in the price
+ * section. `ctas` is spec.ctas.
  */
 export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-center" }: { ctas: ProductSpec["ctas"]; className?: string; rowClassName?: string }) {
   const { language } = useLanguage()
@@ -41,18 +42,17 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
     setOnWindows(/Windows/i.test(navigator.userAgent))
     setOnLinux(isLinuxDesktop(navigator.userAgent))
   }, [])
+  const download = onLinux || (WINDOWS_PAUSED && onWindows) ? undefined : ctas.find((c) => c.primary)
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
-      <div className={`flex flex-wrap gap-2 sm:gap-2.5 ${rowClassName}`}>
-        {ctas.slice(0, 2).filter((c) => !(c.primary && (onLinux || (WINDOWS_PAUSED && onWindows)))).map((c) => (
-          <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : localPath(c.href, language)} className={pageButton(!!c.primary)}>
-            {tx(c.label)}
-          </a>
-        ))}
-      </div>
+      {download && (
+        <div className={`flex ${rowClassName}`}>
+          <a href={onWindows ? VOICETECX_WIN_ZIP : localPath(download.href, language)} className={pageButton(true)}>{tx(download.label)}</a>
+        </div>
+      )}
       <p className="text-sm text-muted-foreground">
         {onLinux && <>{tx(MAC_ONLY_LINE)}<span aria-hidden="true"> · </span></>}
-        {ctas.slice(2).map((c, i) => (
+        {ctas.filter((c) => !c.primary && !c.href.endsWith("#pricing")).map((c, i) => (
           <Fragment key={c.href}>
             {i > 0 && <span aria-hidden="true"> · </span>}
             {c.href === WINDOWS_PAUSED_HREF ? tx(WINDOWS_PAUSED_LINE) : <a href={localPath(c.href, language)} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
