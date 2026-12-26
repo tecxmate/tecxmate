@@ -135,7 +135,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-8 text-center">
+      <div className="bg-primary/5 p-8 text-center">
         <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
           <Check className="h-6 w-6" strokeWidth={3} />
         </span>

@@ -123,7 +123,7 @@ export function SkyTecxCompare() {
           : "SkyTecx works with the AI you already use. Most others are one AI's own feature."
       }
     >
-        <div className="overflow-x-auto rounded-3xl border border-border bg-card">
+        <div className="overflow-x-auto bg-panel">
           <table className="w-full min-w-[56rem] table-fixed text-sm">
             {/* equal columns, so the makers line up and no one column takes the room (Niko, 2026-12-20: "table
                 alignment not the best") */}

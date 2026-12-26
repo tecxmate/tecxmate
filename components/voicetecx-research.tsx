@@ -18,7 +18,7 @@ export function VoiceTecxResearchHeader() {
         <p className="mt-6 text-lg md:text-xl text-muted-foreground">{t("vr_lead")}</p>
         <ul className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
           {(["vr_p1", "vr_p2", "vr_p3"] as Key[]).map((k) => (
-            <li key={k} className="rounded-2xl bg-card border border-border p-5 text-sm text-muted-foreground">{t(k)}</li>
+            <li key={k} className="bg-panel p-5 text-sm text-muted-foreground">{t(k)}</li>
           ))}
         </ul>
       </div>

@@ -89,7 +89,7 @@ export function ProductsHero() {
 function ProductCard({ product }: { product: ProductCardData }) {
   const { t, language } = useLanguage()
   return (
-    <article id={`product-${product.id}`} className="bg-card border border-border shadow-sm overflow-hidden h-full flex flex-col scroll-mt-20">
+    <article id={`product-${product.id}`} className="bg-panel overflow-hidden h-full flex flex-col scroll-mt-20">
       <div className="aspect-video w-full flex items-center justify-center bg-primary/5 relative">
         <ProductWordmark name={product.name} className="h-9 md:h-11 w-auto max-w-[70%] text-foreground/70" />
         <span className="absolute top-4 left-4 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full border border-primary/30 bg-background/80 text-primary">

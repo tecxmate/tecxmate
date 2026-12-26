@@ -150,7 +150,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
           {group.rows.map(([k, v]) => (
             <article
               key={k.en}
-              className={`rounded-3xl p-6 md:p-8 ${dark ? "bg-[#1f1f1f] text-white" : tone === "muted" ? "bg-card" : "bg-muted"}`}
+              className={`p-6 md:p-8 ${dark ? "bg-[#1f1f1f] text-white" : "bg-panel"}`}
             >
               <p className={`text-sm font-medium ${dark ? "text-white/60" : "text-muted-foreground"}`}>{tx(k)}</p>
               <p className={`mt-2 text-lg md:text-xl font-semibold leading-snug [text-wrap:pretty] ${dark ? "text-white" : "text-foreground"}`}>{tx(v)}</p>
