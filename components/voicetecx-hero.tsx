@@ -3,7 +3,7 @@
 import { localPath } from "@/lib/local-path"
 import { Fragment, useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
-import { pillButton } from "@/components/ui/pill-button"
+import { pageButton } from "@/components/ui/page-button"
 import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_HREF, WINDOWS_PAUSED_LINE, type Bi, type ProductSpec } from "@/lib/product-specs"
 
 /**
@@ -41,7 +41,7 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
     <div className={`flex flex-col gap-3 ${className}`}>
       <div className={`flex flex-wrap gap-2 sm:gap-2.5 ${rowClassName}`}>
         {ctas.slice(0, 2).filter((c) => !(WINDOWS_PAUSED && onWindows && c.primary)).map((c) => (
-          <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : localPath(c.href, language)} className={pillButton(!!c.primary)}>
+          <a key={c.href} href={c.primary && onWindows ? VOICETECX_WIN_ZIP : localPath(c.href, language)} className={pageButton(!!c.primary)}>
             {tx(c.label)}
           </a>
         ))}

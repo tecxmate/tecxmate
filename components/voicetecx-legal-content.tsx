@@ -25,7 +25,7 @@ export function VoiceTecxLegalContent({ doc }: { doc: LegalDoc }) {
           <Link
             key={t.doc}
             href={`/products/skytecx/${t.doc}`}
-            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium border transition-colors ${
+            className={`whitespace-nowrap rounded-[8px] px-4 py-1.5 text-sm font-medium border transition-colors ${
               t.doc === doc ? "bg-primary text-white border-primary" : "bg-card text-foreground border-border hover:border-primary"
             }`}
           >

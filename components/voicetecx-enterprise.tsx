@@ -7,7 +7,7 @@ import {
   Monitor, Scale, ServerCog, ShieldCheck, Stethoscope, Trash2, Type, Users, type LucideIcon,
 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { pillButton } from "@/components/ui/pill-button"
+import { pageButton } from "@/components/ui/page-button"
 import { ProductStoryPage, StoryChapter, StoryFaq, StoryList } from "@/components/product-story-page"
 import { productSpec, type ProductSpec } from "@/lib/product-specs"
 
@@ -216,7 +216,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
                         <ArrowRight className="hidden h-5 w-5 md:block" />
                       </span>
                     )}
-                    <div className={`flex-1 rounded-2xl border p-5 ${i === 2 ? "border-[#16151c] bg-[#16151c] text-white" : "border-border bg-card"}`}>
+                    <div className={`flex-1 rounded-2xl border p-5 ${i === 2 ? "border-[#16151c] bg-black text-white" : "border-border bg-card"}`}>
                       <Icon className="h-7 w-7 mb-3 text-primary" strokeWidth={1.75} aria-hidden="true" />
                       <h3 className={`text-lg font-semibold mb-1 ${i === 2 ? "text-white" : "text-foreground"}`}>
                         {t(title)}
@@ -267,19 +267,19 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
                 ["5", "vte_pilot_seats"],
                 ["30", "vte_pilot_days"],
               ] as const).map(([n, label]) => (
-                <div key={label} className="rounded-3xl bg-[#2a2833] p-6 md:p-8">
+                <div key={label} className="rounded-3xl bg-[#1f1f1f] p-6 md:p-8">
                   <p className="text-5xl md:text-6xl font-semibold text-white tabular-nums">{n}</p>
                   <p className="mt-1 text-white/70">{t(label)}</p>
                 </div>
               ))}
-              <div className="col-span-2 md:col-span-1 flex items-center gap-3 rounded-3xl bg-[#2a2833] p-6 text-white/80">
+              <div className="col-span-2 md:col-span-1 flex items-center gap-3 rounded-3xl bg-[#1f1f1f] p-6 text-white/80">
                 <ServerCog className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
                 <span className="text-sm">{t("vte_pilot_hw")}</span>
               </div>
             </div>
             <p className="mt-8 text-center text-base text-white/60">{t("vte_price")}</p>
             <div className="mt-8 flex justify-center">
-              <a href={PILOT} className={pillButton(true)}>{t("vte_cta_pilot")}</a>
+              <a href={PILOT} className={pageButton(true, true)}>{t("vte_cta_pilot")}</a>
             </div>
           </StoryChapter>
         </>

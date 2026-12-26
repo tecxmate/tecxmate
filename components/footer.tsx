@@ -68,7 +68,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={l.label}
-                    className="grid h-11 w-11 md:h-10 md:w-10 place-items-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="grid h-11 w-11 md:h-10 md:w-10 place-items-center rounded-[10px] text-gray-400 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {l.icon}
                     <span className="sr-only">{l.label}</span>

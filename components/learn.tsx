@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { useEffect, useRef, useState } from "react"
 import Link from "@/components/local-link"
 import { CODE_BLOCKS, useCopyButtons } from "@/components/use-copy-buttons"
@@ -93,11 +94,11 @@ export function LearnFrame({ tracks, current, children }: { tracks: LearnTrack[]
     <div className="container max-w-7xl px-4 md:px-6">
       <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
         <aside className="hidden lg:block">
-          <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain py-10">
+          <div className="sticky top-12 max-h-[calc(100vh-3rem)] overflow-y-auto overscroll-contain py-10">
             <Menu tracks={tracks} current={current} />
           </div>
         </aside>
-        <div className="sticky top-16 z-30 -mx-4 border-b border-border bg-background px-4 py-2 md:-mx-6 md:px-6 lg:hidden">
+        <div className="sticky top-12 z-30 -mx-4 border-b border-border bg-background px-4 py-2 md:-mx-6 md:px-6 lg:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className="inline-flex h-10 items-center gap-2 text-sm font-medium text-foreground">
               <List className="h-4 w-4" aria-hidden="true" />
@@ -194,7 +195,7 @@ export function LearnLesson({ lesson, basics, previous, next }: { lesson: Lesson
         <div className="mt-6"><Text html={text.body} /></div>
       )}
       {lesson.sample && (
-        <a href={lesson.sample} download className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium hover:border-primary hover:text-primary">
+        <a href={lesson.sample} download className={`mt-6 ${pageButton(false)}`}>
           <Download className="h-4 w-4" aria-hidden="true" />
           {w.sample}
         </a>

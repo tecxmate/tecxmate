@@ -49,7 +49,7 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
   useEffect(() => {
     let mounted = true
     loadPosts(language).then((all) => {
-      // No tab: the newest of our own posts, guides only when there are too few (the home page's TecxBlogs row).
+      // No tab: the newest of our own posts, guides only when there are too few (the home page's Blogs row).
       const list = tab ? homeRow(postsForTab(all, tab)) : ownNewsFirst([...all].sort((a, b) => String(b.date).localeCompare(String(a.date))))
       if (mounted) setPosts(list.slice(0, POSTS_PER_ROW))
     })

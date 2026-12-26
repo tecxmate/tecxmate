@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import Link from "@/components/local-link"
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
@@ -50,7 +51,7 @@ function NotifyBox() {
       <h3 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-foreground">{t("skp_notify_t")}</h3>
       <p className="mt-2 max-w-2xl text-muted-foreground">{t("skp_notify_d")}</p>
       {state === "done" ? (
-        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-muted px-4 py-2 text-sm font-semibold">
+        <p className="mt-6 inline-flex items-center gap-2 rounded-[10px] bg-muted px-4 py-2 text-sm font-semibold">
           <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
           {t("skp_notify_done")}
         </p>
@@ -60,11 +61,11 @@ function NotifyBox() {
             <label className="sr-only" htmlFor="notify-email">{t("vt_eb_email")}</label>
             <input
               id="notify-email" name="email" type="email" required autoComplete="email" placeholder={t("skp_notify_ph")}
-              className="min-w-0 flex-1 rounded-full border border-border bg-background px-5 py-3 text-base text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
+              className="min-w-0 flex-1 h-12 rounded-lg border border-[#b4b4b9] bg-background px-4 dark:border-[#58585d] text-base text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
             />
             <button
               type="submit" disabled={state === "sending"}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-[#6b3fcc] disabled:opacity-60 transition-colors"
+              className={pageButton(true)}
             >
               {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {t("skp_notify_btn")}
