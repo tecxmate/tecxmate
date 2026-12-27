@@ -55,6 +55,8 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
         )}
         {enterprise && <a href={localPath(enterprise.href, language)} className={pageButton(false)}>{tx(enterprise.label)}</a>}
       </div>
+      {/* Until the renamed build is out (planned 12 January 2027). */}
+      {download && !onWindows && <p className="text-sm text-muted-foreground">{tx({ en: "The app shows its earlier name, SkyTecx, until the next update.", zh: "下次更新之前，App 仍顯示舊名 SkyTecx。" })}</p>}
       {note && <p className="text-sm text-muted-foreground">{tx(note)}</p>}
     </div>
   )

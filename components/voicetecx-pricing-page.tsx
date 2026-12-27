@@ -93,7 +93,7 @@ function NotifyBox() {
  * Not public, so not here: the number of Macs, summaries, trial meetings.
  */
 const PLAN: { row: Key; free: Key | boolean; premium: Key | boolean; soon?: Key }[] = [
-  { row: "skp_t_typing", free: "skp_t_nolimit", premium: "skp_t_nolimit" },
+  { row: "skp_t_typing", free: "skp_t_nolimit", premium: "skp_t_later" },
   { row: "skp_t_files", free: true, premium: true },
   { row: "skp_t_history", free: true, premium: true },
   { row: "skp_t_agents", free: true, premium: true },

@@ -27,7 +27,7 @@ const ART: Record<string, { from: string; to: string; art: React.ReactNode }> = 
         <g fill="#fff" fontFamily={CJK} fontWeight="700" fontSize="150">
           <text x="300" y="222">，</text>
           <text x="390" y="222">。</text>
-          <text x="470" y="236">？</text>
+          <text x="446" y="222">？</text>
         </g>
       </>
     ),
@@ -83,10 +83,10 @@ const ART: Record<string, { from: string; to: string; art: React.ReactNode }> = 
     from: "#e9e0ff", to: "#cbb6ff",
     art: (
       <g fontFamily={CJK} fontWeight="700" fontSize="104" textAnchor="middle">
-        <text x="190" y="216" fill="#7a6aa6">版橋</text>
-        <path d="M88 180H292" stroke="#c0392b" strokeWidth="9" strokeLinecap="round" />
-        <path d="M312 180H352M338 164l16 16-16 16" stroke="#3b2a78" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <text x="466" y="216" fill="#3b2a78">板橋</text>
+        <text x="176" y="216" fill="#7a6aa6">版橋</text>
+        <path d="M70 180H282" stroke="#c0392b" strokeWidth="9" strokeLinecap="round" />
+        <path d="M302 180H342M328 164l16 16-16 16" stroke="#3b2a78" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <text x="474" y="216" fill="#3b2a78">板橋</text>
       </g>
     ),
   },

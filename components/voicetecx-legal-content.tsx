@@ -33,6 +33,9 @@ export function VoiceTecxLegalContent({ doc }: { doc: LegalDoc }) {
           </Link>
         ))}
       </nav>
+      <p className="mb-8 border-l-4 border-primary pl-4 text-muted-foreground">
+        {lang === "zh" ? "VoiceTecx 和 SkyTecx 是同一個 App。目前的版本仍顯示 SkyTecx，這份文件也使用這個名稱。" : "VoiceTecx and SkyTecx are the same app. The current version still shows the name SkyTecx, and so does this document."}
+      </p>
       <article className="prose prose-lg dark:prose-invert max-w-none">
         <ReactMarkdown>{VOICETECX_LEGAL[doc][lang]}</ReactMarkdown>
       </article>
