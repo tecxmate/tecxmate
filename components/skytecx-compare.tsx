@@ -5,8 +5,8 @@ import { StoryChapter } from "@/components/product-story-page"
 
 // Voice typing apps, not computer-use agents (Niko, 2026-12-27: "now this is a voice to text app we need to compare it
 // with other..."). Every cell is from the maker's own pages, read on 27 December 2026; what they don't say is "Not
-// stated". Update the date when a cell changes. Prices are all in US dollars (Niko, 2026-12-27: "some buyers may be from
-// Singapore or some other Southeast Asian"); ours is "announced soon" until Niko sets it.
+// stated". Update the date when a cell changes. No price rows until our own price
+// is announced (Niko, 2026-12-27); then all in US dollars, with the free plans.
 //   Apple         support.apple.com/guide/mac-help/use-dictation-mh40584/mac, apple.com/macos/feature-availability
 //   Wispr Flow    wisprflow.ai/pricing, wisprflow.ai/data-controls ("Transcription always occurs on the cloud"),
 //                 docs.wisprflow.ai "Flow plans and what's included"
@@ -16,12 +16,23 @@ import { StoryChapter } from "@/components/product-story-page"
 type Bi = { en: string; zh: string }
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-const APPS: Bi[] = [b("SkyTecx", "SkyTecx"), b("Apple Dictation", "Apple 內建聽寫"), b("Wispr Flow", "Wispr Flow"), b("Typeless", "Typeless"), b("Superwhisper", "Superwhisper")]
+// Each app its own colour, so the eye can follow a column. They tell the columns apart; they are not the makers' brand colours.
+const APPS: { name: Bi; color: string }[] = [
+  { name: b("SkyTecx", "SkyTecx"), color: "text-[#6b3fcc] dark:text-[#c7a8ff]" },
+  { name: b("Apple Dictation", "Apple 內建聽寫"), color: "text-[#0060c0] dark:text-[#7db8ff]" },
+  { name: b("Wispr Flow", "Wispr Flow"), color: "text-[#0f6b5f] dark:text-[#6fd3c3]" },
+  { name: b("Typeless", "Typeless"), color: "text-[#b03a10] dark:text-[#ffab85]" },
+  { name: b("Superwhisper", "Superwhisper"), color: "text-[#8a5a00] dark:text-[#f0c264]" },
+]
 const NS = b("Not stated", "未說明")
 const MANY = b("One of 100+ languages", "100 多種語言之一")
 
-const ROWS: { label: Bi; cells: Bi[] }[] = [
+// rank: 2 strong (bold, in the app's colour), 1 in between, 0 weak or not stated (faint). Niko, 2026-12-20:
+// "color bold means better, faint means worse", and again on 2026-12-27: "highlights the strengths".
+type Rank = 0 | 1 | 2
+const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
+    rank: [2, 1, 0, 0, 1],
     label: b("Where your voice is processed", "語音在哪裡處理"),
     cells: [
       b("On your computer", "你的電腦上"),
@@ -32,28 +43,17 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
     ],
   },
   {
+    rank: [2, 1, 1, 1, 1],
     label: b("Taiwan Mandarin", "臺灣華語"),
     cells: [b("Our own model, made for it", "自家專屬模型"), b("One of its languages", "支援的語言之一"), MANY, MANY, MANY],
   },
   {
+    rank: [2, 0, 0, 0, 1],
     label: b("Audio files to text", "錄音檔轉文字"),
     cells: [b("Yes", "有"), NS, NS, NS, b("Paid plan", "付費方案")],
   },
   {
-    label: b("Free", "免費"),
-    cells: [
-      b("300 minutes a month", "每月 300 分鐘"),
-      b("Included with the Mac", "Mac 內建"),
-      b("Limited words a week", "每週限字數"),
-      b("Limited words", "限字數"),
-      b("No limit, with on-device models", "不限，使用電腦上的模型"),
-    ],
-  },
-  {
-    label: b("Paid, by the month", "付費，月繳"),
-    cells: [b("Announced soon", "即將公布"), b("None", "無"), b("US$15", "US$15"), b("US$30", "US$30"), b("US$8.49", "US$8.49")],
-  },
-  {
+    rank: [1, 1, 2, 2, 2],
     label: b("Works on", "支援平台"),
     cells: [
       b("Mac; Windows soon", "Mac；Windows 即將推出"),
@@ -81,13 +81,13 @@ export function SkyTecxCompare() {
         <table className="w-full min-w-[52rem] table-fixed text-left text-base leading-6">
           <colgroup>
             <col className="w-28 md:w-[17%]" />
-            {APPS.map((a) => <col key={a.en} />)}
+            {APPS.map((a) => <col key={a.name.en} />)}
           </colgroup>
           <thead>
             <tr>
               <th scope="col" className="sticky left-0 z-10 bg-card px-4 py-2.5"><span className="sr-only">{l === "zh" ? "項目" : "What"}</span></th>
-              {APPS.map((a, i) => (
-                <th key={a.en} scope="col" className={`px-4 py-2.5 align-bottom text-sm font-semibold ${i ? "text-foreground" : "text-[#6b3fcc] dark:text-[#c7a8ff]"}`}>{a[l]}</th>
+              {APPS.map((a) => (
+                <th key={a.name.en} scope="col" className={`px-4 py-2.5 align-bottom text-sm font-semibold ${a.color}`}>{a.name[l]}</th>
               ))}
             </tr>
           </thead>
@@ -96,7 +96,7 @@ export function SkyTecxCompare() {
               <tr key={r.label.en} className="border-t border-border">
                 <th scope="row" className="sticky left-0 z-10 bg-card px-4 py-3 align-top text-sm font-normal leading-6 text-muted-foreground">{r.label[l]}</th>
                 {r.cells.map((c, i) => (
-                  <td key={APPS[i].en} className={`px-4 py-3 align-top ${i ? (c === NS ? "text-muted-foreground" : "text-foreground") : "font-semibold text-foreground"}`}>{c[l]}</td>
+                  <td key={APPS[i].name.en} className={`px-4 py-3 align-top ${r.rank[i] === 2 ? `font-bold ${APPS[i].color}` : r.rank[i] === 1 ? "font-medium text-foreground" : "text-muted-foreground"}`}>{c[l]}</td>
                 ))}
               </tr>
             ))}

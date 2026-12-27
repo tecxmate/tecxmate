@@ -136,13 +136,6 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             </div>
           </StoryChapter>
 
-          <StoryChapter id="agents" title={phrases(t("sky_ag_t"))} lead={t("sky_ag_l")}>
-            <div className={`${CARD} mx-auto flex max-w-4xl flex-col gap-4 p-6 md:p-12`}>
-              <p className="max-w-[85%] self-start rounded-2xl bg-background px-6 py-4 text-lg text-foreground">{t("vt_ag_says")}</p>
-              <p className="max-w-[85%] self-end rounded-2xl bg-primary px-6 py-4 text-lg text-white">{t("vt_ag_you")}</p>
-            </div>
-          </StoryChapter>
-
           <SkyTecxCompare />
 
           <StoryChapter id="specs" title={l === "zh" ? "規格" : "Specifications"}>
