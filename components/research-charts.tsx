@@ -70,8 +70,8 @@ export type Dot = {
   /** The colour of the maker; two for a system of two makers. */
   color: string | [string, string]
   hollow?: boolean
-  /** Its name on the chart: above it, to its left, or in a row in the free middle of the chart with a line up to it. */
-  label?: { text: string; place: "above" | "left"; bold?: boolean } | { text: string; row: number; bold?: boolean }
+  /** Its name on the chart: above it, beside it, or in a row in the free middle with a line up to it. `lift`: pixels up, off a grid line. */
+  label?: { text: string; place: "above" | "left" | "right"; lift?: number; bold?: boolean } | { text: string; row: number; bold?: boolean }
 }
 
 /**
@@ -116,8 +116,9 @@ export function ScatterChart({ dots, x, y, label, legend, sizes, words }: {
   }
   const key = (c: Dot["color"], r: number, hollow?: boolean) => <svg width={2 * r + 4} height={2 * r + 4} className="shrink-0" aria-hidden="true">{mark(c, r + 2, r + 2, r, hollow)}</svg>
   const text = "text-[12px] sm:text-[13px]"
-  // the ground behind the names, so that no line runs through them
-  const halo = { paintOrder: "stroke", stroke: "hsl(var(--card))", strokeWidth: 5, strokeLinejoin: "round" } as const
+  // The names stand between the grid lines, never on one (Niko, 2026-12-28). No outline in the ground's colour around the
+  // letters instead: Safari paints it letter by letter, over the letter before.
+  const rows = [59.5, 42, 33.5]
   return (
     <div>
       <div ref={box} className="relative touch-pan-y" onPointerMove={read} onPointerDown={read} onPointerLeave={() => setOn(null)}>
@@ -133,18 +134,17 @@ export function ScatterChart({ dots, x, y, label, legend, sizes, words }: {
           <text x={w - R} y={H - 6} textAnchor="end" className={`fill-foreground font-semibold ${text}`}>{x.title}</text>
           {dots.map((d, i) => d.label && "row" in d.label && (
             <g key={i}>
-              <polyline points={`${px(d.x)},${py(d.y)} ${px(d.x)},${py(66 - 9 * d.label.row)} ${px(d.x) - 8},${py(66 - 9 * d.label.row)}`} fill="none" className="stroke-muted-foreground" strokeWidth="1" />
-              <text x={px(d.x) - 13} y={py(66 - 9 * d.label.row) + 4} textAnchor="end" style={halo} className={`fill-foreground ${d.label.bold ? "font-semibold" : ""} ${text}`}>{d.label.text}</text>
+              <polyline points={`${px(d.x)},${py(d.y)} ${px(d.x)},${py(rows[d.label.row])} ${px(d.x) - 8},${py(rows[d.label.row])}`} fill="none" className="stroke-muted-foreground" strokeWidth="1" />
+              <text x={px(d.x) - 13} y={py(rows[d.label.row]) + 4} textAnchor="end" className={`fill-foreground ${d.label.bold ? "font-semibold" : ""} ${text}`}>{d.label.text}</text>
             </g>
           ))}
           {dots.map((d, i) => <g key={i} opacity={on === null || on === i ? 1 : 0.35}>{mark(d.color, px(d.x), py(d.y), rad(d.size), d.hollow)}</g>)}
           {dots.map((d, i) => d.label && "place" in d.label && (
             <text
               key={i}
-              x={d.label.place === "left" ? px(d.x) - rad(d.size) - 7 : px(d.x) < L + 60 ? px(d.x) - rad(d.size) : px(d.x)}
-              y={d.label.place === "left" ? py(d.y) + 4 : py(d.y) - rad(d.size) - 8}
-              textAnchor={d.label.place === "left" ? "end" : px(d.x) < L + 60 ? "start" : "middle"}
-              style={halo}
+              x={d.label.place === "above" ? px(d.x) : px(d.x) + (d.label.place === "left" ? -1 : 1) * (rad(d.size) + 7)}
+              y={(d.label.place === "above" ? py(d.y) - rad(d.size) - 6 : py(d.y) + 4) - (d.label.lift ?? 0)}
+              textAnchor={d.label.place === "above" ? "middle" : d.label.place === "left" ? "end" : "start"}
               className={`fill-foreground ${text}`}
             >
               {d.label.text}
