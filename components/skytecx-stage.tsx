@@ -219,25 +219,38 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       // the free part begins with the next section at the very top, under the bar, which then has nothing dark behind it
       return { stops: stops.map(Math.round), end: Math.round(top(last) + last.offsetHeight + 48) }
     }
+    const SOFT = 9
     let glide = 0, stepped = -1e4, wanted = 0
     const stopGlide = () => { cancelAnimationFrame(glide); glide = 0 }
-    /** To a place on the page. Between scenes the stage itself does the motion; to and from the film the page glides. */
-    const travel = (y: number, glides: boolean) => {
+    /**
+     * To a place on the page. Between scenes the stage itself does the motion; to and from the part below it the page
+     * glides: it takes over the swipe's own speed (pixels a second) and lands softly. While the stage holds still there
+     * is nothing to see, so that part of the way is skipped; gliding through it made the page stop dead at full speed
+     * (Niko, 2026-12-27: "scrolling upward is a bit rough").
+     */
+    const travel = (y: number, glides: boolean, pace = 0) => {
       stopGlide()
       stepped = performance.now()
-      const from = window.scrollY
-      if (!glides) { window.scrollTo({ top: y, behavior: "instant" }); return }
+      const put = (to: number) => window.scrollTo({ top: to, behavior: "instant" })
+      if (!glides) { put(y); return }
+      const edge = Math.floor(top(el) + el.offsetHeight - st.offsetHeight)
+      let from = window.scrollY, to = y
+      if (from < edge && y > edge) put(from = edge)
+      else if (from > edge && y < edge) to = edge
+      // a critically damped spring, which never goes past its end
+      const off = from - to, most = SOFT * Math.abs(off), v = Math.max(-most, Math.min(most, pace))
       const run = () => {
-        const u = Math.min(1, (performance.now() - stepped) / 750), k = u < 0.5 ? 8 * u ** 4 : 1 - 8 * (1 - u) ** 4
-        window.scrollTo({ top: from + (y - from) * k, behavior: "instant" })
-        glide = u < 1 ? requestAnimationFrame(run) : 0
+        const u = (performance.now() - stepped) / 1000, left = (off + (v + SOFT * off) * u) * Math.exp(-SOFT * u)
+        if (Math.abs(left) < 0.5 || u > 1.4) { glide = 0; put(y); return }
+        put(to + left)
+        glide = requestAnimationFrame(run)
       }
       glide = requestAnimationFrame(run)
     }
     // never longer than the laptop's own way needs: a motion that is not seen (or a slow computer) must not hold the page
     const busy = () => {
       const past = performance.now() - stepped
-      return past < 600 || (glide !== 0 && past < 1500) || (inView && past < 2600 && Math.abs(Math.min(target(), LAPTOP) - Math.min(now, LAPTOP)) > 0.12)
+      return past < 600 || (glide !== 0 && past < 800) || (inView && past < 2600 && Math.abs(Math.min(target(), LAPTOP) - Math.min(now, LAPTOP)) > 0.12)
     }
     /** One stop up or down from here. */
     const turn = (way: number) => {
@@ -315,7 +328,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
         free = fresh = false
         lock()
         if (e.cancelable) e.preventDefault()
-        travel(lastStop, true)
+        travel(lastStop, true, (d / 16) * 1000)
         return
       }
       if (y <= 0 && d < 0 && !glide) { fresh = false; return } // above Sky is only the top of the page
