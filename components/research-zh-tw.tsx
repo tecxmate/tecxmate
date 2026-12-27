@@ -85,7 +85,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
   const b = (en: string, z: string) => (zh ? z : en)
   const step = "text-lg font-semibold text-foreground"
   return (
-    <figure className="mb-10 mt-6 max-sm:-mx-4 lg:mt-0">
+    <figure className="mt-10 max-sm:-mx-4">
       <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <div className={PANEL}>
           <p className={step}>{b("Lack of punctuation", "缺少標點")}</p>
