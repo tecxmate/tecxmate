@@ -28,7 +28,7 @@ export function phrases(text: string) {
 }
 
 /**
- * SkyTecx's calls to action in the opening: one Download button, then the other ways in as small text links. The
+ * VoiceTecx's calls to action in the opening: one Download button, then the other ways in as small text links. The
  * Premium waitlist is not here (Niko, 2026-12-27: "put the premium button somewhere else"): its box is in the price
  * section. `ctas` is spec.ctas.
  */

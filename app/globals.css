@@ -802,7 +802,7 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 }
 @keyframes hbg-rise { from { opacity: 0; transform: translateY(24px) scaleY(0.6); } to { opacity: 1; transform: none; } }
 
-/* A part that stays white in both themes (the SkyTecx opening): the light theme's own colours, repeated. */
+/* A part that stays white in both themes (the VoiceTecx opening): the light theme's own colours, repeated. */
 .light-island {
   color-scheme: light;
   --background: 0 0% 100%;
@@ -829,7 +829,7 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
   --divider: 0 0% 96%;
 }
 
-/* Sky's pill on the SkyTecx page: the sound bars and the blink. */
+/* Sky's pill on the VoiceTecx page: the sound bars and the blink. */
 @keyframes sky-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
 @keyframes sky-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
 .sky-bar { animation: sky-bar 2.6s ease-in-out infinite; }
@@ -838,7 +838,7 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 .dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
 .dark .light-island .dark\:bg-\[\#303030\]:hover { background-color: #1d1d1f; color: #fff; }
 
-/* The SkyTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
+/* The VoiceTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
    reduced motion, it is one ordinary screen and the scenes are a list under it. */
 .sky-road { height: var(--sky-road); }
 /* The scenes: each fills the whole window (Niko, 2026-12-27: "put the whole thing in full screen and find a place for the

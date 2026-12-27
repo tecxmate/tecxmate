@@ -89,15 +89,15 @@ function NotifyBox() {
 
 /**
  * What is free and what is in Premium (Niko, 2026-12-27: "a clear table of what is free, what is in premium"), from
- * tecxmate/voicetecx business/PRICES.md: what is free today stays free, Premium adds meetings. The released app still counts
- * 300 minutes; change skp_t_free when the version without the limit is out.
+ * tecxmate/voicetecx business/PRICES.md: what is free today stays free, Premium adds meetings. This page goes live with the version that has no limit.
+ * Not public, so not here: the number of Macs, summaries, trial meetings.
  */
 const PLAN: { row: Key; free: Key | boolean; premium: Key | boolean; soon?: boolean }[] = [
-  { row: "skp_t_typing", free: "skp_t_free", premium: "skp_t_nolimit" },
+  { row: "skp_t_typing", free: "skp_t_nolimit", premium: "skp_t_nolimit" },
   { row: "skp_t_files", free: true, premium: true },
   { row: "skp_t_words", free: true, premium: true },
   { row: "skp_t_agents", free: true, premium: true },
-  { row: "skp_t_offline", free: true, premium: true },
+  { row: "skp_t_history", free: true, premium: true },
   { row: "skp_t_meet", free: false, premium: true, soon: true },
   { row: "skp_t_price", free: "skp_t_zero", premium: "skp_t_later" },
 ]
@@ -135,7 +135,7 @@ function PlanTable() {
 }
 
 /**
- * The pricing section on the SkyTecx page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
+ * The pricing section on the product page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
  * page"; 2026-12-27: "less text and more uniform padding"): what is free, the email box, the planned price in one line.
  */
 export function SkyTecxPricing() {

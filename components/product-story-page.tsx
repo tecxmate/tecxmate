@@ -71,7 +71,7 @@ function Wordmark({ spec, className }: { spec: ProductSpec; className: string })
 const fullName = (spec: ProductSpec) => (spec.suffix ? `${spec.name} ${spec.suffix}` : spec.name)
 
 export type StoryHero = {
-  /** The whole opening, drawn by the product itself (SkyTecx). */
+  /** The whole opening, drawn by the product itself (VoiceTecx). */
   full?: ReactNode
   /** The product's own picture, in place of a home-page scene: beside the lock-up on wide screens, above it on phones. */
   art?: ReactNode

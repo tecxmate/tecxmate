@@ -18,7 +18,7 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 
 // Each app its own colour, so the eye can follow a column. They tell the columns apart; they are not the makers' brand colours.
 const APPS: { name: Bi; color: string }[] = [
-  { name: b("SkyTecx", "SkyTecx"), color: "text-[#6b3fcc] dark:text-[#c7a8ff]" },
+  { name: b("VoiceTecx", "VoiceTecx"), color: "text-[#6b3fcc] dark:text-[#c7a8ff]" },
   { name: b("Apple Dictation", "Apple 內建聽寫"), color: "text-[#0060c0] dark:text-[#7db8ff]" },
   { name: b("Wispr Flow", "Wispr Flow"), color: "text-[#0f6b5f] dark:text-[#6fd3c3]" },
   { name: b("Typeless", "Typeless"), color: "text-[#b03a10] dark:text-[#ffab85]" },
@@ -65,7 +65,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   },
 ]
 
-/** How SkyTecx compares with other voice typing apps. */
+/** How VoiceTecx compares with other voice typing apps. */
 export function SkyTecxCompare() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
@@ -73,7 +73,7 @@ export function SkyTecxCompare() {
     <StoryChapter
       id="compare"
       tone="muted"
-      title={l === "zh" ? <>和其他<span className="whitespace-nowrap">語音輸入</span>比較</> : "How SkyTecx compares"}
+      title={l === "zh" ? <>和其他<span className="whitespace-nowrap">語音輸入</span>比較</> : "How VoiceTecx compares"}
     >
       {/* The table of tecxmate/design BRAND.md: one line round it, fainter lines between the rows. On phones it slides
           sideways and the first column stays. */}

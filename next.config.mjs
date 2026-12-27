@@ -61,6 +61,7 @@ const nextConfig = {
       // No payment at launch: pricing is one short section on the VoiceTecx page, with the "Tell me when Premium opens"
       // box (Niko, 2026-12-22); the old pricing and founder sign-up pages go there.
       { source: "/products/:app(voicetecx|skytecx)/:page(pricing|early-bird)", destination: "/products/voicetecx#pricing", permanent: false },
+      { source: "/zh/products/:app(voicetecx|skytecx)/:page(pricing|early-bird)", destination: "/zh/products/voicetecx#pricing", permanent: false },
       { source: "/products/skytecx/:page(support|whats-new|privacy|terms|refund|download)", destination: "/products/voicetecx/:page", permanent: true },
       { source: "/zh/products/skytecx/:page(support|whats-new|privacy|terms|refund)", destination: "/zh/products/voicetecx/:page", permanent: true },
     ]

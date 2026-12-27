@@ -51,7 +51,7 @@ const PAGES = {
     // The hero scene (MacBook screen, the person speaking, no shortcut keys, since people set their own), then the app
     // icon, wordmark and tagline in both languages. The main parts sit in the middle, so apps that crop it to a square
     // still show them. The address serves the file directly: some link-preview apps do not follow redirects.
-    image: { url: "https://www.tecxmate.com/products/skytecx-share-5.png", width: 1200, height: 630, alt: "VoiceTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧" },
+    image: { url: "https://www.tecxmate.com/products/voicetecx-share-6.png", width: 1200, height: 630, alt: "VoiceTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧" },
     skytecxLinks: true,
   },
   enterprise: {
@@ -133,7 +133,7 @@ const skytecxApp = (lang: Lang) => ({
   inLanguage: ["zh-TW", "en"],
   downloadUrl: `${baseUrl}/products/voicetecx/download`,
   offers: {
-    "@type": "Offer", name: lang === "zh" ? "免費，每月 300 分鐘" : "Free, 300 minutes a month", price: "0", priceCurrency: "TWD",
+    "@type": "Offer", name: lang === "zh" ? "免費，語音輸入不限使用" : "Free, voice typing with no limit", price: "0", priceCurrency: "TWD",
     url: baseUrl + localPath("/products/voicetecx", lang),
   },
   publisher: { "@type": "Organization", name: "TECXMATE", legalName: "TECXMATE COMPANY LIMITED", alternateName: "特科盟", url: baseUrl },

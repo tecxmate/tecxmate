@@ -131,8 +131,8 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
       <SkyStage scenes={scenes}>
         <div data-fade="words">
           <h1>
-            <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
-            <span className="sr-only">SkyTecx – </span>
+            <ProductWordmark name="VoiceTecx" className="mx-auto block h-7 w-auto md:h-9" />
+            <span className="sr-only">VoiceTecx – </span>
             <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
           </h1>
           <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>

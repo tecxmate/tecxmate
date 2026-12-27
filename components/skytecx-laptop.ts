@@ -5,7 +5,7 @@ import {
 } from "three"
 
 /**
- * The laptop of the SkyTecx opening, drawn live (Niko, 2026-12-27: a row of rendered pictures shivered while scrolling
+ * The laptop of the VoiceTecx opening, drawn live (Niko, 2026-12-27: a row of rendered pictures shivered while scrolling
  * on a phone). `draw` says where the corners of its screen are, and the live app (skytecx-demo.ts) is laid there, so
  * every position of the lid and the camera exists. Lengths are about 2.5 cm; x is right, y is up, z is towards you.
  * No maker's logo: Sky's face is on the lid.
