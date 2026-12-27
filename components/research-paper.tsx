@@ -36,7 +36,7 @@ type PaperPageProps = {
   paper: Paper
   /** One or two sentences under the title: what it is, and what was done. */
   lead: ReactNode
-  /** The paper's graphical abstract, drawn for the page: the first thing in the abstract. */
+  /** The paper's graphical abstract, drawn for the page: it closes the abstract, after its text. */
   graphicalAbstract: ReactNode
   /** The text of every section, made of P, Sub, List, Table and the charts of research-charts.tsx. The headings are given. */
   sections: Record<SectionId, ReactNode>
@@ -86,12 +86,10 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
 
         <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
           <Contents zh={zh} />
-          <div className="min-w-0 [&>section:first-child>h2]:mt-10">
+          <div className="min-w-0 [&>section:first-child>h2]:mt-10 lg:[&>section:first-child>h2]:mt-0">
             {SECTIONS.map((x) => (
-              <section key={x.id} id={x.id === "abstract" ? x.id : undefined} aria-labelledby={x.id === "abstract" ? "abstract-title" : x.id} className="scroll-mt-28 lg:scroll-mt-20">
-                {/* The page begins with the paper's picture; the word Abstract comes after it (Niko, 2026-12-28). */}
-                {x.id === "abstract" && graphicalAbstract}
-                <h2 id={x.id === "abstract" ? "abstract-title" : x.id} className="mx-auto mt-16 max-w-[44rem] scroll-mt-32 text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-4xl lg:scroll-mt-24">
+              <section key={x.id} aria-labelledby={x.id}>
+                <h2 id={x.id} className="mx-auto mt-16 max-w-[44rem] scroll-mt-32 text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-4xl lg:scroll-mt-24">
                   {x.n ? `${x.n}. ` : ""}{b(x.title)}
                 </h2>
                 {x.id === "citation" ? (
@@ -100,6 +98,8 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
                     <pre className="mt-5 overflow-x-auto bg-panel px-5 py-4 font-mono text-[13px] leading-relaxed text-foreground" tabIndex={0}>{paperBibtex(paper)}</pre>
                   </div>
                 ) : sections[x.id]}
+                {/* The text first, then its picture: the picture alone does not explain itself (Niko, 2026-12-28). */}
+                {x.id === "abstract" && graphicalAbstract}
               </section>
             ))}
             {product && (
