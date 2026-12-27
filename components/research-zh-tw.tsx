@@ -70,7 +70,7 @@ const BIBTEX = `@misc{doan2026voicetecx,
 }`
 
 const A = "font-semibold text-primary-dark underline-offset-4 hover:underline dark:text-primary-light"
-const PANEL = "bg-panel p-5 md:p-6"
+const PANEL = "bg-panel p-5 max-sm:px-4 md:p-6"
 
 function Bars({ label, rows, max = 100 }: { label: string; rows: [string, number, boolean][]; max?: number }) {
   return (
@@ -96,7 +96,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
   const b = (en: string, z: string) => (zh ? z : en)
   const step = "text-lg font-semibold text-foreground"
   return (
-    <figure className="mt-10 md:mt-14">
+    <figure className="mt-10 max-sm:-mx-4 md:mt-14">
       <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <div className={PANEL}>
           <p className={step}>{b("Lack of punctuation", "缺少標點")}</p>
@@ -138,7 +138,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
         <Bars label={b("Punctuation F1", "標點 F1")} rows={[["Breeze-ASR-25", 1, false], ["VoiceTecx-zh-TW", 84, true]]} />
         <Bars label={b("Word accuracy, 100 − MER", "字詞正確率，100 − MER")} rows={[["Breeze-ASR-25", 94.6, false], ["VoiceTecx-zh-TW", 95, true]]} />
       </div>
-      <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground max-sm:px-4">
         {b(
           "The sentences are real outputs of both models on our own recordings. Scores out of 100 on the 349 clips of the FLEURS Mandarin test split, without a prompt. The difference in word accuracy is not significant (p = 0.17); the difference in punctuation F1 is (p < 0.001).",
           "句子是兩套模型辨識我們自己錄音的實際結果。分數滿分 100，來自 FLEURS 華語測試集的 349 段錄音，不加提示詞。字詞正確率的差異不顯著（p = 0.17），標點 F1 的差異顯著（p < 0.001）。",
@@ -152,9 +152,9 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
 function Table({ head, rows, note, text = false }: { head: ReactNode[]; rows: { ours?: boolean; cells: ReactNode[] }[]; note: ReactNode; text?: boolean }) {
   const side = text ? "text-left" : "text-right tabular-nums"
   return (
-    <div className="mx-auto mt-8 max-w-4xl">
+    <div className="mx-auto mt-8 max-w-4xl max-sm:-mx-4">
       <div className="overflow-x-auto" tabIndex={0} role="group">
-        <table className={`w-full border border-[#b4b4b9] bg-card text-left text-[15px] leading-6 dark:border-[#58585d] ${head.length > 3 ? "min-w-[38rem]" : ""}`}>
+        <table className={`w-full border border-[#b4b4b9] bg-card text-left text-[15px] leading-6 dark:border-[#58585d] max-sm:border-x-0 ${head.length > 3 ? "min-w-[38rem]" : ""}`}>
           <thead>
             <tr className="text-sm font-semibold">{head.map((h, i) => <th key={i} scope="col" className={`px-4 py-3 align-bottom ${i ? side : ""}`}>{h}</th>)}</tr>
           </thead>
@@ -169,20 +169,21 @@ function Table({ head, rows, note, text = false }: { head: ReactNode[]; rows: { 
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{note}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground max-sm:px-4">{note}</p>
     </div>
   )
 }
 
-/** A figure of the paper itself, on white as printed; a press opens it at full size. */
+/** A figure of the paper itself, on white as printed; a press opens it at full size. On a phone figures and tables run
+ *  edge to edge, as in Blogs (Niko, 2026-12-28); their words keep the margin. */
 function Figure({ src, w, h, alt, children }: { src: string; w: number; h: number; alt: string; children: ReactNode }) {
   return (
-    <figure className="mx-auto mt-10 max-w-4xl">
-      <a href={src} target="_blank" rel="noopener noreferrer" className="block border border-border bg-white">
+    <figure className="mx-auto mt-10 max-w-4xl max-sm:-mx-4">
+      <a href={src} target="_blank" rel="noopener noreferrer" className="block border border-border bg-white max-sm:border-x-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} width={w} height={h} alt={alt} loading="lazy" className="block h-auto w-full" />
       </a>
-      <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</figcaption>
+      <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground max-sm:px-4">{children}</figcaption>
     </figure>
   )
 }
