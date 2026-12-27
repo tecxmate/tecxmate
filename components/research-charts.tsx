@@ -59,60 +59,121 @@ export function BarPanels({ panels }: { panels: BarPanel[] }) {
   )
 }
 
-export type PairRow = { name: ReactNode; ours?: boolean; accuracy: string; size: string; with: number; without?: number }
+export type Dot = {
+  name: string
+  x: number
+  y: number
+  /** The x that people read, when it is drawn with one more digit. */
+  shown?: number
+  /** Its circle's area: the size of the model files, in GB. */
+  size: number
+  /** The colour of the maker; two for a system of two makers. */
+  color: string | [string, string]
+  hollow?: boolean
+  /** Its name on the chart: above it, to its left, or in a row in the free middle of the chart with a line up to it. */
+  label?: { text: string; place: "above" | "left"; bold?: boolean } | { text: string; row: number; bold?: boolean }
+}
 
 /**
- * One scale from 0 to 100 for each system: a full dot with the prompt, a hollow one without it, and the line between
- * them is what the prompt adds. The scores stand beside it, the smaller one without the prompt.
+ * Every system as a circle: two measures and its size, as in the paper (Niko, 2026-12-28: "I want that graph"). As wide as
+ * its place, so it can be read on a phone. The nearest circle to the mouse or finger tells its numbers.
  */
-export function PairChart({ rows, labels }: { rows: PairRow[]; labels: { scale: Bi; short: Bi; full: Bi; hollow: Bi; accuracy: Bi; size: Bi } }) {
-  const zh = useLanguage().language === "zh"
-  const b = (v: Bi) => (zh ? v.zh : v.en)
-  const grid = "grid grid-cols-[minmax(0,1fr)_2.5rem_3.75rem_3.5rem] gap-x-2 sm:grid-cols-[13rem_minmax(0,1fr)_3rem_4.5rem_4rem] sm:gap-x-3"
-  const dot = "absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px]"
-  const ticks = [0, 25, 50, 75, 100]
+export function ScatterChart({ dots, x, y, label, legend, sizes, words }: {
+  dots: Dot[]
+  x: { min: number; max: number; ticks: number[]; title: string }
+  y: { ticks: number[]; title: string }
+  label: string
+  legend: { name: string; color: string | [string, string] }[]
+  sizes: number[]
+  words: { full: string; hollow: string; size: string; x: string; y: string }
+}) {
+  const box = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState(360)
+  const [on, setOn] = useState<number | null>(null)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.round(e.contentRect.width))))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const wide = w > 560
+  const H = wide ? 440 : 390, L = 32, R = wide ? 24 : 12, T = 30, B = 46
+  const px = (v: number) => L + ((v - x.min) / (x.max - x.min)) * (w - L - R)
+  const py = (v: number) => T + (1 - v / 100) * (H - T - B)
+  const rad = (gb: number) => (wide ? 8.5 : 7.2) * Math.sqrt(gb)
+  const read = (e: React.PointerEvent) => {
+    const r = box.current!.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top
+    const far = dots.map((d) => Math.hypot(px(d.x) - mx, py(d.y) - my)), best = far.indexOf(Math.min(...far))
+    setOn(far[best] < 40 ? best : null)
+  }
+  const mark = (c: Dot["color"], cx: number, cy: number, r: number, hollow?: boolean) => {
+    const half = (side: 0 | 1) => `M${cx} ${cy - r}A${r} ${r} 0 0 ${side} ${cx} ${cy + r}${hollow ? "" : "Z"}`
+    if (typeof c === "string") return <circle cx={cx} cy={cy} r={r} fill={hollow ? "hsl(var(--card))" : c} stroke={hollow ? c : "hsl(var(--card))"} strokeWidth={hollow ? 2.5 : 1.5} />
+    return hollow
+      ? <><circle cx={cx} cy={cy} r={r} fill="hsl(var(--card))" /><path d={half(0)} fill="none" stroke={c[0]} strokeWidth="2.5" /><path d={half(1)} fill="none" stroke={c[1]} strokeWidth="2.5" /></>
+      : <><circle cx={cx} cy={cy} r={r + 0.75} fill="hsl(var(--card))" /><path d={half(0)} fill={c[0]} /><path d={half(1)} fill={c[1]} /></>
+  }
+  const key = (c: Dot["color"], r: number, hollow?: boolean) => <svg width={2 * r + 4} height={2 * r + 4} className="shrink-0" aria-hidden="true">{mark(c, r + 2, r + 2, r, hollow)}</svg>
+  const text = "text-[12px] sm:text-[13px]"
+  // the ground behind the names, so that no line runs through them
+  const halo = { paintOrder: "stroke", stroke: "hsl(var(--card))", strokeWidth: 5, strokeLinejoin: "round" } as const
   return (
     <div>
-      <p className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-muted-foreground" aria-hidden="true">
-        <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-current" />{b(labels.full)}</span>
-        <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full border-[2.5px] border-current" />{b(labels.hollow)}</span>
+      <div ref={box} className="relative touch-pan-y" onPointerMove={read} onPointerDown={read} onPointerLeave={() => setOn(null)}>
+        <svg viewBox={`0 0 ${w} ${H}`} className="block w-full" role="img" aria-label={label}>
+          <text x={0} y={12} className={`fill-foreground font-semibold ${text}`}>{y.title}</text>
+          {y.ticks.map((t) => (
+            <g key={t}>
+              <line x1={L} x2={w - R} y1={py(t)} y2={py(t)} className="stroke-border" strokeWidth="1" />
+              <text x={L - 8} y={py(t) + 4} textAnchor="end" className={`fill-muted-foreground tabular-nums ${text}`}>{t}</text>
+            </g>
+          ))}
+          {x.ticks.map((t) => <text key={t} x={px(t)} y={H - B + 20} textAnchor="middle" className={`fill-muted-foreground tabular-nums ${text}`}>{t}</text>)}
+          <text x={w - R} y={H - 6} textAnchor="end" className={`fill-foreground font-semibold ${text}`}>{x.title}</text>
+          {dots.map((d, i) => d.label && "row" in d.label && (
+            <g key={i}>
+              <polyline points={`${px(d.x)},${py(d.y)} ${px(d.x)},${py(66 - 9 * d.label.row)} ${px(d.x) - 8},${py(66 - 9 * d.label.row)}`} fill="none" className="stroke-muted-foreground" strokeWidth="1" />
+              <text x={px(d.x) - 13} y={py(66 - 9 * d.label.row) + 4} textAnchor="end" style={halo} className={`fill-foreground ${d.label.bold ? "font-semibold" : ""} ${text}`}>{d.label.text}</text>
+            </g>
+          ))}
+          {dots.map((d, i) => <g key={i} opacity={on === null || on === i ? 1 : 0.35}>{mark(d.color, px(d.x), py(d.y), rad(d.size), d.hollow)}</g>)}
+          {dots.map((d, i) => d.label && "place" in d.label && (
+            <text
+              key={i}
+              x={d.label.place === "left" ? px(d.x) - rad(d.size) - 7 : px(d.x) < L + 60 ? px(d.x) - rad(d.size) : px(d.x)}
+              y={d.label.place === "left" ? py(d.y) + 4 : py(d.y) - rad(d.size) - 8}
+              textAnchor={d.label.place === "left" ? "end" : px(d.x) < L + 60 ? "start" : "middle"}
+              style={halo}
+              className={`fill-foreground ${text}`}
+            >
+              {d.label.text}
+            </text>
+          ))}
+        </svg>
+        {on !== null && (
+          <div
+            className="pointer-events-none absolute z-10 whitespace-nowrap border border-border bg-background px-3 py-2 text-[13px] leading-5 text-muted-foreground shadow-md"
+            style={{ top: Math.min(H - 130, py(dots[on].y) + 18), ...(px(dots[on].x) > w / 2 ? { right: Math.max(0, w - px(dots[on].x) - 40) } : { left: Math.max(0, px(dots[on].x) - 30) }) }}
+          >
+            <p className="font-semibold text-foreground">{dots[on].name}</p>
+            <p><b className="font-semibold tabular-nums text-foreground">{dots[on].y}</b> {words.y}</p>
+            <p><b className="font-semibold tabular-nums text-foreground">{(dots[on].shown ?? dots[on].x).toFixed(1)}%</b> {words.x}</p>
+            <p><b className="font-semibold tabular-nums text-foreground">{dots[on].size} GB</b></p>
+          </div>
+        )}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-foreground/85">
+        {legend.map((g) => <span key={g.name} className="inline-flex items-center gap-1.5">{key(g.color, 5)}{g.name}</span>)}
+      </div>
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">{key("#a3a3ab", 5)}{words.full}</span>
+        <span className="inline-flex items-center gap-1.5">{key("#a3a3ab", 5, true)}{words.hollow}</span>
       </p>
-      <div className={`${grid} mt-5 items-end border-b border-border pb-2 text-[13px] font-semibold text-foreground`}>
-        <span className="max-sm:hidden" aria-hidden="true" />
-        <span>{b(labels.scale)}</span>
-        <span className="text-right">{b(labels.short)}</span>
-        <span className="text-right">{b(labels.accuracy)}</span>
-        <span className="text-right">{b(labels.size)}</span>
-      </div>
-      <ul>
-        {rows.map((r, i) => {
-          const color = r.ours ? OURS : "var(--chart-rest-dot)"
-          const say = `${labels.full[zh ? "zh" : "en"]}: ${r.with}${r.without === undefined ? "" : `, ${labels.hollow[zh ? "zh" : "en"]}: ${r.without}`}`
-          return (
-            <li key={i} className={`${grid} items-center border-b border-border py-2.5 text-[13px] leading-5 ${r.ours ? "bg-primary/[0.07] font-semibold text-foreground" : "text-foreground/85"}`}>
-              <span className="max-sm:col-span-4 sm:pl-2">{r.name}</span>
-              <span className="relative mx-2 block h-9 sm:h-7" role="img" aria-label={say}>
-                {ticks.map((t) => <span key={t} className="absolute inset-y-0 w-px bg-border" style={{ left: `${t}%` }} />)}
-                {r.without !== undefined && (
-                  <span className="absolute top-1/2 h-[2.5px] -translate-y-1/2" style={{ left: `${Math.min(r.with, r.without)}%`, width: `${Math.abs(r.with - r.without)}%`, background: color, opacity: 0.45 }} />
-                )}
-                {r.without !== undefined && <span className={`${dot} bg-card`} style={{ left: `${r.without}%`, borderColor: color }} />}
-                <span className={dot} style={{ left: `${r.with}%`, borderColor: color, background: color }} />
-              </span>
-              <span className="text-right leading-4 tabular-nums">
-                {r.with.toFixed(1)}
-                {r.without !== undefined && <span className="block text-xs font-normal text-muted-foreground">{r.without.toFixed(r.without < 20 ? 0 : 1)}</span>}
-              </span>
-              <span className="text-right tabular-nums">{r.accuracy}</span>
-              <span className="whitespace-nowrap text-right tabular-nums">{r.size}</span>
-            </li>
-          )
-        })}
-      </ul>
-      <div className={`${grid} mt-1 text-xs text-muted-foreground`} aria-hidden="true">
-        <span className="max-sm:hidden" />
-        <span className="relative mx-2 block h-4">{ticks.map((t) => <span key={t} className="absolute -translate-x-1/2 tabular-nums" style={{ left: `${t}%` }}>{t}</span>)}</span>
-      </div>
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
+        {words.size}
+        {sizes.map((z) => <span key={z} className="inline-flex items-center gap-1.5">{key("#a3a3ab", rad(z) - 1, true)}{z} GB</span>)}
+      </p>
     </div>
   )
 }
