@@ -216,7 +216,8 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       const stops = [0, ...scenes.map((_, i) => road + (FIRST + SCENE * (i + 0.5)) * window.innerHeight)]
       if (film) stops.push(top(film))
       const last = film ?? el
-      return { stops: stops.map(Math.round), end: Math.round(top(last) + last.offsetHeight) }
+      // the free part begins with the next section at the very top, under the bar, which then has nothing dark behind it
+      return { stops: stops.map(Math.round), end: Math.round(top(last) + last.offsetHeight + 48) }
     }
     let glide = 0, stepped = -1e4, wanted = 0
     const stopGlide = () => { cancelAnimationFrame(glide); glide = 0 }
@@ -233,7 +234,11 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       }
       glide = requestAnimationFrame(run)
     }
-    const busy = () => glide !== 0 || performance.now() - stepped < 600 || Math.abs(Math.min(target(), LAPTOP) - Math.min(now, LAPTOP)) > 0.12
+    // never longer than the laptop's own way needs: a motion that is not seen (or a slow computer) must not hold the page
+    const busy = () => {
+      const past = performance.now() - stepped
+      return past < 600 || (glide !== 0 && past < 1500) || (inView && past < 2600 && Math.abs(Math.min(target(), LAPTOP) - Math.min(now, LAPTOP)) > 0.12)
+    }
     /** One stop up or down from here. */
     const turn = (way: number) => {
       const { stops, end } = measure(), y = window.scrollY, near = window.innerHeight * 0.12
@@ -286,7 +291,8 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       const pause = time - when > 170 && !fading, turned = Math.sign(d) !== way
       if (pause || turned) {
         fresh = true
-        free = y > lastStop + 2 && !glide && !locked
+        free = y > lastStop + 2 && !glide
+        if (free) release()
         sum = 0; peak = 0; floor = least = Infinity; trail = []
         wanted = 0
       }
@@ -320,6 +326,9 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       sum += d
       if (Math.abs(sum) < 6) return
       fresh = false
+      // past the last stop the page is free, also for a swipe that came before the one ahead of it had faded
+      // (Niko, 2026-12-27: "I can't go down from here")
+      if (way > 0 && y >= end - 2) { free = true; stopGlide(); release(); return }
       if (busy()) { wanted = way; later() } // one more swipe during the motion is kept for after it
       else turn(way)
     }
