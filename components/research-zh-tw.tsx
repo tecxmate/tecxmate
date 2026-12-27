@@ -9,8 +9,8 @@ import { useLanguage } from "@/components/language-provider"
  * The story of the VoiceTecx-zh-TW paper (Niko, 2026-12-27: "more like a blog… our graphical abstract and simple
  * explanation, where we post the link to the data sets, the code, and the PDF… why we do this and how it makes our
  * product one of the best"). Every number is the paper's own: https://doi.org/10.5281/zenodo.25640076, section or
- * figure named beside it. "One of the best" always stands with what was tested and with where others are ahead; never
- * "the best", never "more accurate than Breeze" (tecxmate/voicetecx docs/launch/OPEN-MODEL.md).
+ * figure named beside it. Every claim stands with what was tested and with where others are ahead; never "the best",
+ * never "more accurate than Breeze" (tecxmate/voicetecx docs/launch/OPEN-MODEL.md).
  */
 const DOI = "10.5281/zenodo.25640076"
 export const PAPER = {
@@ -29,7 +29,24 @@ const SAID: { plain: string; marked: string[] }[] = [
   { plain: "他在公園裡散步看到一隻小狗在草地上跑", marked: ["他在公園裡散步", "，", "看到一隻小狗在草地上跑", "。"] },
 ]
 
-// FLEURS Mandarin, 349 clips, with the app's prompt, raw output (section VI-A and Fig. 2).
+// ML2021, 500 clips of real lectures at a university in Taiwan, errors per 100 characters and English words, each model in its better
+// setting (section VI-G, Fig. 5; recomputed from outputs/ml2021-counts.jsonl in the paper's repository). `near`: trained on
+// recordings of the same course.
+const LECTURES: { name: string; errors: string; ours?: boolean; near?: boolean }[] = [
+  { name: "TEA-ASR-1.1", errors: "4.82", near: true },
+  { name: "MediaTek Breeze-ASR-25", errors: "5.20" },
+  { name: "VoiceTecx-zh-TW", errors: "5.54", ours: true },
+  { name: "TEA-ASR-1.1-mini", errors: "5.68", near: true },
+  { name: "Qwen3-ASR 1.7B", errors: "7.45" },
+  { name: "Qwen3-ASR 0.6B", errors: "7.79" },
+  { name: "Whisper large-v3", errors: "7.82" },
+  { name: "helioslm-asr-tw v6m", errors: "8.63" },
+  { name: "helioslm-asr-tw v5", errors: "8.97" },
+  { name: "Paraformer-zh", errors: "10.52" },
+  { name: "SenseVoice-Small", errors: "11.11" },
+]
+
+// FLEURS Mandarin, 349 clips, mostly speakers from mainland China (Fig. 1), with the app's prompt, raw output (section VI-A and Fig. 2).
 const SYSTEMS: { name: Bi; words: string; marks: string; ours?: boolean }[] = [
   { name: { en: "VoiceTecx-zh-TW", zh: "VoiceTecx-zh-TW" }, words: "94.8", marks: "84.1", ours: true },
   { name: { en: "Breeze and Whisper together (two models)", zh: "Breeze 加 Whisper（兩套模型）" }, words: "94.7", marks: "85.5" },
@@ -103,7 +120,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
             {[["#6b3fcc", 28], ["#8c52ff", 8.2], ["#b394ff", 3.9], ["#d9c8ff", 3.8]].map(([c, h]) => <span key={c} style={{ background: c as string, width: `${(Number(h) / 43.9) * 100}%` }} />)}
           </div>
           <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
-            {([["#6b3fcc", "Common Voice zh-TW", "Common Voice zh-TW", "28.0"], ["#8c52ff", "FLEURS, English", "FLEURS 英文", "8.2"], ["#b394ff", "Synthetic Taiwan Mandarin", "合成臺灣華語", "3.9"], ["#d9c8ff", "Mixed Mandarin and English", "中英夾雜", "3.8"]] as const).map(([c, en, z, h]) => (
+            {([["#6b3fcc", "Common Voice zh-TW", "Common Voice zh-TW", "28.0"], ["#8c52ff", "FLEURS, English", "FLEURS 英文", "8.2"], ["#b394ff", "Synthetic Taiwan Mandarin", "合成臺灣華語", "3.9"], ["#d9c8ff", "Mixed with English, synthetic", "中英夾雜，合成語音", "3.8"]] as const).map(([c, en, z, h]) => (
               <li key={en} className="flex items-center gap-2"><span className="h-2.5 w-2.5 shrink-0" style={{ background: c }} aria-hidden="true" /><span className="flex-1">{b(en, z)}</span><span className="tabular-nums">{h} {b("h", "小時")}</span></li>
             ))}
           </ul>
@@ -132,6 +149,29 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
         )}
       </figcaption>
     </figure>
+  )
+}
+
+/** A plain table: names on the left, scores on the right, ours marked. */
+function Table({ head, rows, note }: { head: ReactNode[]; rows: { ours?: boolean; cells: ReactNode[] }[]; note: ReactNode }) {
+  return (
+    <div className="mx-auto mt-8 max-w-3xl">
+      <table className="w-full border border-[#b4b4b9] bg-card text-left text-base dark:border-[#58585d]">
+        <thead>
+          <tr className="text-sm font-semibold">{head.map((h, i) => <th key={i} scope="col" className={`px-4 py-3 ${i ? "text-right" : ""}`}>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((x, i) => (
+            <tr key={i} className={`border-t border-border ${x.ours ? "bg-primary/10 font-semibold text-foreground" : "text-foreground/90"}`}>
+              {x.cells.map((c, k) => k
+                ? <td key={k} className="px-4 py-2.5 text-right tabular-nums">{c}</td>
+                : <th key={k} scope="row" className={`px-4 py-2.5 ${x.ours ? "font-semibold" : "font-normal"}`}>{c}</th>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{note}</p>
+    </div>
   )
 }
 
@@ -199,8 +239,8 @@ export function ZhTwStory() {
             "這類語音模型分成兩半，一半負責聽，一半負責寫。Breeze 已經聽得很好，所以那一半我們沒有動，只訓練負責寫的那一半，方法是加上稱為 LoRA 的小型附加層。",
           )}</P>
           <P>{b(
-            "The training speech is public or synthetic. The whole study took about 13 hours on one graphics card, which cost about NT$170. A small team can do this.",
-            "訓練用的語音不是公開資料，就是合成語音。整個研究在一張顯示卡上跑了約 13 小時，運算費用約新台幣 170 元。小團隊也做得到。",
+            "The training speech is public or synthetic. The part that mixes Mandarin and English is a public synthetic set; its authors made the sentences and the voices with other tools (section III-G of the paper). The whole study took about 13 hours on one graphics card, which cost about NT$170. A small team can do this.",
+            "訓練用的語音不是公開資料，就是合成語音。中英夾雜的部分是一套公開的合成資料，句子和聲音由該資料的作者用其他工具產生（見論文 III-G 節）。整個研究在一張顯示卡上跑了約 13 小時，運算費用約新台幣 170 元。小團隊也做得到。",
           )}</P>
 
           <H>{b("What changed", "結果如何")}</H>
@@ -214,42 +254,37 @@ export function ZhTwStory() {
             ))}
           </ul>
 
-          <H>{b("One of the best for Taiwan Mandarin dictation, in our tests", "在我們的測試中，名列臺灣華語聽寫的前段班")}</H>
+          <H>{b("Among the most accurate we tested for Taiwan Mandarin mixed with English", "臺灣華語夾雜英文，在我們測試的模型中名列前茅")}</H>
           <P>{b(
-            "This is why text from VoiceTecx is ready to use when it appears: the punctuation is already there. On the public FLEURS test, it was ahead of both of Apple's own systems on words and on punctuation.",
-            "所以用 VoiceTecx 講完話，出來的文字已經有標點，可以直接用。在公開測試集 FLEURS 上，它的文字和標點都領先 Apple 內建的兩套系統。",
+            "People in Taiwan put English words into Mandarin sentences all the time. So the test we care about most is real lectures from a university course in Taiwan, given in both languages at once. We ran our model, Breeze and nine more open models on 500 clips.",
+            "在臺灣，講中文時夾幾個英文字很平常。所以我們最看重的測試，是臺灣一門大學課程的真實錄音，老師邊講中文邊夾英文。我們拿 500 段錄音，測了自己的模型、Breeze，以及另外九套開放模型。",
+          )}</P>
+          <P>{b(
+            "None of the nine was clearly more accurate than ours, and seven made clearly more errors. Those seven got 35 to 68 of every 100 English words wrong. Ours got 21 wrong.",
+            "九套模型沒有一套明顯比我們的準，有七套的錯誤明顯更多。那七套每 100 個英文字會錯 35 到 68 個，我們的是 21 個。",
           )}</P>
         </div>
 
-        <div className="mx-auto mt-8 max-w-3xl overflow-x-auto">
-          <table className="w-full border border-[#b4b4b9] bg-card text-left text-base dark:border-[#58585d]">
-            <thead>
-              <tr className="text-sm font-semibold">
-                <th scope="col" className="px-4 py-3">{b("System", "系統")}</th>
-                <th scope="col" className="px-3 py-3 text-right">{b("Words", "字詞")}</th>
-                <th scope="col" className="px-4 py-3 text-right">{b("Punctuation", "標點")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SYSTEMS.map((s) => (
-                <tr key={s.words + s.marks} className={`border-t border-border ${s.ours ? "bg-primary/10 font-semibold text-foreground" : "text-foreground/90"}`}>
-                  <th scope="row" className={`px-4 py-3 ${s.ours ? "font-semibold" : "font-normal"}`}>{zh ? s.name.zh : s.name.en}</th>
-                  <td className="px-3 py-3 text-right tabular-nums">{s.words}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{s.marks}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {b("Out of 100, higher is better. FLEURS Mandarin, 349 clips, on one MacBook Pro M5; the open models ran with the app's prompt. The first four systems are too close in words to say which one is ahead.", "滿分 100，越高越好。FLEURS 華語 349 段錄音，在同一台 MacBook Pro M5 上測試；開放模型使用 App 的提示詞。前四套系統的字詞分數太接近，分不出高下。")}
-          </p>
-        </div>
+        <Table
+          head={[b("Lectures in Mandarin and English", "中英夾雜的課程錄音"), b("Errors per 100", "每 100 字的錯誤")]}
+          rows={LECTURES.map((x) => ({ ours: x.ours, cells: [x.near ? `${x.name} *` : x.name, x.errors] }))}
+          note={b("Lower is better. ML2021, 500 clips, one lecturer. None of the first four is clearly ahead of ours or behind it. * Trained on recordings of the same course.", "越低越好。ML2021，500 段錄音，同一位老師。前四名和我們的差距都不明顯，分不出高下。＊訓練時用過同一門課的錄音。")}
+        />
 
         <div className={read}>
-          <P>{b("We also ran nine more open models, such as Qwen3-ASR, TEA-ASR and SenseVoice:", "我們另外測了九套開放模型，例如 Qwen3-ASR、TEA-ASR 和 SenseVoice：")}</P>
+          <P>{b("We also compared it with what is built into every Mac. On FLEURS, a second public test, it was ahead of both of Apple's systems on words and on punctuation.", "我們也和 Mac 內建的辨識比較。在另一個公開測試集 FLEURS 上，它的文字和標點都領先 Apple 的兩套系統。")}</P>
+        </div>
+
+        <Table
+          head={[b("System", "系統"), b("Words", "字詞"), b("Punctuation", "標點")]}
+          rows={SYSTEMS.map((x) => ({ ours: x.ours, cells: [zh ? x.name.zh : x.name.en, x.words, x.marks] }))}
+          note={b("Out of 100, higher is better. FLEURS Mandarin, 349 clips, on one MacBook Pro M5; the open models ran with the app's prompt. Most of these speakers are from mainland China, so this test says little about Taiwan's accent. The first four systems are too close in words to say which one is ahead.", "滿分 100，越高越好。FLEURS 華語 349 段錄音，在同一台 MacBook Pro M5 上測試；開放模型使用 App 的提示詞。說話者大多來自中國大陸，所以這個測試看不出臺灣口音的表現。前四套系統的字詞分數太接近，分不出高下。")}
+        />
+
+        <div className={read}>
+          <P>{b("Other results, good and bad:", "其他結果，好壞都列出來：")}</P>
           <ul className="mt-4 list-disc space-y-3 pl-6 text-lg leading-relaxed text-foreground/90 marker:text-muted-foreground">
             <li>{b("On everyday dictation by our author, none of the nine wrote the words more accurately. One, Qwen3-ASR 1.7B, wrote better punctuation there (92 against 86).", "在作者本人的日常聽寫錄音上，九套模型沒有一套的文字比它準。其中 Qwen3-ASR 1.7B 的標點寫得更好（92 比 86）。")}</li>
-            <li>{b("On lectures that mix Mandarin and English, none was clearly more accurate, and seven made clearly more errors.", "在中英夾雜的課程錄音上，沒有一套明顯更準，有七套的錯誤明顯更多。")}</li>
             <li>{b("On sentences read aloud from Common Voice, four were more accurate: Qwen3-ASR 1.7B, TEA-ASR-1.1 and two helioslm models. For three of them, that data is close to what they were trained on, or probably is.", "在 Common Voice 的朗讀句子上，有四套比它準：Qwen3-ASR 1.7B、TEA-ASR-1.1，以及兩套 helioslm 模型。其中三套的訓練資料與這個測試相近，或很可能相近。")}</li>
           </ul>
 
@@ -265,7 +300,7 @@ export function ZhTwStory() {
               [b("Paper", "論文"), <><a className={A} href={PAPER.pdf} target="_blank" rel="noopener noreferrer">PDF</a>{b(" or the ", "，或")}<a className={A} href={PAPER.page} target="_blank" rel="noopener noreferrer">{b("publication page on Zenodo", "Zenodo 發表頁")}</a>{b(". Free to share under CC BY 4.0. It uses the app's earlier name, SkyTecx.", "。採 CC BY 4.0 授權，可自由分享。文中的 App 使用舊名 SkyTecx。")}</>],
               [b("Code and results", "程式碼與結果"), <><a className={A} href={PAPER.code} target="_blank" rel="noopener noreferrer">tecxmate/voicetecx-paper</a>{b(": the scoring script and what each system wrote on the public tests, so you can check our numbers. Apache 2.0.", "：計分程式，以及各系統在公開測試上的輸出，你可以自己驗證數字。Apache 2.0 授權。")}</>],
               [b("Test sets", "測試資料"), <ul key="d" className="space-y-2">{DATA.map((d) => <li key={d.name}><a className={A} href={d.href} target="_blank" rel="noopener noreferrer">{d.name}</a><span className="block text-sm text-muted-foreground sm:inline"> {zh ? d.what.zh : d.what.en}</span></li>)}</ul>],
-              [b("Model", "模型"), b(<>It runs in the VoiceTecx app. The model file is not public; for research, write to <a className={A} href="mailto:research@tecxmate.com">research@tecxmate.com</a>.</>, <>已用在 VoiceTecx App 中。模型檔目前沒有公開，研究用途請來信 <a className={A} href="mailto:research@tecxmate.com">research@tecxmate.com</a>。</>)],
+              [b("Model", "模型"), b("It runs in the VoiceTecx app. The model file is not public.", "已用在 VoiceTecx App 中。模型檔沒有公開。")],
             ] as [ReactNode, ReactNode][]).map(([k, v], i) => (
               <div key={i} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
                 <dt className="font-semibold text-foreground">{k}</dt><dd className="leading-relaxed text-foreground/90">{v}</dd>
