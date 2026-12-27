@@ -837,3 +837,15 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 @media (prefers-reduced-motion: reduce) { .sky-bar, .sky-blink { animation: none; } }
 .dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
 .dark .light-island .dark\:bg-\[\#303030\]:hover { background-color: #1d1d1f; color: #fff; }
+
+/* The SkyTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
+   reduced motion, it is one ordinary screen and the scenes are a list under it. */
+.sky-road { height: var(--sky-road); }
+.sky-list { display: none; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sky-road { height: auto; }
+  .sky-stage { position: relative; top: 0; max-height: 860px; }
+  .sky-scene { display: none; }
+  .sky-list { display: block; }
+}
+html[data-sky-flat] .sky-list { display: block; }

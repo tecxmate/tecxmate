@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { keepPlaying } from "@/components/skytecx-play"
-import { SkyStage } from "@/components/skytecx-stage"
+import { SkyStage, type SkyScene } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
 /**
@@ -118,11 +118,17 @@ export function SkyColours() {
   )
 }
 
-/** The white opening: the name, one big line and the buttons over a laptop that opens as you scroll, then Sky's colours. */
-export function SkyHero({ line, ctas }: { line: string; ctas: ReactNode }) {
+/**
+ * The white opening: the name, one big line and the button over a laptop that opens as you scroll, then the scenes of
+ * use one after another, then Sky's colours. The list of scenes here is for phones and for reduced motion; on a computer
+ * they are part of the stage.
+ */
+export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: ReactNode; any: { title: string; lead: string }; scenes: SkyScene[] }) {
+  const { language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
   return (
-    <section className="light-island bg-white text-[#1d1d1f]">
-      <SkyStage>
+    <section id="overview" className="light-island bg-white text-[#1d1d1f]">
+      <SkyStage line={any.title} scenes={scenes}>
         <div className="container max-w-5xl px-4 text-center md:px-6">
           <h1>
             <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
@@ -132,6 +138,16 @@ export function SkyHero({ line, ctas }: { line: string; ctas: ReactNode }) {
           <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
         </div>
       </SkyStage>
+      <div className="sky-list pt-12">
+        <h2 className="px-4 text-center text-4xl font-semibold tracking-tight md:text-6xl">{any.title}</h2>
+        <p className="mt-3 px-4 text-center text-lg text-[#6e6e73]">{any.lead}</p>
+        {scenes.map((s) => (
+          <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
+            <SkyFilm src={`/products/skytecx/film-${s.key}-${l}`} width={1440} height={960} mediaClassName="aspect-[3/2] h-auto w-full object-cover" />
+            <figcaption className="px-4 pt-4 text-center text-2xl font-semibold">{s.title}</figcaption>
+          </figure>
+        ))}
+      </div>
       <div className="px-4 pb-20 pt-16 md:pb-28 md:pt-24"><SkyColours /></div>
     </section>
   )

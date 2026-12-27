@@ -6,7 +6,7 @@ import { localPath } from "@/lib/local-path"
 import { SkyFace } from "@/components/skytecx-face"
 import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product-story-page"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
-import { SkyFilm, SkyHero } from "@/components/skytecx-film"
+import { SkyHero } from "@/components/skytecx-film"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
@@ -23,8 +23,8 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 const CARD = "bg-panel"
 
 const SCENES: { key: string; title: Key }[] = [
+  { key: "mail", title: "vt_ev_4_t" }, // first: the opening ends inside this film
   { key: "chat", title: "vt_ev_1_t" },
-  { key: "mail", title: "vt_ev_4_t" },
   { key: "social", title: "vt_ev_2_t" },
   { key: "dev", title: "vt_ev_3_t" },
 ]
@@ -69,20 +69,18 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
     <ProductStoryPage
       spec={spec}
       brief
-      hero={{ full: <SkyHero line={(spec.tagline ?? spec.sub)[l]} ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />} /> }}
+      hero={{
+        full: (
+          <SkyHero
+            line={(spec.tagline ?? spec.sub)[l]}
+            ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
+            any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
+            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title) }))}
+          />
+        ),
+      }}
       chapters={
         <>
-          <StoryChapter id="overview" title={phrases(t("vt_fn_any_t"))} lead={t("sky_any_l")}>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
-              {SCENES.map((s) => (
-                <figure key={s.key} className={`${CARD} overflow-hidden`}>
-                  <SkyFilm src={`/products/skytecx/film-${s.key}-${l}`} width={1440} height={960} mediaClassName="aspect-[3/2] h-auto w-full object-cover" />
-                  <figcaption className="px-6 py-5 text-lg font-semibold text-foreground">{t(s.title)}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </StoryChapter>
-
           <StoryChapter id="taiwan" tone="muted" title={phrases(t("vt_fn_twmix_t"))} lead={t("sky_tw_l")}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
               {FIXES.map((f) => (
