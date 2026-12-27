@@ -12,13 +12,13 @@ def rounded(q,inset,r):
     o+=[(cx+r*np.cos(np.radians(a+t)),cy+r*np.sin(np.radians(a+t))) for t in np.linspace(0,90,16)]
   return cv2.perspectiveTransform(np.float32([o]),H)[0]
 #          photo, screen, left, top, right (the height follows)
-MEET=[[691,669],[1199,670],[1204,983],[689,983]]
+MEET=[[904,418],[1291,465.7],[1259.3,755],[878,673.3]]
 SC={'offline':(R+'full/4064845.jpg',CHAT,(-260,40,1468)),
-# meet.png is Pexels 9431445, turned round
-'meet':(R+'full/meet.png',MEET,(-460,95,1500)),
+# Pexels 6937858 (Niko's choice, 2026-12-27, "zoom in")
+'meet':(R+'full/6937858.jpg',MEET,(-130,230,1420)),
 'dev-zh':(R+'full/dev_zh.png',DEV,(-430,58,1600)),
 'dev-en':(R+'full/dev_en.png',DEV,(-430,58,1600))}
-NAME={'offline':[[748,559],[820,548],[823,564],[751,576]],'meet':[[866,986],[978,986],[978,1004],[866,1004]]}
+NAME={'offline':[[748,559],[820,548],[823,564],[751,576]]}
 rng=np.random.default_rng(1)
 os.makedirs('ph',exist_ok=True)
 for k,(f,q,(X0,Y0,X1)) in SC.items():
@@ -46,8 +46,8 @@ for k,(f,q,(X0,Y0,X1)) in SC.items():
     # melt the seam
     b=int(40*z); bl=cv2.GaussianBlur(base,(0,0),10*z/2)
     w=np.clip(1-np.abs(np.arange(OW)-n)/b,0,1)[None,:,None]; w=w*w*(3-2*w); base=base*(1-w)+bl*w
-    if k.startswith('dev'):
-      d=np.clip((np.arange(OW)/OW-.10)/.24,0,1)[None,:,None]; d=d*d*(3-2*d); base=base*d+np.float32([24,21,20])*(1-d)
+    if k!='offline':
+      d=np.clip((np.arange(OW)/OW-(.2 if k=='meet' else .10))/(.18 if k=='meet' else .24),0,1)[None,:,None]; d=d*d*(3-2*d); base=base*d+np.float32([24,21,20])*(1-d)
     def area(points):
       SS=4; m=np.zeros((OH*SS//2,OW*SS//2),np.uint8); k2=SS/2
       cv2.fillPoly(m,[np.int32(np.round(np.float32([pt(*v) for v in points])*k2*16))],255,cv2.LINE_AA,4)
@@ -59,7 +59,7 @@ for k,(f,q,(X0,Y0,X1)) in SC.items():
       base=base+rim[...,None]*np.float32([34,32,32])
     else:
       # the photo's own screen, and a little of its real edge, becomes frame; the hole is smaller, with round corners
-      real=area(rounded(q,-9,10)); hole=area(rounded(q,9,16)); edge=np.float32([27,24,14]) if k=='offline' else np.float32([20,17,18])
+      real=area(rounded(q,-9,10)); hole=area(rounded(q,9,16)); edge=np.float32([27,24,14]) if k=='offline' else np.float32([10,8,8])
       base=base*(1-real[...,None])+edge*real[...,None]
     m=hole
     out=np.dstack([np.clip(base,0,255).astype(np.uint8),((1-m)*255).round().astype(np.uint8)])
