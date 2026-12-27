@@ -33,12 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily", 
       priority: 1 
     },
-    // The product pages people should find (Niko, 2026-12-22: SkyTecx launched at /products/skytecx).
-    ...["skytecx", "skytecx/support", "skytecx/whats-new", "voicetecx/enterprise", "bizmap", "coretecx", "voltecx"].map((p) => ({
+    // The product pages people should find (Niko, 2026-12-22, launched as SkyTecx; VoiceTecx again at /products/voicetecx since 2026-12-27).
+    ...["voicetecx", "voicetecx/support", "voicetecx/whats-new", "voicetecx/enterprise", "bizmap", "coretecx", "voltecx"].map((p) => ({
       url: `${rootUrl}/products/${p}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
-      priority: p === "skytecx" ? 0.9 : 0.8,
+      priority: p === "voicetecx" ? 0.9 : 0.8,
     })),
     {
       url: `${rootUrl}/research/voicetecx`,

@@ -147,7 +147,7 @@ export const STUDIES: Study[] = [
       },
     },
     resultsUrl: "/research/voicetecx",
-    relatedProduct: { name: "SkyTecx", url: "/products/skytecx" },
+    relatedProduct: { name: "VoiceTecx", url: "/products/voicetecx" },
     public: true,
   },
   {
@@ -180,7 +180,7 @@ export const STUDIES: Study[] = [
       },
       source: { zh: "來源：TECXMATE 測試，2026 年 11 月。", en: "Source: TECXMATE tests, November 2026." },
     },
-    relatedProduct: { name: "SkyTecx", url: "/products/skytecx#taiwan" },
+    relatedProduct: { name: "VoiceTecx", url: "/products/voicetecx#taiwan" },
     public: true,
   },
 ]

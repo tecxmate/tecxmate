@@ -12,7 +12,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     version: "1.0.11",
     date: b("26 December 2026", "2026 年 12 月 26 日"),
     notes: [
-      b("Downloading the language files is steadier: if one address is blocked, SkyTecx tries another, and it continues when your network is back.", "下載語言檔更穩定：某個下載位址連不上時會改用另一個，網路恢復後會繼續下載。"),
+      b("Downloading the language files is steadier: if one address is blocked, VoiceTecx tries another, and it continues when your network is back.", "下載語言檔更穩定：某個下載位址連不上時會改用另一個，網路恢復後會繼續下載。"),
       b("“Don't keep” now also removes your dictated texts from clipboard history.", "選擇「不保存」時，也會從剪貼簿紀錄中移除你說的文字。"),
       b("If you delete the English model, it stays deleted until you download it again.", "刪除英文模型後不會自動重新下載，要用時再下載即可。"),
       b("Text on Sky's colours is easier to read.", "Sky 各種顏色上的文字更清楚易讀。"),
@@ -116,13 +116,13 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   },
 ]
 
-/** SkyTecx for Mac, version by version. */
+/** VoiceTecx for Mac, version by version. */
 export function SkyTecxWhatsNew() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   return (
     <div className="container px-4 md:px-6 max-w-3xl pt-28 pb-20 md:pt-32 md:pb-24">
-      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "SkyTecx 新功能" : "What's new in SkyTecx"}</h1>
+      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "VoiceTecx 新功能" : "What's new in VoiceTecx"}</h1>
       <p className="mt-4 text-lg text-muted-foreground">
         {l === "zh" ? "Mac 版。要更新，請打開「設定 › 一般」，按「更新」。" : "For Mac. To update, open Settings › General and choose Updates."}
       </p>

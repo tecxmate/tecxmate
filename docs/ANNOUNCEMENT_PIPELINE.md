@@ -25,7 +25,7 @@ Niko, or any product session, sends tecxpost the news. A good request holds:
 ## 3. Draft
 
 - English and Traditional Chinese, written with the blog-writer agent, in the shape set by ANNOUNCEMENT_STYLE.md.
-- TECXMATE in capitals (the wordmark is the only exception); product names exactly BizMap, Voltecx, SkyTecx,
+- TECXMATE in capitals (the wordmark is the only exception); product names exactly BizMap, Voltecx, VoiceTecx,
   CoreTecx, VoiceTecx (TecxWork is off the site). No Vietnamese, no ® or ™, no "X, not Y" sentences, positive framing.
 - Cover picture at 2400×1350, compressed once, photos in the post 2400px wide (never upscaled), in `public/news/<slug>-light.jpg` and `-dark.jpg`. A screenshot is cropped to leave out
   browser chrome, email addresses, names of people who didn't agree, and anything private.

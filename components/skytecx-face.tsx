@@ -1,5 +1,5 @@
 /**
- * SkyTecx's icon is the face •‿• itself (Niko, 2026-12-22: "this is our icon, use it exactly … everywhere"; the
+ * VoiceTecx's icon is the face •‿• itself (Niko, 2026-12-22: "this is our icon, use it exactly … everywhere"; the
  * rounded-square app icon looked too much like another brand's). Drawn, not typed: as text, each device's font put the
  * mouth at a different height, and on iPhone it touched the pill's edge. Size both with a text size class.
  */

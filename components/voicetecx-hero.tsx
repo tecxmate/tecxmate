@@ -7,7 +7,7 @@ import { pageButton } from "@/components/ui/page-button"
 import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_HREF, WINDOWS_PAUSED_LINE, MAC_ONLY_LINE, isLinuxDesktop, type Bi, type ProductSpec } from "@/lib/product-specs"
 
 /**
- * Helpers for the SkyTecx page. The hero itself is the family's (components/product-story-page.tsx, Niko, 2026-12-23);
+ * Helpers for the VoiceTecx page. The hero itself is the family's (components/product-story-page.tsx, Niko, 2026-12-23);
  * these are its line breaks and its buttons.
  */
 /**

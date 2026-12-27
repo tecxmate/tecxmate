@@ -18,13 +18,13 @@ export function VoiceTecxLegalContent({ doc }: { doc: LegalDoc }) {
   return (
     <div className="container px-4 md:px-6 max-w-4xl pt-28 pb-20 md:pt-32 md:pb-24">
       <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-4">
-        <Link href="/products/skytecx" className="hover:underline">SkyTecx</Link>
+        <Link href="/products/voicetecx" className="hover:underline">VoiceTecx</Link>
       </p>
       <nav className="flex gap-2 overflow-x-auto pb-2 mb-8">
         {TABS.map((t) => (
           <Link
             key={t.doc}
-            href={`/products/skytecx/${t.doc}`}
+            href={`/products/voicetecx/${t.doc}`}
             className={`whitespace-nowrap rounded-[8px] px-4 py-1.5 text-sm font-medium border transition-colors ${
               t.doc === doc ? "bg-primary text-white border-primary" : "bg-card text-foreground border-border hover:border-primary"
             }`}

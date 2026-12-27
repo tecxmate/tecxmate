@@ -11,7 +11,7 @@ type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
 /**
- * SkyTecx pricing for a launch without payment (launch shape A, tecxmate/voicetecx docs/launch/LAUNCH-PLAN.md §8,
+ * VoiceTecx pricing for a launch without payment (launch shape A, tecxmate/voicetecx docs/launch/LAUNCH-PLAN.md §8,
  * 2026-12-22): free during launch; the planned price in one line; no buy button until payment is live. Never "free
  * forever": "Free during launch. We tell you 30 days before Premium opens, and a free plan stays."
  */
@@ -77,7 +77,7 @@ function NotifyBox() {
             <input type="checkbox" name="consent" required className="h-6 w-6 shrink-0 rounded-[6px] accent-[#8c52ff]" />
             <span className="pt-0.5">
               {t("skp_notify_consent")}{" "}
-              <Link href="/products/skytecx/privacy" className="underline underline-offset-2 hover:text-foreground">{t("vt_eb_privacy")}</Link>
+              <Link href="/products/voicetecx/privacy" className="underline underline-offset-2 hover:text-foreground">{t("vt_eb_privacy")}</Link>
             </span>
           </label>
           {error && <p className="mt-4 text-sm text-[#d70015] dark:text-[#ff6961]" role="alert">{error}</p>}
