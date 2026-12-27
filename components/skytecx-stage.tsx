@@ -7,11 +7,17 @@ import { keepPlaying } from "@/components/skytecx-play"
 
 /**
  * The SkyTecx opening follows the scroll (Niko, 2026-12-27: "make the laptop react to the scroll of the people? so it
- * open and zoom in"; one laptop, "1 is enough"): it opens, its screen wakes, and the camera moves in on the app at
- * work. The laptop is drawn live (components/skytecx-laptop.ts), only when the page scrolls or the film has a new
- * picture, and never off screen. With reduced motion it stands open under the text; without 3D there is a picture.
+ * open and zoom in"; one laptop, "1 is enough"): it opens, its screen wakes, and the camera moves in until the film of
+ * the app fills the window. The laptop is drawn live (components/skytecx-laptop.ts), only when something changes, and
+ * never off screen. With reduced motion it stands open under the text; without 3D there is a picture.
+ *
+ * On phones and tablets it does not follow the finger: Safari there drops about one picture in seven while the page
+ * scrolls (measured on Niko's iPhone, 2026-12-27; none on a Mac), and that shows as shaking. There the laptop stands
+ * under the text and opens by itself when it comes into view.
  */
 const STILL = 0.52
+/** On phones: the wait before the lid moves, and how long it takes, in seconds. */
+const WAIT = 0.5, OPENS = 1.9
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => { const c = clamp(x); return c * c * (3 - 2 * c) }
 
@@ -25,6 +31,7 @@ export function SkyStage({ children }: { children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const poster = useRef<HTMLImageElement>(null)
+  const ring = useRef<SVGCircleElement>(null)
   const [state, setState] = useState<"wait" | "live" | "still" | "flat">("wait")
   const [paused, setPaused] = useState(false)
   const pausedRef = useRef(false)
@@ -45,26 +52,28 @@ export function SkyStage({ children }: { children: ReactNode }) {
     const el = outer.current, st = stage.current, cv = canvas.current, tx = text.current, v = video.current, im = poster.current
     if (!el || !st || !cv || !tx || !v || !im) return
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const alone = !still && window.matchMedia("(pointer: coarse)").matches
     const small = Math.min(window.innerWidth, window.innerHeight) < 600
-    // The laptop is drawn towards the scroll like a heavy thing on a soft spring: phones report the scroll unevenly, and
-    // following it exactly makes the laptop shake. It trails by about 2 / PULL seconds.
-    const PULL = small ? 20 : 26
+    // The laptop is drawn towards the scroll like a heavy thing on a soft spring, so a mouse wheel's jumps don't show.
+    // It trails by about 2 / PULL seconds.
+    const PULL = 26
     // the film goes onto the screen picture by picture, so a small window gets a smaller film
-    v.src = `/products/skytecx/screen-mail-${l}${small ? "-small" : ""}.mp4`
+    v.src = `/products/skytecx/screen-mail-${l}${small ? "-small" : window.innerWidth * Math.min(2, window.devicePixelRatio || 1) > 1700 ? "-large" : ""}.mp4`
     let laptop: import("@/components/skytecx-laptop").Laptop | null = null
-    let gone = false, raf = 0, now = -1, speed = 0, last = 0, moved = 0, rest = 0, inView = true, size = "", frameCb = 0
+    let gone = false, raf = 0, now = -1, speed = 0, last = 0, clock = 0, inView = true, size = "", frameCb = 0
 
     const target = () => {
-      // the last part of the scroll holds the final view, so the film can be watched
-      return clamp((st.getBoundingClientRect().top - el.getBoundingClientRect().top) / (el.offsetHeight - st.offsetHeight) / 0.82)
+      // the last third of the scroll holds the final view, so the film can be watched
+      return clamp((st.getBoundingClientRect().top - el.getBoundingClientRect().top) / (el.offsetHeight - st.offsetHeight) / 0.66)
     }
     const hush = () => { delete v.dataset.on; stop.current?.(); stop.current = null; v.pause() }
     const tick = (time: number) => {
       raf = 0
-      const t = still ? STILL : target()
+      if (alone && laptop && last) clock += Math.min(0.05, (time - last) / 1000)
+      const t = still ? STILL : alone ? STILL * ease((clock - WAIT) / OPENS) : target()
       let dt = last ? Math.min(0.1, (time - last) / 1000) : 1 / 60
       last = time
-      if (now < 0 || still) now = t
+      if (now < 0 || still || alone) now = t
       else {
         for (; dt > 0; dt -= 1 / 240) {
           const h = Math.min(dt, 1 / 240)
@@ -73,29 +82,28 @@ export function SkyStage({ children }: { children: ReactNode }) {
         }
         if (Math.abs(t - now) < 0.0002 && Math.abs(speed) < 0.002) { now = t; speed = 0 }
       }
-      const moving = now !== t
-      if (moving) moved = time
-      const shown = still ? 1 : 1 - ease((now - 0.03) / 0.2)
+      const moving = alone ? now < STILL : now !== t
+      const flow = still || alone
+      const shown = flow ? 1 : 1 - ease((now - 0.03) / 0.2)
       tx.style.opacity = String(shown)
-      tx.style.transform = still ? "" : `translateY(${(-60 * (1 - shown)).toFixed(1)}px)`
+      tx.style.transform = flow ? "" : `translateY(${(-60 * (1 - shown)).toFixed(1)}px)`
       tx.style.visibility = shown < 0.02 ? "hidden" : "visible"
       if (laptop) {
-        const w = st.clientWidth, h = st.clientHeight, ratio = Math.min(small ? 3 : 2, window.devicePixelRatio || 1)
+        const w = st.clientWidth, h = st.clientHeight, ratio = Math.min(2, window.devicePixelRatio || 1)
         const id = [w, h, ratio].join()
         if (id !== size) { size = id; laptop.resize(w, h, ratio) }
-        laptop.draw(now, still ? tx.offsetHeight / h : undefined)
+        laptop.draw(now, flow ? tx.offsetHeight / h : undefined)
         // The film belongs to the lid (Niko, 2026-12-27): it starts from its beginning each time the laptop is opened, and
         // is wound back when the laptop is shut.
         if (laptop.awake(now) < 0.02 && v.currentTime > 0 && !v.seeking) v.currentTime = 0
-        // The film waits while the laptop moves: putting its pictures on the screen would cost the movement frames.
-        const play = inView && !still && laptop.awake(now) > 0.5 && !moving && time - moved > 140
-        clearTimeout(rest)
-        if (!play && !moving && laptop.awake(now) > 0.5) rest = window.setTimeout(wake, 160)
+        const play = inView && !still && laptop.awake(now) > 0.6 && (!alone || !moving)
+        // the ring around the button fills as the film plays, so it is seen to be a film
+        ring.current?.style.setProperty("stroke-dashoffset", String(1 - (v.duration ? v.currentTime / v.duration : 0)))
         if (!!v.dataset.on !== play) {
           if (play) { v.dataset.on = "1"; if (!pausedRef.current) stop.current = keepPlaying(v) } else hush()
         }
       }
-      if (moving) wake()
+      if (moving && (laptop || !alone)) wake()
       else last = 0
     }
     const wake = () => { if (!raf && !gone && inView) raf = requestAnimationFrame(tick) }
@@ -123,8 +131,12 @@ export function SkyStage({ children }: { children: ReactNode }) {
 
     const io = new IntersectionObserver(([e]) => {
       inView = e.isIntersecting
-      if (inView) { last = 0; wake() } else hush()
-    })
+      if (inView) { last = 0; wake() } else {
+        hush()
+        // out of sight the lid shuts again, ready to open when the person comes back
+        if (alone) { clock = 0; v.currentTime = 0 }
+      }
+    }, { threshold: alone ? [0, 0.01] : 0 })
     io.observe(st)
     window.addEventListener("scroll", wake, { passive: true })
     window.addEventListener("resize", wake)
@@ -133,7 +145,6 @@ export function SkyStage({ children }: { children: ReactNode }) {
       gone = true
       hush()
       cancelAnimationFrame(raf)
-      clearTimeout(rest)
       if ("cancelVideoFrameCallback" in v && frameCb) v.cancelVideoFrameCallback(frameCb)
       v.removeEventListener("timeupdate", timed)
       cv.removeEventListener("webglcontextlost", lost)
@@ -146,8 +157,8 @@ export function SkyStage({ children }: { children: ReactNode }) {
 
   const flat = state === "flat"
   return (
-    <div ref={outer} className={flat ? "relative" : "relative h-[300vh] motion-reduce:h-[calc(100svh-3rem)]"}>
-      <div ref={stage} className={`sticky top-12 overflow-hidden bg-white ${flat ? "" : "h-[calc(100svh-3rem)]"}`}>
+    <div ref={outer} className={flat ? "relative" : "relative h-[400vh] motion-reduce:h-auto [@media(pointer:coarse)]:h-auto"}>
+      <div ref={stage} className={`sticky top-12 overflow-hidden bg-white motion-reduce:relative motion-reduce:top-0 motion-reduce:max-h-[860px] [@media(pointer:coarse)]:relative [@media(pointer:coarse)]:top-0 [@media(pointer:coarse)]:max-h-[860px] ${flat ? "" : "h-[calc(100svh-3rem)]"}`}>
         {!flat && <canvas key={l} ref={canvas} className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${state === "wait" ? "opacity-0" : "opacity-100"}`} aria-hidden="true" />}
         <div ref={text} className="relative z-10 pt-10 md:pt-14">{children}</div>
         {flat && (
@@ -165,8 +176,11 @@ export function SkyStage({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? (zh ? "播放動畫" : "Play the animation") : zh ? "暫停動畫" : "Pause the animation"}
-            className="absolute bottom-4 left-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+            className="absolute bottom-4 left-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
           >
+            <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90" aria-hidden="true">
+              <circle ref={ring} cx="18" cy="18" r="16.5" fill="none" stroke="currentColor" strokeWidth="2.5" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
+            </svg>
             {paused ? <Play className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
           </button>
         )}

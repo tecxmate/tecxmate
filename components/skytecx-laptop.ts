@@ -75,7 +75,7 @@ function studio(renderer: WebGLRenderer) {
 
 export type Laptop = {
   resize(width: number, height: number, ratio: number): void
-  /** p: 0 nearly shut, 1 the screen fills the window. `room`: with a still picture, how much of the height the text takes. */
+  /** p: 0 nearly shut, 1 the film fills the window. `room`: when the laptop stands under the text, the text's share of the height. */
   draw(p: number, still?: number): void
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
@@ -212,7 +212,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
   const up = new Vector3(0, Math.sin(rad(OPEN)), -Math.cos(rad(OPEN)))
   const out = new Vector3(0, Math.cos(rad(OPEN)), Math.sin(rad(OPEN)))
   const centre = HINGE.clone().addScaledVector(up, screenY)
-  const near = [centre.clone(), centre]
+  const near = [centre.clone(), centre.clone()]
   const eyeAt = new Vector3(), lookAt = new Vector3()
   const pin = new Vector3(), side = new Vector3()
   /** Where the hinge is in the window with the camera as it stands: its height (0 top, 1 bottom) and its half width. */
@@ -223,7 +223,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
   }
   const stand = (p: number, half: number, aspect: number, far: number) => {
     const a = ease(p / 0.5), b = ease((p - 0.42) / 0.56)
-    near[0].copy(centre).addScaledVector(out, far)
+    near[0].copy(near[1]).addScaledVector(out, far)
     eyeAt.lerpVectors(from[0], middle[0], a).lerp(near[0], b)
     lookAt.lerpVectors(from[1], middle[1], a).lerp(near[1], b)
     camera.position.copy(eyeAt)
@@ -258,8 +258,11 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
       // half the picture's width at distance 1. A tall window is measured by its width, a wide one by its height.
       let half = tall ? HALF_W / 1.9 : HALF_W * (9 / 16) * aspect
       if (room !== undefined) half = Math.max(tall ? HALF_W / 1.7 : 0, (HALF_W * 9 / 16) * aspect * 0.8 / (1 - room))
-      // the distance at which the screen fills nine tenths of the window, across or down
-      const far = Math.max(SCREEN_W / 2 / half, (SCREEN_H / 2 / half) * aspect) / (tall ? 0.95 : 0.9)
+      // In the last view the film fills the window from edge to edge, with no border and no laptop (Niko, 2026-12-27).
+      // What does not fit is left out at the bottom first: the app's pill is at the top of the film.
+      const far = Math.min(SCREEN_W / 2 / half, (SCREEN_H / 2 / half) * aspect) / 1.035
+      const seen = Math.min(1, (far * half * 2) / aspect / SCREEN_H)
+      near[1].copy(centre).addScaledVector(up, SCREEN_H * (0.5 - Math.min((1 - seen) / 2, 0.04) - seen / 2))
 
       // The hinge is the anchor (Niko, 2026-12-27: it "changes the anchor point"). While the lid opens it stays on one
       // point of the window at one size, so only the lid moves; then it goes straight to its place in the last view.
@@ -267,8 +270,8 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
       const end = hinge()
       const b = stand(p, half, aspect, far)
       const here = hinge()
-      const open = room !== undefined ? { y: room + (1 - room) * 0.7, w: here.w } : { y: tall ? 0.64 : 0.66, w: tall ? 0.74 : (0.8 * HALF_W * 9 / 16) / half }
-      const zoom = (open.w * Math.pow(end.w / open.w, b)) / here.w
+      const open = room !== undefined ? { y: room + (1 - room) * 0.65, w: Math.min(0.74, ((1 - room) * height * 0.95) / width) } : { y: tall ? 0.64 : 0.66, w: tall ? 0.74 : (0.8 * HALF_W * 9 / 16) / half }
+      const zoom = (room !== undefined ? open.w : open.w * Math.pow(end.w / open.w, b)) / here.w
       // how far along the hinge's own growth is, so its height and its size move as one
       const way = room !== undefined ? 0 : (here.w * zoom - open.w) / (end.w - open.w)
       const y = mix(open.y, end.y, way)
