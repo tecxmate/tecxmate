@@ -115,13 +115,13 @@ export const STUDIES: Study[] = [
     topic: { zh: "語音辨識", en: "Speech recognition" },
     month: "2026-11",
     finding: {
-      zh: "我們的測試，一位說話者：臺灣華語錯字比 Mac 內建聽寫少約 44%，標點也更好（85 比 34）。Apple 比較快",
-      en: "Our test, one speaker: about 44% fewer mistakes in Taiwan Mandarin than Mac dictation, and better punctuation (85 vs 34). Apple is faster",
+      zh: "我們 2026 年 11 月的測試，一位說話者：臺灣華語錯字比 Mac 內建聽寫少約 44%，標點也更好（85 比 34）。Apple 比較快",
+      en: "Our November 2026 test, one speaker: about 44% fewer mistakes in Taiwan Mandarin than Mac dictation, and better punctuation (85 vs 34). Apple is faster",
     },
     // BENCHMARK-REPORT.md §5 claims 1 and 6 (Ads OK, On the website); system names and scores as on /research/voicetecx.
     abstract: {
-      zh: "我們以同一批錄音比較五套在 Mac 上離線執行的語音辨識系統：VoiceTecx、MediaTek Breeze-ASR-25（原版）、OpenAI Whisper turbo（原版）、Apple macOS 聽寫與 Apple SpeechAnalyzer（macOS 26）。在一位說話者朗讀的 25 句臺灣華語上，VoiceTecx 的錯字比 macOS 聽寫少約 44%，標點分數為 85 比 34；與 Apple SpeechAnalyzer 相比，每 100 字錯字為 7.2 比 15.5。Apple 的兩套系統邊說邊寫，因此說完後出字較快。以上結果僅來自一位說話者與我們的測試。",
-      en: "We compared five speech recognition systems that run offline on a Mac, on the same recordings: VoiceTecx, MediaTek Breeze-ASR-25 (original), OpenAI Whisper turbo (original), Apple macOS Dictation and Apple SpeechAnalyzer (macOS 26). On 25 Taiwan Mandarin sentences read by one speaker, VoiceTecx made about 44% fewer character errors than macOS Dictation and scored 85 against 34 for punctuation. Against Apple SpeechAnalyzer, it made 7.2 against 15.5 character errors per 100 characters. Both Apple systems transcribe while the speaker is talking, so they finish sooner after speech ends. These results come from one speaker on our tests.",
+      zh: "我們以同一批錄音比較五套在 Mac 上離線執行的語音辨識系統：VoiceTecx、MediaTek Breeze-ASR-25（原版）、OpenAI Whisper turbo（原版）、Apple macOS 聽寫與 Apple SpeechAnalyzer（macOS 26）。在一位說話者朗讀的 25 句臺灣華語上，VoiceTecx 的 11 月版本（標準模式）錯字比 macOS 聽寫少約 44%，標點分數為 85 比 34；與 Apple SpeechAnalyzer 相比，每 100 字錯字為 7.2 比 15.5。Apple 的兩套系統邊說邊寫，因此說完後出字較快。以上結果僅來自一位說話者與我們的測試。App 目前的模型於 2026 年 12 月以同一批錄音測試，字元正確率為 92.3，標點分數為 84。",
+      en: "We compared five speech recognition systems that run offline on a Mac, on the same recordings: VoiceTecx, MediaTek Breeze-ASR-25 (original), OpenAI Whisper turbo (original), Apple macOS Dictation and Apple SpeechAnalyzer (macOS 26). On 25 Taiwan Mandarin sentences read by one speaker, the November version of VoiceTecx (Standard mode) made about 44% fewer character errors than macOS Dictation and scored 85 against 34 for punctuation. Against Apple SpeechAnalyzer, it made 7.2 against 15.5 character errors per 100 characters. Both Apple systems transcribe while the speaker is talking, so they finish sooner after speech ends. These results come from one speaker on our tests. The app with its present model, tested on the same recordings in December 2026, scores 92.3 for character accuracy and 84 for punctuation.",
     },
     // As published on /research/voicetecx (vt_num_lead, vt_num_note), and BENCHMARK-REPORT.md §2.3.
     method: {
