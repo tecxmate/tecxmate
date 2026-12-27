@@ -47,7 +47,7 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
     <div className={`flex flex-col gap-3 ${className}`}>
       {download && (
         <div className={`flex ${rowClassName}`}>
-          <a href={onWindows ? VOICETECX_WIN_ZIP : localPath(download.href, language)} className={pageButton(true)}>{tx(download.label)}</a>
+          <a href={onWindows ? VOICETECX_WIN_ZIP : localPath(download.href, language)} className={pageButton(true)}>{onWindows ? tx({ en: "Download for Windows", zh: "下載 Windows 版" }) : tx(download.label)}</a>
         </div>
       )}
       <p className="text-sm text-muted-foreground">

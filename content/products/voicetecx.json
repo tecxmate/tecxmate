@@ -25,8 +25,8 @@
   "buttons": [
     {
       "label": {
-        "en": "Download",
-        "zh": "下載"
+        "en": "Download for Mac",
+        "zh": "下載 Mac 版"
       },
       "href": "/products/voicetecx/download",
       "primary": true
