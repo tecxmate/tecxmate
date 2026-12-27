@@ -1,7 +1,7 @@
 import {
-  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh,
-  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, Shape, ShapeGeometry,
-  SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
+  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, CurvePath, ExtrudeGeometry, Group, InstancedMesh,
+  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, Object3D, PMREMGenerator, PerspectiveCamera, PlaneGeometry, QuadraticBezierCurve3, Quaternion, Scene, Shape, ShapeGeometry,
+  SRGBColorSpace, SphereGeometry, TubeGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
 } from "three"
 
 /**
@@ -159,13 +159,21 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   add(plate(W, LID, 0.2, 0.55, 0.05, 16), metal, lid, 0, LID / 2, -0.24)
   add(plate(W - 0.08, LID - 0.08, 0.03, 0.52, 0.008, 16, 2), glass, lid, 0, LID / 2, -0.052)
   add(plate(11.5, 0.34, 0.3, 0.16, 0.04, 6, 2), dark, lid, 0, -0.05, -0.27)
-  const marks: Mesh[] = []
+  const marks: Object3D[] = []
   const eye = keep(new CircleGeometry(0.52, 40))
   for (const x of [-1.39, 1.39]) { const o = new Mesh(eye, ink); o.position.set(x, LID / 2 - 0.17, -0.243); o.rotation.y = Math.PI; lid.add(o); marks.push(o) }
-  const smile = add(new TorusGeometry(0.6, 0.085, 8, 40, rad(136)), ink, lid, 0, LID / 2 - 0.06, -0.24)
+  // the mouth is the same drawing as in Sky's pill, so that one can stand in for the other
+  const u = 2.78 / 553.4, on = (x: number, y: number) => new Vector3((x - 512) * u, (y - 492.4) * u, 0)
+  const mouth = new CurvePath<Vector3>()
+  const line = [on(393, 527), on(400, 575), on(440, 600), on(475, 621), on(512, 621), on(549, 621), on(584, 600), on(624, 575), on(631, 527)]
+  for (let i = 0; i < 8; i += 2) mouth.add(new QuadraticBezierCurve3(line[i], line[i + 1], line[i + 2]))
+  const smile = new Group()
+  smile.add(new Mesh(keep(new TubeGeometry(mouth, 64, 17 * u, 8)), ink))
+  for (const end of [line[0], line[8]]) { const o = new Mesh(keep(new SphereGeometry(17 * u, 16, 12)), ink); o.position.copy(end); smile.add(o) }
+  smile.position.set(0, LID / 2 - 0.17, -0.243)
+  smile.scale.z = 0.05
+  lid.add(smile)
   marks.push(smile)
-  smile.scale.set(1.06, 0.95, 0.06)
-  smile.rotation.z = rad(22)
 
   const face = keep(new ShapeGeometry(rounded(SCREEN_W, SCREEN_H, 0.34), 14))
   // the screen itself is dark glass: the live app lies over it

@@ -15,7 +15,7 @@ import { END, MAIL, SCREEN_H, SCREEN_W, STILL_AT, makePhoto, makeScreen, onto, t
  * has its own stretch of the road, and at its edge the whole scene changes by itself. The demos run at their
  * own speed, always ("because then the user cannot read anything").
  * A scene that has finished gives way to the next by itself.
- * The wheel and the trackpad stop at each scene ("There should be anchor… when I scroll too fast, I don't see anything
+ * The wheel and the trackpad stop at Sky, at the shut laptop and at each scene ("There should be anchor… when I scroll too fast, I don't see anything
  * but flashing"): one swipe is one scene, and what is left of a flick's momentum is not used. The scroll bar and the
  * keyboard are left alone.
  *
@@ -32,8 +32,8 @@ const WAIT = 0.5, OPENS = 1.9
 /** The road down the page, in window heights: Sky's face becomes the laptop's (AWAY), the laptop until
  * the app fills the window, a rest there, then each scene. */
 const LAPTOP = 2.8, AWAY = 1, REST = 0.4, SCENE = 0.9
-/** The least time a scene stays, and the step to the side, in seconds. */
-const STAY = 0.45, GLIDE = 0.8
+/** The least time a scene stays, the step to the side, and how long the shut laptop rests before it opens, in seconds. */
+const STAY = 0.45, GLIDE = 0.8, PAUSE = 0.9
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => { const c = clamp(x); return c * c * (3 - 2 * c) }
@@ -70,6 +70,7 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
     // 2 / PULL seconds.
     const PULL = 26
     let laptop: import("@/components/skytecx-laptop").Laptop | null = null
+    let onward = () => {}, way = 1, rest = 0
     let gone = false, raf = 0, now = NaN, speed = 0, last = 0, clock = 0, inView = true, landed: boolean | null = null, drawn = "", aside = 0
     /** The scene that is shown (-1: the laptop follows the scroll), its moment, whether it was seen to the end, and how long it has been shown. */
     let step = -1, t = 0, seen = false, since = 0
@@ -111,11 +112,14 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
       last = time
       if (alone && laptop) clock += Math.min(0.05, dt)
       const place = flow ? 0 : target()
-      if (Number.isNaN(now) || flow || Math.abs(place - now) > 3) { now = place; speed = 0 }
+      if (Number.isNaN(now) || flow || Math.abs(place - now) > 4) { now = place; speed = 0 }
       else {
         for (let left = dt; left > 0; left -= 1 / 240) {
           const h = Math.min(left, 1 / 240)
           speed += (PULL * PULL * (place - now) - 2 * PULL * speed) * h
+          // the change from Sky to the laptop, and its opening, never run faster than this (window heights a second)
+          const most = now < AWAY ? 0.65 : now < LAPTOP ? 0.95 : 9
+          speed = Math.max(-most, Math.min(most, speed))
           now += speed * h
         }
         if (Math.abs(place - now) < 0.0004 && Math.abs(speed) < 0.004) { now = place; speed = 0 }
@@ -135,6 +139,10 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
         }
       }
 
+      // the shut laptop rests a moment, then opens by itself
+      rest = !flow && way > 0 && now === place && Math.abs(place - AWAY) < 0.02 && !pausedRef.current ? rest + dt : 0
+      if (rest > PAUSE) { rest = 0; onward() }
+
       // the app glides between the whole window and its place at the side
       aside = flow ? 0 : clamp(aside + (step < 0 ? -dt : dt) / GLIDE)
       const gliding = aside > 0 && aside < 1
@@ -147,9 +155,9 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
 
       const q = flow ? 1 : clamp(now / AWAY)
       if (!flow) reveal(q)
-      if (laptop && landed !== q > 0) {
-        landed = q > 0
-        laptop.mark(true, getComputedStyle(document.documentElement).getPropertyValue("--sky-face").trim() || "#3b2a73")
+      if (laptop && landed !== q >= MELT) {
+        landed = q >= MELT
+        laptop.mark(landed, getComputedStyle(document.documentElement).getPropertyValue("--sky-face").trim() || "#3b2a73")
         drawn = ""
       }
       if (laptop) {
@@ -185,7 +193,7 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
       else photos[step - 1].draw(t)
       // the ring around the button fills as the demo plays
       ring.current?.style.setProperty("stroke-dashoffset", String(1 - t / END))
-      if (moving || gliding || playing || (alone && laptop && !pausedRef.current)) wakeUp()
+      if (moving || gliding || rest > 0 || playing || (alone && laptop && !pausedRef.current)) wakeUp()
       else last = 0
     }
     const wakeUp = () => { if (!raf && !gone && inView) raf = requestAnimationFrame(tick) }
@@ -216,19 +224,21 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
     const FIRST = LAPTOP + REST, LAST = FIRST + SCENE * scenes.length
     let when = 0, moved = -1e4, size = 0, before = 0, sum = 0, held = false, leaving = false, below = false
     const to = (road: number) => window.scrollTo({ top: window.scrollY + (road - target()) * window.innerHeight, behavior: "instant" })
+    /** The stops, on the road: Sky, the shut laptop, then the scenes. */
+    const STOPS = [0, AWAY, ...scenes.map((_, i) => FIRST + SCENE * (i + 0.5))]
+    const nearest = (at: number) => STOPS.reduce((n, x, i) => (Math.abs(x - at) < Math.abs(STOPS[n] - at) ? i : n), 0)
+    const stop = (i: number) => { to(STOPS[i]); held = true; moved = performance.now() }
     // A scene that has finished gives way to the next, if the person isn't scrolling (Niko, 2026-12-27). The last one stays.
-    const onward = () => {
-      const at = target()
-      if (at < LAPTOP || at >= FIRST + SCENE * (scenes.length - 1) || performance.now() - when < 800) return
-      to(FIRST + SCENE * (Math.max(-1, Math.floor((at - FIRST) / SCENE)) + 1.5))
+    onward = () => {
+      const i = nearest(target())
+      if (i > 0 && i < STOPS.length - 1 && performance.now() - when > 800) { to(STOPS[i + 1]); moved = performance.now() }
     }
     const wheel = (e: WheelEvent) => {
       if (!laptop || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return
       const at = target()
       if (at >= LAST - 0.002 || el.getBoundingClientRect().top > st.getBoundingClientRect().top + 1) { leaving = false; below = at >= LAST - 0.002; return }
       const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1), time = e.timeStamp
-      const strong = Math.abs(d)
-      const calm = time - moved > 450
+      const strong = Math.abs(d), calm = time - moved > 450
       const fresh = (calm && time - when > 160) || d * size < 0 || (calm && strong > Math.abs(size) * 1.5 + 6) || (time - moved > 700 && strong >= 60 && d === before)
       when = time
       before = d
@@ -236,29 +246,21 @@ export function SkyStage({ children, scenes }: { children: ReactNode; scenes: Sk
       if (fresh) { held = false; sum = 0 }
       if (leaving && d > 0) return
       leaving = false
-      const stop = (i: number) => { to(FIRST + SCENE * (i + 0.5)); held = true; moved = time }
-      const here = Math.min(scenes.length - 1, Math.floor((at - FIRST) / SCENE))
-      if (below && d < 0) { below = false; stop(scenes.length - 1) }
-      below = false
+      const i = nearest(at)
+      if (i === 0 && d < 0 && at <= 0) return // above Sky is only the top of the page
       if (e.cancelable) e.preventDefault()
-      else if (at < FIRST && at + d / window.innerHeight < FIRST) return
-      else if (held && here >= 0) to(FIRST + SCENE * (here + 0.5))
-      if (held) return
-      if (at < FIRST) {
-        const next = at + d / window.innerHeight
-        if (next < FIRST) to(next) // below 0 too: that is back up to Sky
-        else stop(0)
-        return
-      }
-      if (!calm) return
+      else if (held) to(STOPS[i])
+      if (below && d < 0) { below = false; stop(STOPS.length - 1) }
+      below = false
+      // one swipe is one stop, and the next one counts when the laptop has done moving
+      if (held || !calm || Math.abs(Math.min(at, LAPTOP) - Math.min(now, LAPTOP)) > 0.12) return
       sum += d
       if (Math.abs(sum) < 10) return
-      const i = here + Math.sign(d)
       sum = 0
-      moved = time
-      if (i < 0) to(LAPTOP)
-      else if (i < scenes.length) stop(i)
-      else { to(LAST - 0.001); leaving = true }
+      way = Math.sign(d)
+      if (i + way < 0) to(0)
+      else if (i + way < STOPS.length) stop(i + way)
+      else { to(LAST - 0.001); leaving = true; moved = time }
     }
     if (!flow) window.addEventListener("wheel", wheel, { passive: false })
     window.addEventListener("scroll", wakeUp, { passive: true })
