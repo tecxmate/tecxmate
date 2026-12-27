@@ -193,7 +193,8 @@ function SkyVideo() {
   const name = l === "zh" ? "VoiceTecx 介紹影片" : "Meet VoiceTecx"
   return (
     // `data-sky-film`: the wheel stops here too (skytecx-stage.tsx)
-    <div id="film" data-sky-film className="relative flex items-center justify-center bg-[#141417] landscape:md:h-[calc(100svh-3rem)]">
+    <div id="film" data-sky-film className="flex flex-col bg-[#141417] landscape:md:h-[calc(100svh-3rem)]">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center">
       <video ref={video} key={film.src} controls={started} playsInline preload="none" poster={film.poster} onPlay={() => setStarted(true)} aria-label={name} className="aspect-video max-h-full w-full object-contain">
         <source src={film.src} type="video/mp4" />
         <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default={film.captionsOn} />
@@ -205,6 +206,9 @@ function SkyVideo() {
           <span className="text-base md:text-xl">{l === "zh" ? "看影片，1 分 28 秒" : "Watch the film, 1 min 28 s"}</span>
         </button>
       )}
+      </div>
+      {/* The film shows the professional word lists (Niko, 2026-12-27: "no need to cut"), which new users don't have yet. */}
+      <p className="px-4 py-2 text-center text-sm text-white/70">{l === "zh" ? "專業詞庫屬於 Premium，之後推出。" : "Professional vocabularies are part of Premium, coming later."}</p>
     </div>
   )
 }
