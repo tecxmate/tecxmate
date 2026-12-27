@@ -718,5 +718,6 @@
   "sky_rs_l": "The same 25 Taiwan Mandarin recordings, every system on one Mac.",
   "sky_rs_n": "Our own test, November and December 2026: one speaker, 25 sentences. SkyTecx for Mac with the VoiceTecx-zh-TW model, which is built on MediaTek Breeze-ASR-25.",
   "sky_rs_cta": "See every test and how we did it",
-  "vt_m_zhtw": "VoiceTecx-zh-TW (in SkyTecx now)"
+  "vt_m_zhtw": "VoiceTecx-zh-TW (in SkyTecx now)",
+  "vr_paper": "Read how we taught it punctuation, and the paper"
 }

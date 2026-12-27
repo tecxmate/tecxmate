@@ -21,6 +21,10 @@ export function VoiceTecxResearchHeader() {
             <li key={k} className="bg-panel p-5 text-sm text-muted-foreground">{t(k)}</li>
           ))}
         </ul>
+        <Link href="/research/voicetecx-zh-tw" className="mt-8 inline-flex items-center gap-1.5 text-base font-semibold text-primary hover:underline">
+          {t("vr_paper")}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )
