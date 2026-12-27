@@ -2,7 +2,7 @@
 # shows through), and without the computer maker's name. Lengths are on a photo 1800 wide.
 import cv2,numpy as np,os
 R='/tmp/claude-0/-home-user/14d394c8-7041-54b4-89fd-3fcf81ff4bbd/scratchpad/comp/'
-CHAT=[[429,176],[1058.5,122.5],[1083.5,507],[469,578.5]]; DEV=[[161,361],[837,325],[848,706],[188,838]]
+DEV=[[161,361],[837,325],[848,706],[188,838]]
 # the monitor's frame, a little larger than the one in the photo, and the laptop that stands before it
 FRAME=[[147,347],[850,310],[863,738],[181,875]]; FRONT=[[352,822],[802,738],[888,1048],[443,1160]]
 def rounded(q,inset,r):
@@ -13,7 +13,7 @@ def rounded(q,inset,r):
   return cv2.perspectiveTransform(np.float32([o]),H)[0]
 #          photo, screen, left, top, right (the height follows)
 MEET=[[904,418],[1291,465.7],[1259.3,755],[878,673.3]]
-SC={'offline':(R+'full/4064845.jpg',CHAT,(-150,60,1300)),
+SC={
 # Pexels 6937858 (Niko's choice, 2026-12-27, "zoom in")
 'meet':(R+'full/6937858.jpg',MEET,(130,300,1390)),
 'dev-zh':(R+'full/dev_zh.png',DEV,(-360,120,1400)),
@@ -67,3 +67,14 @@ for k,(f,q,(X0,Y0,X1)) in SC.items():
     out=np.dstack([np.clip(base,0,255).astype(np.uint8),((1-m)*255).round().astype(np.uint8)])
     cv2.imwrite(f'ph/scene-{k}{suffix}.webp',out,[cv2.IMWRITE_WEBP_QUALITY,82 if OW<2000 else 76])
     if OW<2000: cv2.imwrite(f'ph/v-{k}.png',cv2.resize(out[...,:3],(800,450)))
+
+# The plane, Pexels 6700139 (Niko's choice, 2026-12-27: "not too bad", and "simulate the screen on the side"). Mirrored, so
+# the man looks towards the app's window; the cabin wall goes on to the left for the words. No hole: the app is before it.
+# Lengths are on a photo 1500 wide.
+ph=cv2.flip(cv2.imread(R+'full/6700139.jpg'),1); s=ph.shape[1]/1500; X0,Y0,X1=-444,30,1280
+for OW,suffix in ((2880,'-large'),(1600,'')):
+  OH=OW*9//16; z=OW/(X1-X0); pic=cv2.resize(ph[int(Y0*s):int((Y0+OH/z)*s),:int(X1*s)],(int(X1*z),OH),interpolation=cv2.INTER_AREA).astype(np.float32)
+  n=OW-pic.shape[1]; base=np.concatenate([np.repeat(pic[:,:1],n,1),pic],1)
+  far=np.float32([38,39,41])*(1.12-.3*np.linspace(0,1,OH)[:,None,None])+rng.normal(0,1.4,(OH,OW))[...,None]
+  t=np.clip((np.arange(OW)/OW-.262)/.20,0,1)[None,:,None]; t=t*t*(3-2*t); base=base*t+far*(1-t)
+  cv2.imwrite(f'ph/scene-offline{suffix}.webp',np.clip(base,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,82 if OW<2000 else 76])

@@ -865,12 +865,14 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 .sky-frame[data-on] { visibility: visible; opacity: 1; transition: opacity 0.45s; }
 .sky-words { position: absolute; z-index: 6; color: #1d1d1f; left: 4%; top: 50%; width: 24%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 .sky-stage:not([data-step="-1"]) .sky-words { opacity: 1; visibility: visible; transition: opacity 0.5s 0.35s; }
-.sky-stage:is([data-step="1"], [data-step="3"]) .sky-words { color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+.sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+/* on the plane the words stand above the app's window */
+@media (min-width: 1024px) { .sky-stage[data-step="2"] .sky-words { top: 9%; width: 40%; transform: none; } }
 .sky-word { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s; }
 .sky-word[data-on] { opacity: 1; visibility: visible; transition: opacity 0.4s 0.2s; }
 @media (max-width: 1023px) {
   .sky-stage { --l: 0%; --t: 32%; }
-  .sky-stage:is([data-step="1"], [data-step="3"]) .sky-words { color: #1d1d1f; text-shadow: none; }
+  .sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: #1d1d1f; text-shadow: none; }
   .sky-words { left: 8%; width: 84%; top: 16%; text-align: center; }
 }
 .sky-intro { position: absolute; inset: 0; z-index: 10; padding: clamp(1rem, 4svh, 3.5rem) 1rem 0; text-align: center; pointer-events: none; }

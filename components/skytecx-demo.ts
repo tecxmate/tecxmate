@@ -207,7 +207,7 @@ export function onto(w: number, h: number, q: [number, number][]) {
  * A photo of someone using the app. The photo has a hole where its screen is, and the live screen lies behind it, so
  * hands and other things stay in front. The photos have free room on the left for words; `close` leaves it out. `screen` holds the screen's corners as parts of the photo's width and height.
  */
-type Photo = { screen: [number, number][]; light?: number; waves: { x: number; y: number; angle: number; span: number; from: number; to: number } }
+type Photo = { screen: [number, number][]; light?: number; over?: boolean; waves: { x: number; y: number; angle: number; span: number; from: number; to: number } }
 const photo = (crop: [number, number, number], q: [number, number][], w: { c: [number, number]; ang: number; span: number; r0: number; r1: number }, light?: number): Photo => {
   const [x0, y0, x1] = crop, y1 = y0 + ((x1 - x0) * 9) / 16, z = 1440 / (x1 - x0)
   return {
@@ -218,12 +218,13 @@ const photo = (crop: [number, number, number], q: [number, number][], w: { c: [n
 }
 const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
   meet: photo([130, 300, 1390], [[904, 418], [1291, 465.7], [1259.3, 755], [878, 673.3]], { c: [648, 640], ang: -4, span: 24, r0: 34, r1: 190 }, 0.94),
-  offline: photo([-150, 60, 1300], [[429, 176], [1058.5, 122.5], [1083.5, 507], [469, 578.5]], { c: [1452, 330], ang: 178, span: 20, r0: 165, r1: 345 }),
+  // the app's window stands beside the man, straight, so nothing of the photo is hidden or bent
+  offline: { ...photo([-444, 30, 1280], [], { c: [868, 308], ang: 180, span: 22, r0: 44, r1: 270 }), screen: [[-0.036, 0.353], [0.511, 0.353], [0.511, 0.961], [-0.036, 0.961]], over: true },
   dev: photo([-360, 120, 1400], [[161, 361], [837, 325], [848, 706], [188, 838]], { c: [1236, 535], ang: 178, span: 24, r0: 34, r1: 300 }, 0.86),
 }
 
 export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">, zh: boolean, close = false) {
-  const { screen, light, waves } = PHOTOS[scene]
+  const { screen, light, waves, over } = PHOTOS[scene]
   const plate = document.createElement("div"), sheet = document.createElement("div"), host = document.createElement("div"), img = document.createElement("img")
   plate.style.cssText = "position:absolute;overflow:hidden"
   if (light) host.style.filter = `brightness(${light})`
@@ -240,9 +241,10 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
     return p
   })
   // the dark ring runs under the photo's bezel, so no light line shows where the two meet
-  sheet.style.cssText = "position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 5px #0b0b0d"
+  sheet.style.cssText = "position:absolute;left:0;top:0;transform-origin:0 0" + (over ? "" : ";background:#0b0b0d;box-shadow:0 0 0 5px #0b0b0d")
+  if (over) host.style.setProperty("--bg", "0") // only the window and the pill, no desktop
   sheet.append(host)
-  plate.append(sheet, img, svg)
+  plate.append(...(over ? [img, svg, sheet] : [sheet, img, svg]))
   box.replaceChildren(plate)
   const paint = makeScreen(host, scene, zh)
   const layout = () => {
@@ -251,8 +253,8 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
     let W = Math.max(w, (h * 16) / 9), left = 0
     if (close || w / h < 1.3) {
       const [x0, x1] = [screen[3][0], screen[1][0]]
-      W = Math.max(W, (w * 0.62) / (x1 - x0))
-      left = Math.min(0, Math.max(w - W, w / 2 - ((x0 + x1) / 2) * W))
+      if (!over) W = Math.max(W, (w * 0.62) / (x1 - x0))
+      left = over ? Math.max(w - W, -0.03 * W) : Math.min(0, Math.max(w - W, w / 2 - ((x0 + x1) / 2) * W))
     }
     const H = (W * 9) / 16, middle = screen.reduce((n, [, y]) => n + y / 4, 0)
     const top = Math.min(0, Math.max(h - H, h * 0.48 - middle * H))
