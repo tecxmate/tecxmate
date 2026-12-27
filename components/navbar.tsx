@@ -239,9 +239,9 @@ export function Navbar() {
               aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
               title={mounted && language === "zh" ? "English" : "繁體中文"}
             >
-              <Globe className={`h-5 w-5 ${onVoiceTecx ? "max-[389px]:hidden" : "max-[349px]:hidden"}`} strokeWidth={1.75} aria-hidden="true" />
-              {/* The language you are reading (Niko, 2026-12-27). The width is fixed, so nothing beside it moves. */}
-              <span className="min-w-8 text-left md:hidden">{mounted && language === "zh" ? "繁體" : "EN"}</span>
+              <Globe className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              {/* The language you are reading, where there is room; on phones only the globe (Niko, 2026-12-27: "not
+                  show the Chinese or English in this cramped top bar"). The width is fixed, so nothing beside it moves. */}
               <span className="hidden min-w-16 text-left md:inline">{mounted && language === "zh" ? "繁體中文" : "English"}</span>
             </button>
             <ThemeToggle />

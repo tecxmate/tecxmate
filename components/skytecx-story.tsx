@@ -6,7 +6,8 @@ import { localPath } from "@/lib/local-path"
 import { SkyFace } from "@/components/skytecx-face"
 import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product-story-page"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
-import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
+import { SkyHero } from "@/components/skytecx-film"
+import type { SkySceneKey } from "@/components/skytecx-demo"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
@@ -22,11 +23,11 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  */
 const CARD = "bg-panel"
 
-const SCENES: { key: string; title: Key }[] = [
-  { key: "chat", title: "vt_ev_1_t" },
-  { key: "mail", title: "vt_ev_4_t" },
-  { key: "social", title: "vt_ev_2_t" },
-  { key: "dev", title: "vt_ev_3_t" },
+const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
+  { key: "mail", title: "vt_ev_4_t", text: "vt_ev_4_d" }, // first: it is on the opening's laptop
+  { key: "chat", title: "vt_ev_1_t", text: "vt_ev_1_d" },
+  { key: "social", title: "vt_ev_2_t", text: "vt_ev_2_d" },
+  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
 ]
 
 // Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then SkyTecx.
@@ -69,21 +70,18 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
     <ProductStoryPage
       spec={spec}
       brief
-      hero={{ art: <VoiceTecxHeroArt />, ctas: <SkyTecxCtas ctas={spec.ctas} className="items-start" rowClassName="justify-start" /> }}
+      hero={{
+        full: (
+          <SkyHero
+            line={(spec.tagline ?? spec.sub)[l]}
+            ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
+            any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
+            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
+          />
+        ),
+      }}
       chapters={
         <>
-          <StoryChapter id="overview" title={phrases(t("vt_fn_any_t"))} lead={t("sky_any_l")}>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
-              {SCENES.map((s) => (
-                <figure key={s.key} className={`${CARD} overflow-hidden`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/products/skytecx/scene-${s.key}-${l}.webp`} alt="" width={2400} height={1600} loading="lazy" decoding="async" className="block aspect-[3/2] w-full object-cover" />
-                  <figcaption className="px-6 py-5 text-lg font-semibold text-foreground">{t(s.title)}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </StoryChapter>
-
           <StoryChapter id="taiwan" tone="muted" title={phrases(t("vt_fn_twmix_t"))} lead={t("sky_tw_l")}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
               {FIXES.map((f) => (
