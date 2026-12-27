@@ -1,0 +1,72 @@
+{
+  "slug": "checking-answers",
+  "track": "basics",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Checking an answer before you trust it",
+    "zh": "先查證，再相信答案"
+  },
+  "summary": {
+    "en": "Why AI answers can be wrong (hallucination), and a quick routine for checking numbers, facts and sources from Claude before you use them at work.",
+    "zh": "AI 會亂講嗎？說明 AI 為什麼會出錯（幻覺），以及在工作上使用 Claude 的答案前，快速核對數字、事實和來源的步驟。"
+  },
+  "seo": {
+    "title": {
+      "en": "AI hallucinations: check an AI answer before you trust it",
+      "zh": "AI 幻覺與查證：先核對答案再使用"
+    },
+    "description": {
+      "en": "AI answers can be wrong and sound right (hallucination). A quick routine to verify numbers, facts and sources from Claude before you use them at work.",
+      "zh": "AI 答案可能出錯（AI 幻覺）。在工作上使用 Claude 的答案前，用簡單步驟核對數字、事實和來源。"
+    },
+    "queries": {
+      "en": [
+        "ai hallucination",
+        "ai hallucination examples",
+        "how to verify ai answers",
+        "how to check if ai answer is correct",
+        "ai fact checking",
+        "ai inaccurate answers"
+      ],
+      "zh": [
+        "ai 幻覺",
+        "ai 幻覺是什麼",
+        "ai 幻覺 原因",
+        "ai 答案 錯誤",
+        "ai 事實 查核",
+        "ai 準確 嗎"
+      ]
+    }
+  },
+  "body": {
+    "en": "Claude's answers can be wrong and still sound right. People call this AI hallucination. This lesson gives you a short routine to check an AI answer before it goes to a customer or your boss.\n\n## Fluent writing can still be wrong\n\nAnthropic says Claude can sometimes give incorrect or misleading answers. This is called \"hallucination\". Claude can produce quotes that look authoritative and have no basis in fact, and on some subjects it may lack the latest information. Anthropic advises against relying on Claude as your single source of truth, and asks you to check high-stakes advice carefully.\n\nA wrong number in a 報價單 reads just as smoothly as a correct one.\n\n## Match the check to the stakes\n\nAsk yourself first what happens if the answer is wrong.\n\n- **Low stakes:** a draft LINE message to a regular customer. Read it once and fix anything odd.\n- **Medium stakes:** a meeting summary or a translated email. Compare names, dates and numbers with the original.\n- **High stakes:** prices, contracts, tax, legal or medical matters. Check every fact against the source, and ask a qualified person when the decision is important.\n\n## A five-step check\n\n1. **Recalculate the numbers.** If Claude says the quote total is NT$157,500, add up the lines yourself in Excel.\n2. **Check names, dates and quantities** against your own file or email. These details slip most easily.\n3. **Ask for the source of each claim.** \"For each point, quote the line from my file, or say it is your own estimate.\" Anthropic's guidance on reducing hallucinations recommends asking for quotes and letting Claude say \"I don't know.\"\n4. **Open the links.** Web search answers include citations. Read the cited pages, and for important decisions use an authoritative source such as the government agency or the company's own website.\n5. **Doubt claimed actions.** If Claude says it \"sent the email\" and no tool for that is connected to your chat, nothing was sent. Claude can sometimes misstate its own abilities.\n\n## Give Claude room to be unsure\n\nAdd this line to requests about your files:\n\n> Use only the information in the attached file. If something is not in the file, say \"not in the file\" and do not guess.\n\nAnthropic's documentation says techniques like this significantly reduce hallucinations and do not remove them entirely. Keep the five-step check for anything important.\n\nFor the full explanation, see [Anthropic's help page on incorrect or misleading answers](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on).\n\n[Next: Privacy basics for AI at work](/learn/privacy-basics)",
+    "zh": "Claude 的答案可能是錯的，卻聽起來很對，這就是常說的 AI 幻覺。這一課給你一套簡短的查證步驟，在答案交給客戶或主管之前先做。\n\n## 文字流暢也可能出錯\n\nAnthropic 說明，Claude 有時會給出錯誤或誤導的答案，這稱為「幻覺」（hallucination）。Claude 可能寫出看起來很有權威、卻沒有事實根據的引文；某些主題它也可能沒有最新的資訊。Anthropic 建議不要把 Claude 當成唯一的資訊來源，攸關重大的建議要仔細查證。\n\n報價單上寫錯的數字，讀起來跟正確的一樣通順。\n\n## 依照影響程度決定查證多少\n\n先問自己：如果答案錯了，會發生什麼事。\n\n- **影響小**：要傳給老客戶的 LINE 訊息草稿。讀一遍，修掉奇怪的地方。\n- **影響中等**：會議摘要或翻譯好的信件。和原文比對人名、日期和數字。\n- **影響大**：價格、合約、稅務、法律或醫療相關的事。每個事實都對照原始來源，重要的決定請教專業人士。\n\n## 五個查證步驟\n\n1. **重算數字**：如果 Claude 說報價總額是 157,500 元，自己用 Excel 把每一行加起來。\n2. **核對人名、日期和數量**：和你自己的檔案或信件比對。這些細節最容易出錯。\n3. **要求每一點都附出處**：「每一點都引用我檔案裡的那一行，或註明是你自己的推估。」Anthropic 降低幻覺的指南建議要求引文，並允許 Claude 說「我不知道」。\n4. **打開連結看**：網路搜尋的答案會附上引用來源。請閱讀那些網頁；重要的決定，請使用權威來源，例如政府機關或該公司的官方網站。\n5. **對「已完成的動作」保持懷疑**：如果 Claude 說它「已經寄出信件」，但你的對話沒有連接這類工具，那就是什麼都沒寄出。Claude 有時會說錯自己能做的事。\n\n## 讓 Claude 可以說不確定\n\n針對檔案提問時，加上這句話：\n\n> 只使用附件檔案裡的資訊。如果檔案裡沒有，請回答「檔案中沒有」，不要用猜的。\n\nAnthropic 的文件說，這類技巧能大幅減少幻覺，但沒辦法完全消除。重要的事情，還是要走完五個查證步驟。\n\n完整說明請看 [Anthropic 關於錯誤或誤導答案的說明頁](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on)。\n\n[下一課：工作上使用 AI 的隱私基本功](/learn/privacy-basics)"
+  },
+  "tryIt": {
+    "en": "After Claude answers a question about one of your files, send this in the same chat:\n\n```\nCheck your last answer. For every number, date and name in it, tell me where it came from: quote the exact line or cell from my file, or say \"my own estimate\". If you are not sure about something, say so. Then list anything you would correct.\n```\n\nLook at the items marked \"my own estimate\" or \"not sure\". Those are the ones to check by hand before you use the answer.",
+    "zh": "Claude 回答完跟你的檔案有關的問題後，在同一個對話裡送出這段話：\n\n```\n請檢查你剛才的回答。裡面每個數字、日期和名字，都說明出處：引用我檔案中確切的那一行或那一格，或註明「我自己的推估」。不確定的地方請直接說。最後列出你會修正的地方。\n```\n\n注意標成「我自己的推估」或「不確定」的項目，使用答案前要先自己核對這些。"
+  },
+  "mistake": {
+    "en": "Checking only whether the answer sounds right. Fluent, confident writing is what Claude does best, so a wrong total or date reads just as well as a correct one. Check the facts against the original file or source, starting with the numbers.",
+    "zh": "只看答案「聽起來對不對」。流暢、有自信的文字正是 Claude 最擅長的，所以錯的總額或日期，讀起來跟對的一樣順。請拿原始檔案或來源核對事實，先從數字開始。"
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "note": "Hallucination; convincing ungrounded quotes; may lack up-to-date information; do not rely on Claude as a single source of truth; scrutinise high-stakes advice"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "note": "Allow Claude to say I don't know; use direct quotes; restrict to provided documents; techniques reduce but do not eliminate hallucinations"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "note": "Web search responses include citations; cross-reference cited sources; use authoritative sources for critical decisions"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+      "note": "Claude can hallucinate its capabilities, such as claiming it sent an email"
+    }
+  ]
+}

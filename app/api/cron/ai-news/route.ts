@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { matchesCronSecret } from "@/lib/admin-auth"
 import { collectAiNewsSources, createDailyAiNewsPost, type AiNewsLanguage } from "@/lib/ai-news-agent"
 import { readStoredBlogPosts, upsertStoredBlogPost } from "@/lib/blog-store"
 import { shareBlogPostToSocials } from "@/lib/social-share"
@@ -7,15 +8,8 @@ export const dynamic = "force-dynamic"
 export const maxDuration = 300
 
 function isAuthorized(request: NextRequest): boolean {
-  const cronSecret = process.env.CRON_SECRET?.trim()
-  const authHeader = request.headers.get("authorization")
-  const userAgent = request.headers.get("user-agent") || ""
-
-  if (cronSecret && authHeader === `Bearer ${cronSecret}`) return true
-  if (!cronSecret && process.env.NODE_ENV !== "production" && userAgent.includes("vercel-cron/1.0")) return true
-
-  const manualSecret = request.nextUrl.searchParams.get("secret")
-  return Boolean(cronSecret && manualSecret === cronSecret)
+  const authHeader = request.headers.get("authorization") || ""
+  return authHeader.startsWith("Bearer ") && matchesCronSecret(authHeader.slice(7).trim())
 }
 
 function normalizeLanguage(value: string): AiNewsLanguage | null {

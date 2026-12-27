@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next"
+import { siteUrl } from "@/lib/site-url"
 
 export default function robots(): MetadataRoute.Robots {
-  // Use root domain (without www) for better compatibility with Bing and consistency
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecxmate.com"
-  // Remove www if present to ensure consistent canonical URL
-  const rootUrl = baseUrl.replace(/^https?:\/\/(www\.)?/, 'https://')
+  // The host the site is served on, as in the canonical links (lib/site-url.ts); the bare domain redirects to it.
+  const rootUrl = siteUrl()
   
   return {
     rules: [

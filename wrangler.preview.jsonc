@@ -1,0 +1,18 @@
+{
+  // Previews live in their own Worker, tecxmate-preview, away from the live site (Niko, 2026-12-24). They used to be
+  // uploaded to tecxmate-site: changing a secret there in the dashboard then joined the live code with the newest
+  // preview's files, and www.tecxmate.com lost its scripts for ten minutes.
+  // No routes here, so nothing in this file can reach www.tecxmate.com. No secrets either: sign-in, forms and counters
+  // do not work on a preview. Use it through scripts/preview.sh.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tecxmate-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "keep_names": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "r2_buckets": [{ "binding": "SITE_BUCKET", "bucket_name": "tecxmate-site" }],
+  "vars": { "STORAGE_BACKEND": "r2" },
+  "workers_dev": true,
+  "preview_urls": true
+}

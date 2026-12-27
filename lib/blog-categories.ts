@@ -1,8 +1,8 @@
 import type { BlogPost } from "./blog"
 
 /**
- * The three sections News is split into. A post is shown under a tab when its
- * category (content/news/posts.json) matches that tab's `wpCategory` name.
+ * The sections News is split into; one with no posts gets no tab. A post is shown under a tab when its
+ * category (content/news) matches that tab's `wpCategory` name.
  */
 export const BLOG_CATEGORY_TABS = [
   {
@@ -20,6 +20,13 @@ export const BLOG_CATEGORY_TABS = [
     // Product write-ups (TECXWORK, TECXNOTE, Vietnamy) are marked by tag
     // rather than by category.
     tags: ["projects"],
+  },
+  {
+    id: "ai-guides",
+    wpCategory: "AI Guides",
+    labelKey: "blog_tab_ai_guides",
+    aliases: [],
+    tags: [],
   },
   {
     id: "industry-news",
@@ -56,6 +63,15 @@ export function postsForTab(posts: readonly BlogPost[], tab: BlogCategoryTab): B
       categories.has(normalize(post.category || "")) ||
       (post.tags ?? []).some((tag) => tags.has(normalize(tag))),
   )
+}
+
+/**
+ * Our Stories and Our Products first, then guides and industry posts, each group in the order it came: a batch of new
+ * guides never pushes our own news out of the home page, the list or Recent posts (Niko, 2026-12-24).
+ */
+export function ownNewsFirst(posts: readonly BlogPost[]): BlogPost[] {
+  const own = new Set(BLOG_CATEGORY_TABS.filter((tab) => tab.id === "our-stories" || tab.id === "our-products").flatMap((tab) => postsForTab(posts, tab)))
+  return [...posts.filter((post) => own.has(post)), ...posts.filter((post) => !own.has(post))]
 }
 
 /** A post's category in the reader's language: the three News sections have labels; anything else shows as stored. */

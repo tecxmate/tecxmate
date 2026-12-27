@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -60,14 +61,14 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-agents", "AI agents, chatbots and knowledge"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"], ["ai-integration", "AI consulting and strategy"],
-    ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["voicetecx", "SkyTecx (dictation for Mac)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
+    ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["voicetecx", "VoiceTecx (voice and AI for Mac and Windows)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
     ["not-sure", "Not sure yet — help me work it out"],
   ],
   zh: [
     ["ai-agents", "AI 代理、聊天機器人與知識庫"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"], ["ai-integration", "AI 顧問與策略"],
-    ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["voicetecx", "SkyTecx（Mac 語音輸入）"], ["voicetecx-enterprise", "VoiceTecx 企業版（自有伺服器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
+    ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["voicetecx", "VoiceTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
     ["not-sure", "還不確定——希望有人幫我釐清"],
   ],
 }
@@ -87,7 +88,7 @@ const CONTACTS: Record<Locale, [string, string][]> = {
   zh: [["email", "電子郵件"], ["phone", "電話"], ["line", "LINE"], ["whatsapp", "WhatsApp"], ["wechat", "WeChat"]],
 }
 
-const field = "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+const field = "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base md:text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 
 function Label({ children, note }: { children: string; note?: string }) {
@@ -134,7 +135,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-8 text-center">
+      <div className="bg-primary/5 p-8 text-center">
         <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
           <Check className="h-6 w-6" strokeWidth={3} />
         </span>
@@ -213,7 +214,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className={pageButton(true)}
       >
         {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
         {status === "sending" ? c.sending : c.submit}

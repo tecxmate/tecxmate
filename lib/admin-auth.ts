@@ -1,6 +1,9 @@
 import { createHash, timingSafeEqual } from "crypto"
 import { Redis } from "@upstash/redis"
 import type { NextRequest } from "next/server"
+import { adminOf, isAccountSignInReady } from "./account-admin"
+import { clientIp } from "./rate-limit"
+import { redisCredentials } from "./redis-env"
 
 function getAllowlist(): string[] {
   const raw = process.env.ADMIN_PASSWORD ?? ""
@@ -10,8 +13,11 @@ function getAllowlist(): string[] {
     .filter(Boolean)
 }
 
+/** The shared password works only while ADMIN_PASSWORD is set. Setting it again is the way in if TECXMATE Account is ever down. */
+export const isPasswordOn = () => getAllowlist().length > 0
+
 export function isAdminConfigured(): boolean {
-  return getAllowlist().length > 0
+  return isPasswordOn() || isAccountSignInReady()
 }
 
 // Hashing to a fixed-length digest before comparing means every candidate is
@@ -23,17 +29,15 @@ function matchesPassword(candidate: string, provided: string): boolean {
   return timingSafeEqual(candidateHash, providedHash)
 }
 
-function getRedis(): Redis | null {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return null
-  return Redis.fromEnv()
+/** CRON_SECRET, compared in constant time. False when it is not set. */
+export function matchesCronSecret(provided: string): boolean {
+  const secret = process.env.CRON_SECRET?.trim()
+  return Boolean(secret && provided && matchesPassword(secret, provided))
 }
 
-function clientIp(request: NextRequest): string {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  )
+function getRedis(): Redis | null {
+  const credentials = redisCredentials()
+  return credentials ? new Redis(credentials) : null
 }
 
 const MAX_FAILED_ATTEMPTS = 10
@@ -73,10 +77,21 @@ async function recordFailedAttempt(request: NextRequest): Promise<void> {
   }
 }
 
+/** A signed-in admin account (lib/account-admin.ts), or the shared password until it is retired. */
 export async function isAdmin(request: NextRequest): Promise<boolean> {
+  const sub = await adminOf(request)
+  if (sub) {
+    // Who changed what. The account ID only; it opens nothing by itself.
+    if (!["GET", "HEAD"].includes(request.method)) console.log(JSON.stringify({ message: "admin change", admin: sub, method: request.method, path: request.nextUrl.pathname }))
+    return true
+  }
+  return isAdminPassword(request, request.headers.get("x-admin-password"))
+}
+
+/** Every place that accepts the admin password goes through here, so the lockout covers all of them. */
+export async function isAdminPassword(request: NextRequest, provided: string | null): Promise<boolean> {
   const allow = getAllowlist()
   if (allow.length === 0) return false
-  const provided = request.headers.get("x-admin-password")
   if (!provided) return false
 
   // Denied the same way as a wrong password (plain 401) rather than a

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { clientIp } from "@/lib/rate-limit"
 import { deliverQuote, enforceQuoteRateLimit, quoteSchema } from "@/lib/quote"
 
 export const dynamic = "force-dynamic"
@@ -19,9 +20,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true })
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || request.headers.get("x-real-ip")
-    || "unknown"
+  const ip = clientIp(request)
 
   const rate = await enforceQuoteRateLimit({ ip })
   if (!rate.ok) {

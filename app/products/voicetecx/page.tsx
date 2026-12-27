@@ -1,105 +1,13 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { VoiceTecxFooterLinks } from "@/components/voicetecx-footer-links"
-import { VoiceTecxAudience, VoiceTecxContent, VoiceTecxCta, VoiceTecxIntro, VoiceTecxResults } from "@/components/voicetecx-content"
-import { VoiceTecxHero } from "@/components/voicetecx-hero"
-import { ProductSpecPage } from "@/components/product-spec-page"
-import { productSpec, VOICETECX_DMG } from "@/lib/product-specs"
-import type { Metadata } from "next"
+import { SkyTecxStory } from "@/components/skytecx-story"
+import { ProductPage, productMetadata } from "@/lib/pages/products"
+import { productSpec } from "@/lib/product-specs"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const description =
-  "SkyTecx: on-device dictation for Mac, built for Taiwan Mandarin, English and Traditional Chinese. Your voice and text never leave your Mac."
+export const metadata = productMetadata("skytecx", "en")
 
-// Niko's tagline (tecxmate/voicetecx NOTES-FOR-CLOUD.md, 59d34d0).
-const title = "SkyTecx – Private Voice Typing and Transcription"
-
-// The link-preview picture (LINE, Facebook, X, Slack): the hero scene (MacBook screen, the person speaking,
-// ⌥ Space), then the app icon, wordmark and tagline in both languages.
-// The main parts sit in the middle, so apps that crop it to a square still show them.
-const voiceTecxShareImage = {
-  // The address that serves the file directly: the site URL setting points at tecxmate.com, which redirects,
-  // and some link-preview apps do not follow redirects for images.
-  url: "https://www.tecxmate.com/products/skytecx-share.png",
-  width: 1200,
-  height: 630,
-  alt: "SkyTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿",
-}
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: `${baseUrl}/products/voicetecx` },
-  openGraph: {
-    title,
-    description,
-    url: `${baseUrl}/products/voicetecx`,
-    siteName: "Tecxmate",
-    type: "website",
-    images: [voiceTecxShareImage],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [voiceTecxShareImage.url] },
-}
-
-// Structured data for search engines and AI answers (Niko, 2026-11-29: the invented name is what makes VoiceTecx
-// uniquely findable, so give it one exact spelling, with the spaced spelling as an alternate). Only the free beta is
-// listed as an offer: paid plans are added here when buying opens on Paddle.
-const voiceTecxJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "SkyTecx",
-  alternateName: ["Sky Tecx", "SkyTecx by Tecxmate", "VoiceTecx"],   // the old name, so searches for it still find the app
-  description,
-  url: `${baseUrl}/products/voicetecx`,
-  image: voiceTecxShareImage.url,
-  applicationCategory: "UtilitiesApplication",
-  operatingSystem: "macOS 14 or later (Apple silicon); Windows 10 or 11, 64-bit (beta)",
-  inLanguage: ["zh-TW", "en"],
-  downloadUrl: VOICETECX_DMG,
-  offers: {
-    "@type": "Offer",
-    name: "Public beta",
-    price: "0",
-    priceCurrency: "TWD",
-    url: `${baseUrl}/products/voicetecx`,
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "Tecxmate",
-    legalName: "TECXMATE COMPANY LIMITED",
-    alternateName: "特科盟",
-    url: baseUrl,
-  },
-}
-
-export default function VoiceTecxPage() {
-  const spec = productSpec("voicetecx")!
+export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(voiceTecxJsonLd).replace(/</g, "\\u003c") }}
-      />
-      <Navbar />
-      <main>
-        {/* Niko, 2026-11-29: laid out like Apple's software pages: a centred hero, one idea per chapter, the smaller
-            features as tiles, the benchmarks with the details folded away, then who it is for, the specs and questions. */}
-        <ProductSpecPage
-          spec={spec}
-          customHero={<VoiceTecxHero spec={spec} />}
-          afterHero={
-            <>
-              <VoiceTecxIntro />
-              <VoiceTecxResults />
-              <VoiceTecxAudience />
-            </>
-          }
-        />
-        <VoiceTecxContent />
-        <VoiceTecxCta ctas={spec.ctas} />
-      </main>
-      <VoiceTecxFooterLinks />
-      <Footer />
-    </div>
+    <ProductPage id="skytecx" lang="en">
+      <SkyTecxStory spec={productSpec("voicetecx")!} />
+    </ProductPage>
   )
 }

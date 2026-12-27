@@ -1,8 +1,10 @@
-# VoiceTecx Refund Policy
+# SkyTecx Refund Policy
 
-Effective 29 November 2026 · TECXMATE COMPANY LIMITED
+Effective 23 December 2026 · TECXMATE COMPANY LIMITED
 
-**14 days, no questions asked.** If VoiceTecx is not right for you, write to **official@tecxmate.com** within 14 days
+**Nothing is for sale yet**, so there is nothing to refund today. This policy applies from the day Premium opens.
+
+**14 days, no questions asked.** If SkyTecx is not right for you, write to **official@tecxmate.com** within 14 days
 of buying (or of a yearly renewal), with your order number or the email you bought with. You get a full refund.
 
 - **Paddle** refunds the payment as the merchant of record, to the same card or account. Banks usually take 7–14

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { clientIp } from "@/lib/rate-limit"
 import { earlyBirdRateLimit, earlyBirdSchema, saveEarlyBird } from "@/lib/voicetecx-early-bird"
 
 export const dynamic = "force-dynamic"
@@ -11,9 +12,7 @@ export async function POST(request: NextRequest) {
   // Honeypot filled: accept silently so a bot does not retry.
   if (parsed.data.website) return NextResponse.json({ ok: true })
 
-  const ip = request.headers.get("cf-connecting-ip")
-    || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || "unknown"
+  const ip = clientIp(request)
   if (!(await earlyBirdRateLimit(ip))) {
     return NextResponse.json({ error: "rate" }, { status: 429, headers: { "Retry-After": "3600" } })
   }

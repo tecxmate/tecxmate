@@ -1,0 +1,275 @@
+{
+  "id": "tecxmap",
+  "name": "BizMap",
+  "sub": {
+    "en": "Taiwan Business Map",
+    "zh": "台灣商業地圖"
+  },
+  "line": {
+    "en": "A map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets.",
+    "zh": "收錄臺灣約 170 萬筆營業登記的地圖，並結合政府開放資料的行政區資料。"
+  },
+  "summary": {
+    "en": "Free public map. Sales teams get lead lists, territories and visit routes with a BizMap plan.",
+    "zh": "公開地圖免費使用。業務團隊可透過商業地圖方案取得名單、業務轄區與拜訪路線。"
+  },
+  "status": {
+    "en": "Live",
+    "zh": "已上線"
+  },
+  "statusLink": {
+    "label": {
+      "en": "map.tecxmate.com",
+      "zh": "map.tecxmate.com"
+    },
+    "href": "https://map.tecxmate.com",
+    "joiner": "at"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Open BizMap",
+        "zh": "開啟商業地圖"
+      },
+      "href": "https://map.tecxmate.com",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "Book a call",
+        "zh": "預約通話"
+      },
+      "href": "https://cal.com/nikolasdoan/30min",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Product type",
+            "zh": "產品類型"
+          },
+          "value": {
+            "en": "Web map and AI connector",
+            "zh": "網頁地圖與 AI 連接器"
+          }
+        },
+        {
+          "label": {
+            "en": "Supported platforms",
+            "zh": "支援平台"
+          },
+          "value": {
+            "en": "Any web browser, desktop and phone; Claude (AI connector)",
+            "zh": "任何網頁瀏覽器，電腦與手機皆可；Claude（AI 連接器）"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "zh": "語言"
+          },
+          "value": {
+            "en": "繁體中文, English",
+            "zh": "繁體中文、英文"
+          }
+        },
+        {
+          "label": {
+            "en": "Coverage",
+            "zh": "範圍"
+          },
+          "value": {
+            "en": "All of Taiwan",
+            "zh": "全臺灣"
+          }
+        },
+        {
+          "label": {
+            "en": "Businesses registered",
+            "zh": "營業登記"
+          },
+          "value": {
+            "en": "About 1.7 million",
+            "zh": "約 170 萬筆"
+          }
+        },
+        {
+          "label": {
+            "en": "Placed on the map",
+            "zh": "已上地圖"
+          },
+          "value": {
+            "en": "About 1.57 million",
+            "zh": "約 157 萬筆"
+          }
+        },
+        {
+          "label": {
+            "en": "Not placed",
+            "zh": "未上地圖"
+          },
+          "value": {
+            "en": "嘉義市, 南投縣, 宜蘭縣, 連江縣 (no house-number data published)",
+            "zh": "嘉義市、南投縣、宜蘭縣、連江縣（未公開門牌資料）"
+          }
+        },
+        {
+          "label": {
+            "en": "Price",
+            "zh": "價格"
+          },
+          "value": {
+            "en": "Free public map; BizMap plans for companies",
+            "zh": "公開地圖免費；企業另有商業地圖方案"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Data sources",
+        "zh": "資料來源"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Business register",
+            "zh": "營業登記"
+          },
+          "value": {
+            "en": "財政部稅籍登記 (Ministry of Finance business-tax register)",
+            "zh": "財政部稅籍登記"
+          }
+        },
+        {
+          "label": {
+            "en": "District data",
+            "zh": "行政區資料"
+          },
+          "value": {
+            "en": "Government open datasets",
+            "zh": "政府開放資料"
+          }
+        },
+        {
+          "label": {
+            "en": "Health facilities",
+            "zh": "醫療院所"
+          },
+          "value": {
+            "en": "NHI-contracted hospitals, clinics and pharmacies",
+            "zh": "健保特約醫院、診所與藥局"
+          }
+        },
+        {
+          "label": {
+            "en": "Licence",
+            "zh": "授權"
+          },
+          "value": {
+            "en": "Open-licence sources only (政府資料開放授權條款 v1 or equivalent)",
+            "zh": "僅使用開放授權資料（政府資料開放授權條款第 1 版或同等授權）"
+          }
+        }
+      ],
+      "note": {
+        "en": "Every figure carries its source and date.",
+        "zh": "每個數字都附上來源與日期。"
+      }
+    },
+    {
+      "title": {
+        "en": "AI connector (MCP)",
+        "zh": "AI 連接器（MCP）"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Works with",
+            "zh": "支援"
+          },
+          "value": {
+            "en": "Claude",
+            "zh": "Claude"
+          }
+        },
+        {
+          "label": {
+            "en": "Answers",
+            "zh": "回答"
+          },
+          "value": {
+            "en": "With source and date",
+            "zh": "附來源與日期"
+          }
+        },
+        {
+          "label": {
+            "en": "Free tools",
+            "zh": "免費工具"
+          },
+          "value": {
+            "en": "Business search, businesses near a point, district summaries and rankings, location quotient, industry sales, listed-company financials, health facilities, trade statistics",
+            "zh": "營業登記搜尋、附近營業登記、行政區摘要與排名、區位商數、產業銷售額、上市櫃公司財報、醫療院所、貿易統計"
+          }
+        },
+        {
+          "label": {
+            "en": "BizMap plan tools",
+            "zh": "商業地圖方案工具"
+          },
+          "value": {
+            "en": "Visit plans, routes, 地段 place reports, weekly changes, grid headroom, house prices, regulatory penalties",
+            "zh": "拜訪計畫、路線規劃、地段報告、每週變動、電網餘裕、房價比較、裁罰紀錄"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Privacy",
+        "zh": "隱私"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Sole proprietors (獨資/合夥)",
+            "zh": "獨資與合夥"
+          },
+          "value": {
+            "en": "We never name them; they appear only in totals",
+            "zh": "我們不列出名稱，只以彙總數字呈現"
+          }
+        },
+        {
+          "label": {
+            "en": "統一編號 and full addresses",
+            "zh": "統一編號與完整地址"
+          },
+          "value": {
+            "en": "The AI connector does not give them out",
+            "zh": "AI 連接器不提供"
+          }
+        },
+        {
+          "label": {
+            "en": "Removal requests",
+            "zh": "移除申請"
+          },
+          "value": {
+            "en": "We honor every removal request",
+            "zh": "我們受理每一件移除申請"
+          }
+        }
+      ]
+    }
+  ],
+  "metaDescription": "BizMap (Taiwan Business Map, 台灣商業地圖): a map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets."
+}

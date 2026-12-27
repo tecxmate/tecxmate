@@ -157,7 +157,7 @@ async function fetchFeed(feedUrl: string): Promise<NewsSource[]> {
   const res = await fetch(feedUrl, {
     headers: {
       Accept: "application/rss+xml, application/xml, text/xml",
-      "User-Agent": "Tecxmate AI news agent",
+      "User-Agent": "TECXMATE AI news agent",
     },
     next: { revalidate: 900 },
   })
@@ -226,7 +226,7 @@ function buildPrompt(sources: NewsSource[], now: Date, language: AiNewsLanguage)
 
   return `Today is ${now.toISOString().slice(0, 10)}.
 
-Write a concise automated news article for Tecxmate about AI startups and AI industry news.
+Write a concise automated news article for TECXMATE about AI startups and AI industry news.
 The article must be written in ${LANGUAGE_INSTRUCTIONS[language]}.
 
 Rules:

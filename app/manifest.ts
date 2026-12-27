@@ -1,11 +1,12 @@
+import { siteUrl } from "@/lib/site-url"
 import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+  const baseUrl = siteUrl()
   
   return {
     name: 'TECXMATE',
-    short_name: 'Tecxmate',
+    short_name: 'TECXMATE',
     description: 'Frontier AI products',
     start_url: '/',
     display: 'standalone',

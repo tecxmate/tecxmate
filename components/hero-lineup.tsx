@@ -1,11 +1,12 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
+import { localPath } from "@/lib/local-path"
 import dynamic from "next/dynamic"
 import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
-import { PRODUCT_SPECS } from "@/lib/product-specs"
 
 /**
  * The home page hero (Niko, 2026-11-29): the product lineup. One product is featured at a time, its own picture
@@ -16,7 +17,7 @@ import { PRODUCT_SPECS } from "@/lib/product-specs"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, SkyTecx: 0.05, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
+const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
 // The hero's order: TecxMap, Voltecx, VoiceTecx, CoreTecx, then the rest (Niko, 2026-12-02). The Products menu keeps its own order.
 const HERO_ORDER = ["tecxmap", "voltecx", "voicetecx", "coretecx", "alphatecx", "tecxwork"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
@@ -75,7 +76,6 @@ function usePrefersReducedMotion() {
 
 export function HeroLineup() {
   const { t, language } = useLanguage()
-  const lang = language === "zh" ? "zh" : "en"
   const products = HERO_PRODUCTS
   // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
   // its name, so the headline never repeats (Niko, 2026-11-29).
@@ -238,25 +238,15 @@ export function HeroLineup() {
     return () => window.removeEventListener("keydown", onKey)
   }, [step])
 
-  // The button is the product's own main action from its page (lib/product-specs.ts), so it also says where the
-  // product stands: Open the map (live), Download the beta, Talk about a pilot, Contact us.
-  const action = (id: string, href: string) => {
-    const c = PRODUCT_SPECS.find((p) => p.id === id)?.ctas.find((x) => x.primary)
-    if (!c) return { label: t("ph_read_more"), href }
-    // A file download (VoiceTecx's .dmg) is useless on a phone, so the button says Download now and opens the
-    // product page, where Mac and Windows each have their own button (Niko, 2026-12-06).
-    if (/\.(dmg|zip|exe|msi)(\?|$)/i.test(c.href)) return { label: t("hero_download_now"), href }
-    return { label: c.label[lang], href: c.href }
-  }
-
   // One slide's text: the intro's headline, or a product's name and line, and its one button.
   const pane = (i: number) => {
     const p = products[i - 1]
-    const a = p ? action(p.id, p.href) : { label: t("hero_intro_cta"), href: "#" }
-    const external = !/^[/#]/.test(a.href)
+    // every product's button opens its own page first, never a form, a booking page or a download; those are on the
+    // product page (Niko, 2026-12-22)
+    const a = p ? { label: t("ph_read_more"), href: localPath(p.href, language) } : { label: t("hero_intro_cta"), href: "#" }
     return (
       <div
-        className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-8 before:-inset-y-6 md:before:-inset-x-16 md:before:-inset-y-12 before:rounded-[56px] before:bg-[rgb(var(--hero-bg)/0.9)] before:blur-2xl before:content-['']"
+        className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-20 before:-inset-y-20 md:before:-inset-x-32 md:before:-inset-y-28 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.92)_0%,rgb(var(--hero-bg)/0.86)_45%,rgb(var(--hero-bg)/0.5)_72%,rgb(var(--hero-bg)/0)_100%)] before:content-['']"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
         onFocus={(e) => (e.target as HTMLElement).matches(":focus-visible") && setHeld(true)}
@@ -267,7 +257,7 @@ export function HeroLineup() {
         {p ? (
           <div className="max-w-md">
             <a
-              href={p.href}
+              href={localPath(p.href, language)}
               {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
             >
@@ -279,7 +269,7 @@ export function HeroLineup() {
                 />
               </span>
               <span
-                className="mt-2 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)] [--wm-h:2.5rem] md:[--wm-h:3.5rem]"
+                className="mt-3 md:mt-4 block text-sm md:text-base text-[rgb(var(--hero-fg)/0.75)] [--wm-h:2.5rem] md:[--wm-h:3.5rem]"
                 // starts under the logo's first letter, not under the drawing's margin (Niko, 2026-11-30)
                 style={{ paddingLeft: `calc(${WORDMARK_INSET[p.name] ?? 0} * var(--wm-h))` }}
               >
@@ -298,11 +288,10 @@ export function HeroLineup() {
             href={a.href}
             // the intro's "Explore" shows the first product (the Products section below is off, Niko 2026-11-30)
             onClick={!p ? (e) => { e.preventDefault(); feature(1) } : undefined}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className={pageButton(true)}
           >
             {a.label}
-            <span aria-hidden="true">{!p ? "→" : external ? "↗" : "→"}</span>
+            <span aria-hidden="true">→</span>
           </a>
           {/* One button per slide. A second "Contact us" beside it repeated on every slide and shifted as the main
               button's width changed; it was dropped (Niko, 2026-11-30). Contact stays at the bottom of the page. */}
@@ -314,7 +303,7 @@ export function HeroLineup() {
   return (
     <section
       ref={sectionRef}
-      className={`${userPaused || !onScreen ? "hero-paused " : ""}relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
+      className={`${userPaused || !onScreen ? "hero-paused " : ""}relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-3rem)] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
       {/* On phones the scenes fill the top of the frame and fade out before the text (the TecxMap island runs a little
           under it). On wider screens every scene fills the whole frame, its main subject on the right; what runs
@@ -370,8 +359,8 @@ export function HeroLineup() {
         className="absolute inset-0 flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {Array.from({ length: slides }, (_, i) => (
-          <div key={i} inert={i !== active} className="h-full w-full shrink-0 snap-start [scroll-snap-stop:always]">
-            <div className="container h-full px-5 md:px-8 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+          <div key={i} inert={i !== active} className="h-full w-full shrink-0 overflow-hidden snap-start [scroll-snap-stop:always]">
+            <div className="container h-full px-4 md:px-6 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
               {pane(i)}
             </div>
           </div>
@@ -384,7 +373,9 @@ export function HeroLineup() {
               screens level with the button, on phones just under it, in the bottom margin, since a phone's row is too
               narrow for both. */}
           <div
-            className="absolute z-10 right-5 bottom-3 md:right-[max(2rem,calc((100%-80rem)/2+2rem))] md:bottom-[66px] flex items-center gap-2 isolate before:absolute before:-z-10 before:-inset-x-5 before:-inset-y-4 before:rounded-full before:bg-[rgb(var(--hero-bg)/0.92)] before:blur-xl before:content-['']"
+            // the buttons are 44px tall (and the pause 44px wide) around smaller drawings, so the offsets are 8px less
+            // than where the drawings sit
+            className="absolute z-10 right-3 bottom-1 md:right-[max(1.5rem,calc((100%-80rem)/2+1.5rem))] md:bottom-[58px] flex items-center"
             role="group"
             aria-label={t("products")}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
@@ -403,19 +394,22 @@ export function HeroLineup() {
                     setStopped(true)
                   }}
                   onPointerEnter={(e) => e.pointerType === "mouse" && feature(i)}
-                  className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] ${
-                    on ? "w-10 bg-[rgb(var(--hero-fg)/0.2)]" : "w-1.5 bg-[rgb(var(--hero-fg)/0.35)] hover:bg-[rgb(var(--hero-fg)/0.6)]"
-                  }`}
+                  // each button has its own 44px-tall slot, so neighbouring tap targets never overlap
+                  className={`group grid h-11 shrink-0 place-items-center outline-none transition-all duration-300 ${on ? "w-11" : "w-5"}`}
                 >
-                  {on && (
-                    <span
-                      key={active}
-                      className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
-                      style={{ ["--hero-ms" as string]: `${slideMs}ms` }}
-                    />
-                  )}
-                  {/* a bigger, invisible tap target */}
-                  <span className="absolute -inset-3" aria-hidden="true" />
+                  <span
+                    className={`relative block h-1.5 rounded-full overflow-hidden transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#8c52ff] ${
+                      on ? "w-10 bg-[rgb(var(--hero-fg)/0.2)]" : "w-1.5 bg-[rgb(var(--hero-fg)/0.35)] group-hover:bg-[rgb(var(--hero-fg)/0.6)]"
+                    }`}
+                  >
+                    {on && (
+                      <span
+                        key={active}
+                        className={`absolute inset-0 origin-left bg-[#8c52ff] ${paused ? "" : "hero-progress"}`}
+                        style={{ ["--hero-ms" as string]: `${slideMs}ms` }}
+                      />
+                    )}
+                  </span>
                 </button>
               )
             })}
@@ -424,13 +418,15 @@ export function HeroLineup() {
                 type="button"
                 onClick={() => setUserPaused((v) => !v)}
                 aria-label={userPaused ? t("hero_play") : t("hero_pause")}
-                className="ml-2 grid h-7 w-7 place-items-center rounded-full border border-[rgb(var(--hero-fg)/0.25)] text-[rgb(var(--hero-fg)/0.8)] hover:border-[rgb(var(--hero-fg)/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff] [text-shadow:none]"
+                className="group grid h-11 w-11 shrink-0 place-items-center outline-none [text-shadow:none]"
               >
-                {userPaused ? (
-                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
-                ) : (
-                  <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" /></svg>
-                )}
+                <span className="grid h-7 w-7 place-items-center rounded-full border border-[rgb(var(--hero-fg)/0.25)] text-[rgb(var(--hero-fg)/0.8)] group-hover:border-[rgb(var(--hero-fg)/0.6)] group-focus-visible:ring-2 group-focus-visible:ring-[#8c52ff]">
+                  {userPaused ? (
+                    <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" /></svg>
+                  )}
+                </span>
               </button>
             )}
           </div>

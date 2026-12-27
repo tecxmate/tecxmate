@@ -4,15 +4,24 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { ThemedImage } from "@/components/themed-image"
 import { Search } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import type { BlogPost } from "@/lib/blog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
+import { formatPostDate } from "@/components/post-card"
+import { categoryLabel, ownNewsFirst } from "@/lib/blog-categories"
 
 interface BlogSidebarProps {
   currentPostSlug?: string
   excludeSlug?: string
+}
+
+// strings that have no key in the site dictionaries
+const SIDEBAR_STRINGS = {
+  en: { all: "All", noRecent: "No recent posts available." },
+  zh: { all: "全部", noRecent: "目前沒有最新文章。" },
 }
 
 export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) {
@@ -20,6 +29,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   const [searchQuery, setSearchQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const { language, t } = useLanguage()
+  const s = SIDEBAR_STRINGS[language === "zh" ? "zh" : "en"]
 
   useEffect(() => {
     async function fetchData() {
@@ -46,13 +56,13 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 
-  // Get recent posts (excluding current post, limit to 3)
+  // Recent posts: three, our own news first, without the one being read
   const excludeSlugValue = currentPostSlug || excludeSlug
-  const recentPosts = allPosts
+  const recentPosts = ownNewsFirst(allPosts)
     .filter(post => !excludeSlugValue || post.slug !== excludeSlugValue)
     .slice(0, 3)
 
@@ -61,7 +71,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
 
   if (loading) {
     return (
-      <div className="sticky top-24 space-y-6">
+      <div className="space-y-6">
         <div className="h-64 bg-muted animate-pulse rounded-lg"></div>
         <div className="h-64 bg-muted animate-pulse rounded-lg"></div>
       </div>
@@ -69,7 +79,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   }
 
   return (
-    <div className="sticky top-24 space-y-6">
+    <div className="space-y-6">
       {/* Search */}
       <div>
         <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
@@ -98,7 +108,7 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
                   variant="ghost"
                   className="w-full justify-start px-2"
                 >
-                  {category}
+                  {category === "All" ? s.all : categoryLabel(category, t)}
                 </Button>
               </Link>
             </li>
@@ -113,28 +123,28 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
           <ul className="space-y-4">
             {recentPosts.map((post) => (
               <li key={post.id}>
-                <Link href={`/blog/${post.slug}`} className="group flex gap-3">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md relative">
+                <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60 md:flex-col md:gap-2 lg:flex-row lg:gap-3">
+                  <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden md:w-full lg:w-24">
                     <ThemedImage srcDark={post.coverImageDark}
                       src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                       alt={post.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="64px"
+                      className="object-cover"
+                      sizes="(min-width: 1024px) 96px, (min-width: 768px) 25vw, 96px"
                       quality={75}
                       loading="lazy"
                     />
                   </div>
                   <div>
-                    <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
-                    <p className="text-xs text-muted-foreground">{post.date}</p>
+                    <h4 className="line-clamp-2 text-sm font-medium underline-offset-2 group-hover:underline">{post.title}</h4>
+                    <p className="text-xs text-muted-foreground">{formatPostDate(post.date, language)}</p>
                   </div>
                 </Link>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-muted-foreground">No recent posts available.</p>
+          <p className="text-sm text-muted-foreground">{s.noRecent}</p>
         )}
       </div>
     </div>

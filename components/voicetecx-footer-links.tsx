@@ -1,9 +1,10 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { Mail, Phone } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { company } from "@/lib/company"
+import { SkyTecxPhoneDownload } from "@/components/skytecx-phone-download"
 
 /** VoiceTecx support contacts (Niko, 2026-11-29): the company address and the Taiwan and Vietnam phone numbers. */
 export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
@@ -15,24 +16,28 @@ export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
 export function VoiceTecxFooterLinks() {
   const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
-    ["/products/voicetecx/pricing", "vtf_pricing"],
+    ["/products/voicetecx/support", "vtf_support"],
+    ["/products/voicetecx#specs", "vtf_specs"],
+    ["/products/voicetecx/whats-new", "vtf_new"],
+    ["/products/voicetecx#pricing", "vtf_pricing"],
     ["/products/voicetecx/terms", "vtf_terms"],
     ["/products/voicetecx/refund", "vtf_refund"],
     ["/products/voicetecx/privacy", "vtf_privacy"],
     ["/products/voicetecx/enterprise", "vtf_enterprise"],
   ]
   return (
-    <nav aria-label="SkyTecx" className="border-t border-border bg-muted">
+    <nav aria-label="VoiceTecx" className="border-t border-border bg-muted">
+      <SkyTecxPhoneDownload />
       <div className="container px-4 md:px-6 max-w-6xl py-6 flex flex-col gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/products/voicetecx" className="font-semibold text-foreground">SkyTecx</Link>
+          <Link href="/products/voicetecx" className="font-semibold text-foreground">VoiceTecx</Link>
           {links.map(([href, key]) => (
             <Link key={href} href={href} className="whitespace-nowrap text-muted-foreground hover:text-primary">{t(key)}</Link>
           ))}
         </div>
         {/* Two rows, each item kept on one line (Niko, 2026-11-29: "do not let it cut lines") */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-3 text-muted-foreground">
-          <span className="font-medium text-foreground">{t("vtf_support")}</span>
+          <span className="font-medium text-foreground">{t("vtf_contact")}</span>
           <a href={`mailto:${VOICETECX_SUPPORT_EMAIL}`} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-primary">
             <Mail className="h-4 w-4" aria-hidden="true" />
             {VOICETECX_SUPPORT_EMAIL}

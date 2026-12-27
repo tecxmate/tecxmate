@@ -1,11 +1,12 @@
+import { LANGUAGE_BOOT } from "@/lib/local-path"
+import { STALE_BUILD_RELOAD } from "@/lib/stale-build-reload"
+import { siteUrl } from "@/lib/site-url"
 import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { BackToTop } from "@/components/back-to-top"
-import { GoogleAnalytics } from "@/components/google-analytics"
-import { FirebaseAnalytics } from "@/components/firebase-analytics"
-import { GoogleTagManager } from "@/components/consent/google-tag-manager"
+import { Trackers } from "@/components/consent/trackers"
 import { ConsentProvider } from "@/components/consent/consent-provider"
 import { CookieConsent } from "@/components/consent/cookie-consent"
 import { Analytics } from '@vercel/analytics/react'
@@ -17,7 +18,7 @@ import { Sora } from "next/font/google"
 // The tecxmate wordmark. Only weight 700 is used; the rest of the site uses the system font.
 const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora", display: "swap" })
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 
 export async function generateMetadata(): Promise<Metadata> {
   // ISR-cached read so editable SEO doesn't force every page to render dynamically.
@@ -26,14 +27,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: {
     default: seo.title,
-    template: "%s | Tecxmate"
+    template: "%s | TECXMATE"
   },
   description: seo.description,
   generator: 'Next.js',
   keywords: generateCountryKeywords(seo.keywords),
-  authors: [{ name: 'Tecxmate', url: baseUrl }],
-  creator: 'Tecxmate',
-  publisher: 'Tecxmate',
+  authors: [{ name: 'TECXMATE', url: baseUrl }],
+  creator: 'TECXMATE',
+  publisher: 'TECXMATE',
   metadataBase: new URL(baseUrl),
   // New file names (not /icon.png) so browsers that cached the old X fetch the new mark.
   icons: {
@@ -64,13 +65,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.ogTitle,
     description: seo.ogDescription,
     url: baseUrl,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     locale: "en_US",
     alternateLocale: ["en_TW", "en_VN", "en_CN", "zh_TW", "zh_CN"],
     type: "website",
     images: [
       {
-        url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+        url: `${baseUrl}/graphics/tecxmate-share.png`,
         width: 1200,
         height: 630,
         alt: seo.ogTitle,
@@ -82,7 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
     card: "summary_large_image",
     title: seo.ogTitle,
     description: seo.twitterDescription,
-    images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+    images: [`${baseUrl}/graphics/tecxmate-share.png`],
     creator: seo.twitterCreator,
   },
   verification: {
@@ -126,6 +127,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={sora.variable} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_BOOT + ";" + STALE_BUILD_RELOAD }} />
         <meta name="language" content="English" />
         <meta name="geo.region" content="VN" />
         <meta name="geo.placename" content="Ho Chi Minh City" />
@@ -142,15 +144,12 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.googleapis.com" />
         <link rel="dns-prefetch" href="https://www.gstatic.com" />
         <link rel="preload" as="image" href="/graphics/tecxmate-logo-cropped.png" />
-        <link rel="alternate" type="application/rss+xml" title="Tecxmate Blog RSS Feed" href={`${baseUrl}/feed.xml`} />
+        <link rel="alternate" type="application/rss+xml" title="TECXMATE Blog RSS Feed" href={`${baseUrl}/feed.xml`} />
         <link rel="manifest" href="/manifest.webmanifest" />
       </head>
       <body>
         <ConsentProvider>
-          {/* Non-essential trackers below only load after cookie consent. */}
-          <GoogleTagManager />
-          <GoogleAnalytics />
-          <FirebaseAnalytics />
+          <Trackers />
           {/* Vercel Analytics is cookieless, so it needs no consent gate. Only on Vercel. */}
           {process.env.VERCEL && <Analytics />}
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

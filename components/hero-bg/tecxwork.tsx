@@ -16,7 +16,7 @@ type L = {
 }
 
 const PHONE: L = { w: 800, h: 860, stream: { y: 0, x0: 0, gate: 640, rows: [90, 210] }, board: { x: 40, y: 330, colW: 168, gap: 16, h: 480 } }
-const WIDE: L = { w: 1600, h: 880, stream: { y: 0, x0: 0, gate: 780, rows: [250, 400] }, board: { x: 860, y: 140, colW: 160, gap: 18, h: 600 } }
+const WIDE: L = { w: 1600, h: 880, stream: { y: 0, x0: 0, gate: 680, rows: [250, 400] }, board: { x: 760, y: 140, colW: 160, gap: 18, h: 600 } }
 
 const CV_W = 64
 const CV_H = 84
@@ -86,7 +86,8 @@ function Scene({ l, fit, className, id, still }: { l: L; fit: string; className:
   const resting = [2, 2, 2, 1]
   const slot = (k: number) => b.y + 70 + k * 80
   return (
-    <svg className={className} viewBox={`0 0 ${l.w} ${l.h}`} preserveAspectRatio={fit} aria-hidden="true">
+    // both edges fade out, so the stream and the board are never cut hard by the frame
+    <svg className={`${className} [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]`} viewBox={`0 0 ${l.w} ${l.h}`} preserveAspectRatio={fit} aria-hidden="true">
       <defs>
         <clipPath id={id}>
           <rect x={-200} y={0} width={gate + 200} height={l.h} />

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- SkyTecx's icon is the face •‿• itself, white on the app's dark pill (Niko, 2026-12-22: "this is our icon, use it
+       exactly"; the blue rounded-square version looked too much like another brand). Transparent around the pill. -->
+  <rect x="72" y="352" width="880" height="320" rx="160" fill="#1c1530"/>
+  <circle cx="322" cy="500" r="52" fill="#ffffff"/>
+  <circle cx="702" cy="500" r="52" fill="#ffffff"/>
+  <path d="M 430 520 Q 512 600 594 520" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+</svg>

@@ -1,13 +1,16 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ProductStoryPage } from "@/components/product-story-page"
 import { productSpec } from "@/lib/product-specs"
 import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const baseUrl = siteUrl()
 const spec = productSpec("tecxwork")!
 
+// Off the site (lib/features.ts HIDDEN_PRODUCTS, Niko 2026-12-23): next.config.mjs forwards this address home.
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: spec.name,
   description: spec.metaDescription,
   alternates: { canonical: `${baseUrl}/products/tecxwork` },
@@ -15,9 +18,9 @@ export const metadata: Metadata = {
     title: `${spec.name} · ${spec.sub.en}`,
     description: spec.metaDescription,
     url: `${baseUrl}/products/tecxwork`,
-    siteName: "Tecxmate",
+    siteName: "TECXMATE",
     type: "website",
-    images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],
+    images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630, alt: "TECXMATE" }],
   },
 }
 

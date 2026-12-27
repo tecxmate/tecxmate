@@ -1,0 +1,79 @@
+{
+  "slug": "owners-hiring",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "Job posts and fair applicant screening",
+    "zh": "職缺文案與公平的履歷篩選"
+  },
+  "summary": {
+    "en": "Write a job post with AI and screen résumés fairly: draft a clear job ad, then remove names, photos and ages before Claude compares each applicant with the job's requirements.",
+    "zh": "徵才文案怎麼寫、履歷怎麼篩才公平？用 AI 寫清楚的職缺說明，先拿掉姓名、照片和年齡，再請 Claude 依工作條件逐項比對每位應徵者。"
+  },
+  "seo": {
+    "title": {
+      "en": "AI for hiring: write a job post and screen résumés fairly",
+      "zh": "AI 徵才文案與履歷篩選：公平比對應徵者"
+    },
+    "description": {
+      "en": "Write a job description with AI and screen résumés fairly: remove names, photos and ages, then have Claude compare each applicant with the job's needs.",
+      "zh": "用 AI 寫徵才文案、篩選履歷：先拿掉姓名、照片和年齡，再請 Claude 依工作條件比對每位應徵者。"
+    },
+    "queries": {
+      "en": [
+        "ai job description generator",
+        "ai job description writer",
+        "ai resume screening",
+        "ai resume screening bias",
+        "job post template"
+      ],
+      "zh": [
+        "徵才文案",
+        "徵才文案範例",
+        "徵人文案",
+        "履歷篩選 ai",
+        "ats 履歷篩選"
+      ]
+    }
+  },
+  "who": {
+    "en": "Owners and team leads who hire without a full-time HR team",
+    "zh": "沒有專職人資、需要自己招募的老闆與主管"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Uploading PDF and Word files works on every plan.\n- The company's work account, because résumés hold personal data ([Privacy basics](/learn/privacy-basics)).\n- A person who makes every hiring decision. Claude prepares a reading aid, and the choice stays with you.",
+    "zh": "- 任何 Claude 方案。所有方案都能上傳 PDF 和 Word 檔。\n- 公司的企業帳號，因為履歷裡有個人資料（請看〈[工作上使用 AI 的隱私基本功](/learn/privacy-basics)〉）。\n- 由人做每一個錄取決定。Claude 幫你整理閱讀資料，挑人的是你。"
+  },
+  "body": {
+    "en": "In this recipe you use AI for hiring: you write a clear job post, then prepare applicants' résumés so that Claude compares them only against what the job needs. Removing names, photos and ages first keeps the comparison on skills and experience.\n\nTaiwan's Employment Service Act (就業服務法) Article 5 lists grounds an employer may not use to discriminate against job seekers, including gender, age, marital status, appearance (容貌、五官) and disability. The same article also covers what a recruitment notice may and may not say, including disclosing the pay range for jobs whose regular monthly wage is under NT$40,000. Read the [official text](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001) and confirm anything you are unsure of with your lawyer. This recipe is not legal advice.\n\n## Write the job post\n\n1. **List the facts first:** the duties, the must-have skills, the nice-to-have skills, the 行政區 where the job is, the hours and the pay range in 新臺幣.\n2. **Ask Claude for a draft** with those facts, in plain Traditional Chinese.\n3. **Ask Claude to flag wording that hints at a protected ground,** such as an age limit (\"30 歲以下\"), a gender preference or \"外型佳\". You read the flags and decide what to change.\n\n## Prepare the résumés\n\n4. **Make a copy of each résumé** and remove the name, photo, birth date or age, marital status, ID number, home address, phone and email. Replace the name with 應徵者 A, B, C.\n5. **Keep the key separate.** A short list matching A, B, C to real names stays on your own computer and never goes into the chat.\n6. **Upload the copies** to the company's work account. [Giving Claude your files](/learn/working-with-files) shows how; up to 20 files fit in one chat.\n\n## Compare against the job\n\n7. **Paste the prompt below.** It asks Claude to check each applicant against the must-have list, quote the line in the résumé that shows each skill, and write \"not shown\" when it finds nothing.\n8. **Check the evidence.** Open each résumé and find the quoted lines. Read the \"not shown\" entries yourself: people describe the same skill in different words, and a skill can hide in a project description.\n9. **Decide who to interview yourself.** Use the table as a reading aid. Ask the same interview questions to everyone you invite, and ask Claude to draft them from the job's requirements.\n\n## Keep it tidy\n\nWhen the hiring round ends, delete the chat and the copies you no longer need, and follow your company's rules for keeping applicant data. A one-page policy helps; see [A one-page AI policy for your company](/learn/owners-ai-policy).\n\nRelated: [A one-page AI policy for your company](/learn/owners-ai-policy) · [Reading a contract or supplier quote before you sign](/learn/owners-read-before-you-sign)",
+    "zh": "這個食譜教你用 AI 寫一則清楚的徵才文案，再把應徵者的履歷整理好，讓 Claude 只依照工作需要的條件做履歷篩選。先拿掉姓名、照片和年齡，比對的重點才會放在技能和經驗上。\n\n《就業服務法》第 5 條列出雇主不得用來歧視求職人的事由，包括性別、年齡、婚姻、容貌、五官和身心障礙等。同一條也規範了招募時哪些事不能做，包括經常性薪資未達新臺幣 4 萬元的職缺，要公開揭示薪資範圍。請閱讀[法規原文](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001)，不確定的地方請問律師。本食譜不是法律意見。\n\n## 寫職缺說明\n\n1. **先列出事實：** 工作內容、必備技能、加分技能、工作地點所在的行政區、工作時間，以及新臺幣薪資範圍。\n2. **請 Claude 依照這些事實寫草稿**，用白話的繁體中文。\n3. **請 Claude 標出可能涉及歧視事由的字眼**，例如年齡限制（「30 歲以下」）、性別偏好或「外型佳」。由你看過標示後決定怎麼改。\n\n## 整理履歷\n\n4. **每份履歷另存一份副本**，刪掉姓名、照片、出生日期或年齡、婚姻狀況、身分證字號、住址、電話和電子郵件。姓名改成應徵者 A、B、C。\n5. **對照表另外保存。** A、B、C 對應真實姓名的清單只放在你自己的電腦，不要貼進對話。\n6. **把副本上傳到公司的企業帳號。** 上傳方式請看〈[把檔案交給 Claude](/learn/working-with-files)〉；一個對話最多可以放 20 個檔案。\n\n## 依工作條件比對\n\n7. **貼上下面的提示詞。** 它會請 Claude 依必備條件逐項檢查每位應徵者，引用履歷中證明該技能的那一句，找不到就寫「未顯示」。\n8. **核對證據。** 打開每份履歷，找到被引用的句子。標示「未顯示」的部分請自己讀過：同一種技能，每個人的寫法不同，也可能藏在專案描述裡。\n9. **由你決定邀誰面試。** 把表格當作閱讀輔助。受邀的每個人都問同一組面試問題，問題可以請 Claude 依照工作條件起草。\n\n## 收尾\n\n這一輪招募結束後，刪掉對話和不再需要的副本，並依照公司保存應徵者資料的規定處理。有一頁的公司規範會更清楚，請看〈[公司的一頁 AI 使用規範](/learn/owners-ai-policy)〉。\n\n相關食譜：[公司的一頁 AI 使用規範](/learn/owners-ai-policy)・[簽約前先讀懂合約與供應商報價](/learn/owners-read-before-you-sign)"
+  },
+  "tryIt": {
+    "en": "Upload the anonymised résumés (應徵者 A, B, C…), then send:\n\n```\nWe are hiring a part-time bookkeeping assistant for our office in 新北市板橋區. The attached résumés are anonymised as 應徵者 A, B, C and so on.\n\nMust-have:\n1. At least one year of bookkeeping or accounts work\n2. Experience issuing or checking 統一發票\n3. Comfortable with Excel (sums, filters, pivot tables)\n\nNice to have:\n4. Experience with month-end closing\n5. Written English for supplier emails\n\nFor each applicant, make one table row with a column per requirement. In each cell, quote the line from the résumé that shows it, or write \"not shown\". Do not rank applicants, do not guess, and do not consider anything outside these five requirements, such as age, gender, school name or photos.\n\nAfter the table, list anything in the résumés that was hard to read.\n```",
+    "zh": "上傳去識別化的履歷（應徵者 A、B、C……），送出：\n\n```\n我們要徵一位兼職記帳助理，工作地點在新北市板橋區。附件的履歷已經去識別化，以應徵者 A、B、C 等代稱。\n\n必備條件：\n1. 至少一年記帳或帳務工作經驗\n2. 開立或核對統一發票的經驗\n3. 熟悉 Excel（加總、篩選、樞紐分析表）\n\n加分條件：\n4. 月結作業經驗\n5. 能用英文寫信給供應商\n\n每位應徵者做成表格的一列，每個條件一欄。每一格引用履歷中證明這項條件的句子，找不到就寫「未顯示」。不要排名、不要猜測，也不要考慮這五項條件以外的任何資訊，例如年齡、性別、學校名稱或照片。\n\n表格之後，列出履歷中難以判讀的地方。\n```"
+  },
+  "result": {
+    "en": "A good answer is one table with a row per applicant and a quoted line or \"not shown\" in every cell. Check it like this:\n\n- Every quote can be found word for word in the résumé.\n- The table has no ranking, score or \"best candidate\" line.\n- Nothing in it refers to age, gender, school name, looks or family.\n- The job post draft has the pay range in 新臺幣 and no wording that hints at a protected ground.",
+    "zh": "好的回覆是一張表，每位應徵者一列，每一格都有引用的句子或「未顯示」。這樣檢查：\n\n- 每一句引用都能在履歷中找到原文。\n- 表格沒有排名、分數或「最佳人選」。\n- 內容完全沒有提到年齡、性別、學校名稱、外表或家庭。\n- 職缺說明的草稿有新臺幣薪資範圍，也沒有涉及歧視事由的字眼。"
+  },
+  "mistake": {
+    "en": "Uploading the original résumés, photos and all, and asking \"pick the best three\". The answer can lean on details that have nothing to do with the job, and it puts personal data in the chat that you did not need to share. Remove identifying details first, compare against written requirements, and make the choice yourself.",
+    "zh": "把原始履歷連同照片一起上傳，請 Claude「挑出最好的三位」。這樣的回答可能受到和工作無關的細節影響，也把不必要的個人資料放進了對話。先拿掉可識別個人的資料，依照寫好的條件比對，再由你自己決定。"
+  },
+  "basics": [
+    "privacy-basics",
+    "working-with-files",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001",
+      "note": "就業服務法 (last amended 2025-01-20), Article 5: prohibited grounds of discrimination including gender, age, marital status, appearance and disability; recruitment rules including disclosing the pay range when the regular monthly wage is under NT$40,000"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "PDF and DOCX uploads; up to 20 files per chat"
+    }
+  ]
+}

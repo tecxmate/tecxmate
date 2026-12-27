@@ -1,0 +1,77 @@
+{
+  "slug": "students-cv-and-autobiography",
+  "track": "students",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "A 履歷 and 自傳 for your first job or internship",
+    "zh": "第一份工作或實習的履歷與自傳"
+  },
+  "summary": {
+    "en": "Use AI to write a resume (履歷) and 自傳 for your first job or internship in Taiwan: you give Claude the facts, it organises them, and nothing is invented.",
+    "zh": "用 AI 寫履歷和實習自傳：你提供真實經歷，Claude 幫你整理成清楚的履歷與自傳，不會替你編造任何成就。"
+  },
+  "who": {
+    "en": "Students applying for a first job, part-time job or internship",
+    "zh": "要找第一份工作、打工或實習的學生"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- Your real facts: school and department, courses, 專題, part-time jobs, clubs, volunteer work, skills and certificates, with dates.\n- The job post you are applying to.\n- The job site or form you will use, such as 104 or 1111, or the company's own form.",
+    "zh": "- 任何 Claude 方案都可以。\n- 你的真實資料：學校科系、修過的課、專題、打工、社團、志工、技能與證照，附上時間。\n- 你要應徵的職缺說明。\n- 你要用的求職網站或表單，例如 104、1111，或公司自己的表單。"
+  },
+  "body": {
+    "en": "This recipe shows how to use AI to write a 履歷 (resume) and 自傳 (short autobiography) for your first job or internship in Taiwan. You write down your real experiences, and Claude organises them into clear sections and a readable 自傳. The prompt tells Claude to add nothing of its own. Every line must be something you can explain in an interview.\n\n## Step 1: Write down your facts first\n\nBefore you open Claude, make a plain list with dates:\n\n1. School, department, year, expected graduation.\n2. Courses and a 專題 or term project related to the job.\n3. Part-time jobs (打工), internships, clubs (社團), volunteer work.\n4. Skills: languages, software, programming, with an honest level.\n5. Certificates and awards, with the issuer and year.\n\nFor each experience, add one detail: what you did, a problem you handled, or something you learned. Write it the way you would tell a friend. Rough notes are fine.\n\n## Step 2: Leave private details out\n\nLeave out your 身分證字號, your full home address and family details when you paste into Claude. Claude can format the 履歷 with placeholders such as [電話] and [Email], and you fill them in on the job site yourself. See [Privacy basics](/learn/privacy-basics).\n\n## Step 3: Ask Claude to organise, with no invented facts\n\nUse the prompt below with your list and the job post. The prompt asks Claude to use only your facts, to ask you questions when something is missing, and to mark gaps as [需要補充]. A good answer contains questions back to you, such as how many people your 社團 event served or which tools you used in the 專題.\n\nAnswer the questions with true facts. If you do not know a number, leave it out.\n\n## Step 4: Shape the 履歷 for the job\n\nA Taiwan 履歷 usually has basic information, education, experience, skills and certificates, and sometimes a photo and the job type you want. Job sites such as 104 and 1111 have their own fields, so you will copy sections into the form. Ask Claude to put the experiences most related to the job post first, with short lines that start with what you did.\n\n## Step 5: Write the 自傳\n\nA 自傳 is a short story about you, usually in a few paragraphs: your background in brief, what you learned at school, one or two experiences told with a concrete detail, why you want this job, and what you hope to learn. Follow any length the company or job site gives. Ask Claude to keep your own words and examples, and read it aloud: it should sound like you.\n\nFor a foreign company or an English post, ask for an English CV made from the same facts.\n\n## Step 6: Check every line\n\nRead each line and ask: is this true, and can I talk about it for one minute? Remove anything that sounds bigger than what happened. Check dates, names of schools and companies, and that the job title in the 自傳 matches the post. Ask a teacher, a career center or a friend to read it once.\n\nRelated: [Practising English conversation and writing](/learn/students-english-practice) · [Writing a report with AI and keeping it your own work](/learn/students-honest-writing)",
+    "zh": "這份食譜教你用 AI 寫第一份工作或實習用的履歷和自傳。你寫下自己真實的經歷，Claude 把它們整理成清楚的段落和好讀的自傳。指令要求 Claude 不加上任何你沒給的內容，每一行都必須是你在面試時講得出來的事。\n\n## 第一步：先寫下你的資料\n\n打開 Claude 之前，先列一份附時間的清單：\n\n1. 學校、科系、年級、預計畢業時間。\n2. 跟這份工作有關的課程和專題或期末專案。\n3. 打工、實習、社團、志工經驗。\n4. 技能：語言、軟體、程式，誠實寫出程度。\n5. 證照與獎項，附發證單位和年份。\n\n每一項經歷補一個細節：你做了什麼、處理過什麼問題，或學到什麼。像跟朋友聊天那樣寫就好，草草的筆記也沒關係。\n\n## 第二步：拿掉個人隱私資料\n\n貼進 Claude 之前，拿掉身分證字號、完整住址和家人資料。Claude 可以用 [電話]、[Email] 這類欄位排版，你再到求職網站上自己填。請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第三步：請它整理，不准編造\n\n把清單、職缺說明和下面的指令一起貼上。這段指令要求 Claude 只用你給的資料，缺資料時先問你，缺口標成 [需要補充]。好的回答會反問你問題，例如社團活動服務了多少人，或專題用了哪些工具。\n\n用真實的資料回答。不知道數字，就不要寫。\n\n## 第四步：依職缺調整履歷\n\n台灣的履歷通常有基本資料、學歷、經歷、技能與證照，有時還有照片和希望職類。104、1111 這類求職網站有自己的欄位，你會把各段複製到表單裡。請 Claude 把跟職缺最相關的經歷排在前面，每一行用你做了什麼開頭、寫短一點。\n\n## 第五步：寫自傳\n\n自傳是一篇關於你的短文，通常是幾段：簡單的成長背景、在學校學到什麼、用具體細節講一兩段經歷、為什麼想做這份工作、希望學到什麼。公司或求職網站有字數規定，就照規定。請 Claude 保留你自己的說法和例子，寫完唸出來聽：應該聽起來像你。\n\n應徵外商或英文職缺，就請它用同一份資料做英文版 CV。\n\n## 第六步：每一行都檢查\n\n每一行都問自己：這是真的嗎？我能講一分鐘嗎？聽起來比實際情況誇大的，就刪掉。檢查日期、學校和公司名稱，以及自傳裡寫的職稱跟職缺是否一致。請老師、學校職涯中心或朋友幫你看一次。\n\n相關食譜：[練習英文口說與寫作](/learn/students-english-practice) · [用 AI 寫報告，作品仍是你自己的](/learn/students-honest-writing)"
+  },
+  "tryIt": {
+    "en": "Paste your list of facts and the job post below the prompt.\n\n```\nHelp me write a 履歷 and a 自傳 for this job post in Taiwan. Write in Traditional Chinese.\nRules:\n- Use only the facts I give you. Do not add achievements, numbers, skills or titles.\n- Before you write, ask me up to five questions about details that would make my experiences clearer.\n- Mark any missing information as [需要補充].\n- Use placeholders for contact details: [電話], [Email].\nThen give:\n1. A 履歷 with sections: 基本資料, 學歷, 經歷, 技能與證照. Put the experiences most related to the job first, in short lines that start with what I did.\n2. A 自傳 of four short paragraphs in plain words, using my own examples.\n\nJob post:\n[paste the job post]\n\nMy facts:\n[paste your list]\n```",
+    "zh": "把你的資料清單和職缺說明貼在指令下面。\n\n```\n請幫我針對這個台灣的職缺寫履歷和自傳，用繁體中文。\n規則：\n- 只用我給你的資料。不要加上任何成就、數字、技能或頭銜。\n- 動筆之前，先問我最多五個問題，問能讓我的經歷更清楚的細節。\n- 缺少的資訊標成 [需要補充]。\n- 聯絡方式用 [電話]、[Email] 代替。\n接著提供：\n1. 履歷，分成：基本資料、學歷、經歷、技能與證照。跟職缺最相關的經歷放前面，每行簡短，用我做了什麼開頭。\n2. 自傳，四段短文，用白話，用我自己的例子。\n\n職缺說明：\n[貼上職缺說明]\n\n我的資料：\n[貼上你的清單]\n```"
+  },
+  "result": {
+    "en": "First a few questions back to you, then a 履歷 in clear sections with the most relevant experience first, a short 自傳 in plain words that uses your own examples, and [需要補充] wherever a fact is missing. Check it line by line against your list: every achievement, number and skill should be one you wrote down and can talk about.",
+    "zh": "先反問你幾個問題，再給你分段清楚、最相關經歷排前面的履歷，加上一篇用白話、用你自己例子寫的短自傳，缺資料的地方標著 [需要補充]。查證方式：逐行對照你的清單，每個成就、數字和技能，都應該是你寫過、講得出來的。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking Claude to write a strong 自傳 with no facts, then sending a story full of leadership and results that never happened. An interviewer will ask about them. Give Claude your real list, tell it to invent nothing, and delete every line you cannot explain.",
+    "zh": "最常見的錯誤，是什麼資料都沒給，就請 Claude 寫一篇很厲害的自傳，結果交出一篇充滿領導經驗和成果、但從沒發生過的故事。面試官一定會問。把真實的清單給 Claude，要求它不准編造，講不出來的句子一律刪掉。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "note": "Claude can produce content with no basis in fact; check high-stakes output"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI resume for students: a 履歷 and 自傳 in Taiwan",
+      "zh": "AI 履歷與自傳：學生實習、第一份工作"
+    },
+    "description": {
+      "en": "Use AI to write a resume and 自傳 for a first job or internship in Taiwan. You give Claude real facts; it organises them and invents nothing.",
+      "zh": "用 AI 寫履歷和實習自傳：提供真實經歷，Claude 幫你整理，不編造成就。附可直接複製的指令。"
+    },
+    "queries": {
+      "en": [
+        "ai resume for students",
+        "ai cv for students",
+        "ai resume for college students",
+        "ai internship resume",
+        "ai cover letter for internship",
+        "ai resume builder for high school students"
+      ],
+      "zh": [
+        "ai 履歷",
+        "ai 自傳",
+        "ai 自傳 生成",
+        "ai 履歷 prompt",
+        "實習 自傳 怎麼 寫",
+        "實習 履歷 自傳 範例",
+        "履歷 自傳 ai"
+      ]
+    }
+  }
+}

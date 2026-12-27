@@ -60,9 +60,10 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 
 - Only verified facts. No amounts, dates or customer names we cannot show.
 - The legal name is TECXMATE COMPANY LIMITED; "TECXMATE" in running text. No ® or ™.
-- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, VoiceTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko,
+- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; the app was briefly named SkyTecx, 2026-12-20 to 2026-12-27; Sky is the character in the notch and the pill, never the product's name), CoreTecx. TecxWork is off the site (Niko, 2026-12-23): do not name it. AlphaTecx is hidden from the site (Niko,
   2026-12-05): leave it out of new posts and the boilerplate.
 - Never say we work with 數位發展部. BizMap: name sources, never methods.
+- No slogans and no AI-sounding filler (Niko, 2026-12-22). In Chinese, never 打造、賦能、助力、一站式、全方位、無縫、引領未來 or 開啟…新時代; use plain verbs such as 開發、做、建置. In English, never "unlock", "empower", "seamless", "game-changer" or "the future of". No em dashes, no hashtags in posts, no lists of three adjectives for rhythm.
 - No "X, not Y" constructions. English and Traditional Chinese, each written natively, not translated word for word.
   No Vietnamese.
 - No partner logo without the partner's written permission.
@@ -70,13 +71,13 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 ## About TECXMATE (boilerplate)
 
 **EN.** TECXMATE builds AI products for businesses in Taiwan: BizMap (Taiwan Business Map), Voltecx (AI-driven power
-electronics and PCB simulator), VoiceTecx (on-device dictation for Mac), CoreTecx (enterprise AI on your own servers)
-and TecxWork (job board and applicant tracking). Learn more at www.tecxmate.com.
+electronics and PCB simulator), VoiceTecx (on-device dictation for Mac) and CoreTecx (enterprise AI on your own servers).
+Learn more at www.tecxmate.com.
 
-**中文.** TECXMATE 為臺灣企業打造 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）、CoreTecx（部署於自有伺服器的企業 AI）與 TecxWork（求職平台與招募管理）。了解更多：www.tecxmate.com。
+**中文.** TECXMATE 為臺灣企業開發 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）與 CoreTecx（部署於自有伺服器的企業 AI）。了解更多：www.tecxmate.com。
 
 ## Publishing a post
 
-Posts live in `content/news/posts.json`, one entry per post with `en` and `zh` versions (title, deck, HTML body), a
-date, a category (Our Stories, Our Products or Industry News) and a cover image in `public/news/`. A new post is a pull
+Posts live in `content/news`, one JSON file per post named after its `slug`, with `en` and `zh` versions (title, deck,
+Markdown body; see docs/PAGE_EDITOR.md for pictures), an author (Nikolas Doan / 段皇方), a date, a category (Our Stories, Our Products or Industry News) and a cover image in `public/news/`. A new post is a pull
 request: preview it, then it goes live with the next deploy. There is no WordPress (removed 2026-12-01).

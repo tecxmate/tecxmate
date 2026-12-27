@@ -1,7 +1,7 @@
 "use client"
 
 import ReactMarkdown from "react-markdown"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { useLanguage } from "@/components/language-provider"
 import { VOICETECX_LEGAL, type LegalDoc } from "@/lib/voicetecx-legal"
 
@@ -25,7 +25,7 @@ export function VoiceTecxLegalContent({ doc }: { doc: LegalDoc }) {
           <Link
             key={t.doc}
             href={`/products/voicetecx/${t.doc}`}
-            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium border transition-colors ${
+            className={`whitespace-nowrap rounded-[8px] px-4 py-1.5 text-sm font-medium border transition-colors ${
               t.doc === doc ? "bg-primary text-white border-primary" : "bg-card text-foreground border-border hover:border-primary"
             }`}
           >
@@ -33,6 +33,9 @@ export function VoiceTecxLegalContent({ doc }: { doc: LegalDoc }) {
           </Link>
         ))}
       </nav>
+      <p className="mb-8 border-l-4 border-primary pl-4 text-muted-foreground">
+        {lang === "zh" ? "VoiceTecx 和 SkyTecx 是同一個 App。目前的版本仍顯示 SkyTecx，這份文件也使用這個名稱。" : "VoiceTecx and SkyTecx are the same app. The current version still shows the name SkyTecx, and so does this document."}
+      </p>
       <article className="prose prose-lg dark:prose-invert max-w-none">
         <ReactMarkdown>{VOICETECX_LEGAL[doc][lang]}</ReactMarkdown>
       </article>

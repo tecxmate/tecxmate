@@ -1,0 +1,80 @@
+{
+  "slug": "factory-spec-sheet-compare",
+  "track": "factory",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Two spec sheets compared in one table",
+    "zh": "兩份規格書整理成一張比較表"
+  },
+  "summary": {
+    "en": "How to compare two datasheets with AI: upload both PDFs, get one comparison table with units converted and a page number for every value, and missing values marked as missing.",
+    "zh": "兩份規格書怎麼比較：把兩份 datasheet PDF 交給 Claude，整理成一張比較表，單位統一換算、每個數值都標出頁碼，規格書沒寫的就標「未列出」。"
+  },
+  "who": {
+    "en": "Engineers, purchasing and quality staff who choose between two parts or suppliers",
+    "zh": "要在兩個零件或兩家供應商之間做選擇的工程、採購與品保人員"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- The two datasheets as PDF. Claude reads tables and drawings in PDFs of 100 pages or fewer; longer PDFs are read as text only.\n- **Create and edit files** turned on in Settings > Capabilities if you want the table as an Excel file. On Team and Enterprise, an owner manages it.\n- To practise, the two sample files linked in step 1.",
+    "zh": "- 任何 Claude 方案都可以。\n- 兩份規格書的 PDF。100 頁以內的 PDF，Claude 會讀表格和圖；超過 100 頁只讀文字。\n- 想拿到 Excel 檔，要在 Settings > Capabilities 開啟 **Create and edit files**。Team 和 Enterprise 由 Owner 管理。\n- 想先練習，可以下載第一步裡的兩個範例檔。"
+  },
+  "body": {
+    "en": "This recipe shows how to compare two datasheets with AI and get one spec comparison table. Every value carries the page it came from, units are converted to one system, and anything a datasheet does not state is marked as missing. You check the table against the PDFs in a few clicks per row.\n\n## Step 1: Get the right pages\n\nUse the maker's latest datasheet for each part and note its revision or date. If a datasheet is long, keep only the pages with the electrical, mechanical and environmental tables. Claude reads tables and drawings in PDFs of 100 pages or fewer. See [Giving Claude your files](/learn/working-with-files).\n\nTo practise, download [spec-sample-a.csv](/learn/samples/spec-sample-a.csv) and [spec-sample-b.csv](/learn/samples/spec-sample-b.csv). They stand in for two fan datasheets, made up for this recipe. Each row has a 頁碼 column, so you can practise the page check. Sample B uses imperial units, so you also practise conversions.\n\n## Step 2: Choose the target units first\n\nDecide the units your team uses before you ask. For the sample: A, mm, g, °C, Pa and m³/min. Write them in the request. If you leave this to Claude, the table may mix units from row to row.\n\n## Step 3: Ask for page numbers and a missing marker\n\nAsk for three rules in the table:\n\n1. Every value has the PDF page it came from. Anthropic's help page says to use the page numbers your PDF viewer shows, which can differ from the numbers printed on the page.\n2. A converted value keeps the original value next to it, such as 74.7 Pa beside 0.30 inH2O.\n3. A value the datasheet does not state is written as \"Missing\". Claude must never fill it in from memory, from the other datasheet or from a typical value.\n\nAlso ask for test conditions. Makers can measure noise and airflow under different conditions, and then the two numbers do not compare directly. Ask Claude to list each condition with its page, and to say when conditions differ.\n\n## Step 4: Check the table\n\n1. Open each PDF on the cited page for three or four rows, and look at the value.\n2. Recalculate one conversion yourself. 68.5 CFM × 0.02832 = 1.94 m³/min.\n3. Read every \"Missing\" row. If the value is in the PDF after all, tell Claude which page and ask it to correct the row.\n4. Check the rows that decide your choice twice.\n\nSee [Checking an answer before you trust it](/learn/checking-answers) for this routine.\n\n## Step 5: Share the table\n\nAsk for an Excel file if your team works in Excel. Put the datasheet revisions and your check date at the top. If you use the table in a supplier meeting, keep pricing and your own customer's name in a separate file.\n\nRelated: [A clean BOM with a cost roll-up](/learn/factory-bom-cost-rollup) · [RFQs and delay notices to Japanese and German suppliers](/learn/factory-supplier-rfq-email)",
+    "zh": "這份食譜教你用 AI 比較兩份規格書（datasheet），整理成一張規格比較表。每個數值都附上出處頁碼，單位統一換算，規格書沒寫的項目標成「未列出」。核對時，每一列只要翻到那一頁看一下。\n\n## 第一步：準備正確的頁面\n\n每個零件都用原廠最新版的規格書，記下版次或日期。規格書很長的話，只留下電氣、機構和環境規格表那幾頁。100 頁以內的 PDF，Claude 會讀表格和圖。請看[把檔案交給 Claude](/learn/working-with-files)。\n\n想先練習，可以下載 [spec-sample-a.csv](/learn/samples/spec-sample-a.csv) 和 [spec-sample-b.csv](/learn/samples/spec-sample-b.csv)。這兩個檔案代表兩份風扇規格書，內容是為這份食譜編的。每一列都有「頁碼」欄，可以練習核對頁碼。範例 B 用英制單位，可以順便練習換算。\n\n## 第二步：先決定要換算成哪些單位\n\n發問前先決定團隊用的單位。以範例來說：A、mm、g、°C、Pa 和 m³/min。把它們寫進請求裡。交給 Claude 自己決定的話，表格裡每一列的單位可能都不一樣。\n\n## 第三步：要求頁碼和「未列出」標記\n\n在請求裡寫明三條規則：\n\n1. 每個數值都標出它在 PDF 的第幾頁。Anthropic 的說明頁提醒，要用 PDF 閱讀器顯示的頁碼，它可能和頁面上印的頁碼不同。\n2. 換算過的數值，旁邊保留原值，例如 74.7 Pa 旁邊寫 0.30 inH2O。\n3. 規格書沒寫的數值一律寫「未列出」。不可以憑印象、從另一份規格書或用常見值補上。\n\n也請它列出測試條件。各家量測噪音和風量的條件可能不同，這時兩個數字就不能直接比較。請 Claude 列出每一項條件和頁碼，條件不同時要說明。\n\n## 第四步：核對表格\n\n1. 挑三、四列，打開 PDF 翻到標示的頁碼，看數值是否一致。\n2. 自己重算一個換算：68.5 CFM × 0.02832 = 1.94 m³/min。\n3. 每一列「未列出」都看一次。如果其實在 PDF 裡找得到，告訴 Claude 在哪一頁，請它更正。\n4. 會決定你選哪一個的那幾列，檢查兩次。\n\n這套查證步驟，請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第五步：分享表格\n\n團隊習慣用 Excel，就請它產生 Excel 檔。在最上方寫上兩份規格書的版次和你核對的日期。要拿到供應商會議上用，價格和你自己客戶的名稱放在另一個檔案。\n\n相關食譜：[整理 BOM 並計算成本](/learn/factory-bom-cost-rollup) · [寫給日本與德國供應商的詢價與交期信](/learn/factory-supplier-rfq-email)"
+  },
+  "tryIt": {
+    "en": "Upload both datasheets (or the two sample files) and send this in a new chat.\n\n```\nThese are the datasheets of two fans we are comparing: FX-A120 (first file) and KB-4712 (second file).\nMake one comparison table.\n\nRules:\n1. Use these units: V DC, A, W, mm, g, rpm, m³/min, Pa, dB(A), °C, h.\n2. Convert every value to these units. Show the converted value and, next to it, the value as printed.\n3. For every value, give the page it came from: the PDF page number in the viewer. For the CSV samples, use the 頁碼 column.\n4. If a datasheet does not state a value, write \"Missing\". Do not estimate it, and do not take it from the other datasheet.\n5. Match items with different names (for example 最大風量 and Max. airflow) and list any item you could not match.\n6. Under the table, list the test conditions each datasheet gives for airflow, pressure and noise, with pages, and say where they differ.\n7. Show the conversion factors you used.\n```",
+    "zh": "上傳兩份規格書（或兩個範例檔），在新對話中送出。\n\n```\n這是我們正在比較的兩款風扇規格書：FX-A120（第一個檔案）和 KB-4712（第二個檔案）。\n請整理成一張比較表。\n\n規則：\n1. 使用這些單位：V DC、A、W、mm、g、rpm、m³/min、Pa、dB(A)、°C、h。\n2. 每個數值都換算成這些單位。顯示換算後的數值，旁邊列出規格書上的原值。\n3. 每個數值都標出出處頁碼：PDF 閱讀器顯示的頁碼。範例 CSV 請用「頁碼」欄。\n4. 規格書沒寫的數值，寫「未列出」。不可以估計，也不可以拿另一份規格書的數值。\n5. 名稱不同的項目要對起來（例如「最大風量」和「Max. airflow」），對不起來的項目另外列出。\n6. 在表格下方，列出兩份規格書對風量、靜壓和噪音的測試條件和頁碼，並說明哪裡不同。\n7. 列出你用的換算係數。\n```"
+  },
+  "result": {
+    "en": "For the two sample files, the table should match this one (rounded):\n\n| Item | Unit | FX-A120 | Page | KB-4712 (converted) | KB-4712 as printed | Page |\n|---|---|---|---|---|---|---|\n| Rated voltage | V DC | 24 | 1 | 24 | 24 VDC | 1 |\n| Rated current | A | 0.25 | 1 | 0.23 | 230 mA | 1 |\n| Power | W | 6.0 | 1 | 5.5 | 5.5 W | 1 |\n| Size | mm | 120 x 120 x 25 | 1 | 119.9 x 119.9 x 24.9 | 4.72 x 4.72 x 0.98 in | 1 |\n| Weight | g | 150 | 1 | 150.3 | 5.3 oz | 1 |\n| Speed | rpm | 3000 | 2 | 2800 | 2800 RPM | 2 |\n| Max. airflow | m³/min | 1.90 | 2 | 1.94 | 68.5 CFM | 2 |\n| Max. static pressure | Pa | 85 | 2 | 74.7 | 0.30 inH2O | 2 |\n| Noise | dB(A) | 38 | 2 | 36.5 | 36.5 dBA | 2 |\n| Operating temperature | °C | -10 ~ 70 | 3 | -10 ~ 70 | 14 ~ 158 °F | 3 |\n| Protection rating | | IP54 | 3 | Missing | | |\n| Life (L10, 40 °C) | h | Missing | | 60000 | 60000 h | 3 |\n\nBelow it: the conversion factors (1 CFM = 0.02832 m³/min, 1 inH2O = 249.1 Pa, 1 in = 25.4 mm, 1 oz = 28.35 g) and a note that the samples give no test conditions for airflow and noise. Check it by finding the two \"Missing\" rows and recalculating one conversion.",
+    "zh": "用兩個範例檔，表格應該和下面這張一致（已四捨五入）：\n\n| 項目 | 單位 | FX-A120 | 頁碼 | KB-4712（換算後） | KB-4712 原值 | 頁碼 |\n|---|---|---|---|---|---|---|\n| 額定電壓 | V DC | 24 | 1 | 24 | 24 VDC | 1 |\n| 額定電流 | A | 0.25 | 1 | 0.23 | 230 mA | 1 |\n| 消耗功率 | W | 6.0 | 1 | 5.5 | 5.5 W | 1 |\n| 尺寸 | mm | 120 x 120 x 25 | 1 | 119.9 x 119.9 x 24.9 | 4.72 x 4.72 x 0.98 in | 1 |\n| 重量 | g | 150 | 1 | 150.3 | 5.3 oz | 1 |\n| 轉速 | rpm | 3000 | 2 | 2800 | 2800 RPM | 2 |\n| 最大風量 | m³/min | 1.90 | 2 | 1.94 | 68.5 CFM | 2 |\n| 最大靜壓 | Pa | 85 | 2 | 74.7 | 0.30 inH2O | 2 |\n| 噪音 | dB(A) | 38 | 2 | 36.5 | 36.5 dBA | 2 |\n| 工作溫度 | °C | -10 ~ 70 | 3 | -10 ~ 70 | 14 ~ 158 °F | 3 |\n| 防護等級 | | IP54 | 3 | 未列出 | | |\n| 壽命（L10，40 °C） | h | 未列出 | | 60000 | 60000 h | 3 |\n\n表格下方有換算係數（1 CFM = 0.02832 m³/min、1 inH2O = 249.1 Pa、1 in = 25.4 mm、1 oz = 28.35 g），並說明範例沒有提供風量和噪音的測試條件。查證方式：找到兩列「未列出」，再自己重算一個換算。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking for \"a comparison\" without page numbers or a missing marker. Claude may then fill a gap with a typical value, and nobody can tell which numbers came from the datasheet. Ask for a page for every value and \"Missing\" for every gap.",
+    "zh": "最常見的錯誤，是只說「幫我比較」，沒有要求頁碼和「未列出」。這樣 Claude 可能會用常見值補空格，之後沒人分得出哪些數字真的來自規格書。要求每個數值都附頁碼，空缺一律寫「未列出」。"
+  },
+  "sample": "/learn/samples/spec-sample-a.csv",
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "writing-a-clear-request"
+  ],
+  "seo": {
+    "title": {
+      "en": "AI datasheet comparison: two spec sheets in one table",
+      "zh": "AI 規格書比較：兩份 datasheet 整理成一張表"
+    },
+    "description": {
+      "en": "Compare two datasheets with Claude: one table with units converted, a page number for every value, and missing values marked as missing.",
+      "zh": "用 Claude 比較兩份規格書：單位統一換算、每個數值附頁碼，沒寫的標「未列出」。"
+    },
+    "queries": {
+      "en": [
+        "datasheet comparison tool",
+        "ai datasheet parser",
+        "ai data sheet reader",
+        "technical comparison sheet format in excel",
+        "specification comparison sheet",
+        "product comparison sheet excel template"
+      ],
+      "zh": [
+        "規格書",
+        "規格書 英文",
+        "規格書 格式",
+        "材料 規格 比較表"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "PDF, CSV, XLSX upload; text and visual elements in PDFs of 100 pages or fewer, text only from 101 to 1000 pages; use the PDF viewer's page numbers"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "Code execution and file creation on all plans; Settings > Capabilities; Team and Enterprise owners manage it in Organization settings > Capabilities"
+    }
+  ]
+}

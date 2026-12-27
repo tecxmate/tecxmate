@@ -67,7 +67,7 @@ function ChatbotEditor() {
   const [status, setStatus] = useState<Status>({ kind: "idle" })
 
   useEffect(() => {
-    fetch("/api/content", { cache: "no-store" })
+    authedFetch("/api/admin/content", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: SiteContent | null) => {
         if (data?.chatbot) setBot(data.chatbot)

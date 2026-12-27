@@ -1,0 +1,87 @@
+{
+  "slug": "owners-ai-policy",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "A one-page AI policy for your company",
+    "zh": "公司的一頁 AI 使用規範"
+  },
+  "summary": {
+    "en": "Write a company AI policy with Claude: one page that lists the approved accounts, four data classes and the rules for personal data, ready to share with your team.",
+    "zh": "公司的 AI 使用規範怎麼寫？請 Claude 幫你寫一頁規範：核准使用的帳號、四種資料分級，以及個人資料的規則，寫好就能發給同事。"
+  },
+  "seo": {
+    "title": {
+      "en": "AI policy template: a one-page company AI policy",
+      "zh": "企業 AI 使用規範範本：一頁就夠的公司規範"
+    },
+    "description": {
+      "en": "Write a company AI policy with Claude: a one-page AI acceptable use policy with approved accounts, four data classes and rules for personal data.",
+      "zh": "用 Claude 寫公司 AI 使用規範：一頁列出核准帳號、四種資料分級和個人資料規則，寫好就能發給同事。"
+    },
+    "queries": {
+      "en": [
+        "ai policy template",
+        "ai policy template for companies",
+        "company ai policy example",
+        "ai acceptable use policy",
+        "ai acceptable use policy for employees"
+      ],
+      "zh": [
+        "ai 使用規範",
+        "企業 ai 使用規範",
+        "公司 ai 使用規範",
+        "生成式 ai 使用規範",
+        "生成式 ai 使用指引"
+      ]
+    }
+  },
+  "who": {
+    "en": "Owners and managers of small companies whose staff already use AI tools",
+    "zh": "同事已經在用 AI 工具的中小企業老闆與主管"
+  },
+  "needs": {
+    "en": "- Any Claude plan to draft the policy.\n- A list of the AI tools and accounts your team uses today.\n- The [Privacy basics](/learn/privacy-basics) lesson, which explains personal plans, work plans and incognito chats.\n- Your lawyer's review if the company handles a lot of personal data.",
+    "zh": "- 任何 Claude 方案都能用來起草規範。\n- 團隊目前在用的 AI 工具和帳號清單。\n- 〈[工作上使用 AI 的隱私基本功](/learn/privacy-basics)〉這一課，裡面說明了個人方案、企業方案和無痕對話。\n- 如果公司處理大量個人資料，請律師審閱。"
+  },
+  "body": {
+    "en": "In this recipe you decide a few rules, then ask Claude to write them up as a one-page company AI policy your team can read in five minutes. One page is enough for most small companies: which accounts to use, which data may go where, and who checks the output.\n\n## Decide the accounts\n\n1. **List the tools in use today.** Ask the team. Write down each tool and whether people use a personal or a company account.\n2. **Choose the account for company data.** Anthropic treats personal plans (Free, Pro, Max, Ultra) and work plans differently. Claude for Work (Team and Enterprise) and the API run under Anthropic's Commercial Terms, where the personal training choice does not apply. [Privacy basics](/learn/privacy-basics) explains the details. A simple rule: company data goes into the company's work account; personal accounts are for personal tasks.\n\n## Set four data classes\n\n3. **Sort your information into four classes,** each with one rule:\n   - **公開 Public:** the website, published price lists, brochures. Any approved tool.\n   - **內部 Internal:** meeting notes, internal reports, draft plans. The company work account only.\n   - **機密 Confidential:** contracts, unpublished prices, financial statements, supplier terms. The company work account, only the part the task needs, and a manager's OK for anything that leaves the company.\n   - **個人資料 Personal data:** anything about customers, applicants or staff.\n4. **Write the personal data rules.** Taiwan's Personal Data Protection Act (個人資料保護法) covers information such as names, birth dates, ID numbers, contact details, medical records and financial status ([official text](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)). Rules that fit most teams:\n   - Never paste 身分證字號, passwords, API keys or bank logins.\n   - Remove phone numbers, addresses and other details the task does not need.\n   - Replace names with \"Customer A\" when the name adds nothing.\n   - Use an incognito chat for a one-off sensitive question.\n   Ask your lawyer to confirm the rules if you hold a lot of personal data. This recipe is not legal advice.\n\n## Set the output rule\n\n5. **A person checks before anything goes out.** Prices, contract terms and anything sent to a customer are checked by the person who sends them ([Checking an answer before you trust it](/learn/checking-answers)).\n\n## Draft and roll it out\n\n6. **Paste the prompt below** with your decisions filled in.\n7. **Read it as a new employee would.** Every rule should be clear without asking you. Ask Claude to shorten anything longer than one page.\n8. **Share it and give one example per class,** in the team LINE group or at onboarding.\n9. **Review it when tools change,** and at least twice a year.\n\nSome companies need AI that runs entirely on their own servers, for example for factory or medical data. CoreTecx and VoiceTecx Enterprise, from TECXMATE, are built for that kind of setup.\n\nRelated: [Keeping your team's AI costs in check](/learn/owners-ai-costs) · [Job posts and fair applicant screening](/learn/owners-hiring)",
+    "zh": "這個食譜教你先決定幾條規則，再請 Claude 寫成一頁公司 AI 使用規範，同事五分鐘就能讀完。大多數中小企業有一頁就夠：用哪個帳號、哪些資料可以放到哪裡、產出由誰檢查。\n\n## 決定使用的帳號\n\n1. **列出目前在用的工具。** 問問團隊，寫下每個工具，以及大家用的是個人帳號還是公司帳號。\n2. **決定公司資料用哪個帳號。** Anthropic 對個人方案（Free、Pro、Max、Ultra）和企業方案的處理方式不同。Claude for Work（Team 和 Enterprise）以及 API 適用 Anthropic 的商業條款，個人方案的訓練選項不適用。細節請看〈[工作上使用 AI 的隱私基本功](/learn/privacy-basics)〉。簡單的原則：公司資料放公司的企業帳號，個人帳號只處理個人的事。\n\n## 訂出四種資料分級\n\n3. **把資料分成四級，** 每一級一條規則：\n   - **公開：** 官網、已公開的價目表、型錄。任何核准的工具都可以用。\n   - **內部：** 會議紀錄、內部報告、計畫草稿。只能用公司的企業帳號。\n   - **機密：** 合約、未公開的價格、財務報表、供應商條件。只能用公司的企業帳號，只放工作需要的部分；要傳到公司外的內容，須經主管同意。\n   - **個人資料：** 任何關於客戶、應徵者或員工的資料。\n4. **寫下個人資料的規則。** 《個人資料保護法》涵蓋的資料包括姓名、出生年月日、身分證統一編號、聯絡方式、病歷、財務情況等（[法規原文](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)）。適用大多數團隊的規則：\n   - 絕對不貼身分證字號、密碼、API 金鑰或網銀登入資料。\n   - 刪掉工作用不到的電話、地址等資料。\n   - 名字沒有用處時，改成「客戶 A」。\n   - 一次性的敏感問題，用無痕對話。\n   如果公司持有大量個人資料，請律師確認這些規則。本食譜不是法律意見。\n\n## 訂出產出的規則\n\n5. **對外之前一定由人檢查。** 價格、合約條件和要寄給客戶的內容，由寄出的人負責檢查（請看〈[先查證，再相信答案](/learn/checking-answers)〉）。\n\n## 起草並推行\n\n6. **把你的決定填進下面的提示詞，貼上送出。**\n7. **用新進同事的角度讀一遍。** 每條規則都要不用問你就看得懂。超過一頁的部分，請 Claude 縮短。\n8. **發給大家，每一級附一個例子，** 可以發在團隊的 LINE 群組，或放進新人訓練。\n9. **工具有變動時就更新，** 每年至少檢查兩次。\n\n有些公司需要完全在自己伺服器上執行的 AI，例如處理工廠或醫療資料時。TECXMATE 的 CoreTecx 和 VoiceTecx Enterprise 就是為這類架構開發的。\n\n相關食譜：[控管團隊的 AI 費用](/learn/owners-ai-costs)・[職缺文案與公平的履歷篩選](/learn/owners-hiring)"
+  },
+  "tryIt": {
+    "en": "Fill in the brackets, then send:\n\n```\nWrite a one-page AI use policy for our company. We are a [12-person trading company in 臺中市]. Staff use Claude for emails, quotes, translations and meeting notes.\n\nOur decisions:\n- Approved account for company data: [our company's Claude Team plan]. Personal accounts only for personal tasks.\n- Four data classes, each with one rule:\n  1. Public (website, published price lists): any approved tool.\n  2. Internal (meeting notes, internal reports): company account only.\n  3. Confidential (contracts, unpublished prices, financial statements): company account only, only the part the task needs, manager's OK before it leaves the company.\n  4. Personal data (customers, applicants, staff): never paste 身分證字號, passwords, API keys or bank logins; remove phone numbers and addresses the task does not need; replace names with \"Customer A\"; use an incognito chat for one-off sensitive questions.\n- The person who sends anything to a customer checks it first.\n- Questions go to [name, role]. We review this policy every six months.\n\nFormat: one page, plain English, short sentences. A title, one line on why we have the policy, the four classes as a table with one example each, then the other rules as a numbered list. Add the date at the bottom.\n```",
+    "zh": "把括號裡的內容換成你的資料，送出：\n\n```\n請幫我們公司寫一頁 AI 使用規範。我們是〔臺中市一家 12 人的貿易公司〕，同事用 Claude 寫信、做報價、翻譯和整理會議紀錄。\n\n我們的決定：\n- 公司資料核准使用的帳號：〔公司的 Claude Team 方案〕。個人帳號只處理個人的事。\n- 四種資料分級，每級一條規則：\n  1. 公開（官網、已公開的價目表）：任何核准的工具都可以用。\n  2. 內部（會議紀錄、內部報告）：只能用公司帳號。\n  3. 機密（合約、未公開的價格、財務報表）：只能用公司帳號，只放工作需要的部分，傳到公司外之前須經主管同意。\n  4. 個人資料（客戶、應徵者、員工）：絕對不貼身分證字號、密碼、API 金鑰或網銀登入資料；刪掉用不到的電話和地址；名字改成「客戶 A」；一次性的敏感問題用無痕對話。\n- 要寄給客戶的內容，由寄出的人先檢查。\n- 有問題請找〔姓名、職稱〕。本規範每六個月檢討一次。\n\n格式：一頁，白話繁體中文，句子簡短。包含標題、一句說明為什麼訂這份規範、四種資料分級做成表格並各附一個例子，其他規則用編號列出。最下方寫上日期。\n```"
+  },
+  "result": {
+    "en": "A good answer fits on one printed page. Check it like this:\n\n- The four classes are in a table, each with one rule and one example from your own work.\n- The personal data rules say exactly what never goes in (身分證字號, passwords, API keys, bank logins).\n- The approved account is named, and so is the person to ask.\n- A new employee could follow it without asking you. If a rule needs explaining, ask Claude to rewrite that line.",
+    "zh": "好的回覆印出來剛好一頁。這樣檢查：\n\n- 四種資料分級在一張表裡，每級有一條規則和一個你們工作上的例子。\n- 個人資料的規則清楚寫出哪些絕對不能貼（身分證字號、密碼、API 金鑰、網銀登入資料）。\n- 寫出核准使用的帳號，以及有問題要找誰。\n- 新進同事不用問你就能照做。哪條規則需要解釋，就請 Claude 重寫那一行。"
+  },
+  "mistake": {
+    "en": "Asking Claude to \"write an AI policy\" with no decisions of your own. You get a long, general document that nobody reads and that may not match how your team works. Make the decisions first (accounts, data classes, who checks), then ask Claude to write them up on one page.",
+    "zh": "自己什麼都還沒決定，就請 Claude「寫一份 AI 規範」。結果是一份很長、很籠統、沒人會讀的文件，也不一定符合團隊的做法。先做決定（帳號、資料分級、誰來檢查），再請 Claude 寫成一頁。"
+  },
+  "basics": [
+    "privacy-basics",
+    "checking-answers",
+    "writing-a-clear-request"
+  ],
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+      "note": "Consumer plans and the model-improvement setting; Claude for Work, the API and other services under the Commercial Terms are excluded"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/data-usage",
+      "note": "Consumer plans Free, Pro, Max, Ultra; Team, Enterprise and API under commercial terms"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "note": "Incognito chats are not saved to history and are not used for training"
+    },
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021",
+      "note": "個人資料保護法 (last amended 2025-11-11), Article 2: what counts as personal data"
+    }
+  ]
+}

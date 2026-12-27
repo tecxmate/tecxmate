@@ -1,82 +1,63 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Image from "next/image"
 import { ThemedImage } from "@/components/themed-image"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import { Calendar, Clock, ArrowRight, Search, X, Eye, Star } from "lucide-react"
-import Link from "next/link"
+import { formatPostDate, POST_GRID, PostCard } from "@/components/post-card"
+import { Search, X } from "lucide-react"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
-import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
+import { BLOG_CATEGORY_TABS, categoryLabel, ownNewsFirst, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
-export function BlogListing() {
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [searchQuery, setSearchQuery] = useState("")
-  const [viewCounts, setViewCounts] = useState<Record<string, number>>({})
-  const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
-  // The route sets X-Blog-Source: unavailable when it has no posts to serve at
-  // all, which an empty array cannot distinguish from "no filter matches".
-  const [unavailable, setUnavailable] = useState(false)
+// sidebar strings that have no key in the site dictionaries
+const SIDEBAR_STRINGS = {
+  en: { all: "All", activeFilters: "Active filters", clearAll: "Clear all" },
+  zh: { all: "全部", activeFilters: "目前篩選", clearAll: "全部清除" },
+}
+
+/** The posts in each language, read on the server (content/news) so the cards are in the page's HTML. */
+export type BlogListingPosts = Record<"en" | "zh", BlogPost[]>
+
+/**
+ * The News list. The page passes every post in English and Chinese, so the cards are in the first HTML and a language
+ * switch needs no request. Reading `?category=`, `?tag=` and `?search=` needs useSearchParams, which a page built ahead
+ * of time cannot know, so the page renders `BlogListingView` with no filters as the Suspense fallback (that is what
+ * the built HTML holds) and this component takes over in the browser with the address's filters.
+ */
+export function BlogListing({ posts }: { posts: BlogListingPosts }) {
   const searchParams = useSearchParams()
-  const selectedCategory = searchParams.get("category")
-  const selectedTag = searchParams.get("tag")
-  const searchParam = searchParams.get("search")
+  return (
+    <BlogListingView
+      posts={posts}
+      selectedCategory={searchParams.get("category")}
+      selectedTag={searchParams.get("tag")}
+      searchParam={searchParams.get("search")}
+    />
+  )
+}
+
+export function BlogListingView({
+  posts,
+  selectedCategory = null,
+  selectedTag = null,
+  searchParam = null,
+}: {
+  posts: BlogListingPosts
+  selectedCategory?: string | null
+  selectedTag?: string | null
+  searchParam?: string | null
+}) {
+  const [searchQuery, setSearchQuery] = useState("")
   const { language, t } = useLanguage()
-
-  useEffect(() => {
-    async function fetchPosts() {
-      setLoading(true)
-      setError(null)
-      try {
-        // const response = await fetch(`/api/blog/posts?category=${encodeURIComponent(language)}`)
-        const response = await fetch(`/api/blog/posts?lang=${encodeURIComponent(language)}`)
-
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch posts: ${response.status}`)
-        }
-
-        const data = await response.json()
-        setUnavailable(response.headers.get("X-Blog-Source") === "unavailable")
-        setBlogPosts(data)
-        
-        // Fetch view counts and like counts for all posts
-        if (data.length > 0) {
-          const slugs = data.map((post: BlogPost) => post.slug).join(',')
-          try {
-            // Fetch view counts
-            const viewsResponse = await fetch(`/api/blog/views?slugs=${encodeURIComponent(slugs)}`)
-            if (viewsResponse.ok) {
-              const viewsData = await viewsResponse.json()
-              setViewCounts(viewsData)
-            }
-            
-            // Fetch like counts
-            const likesResponse = await fetch(`/api/blog/likes?slugs=${encodeURIComponent(slugs)}`)
-            if (likesResponse.ok) {
-              const likesData = await likesResponse.json()
-              setLikeCounts(likesData)
-            }
-          } catch (err) {
-            console.error('Error fetching counts:', err)
-          }
-        }
-      } catch (err) {
-        console.error("Error fetching blog posts:", err)
-        setError("Failed to load blog posts. Please try again later.")
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchPosts()
-  }, [language])
+  const s = SIDEBAR_STRINGS[language === "zh" ? "zh" : "en"]
+  // Chinese falls back to English when it has no posts, as /api/blog/posts does.
+  const blogPosts = language === "zh" && posts.zh.length > 0 ? posts.zh : posts.en
+  // No posts at all: say so, rather than "no post matches your filters".
+  const unavailable = blogPosts.length === 0
 
   useEffect(() => {
     if (searchParam) {
@@ -122,7 +103,9 @@ export function BlogListing() {
     )
   }
 
-  const displayPosts: BlogPost[] = filteredPosts
+  // the whole list puts our own news first; a section, tag or search keeps the newest first
+  const filtered = Boolean((selectedCategory && selectedCategory !== "All") || selectedTag || searchQuery || searchParam)
+  const displayPosts: BlogPost[] = filtered ? filteredPosts : ownNewsFirst(filteredPosts)
 
   // Extract unique categories
   const categories = ["All", ...Array.from(new Set(allPosts.map((post) => post.category)))]
@@ -130,7 +113,7 @@ export function BlogListing() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 
@@ -138,38 +121,13 @@ export function BlogListing() {
     window.location.href = "/blog"
   }
 
-  if (loading) {
-    return (
-      <section className="py-12 md:py-16">
-        <div className="container px-4 md:px-6">
-          <div className="flex justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  if (error) {
-    return (
-      <section className="py-12 md:py-16">
-        <div className="container px-4 md:px-6">
-          <div className="rounded-lg bg-red-50 p-6 text-center text-red-800">
-            <h3 className="mb-2 text-lg font-semibold">Error</h3>
-            <p>{error}</p>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
   return (
-    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-hidden w-full">
-      <div className="container px-4 md:px-6 w-full max-w-full">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-3">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-clip w-full">
+      {/* The phone margin sits inside the section, which clips, so the cards can reach the screen edge. */}
+      <div className="w-full max-sm:px-4">
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
-            <div className="mb-8 flex flex-wrap items-center gap-1 border-b border-border">
+            <div className="flex items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] max-sm:-mx-4 max-sm:px-1 lg:col-span-3 [&::-webkit-scrollbar]:hidden [&_a]:shrink-0 [&_a]:whitespace-nowrap max-sm:[&_a]:px-3">
               {/* a section with no posts gets no tab */}
               {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
@@ -177,7 +135,7 @@ export function BlogListing() {
                   <Link
                     key={tab.id}
                     href={`/blog?category=${encodeURIComponent(tab.wpCategory)}`}
-                    className={`-mb-px border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
+                    className={`border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                       isActive
                         ? "border-primary text-primary"
                         : "border-transparent text-muted-foreground hover:text-foreground"
@@ -197,6 +155,7 @@ export function BlogListing() {
               </Link>
             </div>
 
+          <div className="lg:col-span-3 lg:col-start-1">
             {displayPosts.length === 0 ? (
               <div className="text-center py-12">
                 {unavailable ? (
@@ -204,9 +163,9 @@ export function BlogListing() {
                   <p className="text-muted-foreground">{t("blog_unavailable")}</p>
                 ) : (
                   <>
-                    <p className="text-muted-foreground mb-4">No posts found matching your criteria.</p>
+                    <p className="text-muted-foreground mb-4">{t("blog_no_match")}</p>
                     <Button onClick={clearFilters} variant="outline">
-                      Clear filters
+                      {t("blog_clear_filters")}
                     </Button>
                   </>
                 )}
@@ -216,107 +175,36 @@ export function BlogListing() {
                 {(selectedCategory || selectedTag || searchParam) && (
                   <div className="mb-6">
                     <p className="text-sm text-muted-foreground">
-                      Found {displayPosts.length} post{displayPosts.length !== 1 ? "s" : ""}
-                      {selectedTag && ` tagged with "${selectedTag}"`}
-                      {selectedCategory && selectedCategory !== "All" && ` in category "${selectedCategory}"`}
-                      {searchParam && ` matching "${searchParam}"`}
+                      {[
+                        t(displayPosts.length === 1 ? "blog_found_one" : "blog_found_many").replace("{n}", String(displayPosts.length)),
+                        selectedTag && t("blog_tagged").replace("{x}", () => selectedTag),
+                        selectedCategory && selectedCategory !== "All" && t("blog_in_category").replace("{x}", () => categoryLabel(selectedCategory, t)),
+                        searchParam && t("blog_matching").replace("{x}", () => searchParam),
+                      ]
+                        .filter(Boolean)
+                        .join(language === "zh" ? "，" : " ")}
                     </p>
                         </div>
                 )}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {displayPosts.map((post) => (
-                <Card key={post.id} className="h-full overflow-hidden border border-border bg-card shadow-sm hover:border-primary hover:shadow-md transition-all duration-300 group">
-                  <Link
-                    href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
-                    className="block"
-                  >
-                    <div className="aspect-video w-full overflow-hidden relative">
-                      <ThemedImage srcDark={post.coverImageDark}
-                        src={post.coverImage || "/placeholder.svg?height=200&width=400"}
-                        alt={post.title}
-                        fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        quality={75}
-                        loading="lazy"
-                      />
-                    </div>
-                  </Link>
-                  <CardContent className="p-6">
-                    <div className="mb-2">
-                      <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-                        {categoryLabel(post.category, t)}
-                      </span>
-                    </div>
-                      <div className="mb-4 flex items-center gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
-                          <span>{post.date}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          <span>{post.readTime}</span>
-                        </div>
-                        {viewCounts[post.slug] !== undefined && viewCounts[post.slug] > 0 && (
-                          <div className="flex items-center gap-1">
-                            <Eye className="h-4 w-4" />
-                            <span>{viewCounts[post.slug].toLocaleString()}</span>
-                          </div>
-                        )}
-                        {likeCounts[post.slug] !== undefined && likeCounts[post.slug] > 0 && (
-                          <div className="flex items-center gap-1">
-                            <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                            <span>{likeCounts[post.slug].toLocaleString()}</span>
-                          </div>
-                        )}
-                      </div>
-                    <Link
-                      href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
-                      className="block"
-                    >
-                      <h3 className="mb-2 text-xl font-bold leading-tight tracking-tight line-clamp-2 group-hover:text-primary transition-colors">{post.title}</h3>
-                    </Link>
-                    <p className="mb-4 text-muted-foreground line-clamp-3">{post.excerpt}</p>
-                    {post.tags && post.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mb-4">
-                        {post.tags.slice(0, 3).map((tag: string) => (
-                          <Link
-                            key={tag}
-                            href={`/blog?tag=${encodeURIComponent(tag)}`}
-                            className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-foreground/80 hover:bg-primary/10 hover:text-primary transition-colors"
-                          >
-                            {tag}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                  <CardFooter className="p-6 pt-0">
-                    <Link
-                      href={blogPosts.length > 0 ? `/blog/${post.slug}` : "/blog"}
-                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                    >
-                      <span>{t("news_read_more")}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </CardFooter>
-                </Card>
-              ))}
+                <div className={POST_GRID}>
+                  {displayPosts.map((post) => (
+                    <PostCard key={post.id} post={post} />
+                  ))}
                 </div>
               </>
             )}
           </div>
 
-          <div className="md:col-span-1">
-            <div className="sticky top-24 space-y-6">
+          <div className="lg:col-span-1 lg:col-start-4 lg:row-start-2">
+            <div className="space-y-6">
               <div>
-                <h3 className="mb-4 text-lg font-semibold">Search</h3>
+                <h3 className="mb-4 text-lg font-semibold">{t("news_search")}</h3>
                 <form onSubmit={handleSearch}>
                   <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input 
                       type="search" 
-                      placeholder="Search articles..." 
+                      placeholder={t("news_search_ph")} 
                       className="w-full bg-background pl-9" 
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -328,25 +216,25 @@ export function BlogListing() {
               {(selectedCategory || selectedTag || searchParam) && (
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-semibold text-foreground/80">Active Filters</h3>
+                    <h3 className="text-sm font-semibold text-foreground/80">{s.activeFilters}</h3>
                     <button
                       onClick={clearFilters}
                       className="text-xs text-primary hover:underline"
                     >
-                      Clear all
+                      {s.clearAll}
                     </button>
                   </div>
                   <div className="space-y-2">
                     {selectedCategory && selectedCategory !== "All" && (
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
-                        <span className="text-primary">{selectedCategory}</span>
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-[8px] text-sm">
+                        <span className="text-primary">{categoryLabel(selectedCategory, t)}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />
                         </Link>
                       </div>
                     )}
                     {selectedTag && (
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-[8px] text-sm">
                         <span className="text-primary">{selectedTag}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />
@@ -358,7 +246,7 @@ export function BlogListing() {
               )}
 
               <div>
-                <h3 className="mb-4 text-lg font-semibold">Categories</h3>
+                <h3 className="mb-4 text-lg font-semibold">{t("news_categories")}</h3>
                 <ul className="space-y-2">
                   {categories.map((category, index) => (
                     <li key={index}>
@@ -369,7 +257,7 @@ export function BlogListing() {
                             selectedCategory === category ? "bg-primary/10 text-primary" : ""
                           }`}
                         >
-                          {category}
+                          {category === "All" ? s.all : categoryLabel(category, t)}
                         </Button>
                       </Link>
                     </li>
@@ -378,25 +266,25 @@ export function BlogListing() {
               </div>
 
               <div>
-                <h3 className="mb-4 text-lg font-semibold">Recent Posts</h3>
+                <h3 className="mb-4 text-lg font-semibold">{t("news_recent")}</h3>
                 <ul className="space-y-4">
-                  {displayPosts.slice(0, 3).map((post) => (
+                  {ownNewsFirst(allPosts).slice(0, 3).map((post) => (
                     <li key={post.id}>
-                      <Link href={`/blog/${post.slug}`} className="group flex gap-3">
-                        <div className="h-16 w-16 shrink-0 overflow-hidden relative">
+                      <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60">
+                        <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden">
                           <ThemedImage srcDark={post.coverImageDark}
                             src={post.coverImage || "/placeholder.svg?height=50&width=50"}
                             alt={post.title}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                            sizes="64px"
+                            className="object-cover"
+                            sizes="(min-width: 1024px) 96px, (min-width: 768px) 25vw, 96px"
                             quality={75}
                             loading="lazy"
                           />
                         </div>
                         <div>
-                          <h4 className="line-clamp-2 text-sm font-medium group-hover:text-primary">{post.title}</h4>
-                          <p className="text-xs text-muted-foreground">{post.date}</p>
+                          <h4 className="line-clamp-2 text-sm font-medium underline-offset-2 group-hover:underline">{post.title}</h4>
+                          <p className="text-xs text-muted-foreground">{formatPostDate(post.date, language)}</p>
                         </div>
                       </Link>
                     </li>

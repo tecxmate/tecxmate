@@ -1,0 +1,141 @@
+"use client"
+
+import { useLanguage } from "@/components/language-provider"
+
+type Bi = { en: string; zh: string }
+const b = (en: string, zh: string): Bi => ({ en, zh })
+
+// From the app's own release notes (tecxmate/voicetecx "Release x.y.z" commits and the update feed's dates). Newest first;
+// only what people notice. Add an entry when a new Mac version is published.
+const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
+  {
+    version: "1.0.11",
+    date: b("26 December 2026", "2026 年 12 月 26 日"),
+    notes: [
+      b("Downloading the language files is steadier: if one address is blocked, VoiceTecx tries another, and it continues when your network is back.", "下載語言檔更穩定：某個下載位址連不上時會改用另一個，網路恢復後會繼續下載。"),
+      b("Safer sending: a take that was too quiet, too short or failed can no longer make the next one press Return by itself.", "更安全的送出：前一段太小聲、太短或失敗時，下一段不會再自動按下 Return。"),
+      b("“Don't keep” now also removes your dictated texts from clipboard history.", "選擇「不保存」時，也會從剪貼簿紀錄中移除你說的文字。"),
+      b("If you delete the English model, it stays deleted until you download it again.", "刪除英文模型後不會自動重新下載，要用時再下載即可。"),
+      b("Text on Sky's colours is easier to read.", "Sky 各種顏色上的文字更清楚易讀。"),
+    ],
+  },
+  {
+    version: "1.0.10",
+    date: b("25 December 2026", "2026 年 12 月 25 日"),
+    notes: [
+      b("A new, shorter first run: Sky helps you set up, then teaches you to speak and type in one lesson.", "全新、更短的初次設定：Sky 帶你完成設定，再用一堂課教你用說的打字。"),
+      b("Sky has a new look, in five colours. Pick the one you like.", "Sky 有了新造型，還有五種顏色，選你喜歡的。"),
+      b("A smaller download for Chinese: 2.53 GB instead of 4.47 GB, English included.", "中文下載檔變小了：2.53 GB（原為 4.47 GB），含英文。"),
+      b("Room noise is no longer typed as words, and what you said is kept if the microphone disconnects.", "環境噪音不再被打成字；麥克風中斷時，會保留你已經說的內容。"),
+      b("Nothing is pasted into or kept from password fields.", "不會在密碼欄位貼上文字，也不會保留其中的內容。"),
+      b("Clipboard history is off on new installs until you turn it on.", "新安裝時，剪貼簿紀錄預設為關閉，由你決定是否開啟。"),
+    ],
+  },
+  {
+    version: "1.0.9",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Models and updates now come from TECXMATE's own download page.", "模型與更新改由 TECXMATE 自己的下載頁面提供。"),
+    ],
+  },
+  {
+    version: "1.0.8",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Taiwanese (台語) uses a smaller model: 1.08 GB instead of 1.66 GB.", "台語改用較小的模型：1.08 GB，原為 1.66 GB。"),
+      b("Settings shows who made each model, and explains privacy more clearly.", "「設定」標示每個模型的開發者，隱私說明也更清楚。"),
+    ],
+  },
+  {
+    version: "1.0.7",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Speak Taiwanese (台語), as a preview. It writes Mandarin characters.", "可以說台語了（預覽），會寫成華語文字。"),
+      b("While you record, the notch and the menu bar always show it, even when an agent is working.", "錄音時，瀏海和選單列一定會顯示，即使 AI 助理正在工作。"),
+      b("The •‿• icon is now purple.", "•‿• 圖示改為紫色。"),
+    ],
+  },
+  {
+    version: "1.0.6",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Voice Typing settings put Language, Model and Shortcut at the top.", "「語音輸入」設定把語言、模型與快捷鍵放在最上方。"),
+    ],
+  },
+  {
+    version: "1.0.5",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Sound Effects are easier to find, in the menu and in Settings.", "「音效」更容易找到，選單和設定裡都有。"),
+    ],
+  },
+  {
+    version: "1.0.4",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Fixed: models downloading again, losing the microphone, and Hey Sky's camera.", "修正：重複下載模型、麥克風中斷，以及 Hey Sky 的攝影機。"),
+      b("Feedback you send no longer includes your microphone's name.", "傳送意見回饋時，不再包含你的麥克風名稱。"),
+    ],
+  },
+  {
+    version: "1.0.3",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("Choose the Chinese model from Quick Settings in the menu: VoiceTecx-zh-TW, or the smaller Light.", "可在選單的「快速設定」選擇中文模型：VoiceTecx-zh-TW，或較小的 Light。"),
+      b("The •‿• face now always shows in the menu bar.", "選單列現在一直顯示 •‿• 表情。"),
+      b("If you say nothing after a reply, the conversation ends quietly, with no error message.", "回覆後如果你沒有說話，對話會安靜結束，不再顯示錯誤訊息。"),
+      b("Fixed: the Voice Typing shortcut shows correctly in the menu.", "修正：選單中的語音輸入快速鍵顯示正確。"),
+    ],
+  },
+  {
+    version: "1.0.2",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("300 free minutes a month after your first week, up from 30.", "第一週之後，每月免費時間從 30 分鐘增加到 300 分鐘。"),
+      b("See how many free minutes you have used, and when they reset.", "可以看到已用的免費時間，以及何時重新計算。"),
+      b("A smaller Chinese model, Light, for Macs with less space. Choose it in Settings › Voice Typing.", "新增較小的中文模型 Light，適合空間較少的 Mac。可在「設定 › 語音輸入」選擇。"),
+      b("Search your clipboard history, and click an item to copy it again.", "可以搜尋剪貼簿紀錄，點一下就能再次複製。"),
+    ],
+  },
+  {
+    version: "1.0.1",
+    date: b("23 December 2026", "2026 年 12 月 23 日"),
+    notes: [
+      b("The new •‿• icon.", "全新的 •‿• 圖示。"),
+      b("Fixed: time marks no longer appear in your text.", "修正：文字裡不再出現時間標記。"),
+    ],
+  },
+  {
+    version: "1.0",
+    date: b("22 December 2026", "2026 年 12 月 22 日"),
+    notes: [
+      b("VoiceTecx is now SkyTecx.", "VoiceTecx 改名為 SkyTecx。"),
+      b("Talk with Claude Code, OpenAI Codex and Google Antigravity, and hear their replies.", "可以跟 Claude Code、OpenAI Codex、Google Antigravity 說話，並聽它們回覆。"),
+      b("Start by saying “Hey Sky” (needs macOS 26, off until you turn it on).", "說「Hey Sky」就能開始（需要 macOS 26，預設關閉）。"),
+      b("15 more languages to try, as a preview.", "新增 15 種語言試用。"),
+    ],
+  },
+]
+
+/** VoiceTecx for Mac, version by version. */
+export function SkyTecxWhatsNew() {
+  const { language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
+  return (
+    <div className="container px-4 md:px-6 max-w-3xl pt-28 pb-20 md:pt-32 md:pb-24">
+      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "VoiceTecx 新功能" : "What's new in VoiceTecx"}</h1>
+      <p className="mt-4 text-lg text-muted-foreground">
+        {l === "zh" ? "Mac 版。要更新，請打開「設定 › 一般」，按「更新」。" : "For Mac. To update, open Settings › General and choose Updates."}
+      </p>
+      {RELEASES.map((r) => (
+        <section key={r.version} className="mt-10 border-t border-border pt-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">{r.version}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{r.date[l]}</p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-foreground">
+            {r.notes.map((n) => <li key={n.en}>{n[l]}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}

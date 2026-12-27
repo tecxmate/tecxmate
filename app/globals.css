@@ -34,10 +34,13 @@
     --info-foreground: 0 0% 100%;
     
     /* Background colors */
-    --background: 0 0% 98%; /* #fafafa */
+    /* Two surfaces only (Niko, 2026-12-26): white for the page, the top bar, the hero and the cards, and one soft grey
+       for every band and quiet box. No other pale shade. */
+    --background: 0 0% 100%;
     --foreground: 0 0% 11%; /* #1d1d1f */
     --card: 0 0% 100%; /* #ffffff */
     --card-foreground: 0 0% 11%;
+    --panel: 240 11% 96.5%; /* a card without an outline: grey on white, white on a grey band (rule for bands below) */
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 11%;
     
@@ -47,11 +50,11 @@
     --text-tertiary: 0 0% 53%; /* #86868b */
     
     /* Secondary/Muted colors */
-    --secondary: 0 0% 96%;
+    --secondary: 240 11% 96.5%; /* #f5f5f7 */
     --secondary-foreground: 0 0% 11%;
-    --muted: 0 0% 96%;
+    --muted: 240 11% 96.5%; /* #f5f5f7 */
     --muted-foreground: 0 0% 43%;
-    --accent: 0 0% 96%;
+    --accent: 240 11% 96.5%; /* #f5f5f7 */
     --accent-foreground: 0 0% 11%;
     
     /* Border colors */
@@ -72,6 +75,7 @@
     --foreground: 0 0% 98%;
     --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
+    --panel: 0 0% 12%;
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
     
@@ -80,7 +84,7 @@
     
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
+    --muted: 0 0% 12%; /* the same as a card; see the rule for bands below */
     --muted-foreground: 0 0% 65%;
     --accent: 0 0% 15%;
     --accent-foreground: 0 0% 98%;
@@ -109,7 +113,7 @@
         overflow-x: clip;
         width: 100%;
         /* keep anchor jumps clear of the sticky navbar */
-        scroll-padding-top: 5rem;
+        scroll-padding-top: 4rem;
       }
   
       body {
@@ -140,6 +144,19 @@
         overflow-x: hidden;
         word-wrap: break-word;
         overflow-wrap: break-word;
+      }
+      
+      /* Post pictures on phones: edge to edge, captions keep the text margin (Niko, 2026-12-24) */
+      @media (max-width: 767px) {
+        .wp-content figure img,
+        .wp-content > img,
+        .wp-content > p > img {
+          width: calc(100% + 2rem) !important;
+          max-width: none !important;
+          max-height: none !important;
+          margin-left: -1rem !important;
+          margin-right: -1rem !important;
+        }
       }
       
       /* Fix tables, code blocks, and pre elements */
@@ -277,7 +294,8 @@
     color: hsl(var(--text-primary));
   }
 
-  p {
+  /* not inside a post body: there the article's own type size applies */
+  p:not(:where(.wp-content *)) {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.5;
@@ -369,7 +387,7 @@ html[data-idle] *::after {
 /* ...except the home hero's one-time entrances (text fading in, a scene drawing in). They end within a few seconds,
    and freezing one at its first frame leaves a slide invisible (2026-11-29). Only the hero's loops stop when idle. */
 html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, .hbg-xin-r, .hbg-draw, .hbg-rise,
-  .hbg-land, .hbg-candle, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
+  .hbg-land, .hbg-candle, .hbg-char, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
   .hbg-tw-move, .et-in, .et-gone, .et-say, .et-said, .et-check, .et-eff, .et-rip, .et-amp, .hbg-lock-shackle) {
   animation-play-state: running !important;
 }
@@ -567,15 +585,24 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 @keyframes vte-flow {
   to { stroke-dashoffset: -22; }
 }
+/* the office server's purple dots; the green status dot stays steady */
+@keyframes vte-dot {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
 @keyframes vt-glow {
   0%, 100% { background-color: transparent; }
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
+/* Dark theme: a card on a band has the colour of the page, as it is white on grey in the light theme. */
+.dark section.bg-muted, .dark nav.bg-muted { --card: 0 0% 8%; }
+section.bg-muted, nav.bg-muted { --panel: var(--background); }
+
 /* The home hero follows the site theme: --hero-bg is its ground, --hero-fg its ink (text and scene lines), both as
    RGB triples so any alpha can be taken. */
-:root { --hero-bg: 250 249 253; --hero-fg: 14 12 30; }
-.dark { --hero-bg: 7 7 12; --hero-fg: 255 255 255; }
+:root { --hero-bg: 255 255 255; --hero-fg: 14 12 30; }
+.dark { --hero-bg: 20 20 20; --hero-fg: 255 255 255; }
 .hero-scrim { background: radial-gradient(ellipse 120% 60% at 0% 100%, rgb(var(--hero-bg) / 0.9) 0%, rgb(var(--hero-bg) / 0.65) 40%, rgb(var(--hero-bg) / 0.1) 75%, transparent 100%); }
 @media (min-width: 768px) { .hero-scrim { background: radial-gradient(ellipse 65% 75% at 0% 100%, rgb(var(--hero-bg) / 0.95) 0%, rgb(var(--hero-bg) / 0.7) 45%, transparent 80%); } }
 /* the glow sits behind the big x: centred above the text on phones, on the right on wider screens */
@@ -766,4 +793,102 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
 
 /* WCAG 2.2.2: the visitor can pause everything in the hero that moves on its own */
 .hero-paused .hbg-svg, .hero-paused .hbg-svg *, .hero-paused .hbg-tm, .hero-paused .hbg-tm *, .hero-paused .hero-progress { animation-play-state: paused !important; }
+/* Pause stops the loops only. A one-time entrance frozen on its first frame leaves a slide picked while paused blank,
+   so the entrances (the same list as the idle rule above) still play out. */
+.hero-paused :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, .hbg-xin-r, .hbg-draw, .hbg-rise,
+  .hbg-land, .hbg-candle, .hbg-char, .hbg-fade-in, .hbg-vt-word, .hbg-vt-bar, .hbg-vt-pass, .hbg-vt-done, .hbg-tw-new,
+  .hbg-tw-move, .et-in, .et-gone, .et-say, .et-said, .et-check, .et-eff, .et-rip, .et-amp, .hbg-lock-shackle) {
+  animation-play-state: running !important;
+}
 @keyframes hbg-rise { from { opacity: 0; transform: translateY(24px) scaleY(0.6); } to { opacity: 1; transform: none; } }
+
+/* A part that stays white in both themes (the VoiceTecx opening): the light theme's own colours, repeated. */
+.light-island {
+  color-scheme: light;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 11%;
+  --panel: 240 11% 96.5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 11%;
+  --text-primary: 0 0% 11%;
+  --text-secondary: 0 0% 43%;
+  --text-tertiary: 0 0% 53%;
+  --secondary: 240 11% 96.5%;
+  --secondary-foreground: 0 0% 11%;
+  --muted: 240 11% 96.5%;
+  --muted-foreground: 0 0% 43%;
+  --accent: 240 11% 96.5%;
+  --accent-foreground: 0 0% 11%;
+  --border: 0 0% 90%;
+  --border-medium: 0 0% 82%;
+  --border-dark: 0 0% 53%;
+  --input: 0 0% 82%;
+  --ring: 271 76% 53%;
+  --divider: 0 0% 96%;
+}
+
+/* Sky's pill on the VoiceTecx page: the sound bars and the blink. */
+@keyframes sky-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes sky-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.sky-bar { animation: sky-bar 2.6s ease-in-out infinite; }
+.sky-blink { animation: sky-blink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .sky-bar, .sky-blink { animation: none; } }
+.dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
+.dark .light-island .dark\:bg-\[\#303030\]:hover { background-color: #1d1d1f; color: #fff; }
+
+/* The VoiceTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
+   reduced motion, it is one ordinary screen and the scenes are a list under it. */
+.sky-road { height: var(--sky-road); }
+/* The scenes: each fills the whole window (Niko, 2026-12-27: "put the whole thing in full screen and find a place for the
+   text"). The email's window steps aside to the right of --l and below --t; the photos have free room on the left. */
+.sky-stage { --l: 33%; --t: 0%; }
+.sky-screen { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; visibility: hidden; }
+.sky-screen > * { border-radius: 36px; }
+/* Sky and its colours, on the laptop's screen when the page opens. */
+.sky-picker { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.sky-large { display: flex; flex-direction: column; align-items: center; gap: 30px; transform: scale(2.9); }
+.sky-onscreen { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.sky-below { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 0.5rem 1rem 0; }
+.sky-cue { position: absolute; left: 50%; bottom: 10px; z-index: 20; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; transform: translateX(-50%); font-size: 15px; font-weight: 500; color: #6e6e73; opacity: 0; white-space: nowrap; }
+.sky-cue:hover { color: #1d1d1f; }
+.sky-nod { animation: sky-nod 1.8s ease-in-out infinite; }
+@keyframes sky-nod { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+.sky-lap { transition: opacity 0.5s; }
+.sky-side { position: absolute; inset: var(--t) 0 0 var(--l); visibility: hidden; }
+.sky-back { position: absolute; inset: 0; opacity: 0; transition: opacity 0.1s 0.8s; }
+.sky-back, .sky-picker { background: radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff; }
+.sky-stage:not([data-step="-1"]) .sky-back { opacity: 1; transition: opacity 0.1s; }
+.sky-stage:not([data-step="-1"]) .sky-screen { --bg: 0; --clip: visible; }
+.sky-frame { position: absolute; z-index: 5; inset: var(--t) 0 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 0.45s, visibility 0s 0.45s; }
+.sky-frame[data-on] { visibility: visible; opacity: 1; transition: opacity 0.45s; }
+.sky-words { position: absolute; z-index: 6; color: #1d1d1f; left: 4%; top: 50%; width: 24%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.sky-stage:not([data-step="-1"]) .sky-words { opacity: 1; visibility: visible; transition: opacity 0.5s 0.35s; }
+.sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+/* on the plane the words stand under the app's window, which is where the man looks */
+@media (min-width: 1024px) { .sky-stage[data-step="2"] .sky-words { top: 68%; left: max(6.5%, calc((100svh - 3rem) * 0.1156)); width: 40%; transform: none; } }
+.sky-word { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s; }
+.sky-word[data-on] { opacity: 1; visibility: visible; transition: opacity 0.4s 0.2s; }
+@media (max-width: 1023px) {
+  .sky-stage { --l: 0%; --t: 32%; }
+  .sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: #1d1d1f; text-shadow: none; }
+  .sky-words { left: 8%; width: 84%; top: 16%; text-align: center; }
+}
+.sky-intro { position: absolute; inset: 0; z-index: 10; padding: clamp(1rem, 4svh, 3.5rem) 1rem 0; text-align: center; pointer-events: none; }
+.sky-intro > * { position: relative; pointer-events: auto; }
+.sky-list { display: none; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sky-road { height: auto; }
+  .sky-intro { position: relative; padding: 2rem 1rem 0.5rem; }
+  .sky-onscreen, .sky-cue, .sky-pause { display: none; }
+  .sky-large { transform: scale(3.6); }
+  .sky-below { display: flex; }
+  .sky-lap { position: relative; height: min(76vw, 80svh); }
+  .sky-stage { position: relative; top: 0; height: auto; }
+  .sky-frame, .sky-words { display: none; }
+  .sky-list { display: block; }
+}
+html[data-sky-flat] .sky-intro { position: relative; padding-top: 2.5rem; }
+html[data-sky-flat] .sky-below { display: flex; }
+html[data-sky-flat] .sky-list { display: block; }

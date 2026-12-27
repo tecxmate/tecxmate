@@ -1,0 +1,85 @@
+{
+  "slug": "sales-price-list-to-quote",
+  "track": "sales",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "From a price list to a 報價單",
+    "zh": "從價目表到報價單"
+  },
+  "summary": {
+    "en": "Make a 報價單 (quotation) with AI: upload your price list to Claude, paste the customer's request and get an Excel quote with 未稅, 營業稅 and 含稅 totals you can check.",
+    "zh": "報價單 AI 做法：把價目表上傳到 Claude，貼上客戶的詢價內容，拿到一份列出未稅、營業稅和含稅總額、可以核對的 Excel 報價單。"
+  },
+  "seo": {
+    "title": {
+      "en": "AI quotation from a price list: a 報價單 in Excel",
+      "zh": "報價單 AI 教學：從價目表做 Excel 報價單"
+    },
+    "description": {
+      "en": "Make a quotation (報價單) with AI: upload your price list, paste the customer's request and get an Excel quote with 未稅, 營業稅 and 含稅 totals to check.",
+      "zh": "用 AI 做報價單：上傳價目表、貼上客戶詢價，拿到列出未稅、營業稅和含稅總額的 Excel 報價單。"
+    },
+    "queries": {
+      "en": [
+        "quotation template excel",
+        "quotation template excel simple",
+        "price quote template excel",
+        "ai quotation generator",
+        "ai quotation maker"
+      ],
+      "zh": [
+        "報價單 範本",
+        "報價單 excel",
+        "報價單 ai",
+        "ai 生成 報價單",
+        "報價單 未稅 含稅",
+        "excel 報價單 公式"
+      ]
+    }
+  },
+  "who": {
+    "en": "Sales reps and assistants who turn customer requests into quotes",
+    "zh": "負責把客戶詢價整理成報價單的業務和業務助理"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Create and edit files** turned on in Settings > Capabilities. Claude needs it to read an .xlsx file and to make one. On Team and Enterprise, an owner manages it in Organization settings > Capabilities.\n- Your price list as .xlsx or .csv. To practise, download the sample below.",
+    "zh": "- 任何 Claude 方案都可以。\n- 在 Settings > Capabilities 開啟 **Create and edit files**。Claude 要讀 .xlsx 檔和產生 Excel 檔都需要它。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。\n- 你的價目表（.xlsx 或 .csv）。想先練習，可以下載下面的範例檔。"
+  },
+  "body": {
+    "en": "You will make a quotation with AI: give Claude your price list and a customer's request, and get back a 報價單 as an Excel file with formulas you can check. The sample file has a price list, quantity discounts and quote terms, all made up.\n\n## Step 1: Prepare the price list\n\n1. Use one sheet per topic: prices, discounts, terms. The sample has 價目表, 數量折扣 and 報價條件.\n2. Say in the header whether prices are 未稅 (before tax) or 含稅 (tax included). This one detail prevents most quote errors.\n3. Remove anything the customer should never see, such as cost price or margin columns.\n\n## Step 2: Upload the list and paste the request\n\nClick **+** and add the file. Then paste the customer's request as they sent it, from LINE or email. Remove their phone number. Leave their 統一編號 out of the chat; you will type it into the final file yourself.\n\n## Step 3: Ask for the quote as an Excel file\n\nAsk Claude to match each requested item to a 品號, apply the discount rules, and build the quote with:\n\n- 品號, 品名, 規格, 數量, 單價, 折扣, 小計 (未稅)\n- 未稅合計, 營業稅, 含稅總計, all in 新臺幣\n- valid-until date, payment terms and delivery time from the terms sheet\n- empty cells for the customer's company name, 統一編號 and contact\n\nAsk for real Excel formulas in the total cells. Then you can click a cell and see how each number was made.\n\n## Step 4: Check the numbers yourself\n\n1. Recalculate one line by hand: quantity × unit price × discount.\n2. Check that every requested item is on the quote. Ask Claude to list any item it could not match.\n3. Check the tax line. The Ministry of Finance tax portal states the current business tax rate is 5%. Ask your 會計師 which rate applies to you and how you round tax on a quote.\n4. Check free-shipping and minimum-order rules against your own list.\n\n## Step 5: Finish and send\n\nOpen the file, type the customer's details and 統一編號, add your company header, and save it as PDF if that is how you send quotes. Keep the price list as the single source: when prices change, update the list, never an old quote.\n\nRead [Giving Claude your files](/learn/working-with-files) for file types and limits, and [Checking an answer](/learn/checking-answers) for a quick check routine.\n\nRelated: [LINE follow-ups that sound like you](/learn/sales-line-follow-ups) · [A weekly sales report from your Excel export](/learn/sales-weekly-report)",
+    "zh": "這份食譜帶你用 AI 做報價單：把價目表和客戶的詢價交給 Claude，拿回一份 Excel 報價單，裡面的公式都可以自己核對。範例檔有價目表、數量折扣和報價條件，內容全是虛構的。\n\n## 第一步：整理價目表\n\n1. 一個工作表放一種資料：價格、折扣、條件。範例檔分成「價目表」「數量折扣」「報價條件」。\n2. 欄位標題寫清楚價格是未稅還是含稅。光這一點，就能避開大部分報價錯誤。\n3. 拿掉客戶不該看到的欄位，例如成本或毛利。\n\n## 第二步：上傳價目表，貼上詢價內容\n\n點 **+** 加入檔案，再把客戶從 LINE 或 Email 傳來的詢價原文貼上。拿掉對方的電話。客戶的統一編號不要貼進對話，最後由你自己填進檔案。\n\n## 第三步：請它做成 Excel 報價單\n\n請 Claude 把每個詢價品項對到品號、套用折扣規則，並做出包含以下內容的報價單：\n\n- 品號、品名、規格、數量、單價、折扣、小計（未稅）\n- 未稅合計、營業稅、含稅總計，幣別新臺幣\n- 依報價條件填上報價有效期、付款條件和交期\n- 留空的客戶公司名稱、統一編號和聯絡人欄位\n\n請它在金額欄位用真正的 Excel 公式。這樣你點一下儲存格，就看得到每個數字怎麼算出來。\n\n## 第四步：自己核對數字\n\n1. 挑一行自己算：數量 × 單價 × 折扣。\n2. 確認詢價的每個品項都在報價單上。請 Claude 列出它對不到的品項。\n3. 核對營業稅那一行。財政部稅務入口網說明目前營業稅稅率為 5%。你適用哪個稅率、報價時稅額怎麼取整數，請問你的會計師。\n4. 用你自己的價目表核對免運門檻和最低訂購量。\n\n## 第五步：完成並送出\n\n打開檔案，填上客戶資料和統一編號，加上公司抬頭；如果你平常用 PDF 報價，就另存成 PDF。價目表是唯一的價格來源：價格調整時，改價目表，不要改舊報價單。\n\n檔案類型和限制請看[把檔案交給 Claude](/learn/working-with-files)，快速查證的步驟請看[先查證，再相信答案](/learn/checking-answers)。\n\n相關食譜：[寫出像你自己的 LINE 跟進訊息](/learn/sales-line-follow-ups) · [從 Excel 匯出檔做每週業務報告](/learn/sales-weekly-report)"
+  },
+  "tryIt": {
+    "en": "Download the sample price list, upload it in a new chat, then send this.\n\n```\nThe attached file is my price list. Prices are before tax (未稅), in New Taiwan dollars.\nThe customer wrote on LINE:\n\"Hi, please quote 30 boxes of M8 stainless screws, 30 boxes of M8 nylon lock nuts, 10 sets of expansion bolts and 2 tool boxes. Shipping to Taichung.\"\n\nMake a quotation (報價單) as an Excel file in Traditional Chinese:\n1. Match each item to a 品號 from the 價目表 sheet. List any item you could not match.\n2. Apply the rules in the 數量折扣 sheet and show the discount on each line.\n3. Columns: 品號, 品名, 規格, 數量, 單價, 折扣, 小計（未稅）.\n4. Below the lines: 未稅合計, 營業稅 5%, 含稅總計. Use Excel formulas for every amount.\n5. Add shipping only if the rules in the price list say so.\n6. Add the valid-until date, payment terms and delivery time from the 報價條件 sheet. Today is 2026-12-24.\n7. Leave empty cells for the customer's company name, 統一編號 and contact.\nAfter the file, show the totals in the chat and explain each discount in one line.\n```",
+    "zh": "下載範例價目表，在新對話中上傳，再送出下面這段。\n\n```\n附件是我的價目表，價格為未稅、新臺幣。\n客戶在 LINE 上說：\n「您好，想詢價 M8 不鏽鋼螺絲 30 盒、M8 尼龍防鬆螺帽 30 盒、膨脹螺絲 10 組、工具箱 2 個，送到臺中。」\n\n請做一份繁體中文的 Excel 報價單：\n1. 把每個品項對到「價目表」工作表的品號。對不到的品項請列出來。\n2. 套用「數量折扣」工作表的規則，每一行標出折扣。\n3. 欄位：品號、品名、規格、數量、單價、折扣、小計（未稅）。\n4. 明細下方列出：未稅合計、營業稅 5%、含稅總計。所有金額都用 Excel 公式。\n5. 只有價目表的規則要求時才加運費。\n6. 依「報價條件」工作表填上報價有效期、付款條件和交期。今天是 2026 年 12 月 24 日。\n7. 客戶公司名稱、統一編號和聯絡人欄位留空。\n檔案完成後，在對話中列出總額，並用一句話說明每個折扣。\n```"
+  },
+  "result": {
+    "en": "A downloadable .xlsx with one line per item, the right 品號, the discount shown per line, and totals built from formulas. With the sample, the screws and nuts get the 20-box discount, the tool boxes get none, and shipping is free because the 未稅 total is over 10,000. Check it by recalculating one line and the tax line by hand.",
+    "zh": "一份可以下載的 .xlsx，每個品項一行，品號正確，每行標出折扣，總額由公式算出。用範例檔試的話，螺絲和螺帽會套用 20 盒以上的折扣，工具箱沒有折扣，未稅合計超過 10,000 元所以免運。查證方式：自己算一行明細和營業稅那一行。"
+  },
+  "mistake": {
+    "en": "The common mistake is not saying whether the price list is 未稅 or 含稅, so tax gets added twice or not at all. Write it in the price list header and in your request, and check the tax line every time.",
+    "zh": "最常見的錯誤，是沒說清楚價目表是未稅還是含稅，結果營業稅加了兩次，或根本沒加。在價目表標題和你的請求裡都寫清楚，每次都核對營業稅那一行。"
+  },
+  "sample": "/learn/samples/price-list.xlsx",
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ button to upload; CSV and XLSX supported; XLSX upload needs code execution and file creation turned on; up to 20 files per chat"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "File creation on all plans (Free, Pro, Max, Ultra, Team, Enterprise); Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; creates .xlsx, .docx, .pptx, PDF"
+    },
+    {
+      "url": "https://www.etax.nat.gov.tw/etwmain/tax-info/innotative-tax-e-reference/filing/business-tax/wMDMRl7",
+      "note": "財政部稅務入口網: business tax rate is between 5% and 10% as set by the Executive Yuan; the current rate is 5%"
+    }
+  ]
+}

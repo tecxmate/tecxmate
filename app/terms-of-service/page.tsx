@@ -1,67 +1,95 @@
-import { readFile } from 'fs/promises'
-import { join } from 'path'
+import { siteUrl } from "@/lib/site-url"
+import { TERMS_OF_SERVICE } from "@/lib/site-legal"
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import ReactMarkdown from 'react-markdown'
-import { cache } from 'react'
+import ReactMarkdown, { type Components } from 'react-markdown'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
-// Cache the file reading for better performance
-// Revalidate every hour (3600 seconds) - these pages rarely change
-export const revalidate = 3600
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tecxmate.com'
+const baseUrl = siteUrl()
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Tecxmate',
-  description: 'Read our terms of service to understand the terms and conditions for using tecxmate services.',
+  title: { absolute: 'Terms of Service | TECXMATE' },
+  description: 'Read our terms of service to understand the terms and conditions for using TECXMATE services.',
   alternates: {
     canonical: `${baseUrl}/terms-of-service`,
   },
   openGraph: {
-    title: 'Terms of Service | Tecxmate',
-    description: 'Read our terms of service to understand the terms and conditions for using tecxmate services.',
+    title: 'Terms of Service | TECXMATE',
+    description: 'Read our terms of service to understand the terms and conditions for using TECXMATE services.',
     url: `${baseUrl}/terms-of-service`,
     type: 'website',
+    images: [{ url: `${baseUrl}/graphics/tecxmate-share.png`, width: 1200, height: 630 }],
   },
 }
 
-async function getTermsOfService() {
-  try {
-    const filePath = join(process.cwd(), 'public', 'terms-of-service.md')
-    const content = await readFile(filePath, 'utf8')
-    return content
-  } catch (error) {
-    console.error('Error reading terms of service:', error)
-    return '# Terms of Service\n\nContent not available.'
-  }
+// heading text to anchor id; the same for the markdown source line and the rendered heading
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const textOf = (node: ReactNode): string => (Array.isArray(node) ? node.map(textOf).join('') : String(node ?? ''))
+
+// title and date first, then the numbered sections, so the phone contents list can sit between them
+const firstSection = TERMS_OF_SERVICE.indexOf('\n## ')
+const intro = TERMS_OF_SERVICE.slice(0, firstSection)
+const sections = TERMS_OF_SERVICE.slice(firstSection)
+const headings = Array.from(sections.matchAll(/^## (.+)$/gm), (m) => m[1].trim())
+
+const components: Components = {
+  h1: ({ children }) => <h1 className="text-4xl font-bold mb-6 text-foreground">{children}</h1>,
+  h2: ({ children }) => (
+    <h2 id={slug(textOf(children))} className="scroll-mt-24 text-2xl font-semibold mt-8 mb-4 text-foreground">
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => <h3 className="text-xl font-semibold mt-6 mb-3 text-foreground">{children}</h3>,
+  p: ({ children }) => <p className="mb-4 text-base text-foreground/85 leading-relaxed">{children}</p>,
+  a: ({ children, href }) => (
+    <a href={href} className="text-primary underline underline-offset-2">
+      {children}
+    </a>
+  ),
+  ul: ({ children }) => <ul className="list-disc pl-6 mb-4 space-y-2 text-foreground/85">{children}</ul>,
+  ol: ({ children }) => <ol className="list-decimal pl-6 mb-4 space-y-2 text-foreground/85">{children}</ol>,
+  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+  strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
 }
 
-// Cache the content reading function
-const getCachedTermsOfService = cache(getTermsOfService)
+function Contents() {
+  return (
+    <ul className="m-0 list-none space-y-2 p-0 text-sm">
+      {headings.map((heading) => (
+        <li key={heading} className="m-0 p-0">
+          <a href={`#${slug(heading)}`} className="font-normal text-muted-foreground no-underline hover:text-foreground">
+            {heading}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-export default async function TermsOfServicePage() {
-  const content = await getCachedTermsOfService()
-
+export default function TermsOfServicePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="container px-4 md:px-6 max-w-4xl py-20 md:py-24">
-        <article className="prose prose-lg dark:prose-invert max-w-none">
-          <ReactMarkdown
-            components={{
-              h1: ({ children }) => <h1 className="text-4xl font-bold mb-6 text-foreground">{children}</h1>,
-              h2: ({ children }) => <h2 className="text-2xl font-semibold mt-8 mb-4 text-foreground">{children}</h2>,
-              h3: ({ children }) => <h3 className="text-xl font-semibold mt-6 mb-3 text-foreground">{children}</h3>,
-              p: ({ children }) => <p className="mb-4 text-muted-foreground leading-relaxed">{children}</p>,
-              ul: ({ children }) => <ul className="list-disc pl-6 mb-4 space-y-2 text-muted-foreground">{children}</ul>,
-              li: ({ children }) => <li className="leading-relaxed">{children}</li>,
-              strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
-            }}
-          >
-            {content}
-          </ReactMarkdown>
-        </article>
+      <div className="container px-4 md:px-6 max-w-6xl py-20 md:py-24">
+        <div className="lg:grid lg:grid-cols-[minmax(0,68ch)_220px] lg:justify-center lg:gap-12">
+          <article className="prose dark:prose-invert mx-auto w-full max-w-[68ch] text-base">
+            <ReactMarkdown components={components}>{intro}</ReactMarkdown>
+            <details className="not-prose mb-6 rounded-lg border border-border px-4 py-3 lg:hidden">
+              <summary className="cursor-pointer text-sm font-semibold text-foreground">On this page</summary>
+              <div className="mt-3">
+                <Contents />
+              </div>
+            </details>
+            <ReactMarkdown components={components}>{sections}</ReactMarkdown>
+          </article>
+          <aside className="hidden lg:block">
+            <nav aria-label="On this page" className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+              <p className="mb-3 text-sm font-semibold text-foreground">On this page</p>
+              <Contents />
+            </nav>
+          </aside>
+        </div>
       </div>
       <Footer />
     </div>

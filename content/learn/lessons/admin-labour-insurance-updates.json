@@ -1,0 +1,92 @@
+{
+  "slug": "admin-labour-insurance-updates",
+  "track": "admin",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "A sourced summary of a new 勞健保 rule",
+    "zh": "附來源的勞健保新制摘要"
+  },
+  "summary": {
+    "en": "勞健保新制 summary with AI: use Claude's web search on 勞動部, 勞保局 and 健保署 pages to get a short summary of a rule change with dates, who it affects and a link for every point.",
+    "zh": "勞健保新制怎麼整理：用 Claude 的網頁搜尋查勞動部、勞保局和健保署的官方頁面，拿到一份列出日期、適用對象，而且每一點都附連結的新制摘要。"
+  },
+  "seo": {
+    "title": {
+      "en": "Taiwan labor insurance changes: a sourced 勞健保 summary",
+      "zh": "勞健保新制整理：附官方來源的 AI 摘要"
+    },
+    "description": {
+      "en": "Summarize a new Taiwan labor and health insurance (勞健保) rule with AI: dates, who it affects and a link to 勞動部, 勞保局 or 健保署 for every point.",
+      "zh": "用 AI 整理勞健保新制：查勞動部、勞保局和健保署的官方頁面，拿到列出日期、適用對象，每點都附連結的摘要。"
+    },
+    "queries": {
+      "en": [
+        "taiwan labor insurance",
+        "labor insurance taiwan computation",
+        "taiwan labor insurance benefits",
+        "taiwan national health insurance",
+        "taiwan national health insurance cost"
+      ],
+      "zh": [
+        "勞健保新制",
+        "2026 勞健保新制",
+        "2027年 勞健保",
+        "勞保 新制",
+        "健保 新制 2026",
+        "勞保局 最新 公告"
+      ]
+    }
+  },
+  "who": {
+    "en": "HR, payroll and office admin staff who handle 勞保, 健保 and 勞退 for the company",
+    "zh": "負責公司勞保、健保和勞退的人事、薪資與行政同仁"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Web search is on every plan, including Free.\n- **Web search** turned on for the chat: click **+** and choose **Web search**. On Team and Enterprise, an owner turns it on or off in Organization settings > Capabilities.\n- The name of the change you heard about, or the notice you received.\n- Your 會計師, or the agency itself, for questions about your own case.",
+    "zh": "- 任何 Claude 方案都可以，Free 方案也有網頁搜尋。\n- 在對話中開啟 **Web search**：點 **+**，選 **Web search**。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 開啟或關閉。\n- 你聽說的新制名稱，或收到的通知。\n- 你自己的個案問題，請問會計師或主管機關。"
+  },
+  "body": {
+    "en": "You will ask Claude to search the official sites, read the notice about a 勞健保 change (Taiwan labor and health insurance), and give you a short summary with a link for every point. Claude finds and summarizes. You open the official notice and read it before you change anything in payroll.\n\n## Step 1: Name the change and the sites\n\nWrite down what you heard, in your own words, for example 「明年最低工資調整，勞保級距也會改」. Then name the sites Claude should use first:\n\n- 勞動部 (mol.gov.tw) for labour rules and press releases\n- 勞動部勞工保險局 (bli.gov.tw) for 勞保, 就保, 職災保險 and 勞退 tables\n- 衛生福利部中央健康保險署 (nhi.gov.tw) for 健保\n- 全國法規資料庫 (law.moj.gov.tw) for the text of laws and regulations\n\nAsk Claude to mark anything it found on a news site as news, so you can tell it apart from the official notice.\n\n## Step 2: Ask for a fixed shape\n\nAsk for the same parts every time:\n\n1. The publication date of the official notice and the date the change takes effect.\n2. Who is affected.\n3. What changes, with the old and new numbers side by side.\n4. What the employer has to do, by when, and what the agency does on its own.\n5. A link and a short quote for every point.\n\nTell it: if no official page says it, write 「官方頁面未提及」. A gap you can see is more useful than a filled-in guess.\n\n## Step 3: Open every link\n\nClaude's web search answers come with citations. Click each one. Check that the page is official, that the year is right, and that the numbers match. Agencies publish similar notices every year, so an answer can mix this year's numbers with last year's. Read the official notice in full before you act on it. [Checking an answer](/learn/checking-answers) has a short routine.\n\n## Step 4: Turn it into a checklist for your office\n\nAsk Claude to turn the checked summary into a short to-do list: what to check in payroll, what to tell staff, which dates to put in the calendar. If you compare it with a payroll export, replace names and 身分證字號 with employee codes first ([Privacy basics](/learn/privacy-basics)). For questions about your own company, ask your 會計師 or call the agency.\n\n## Step 5: Date the note\n\nWrite the date you checked at the top, keep the links, and save it with your HR files. When the next notice comes out, run the same request again.\n\nRelated: [Checking a month of 發票 in Excel](/learn/admin-invoice-check) · [Matching a bank statement to your books](/learn/admin-bank-reconciliation)",
+    "zh": "這份食譜帶你整理勞健保新制：請 Claude 搜尋官方網站、讀官方公告，整理出一份每一點都附連結的簡短摘要。Claude 負責找資料和整理，你在改動薪資作業之前，要自己打開官方公告讀過。\n\n## 第一步：寫下新制名稱和網站\n\n用你自己的話寫下聽到的消息，例如「明年最低工資調整，勞保級距也會改」。再指定 Claude 優先使用的網站：\n\n- 勞動部（mol.gov.tw）：勞動法令和新聞稿\n- 勞動部勞工保險局（bli.gov.tw）：勞保、就保、職災保險和勞退的分級表\n- 衛生福利部中央健康保險署（nhi.gov.tw）：健保\n- 全國法規資料庫（law.moj.gov.tw）：法規條文\n\n請它把在新聞網站找到的內容標成「新聞」，你才分得出哪些是官方公告。\n\n## 第二步：每次都用同一個格式\n\n每次都請它列出這幾項：\n\n1. 官方公告的發布日期，以及新制生效日期。\n2. 適用對象。\n3. 改了什麼，新舊數字並列。\n4. 雇主要做什麼、期限是哪天，以及主管機關會自動處理哪些事。\n5. 每一點附上連結和一小段原文。\n\n跟它說：官方頁面沒寫的，就寫「官方頁面未提及」。看得到的空白，比補上去的猜測有用。\n\n## 第三步：每個連結都點開\n\nClaude 的網頁搜尋回答會附上引用來源。每個都點開，確認是官方網站、年份正確、數字一致。主管機關每年都會發類似的公告，回答有可能把今年和去年的數字混在一起。依公告採取行動前，請完整讀過官方公告。快速查證的步驟請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第四步：整理成辦公室的待辦清單\n\n請 Claude 把核對過的摘要改成簡短的待辦清單：薪資系統要檢查什麼、要通知員工什麼、哪些日期要記進行事曆。如果要和薪資匯出檔比對，先把姓名和身分證字號換成員工代號（[工作上使用 AI 的隱私基本功](/learn/privacy-basics)）。公司自己的個案問題，請問會計師或直接洽詢主管機關。\n\n## 第五步：註明查證日期\n\n在摘要最上面寫下你查證的日期，保留連結，和人事資料放在一起。下一次公告出來時，用同一段請求再做一次。\n\n相關食譜：[用 Excel 檢查一個月的發票](/learn/admin-invoice-check) · [銀行對帳單與帳冊核對](/learn/admin-bank-reconciliation)"
+  },
+  "tryIt": {
+    "en": "Open a new chat, turn on **Web search**, then send this. To use it for another change, replace the second line with what you heard.\n\n```\nI handle 勞保, 健保 and 勞退 for a small company in Taiwan.\nI heard the minimum wage changes on 2027-01-01 (民國 116 年 1 月 1 日) and the 勞保 insured salary table changes with it.\n\nSearch the official sites first: mol.gov.tw, bli.gov.tw, nhi.gov.tw and law.moj.gov.tw. Mark anything from a news site as 新聞.\nWrite a summary in Traditional Chinese with these parts:\n1. 公告日期 and 生效日期 of each official notice.\n2. 適用對象.\n3. 變更內容: old and new numbers side by side.\n4. 雇主要做的事 and the deadline, and what 勞保局 does on its own.\n5. A link and a short quote from the official page for every point.\nIf no official page says something, write 官方頁面未提及. Do not fill gaps from memory.\nEnd with a list of the pages you used and their publication dates.\n```",
+    "zh": "開一個新對話，開啟 **Web search**，再送出下面這段。換成別的新制時，把第二行改成你聽到的消息。\n\n```\n我在臺灣一家小公司負責勞保、健保和勞退。\n聽說 2027 年 1 月 1 日（民國 116 年 1 月 1 日）起最低工資調整，勞保投保薪資分級表也跟著改。\n\n請優先搜尋官方網站：mol.gov.tw、bli.gov.tw、nhi.gov.tw 和 law.moj.gov.tw。在新聞網站找到的內容請標成「新聞」。\n請用繁體中文寫一份摘要，包含：\n1. 每份官方公告的公告日期和生效日期。\n2. 適用對象。\n3. 變更內容：新舊數字並列。\n4. 雇主要做的事和期限，以及勞保局會自動處理的事。\n5. 每一點附上官方頁面的連結和一小段原文。\n官方頁面沒寫的，就寫「官方頁面未提及」，不要憑記憶補上。\n最後列出你用到的頁面和它們的發布日期。\n```"
+  },
+  "result": {
+    "en": "A short summary where every point has a link to an official page. For this example, a good answer cites the 勞動部 press release dated 2026-11-27 and says, in substance:\n\n- From 2027-01-01 the minimum wage is NT$30,900, and the 勞工保險 and 勞工職業災害保險 insured salary tables change on the same day.\n- The first level of both tables goes from 29,500 to 30,900, and the 30,300 level is removed. The 勞工退休金月提繳分級表 level 26 upper limit goes from 30,300 to 30,900.\n- 勞保局 adjusts the affected insured salaries itself (逕調), and employers do not need to file for it.\n- The adjusted list comes with the January 2027 bill, sent by 2027-02-25. Employers should check it and tell 勞保局 about anything wrong by the payment deadline.\n\nCheck it by opening the press release and the 勞保局 tables it links to. A notice from 2025-11-28 looks almost the same and covers 2026; make sure the answer cites the 2026-11-27 one.",
+    "zh": "一份每一點都連到官方頁面的簡短摘要。以這個例子來說，好的回答會引用勞動部 2026-11-27 發布的新聞稿，內容大致是：\n\n- 最低工資自 116 年 1 月 1 日起調整為 3 萬 900 元，「勞工保險投保薪資分級表」和「勞工職業災害保險投保薪資分級表」同日起適用新表。\n- 兩張分級表的第 1 級由 2 萬 9,500 元改為 3 萬 900 元，原第 2 級 3 萬 300 元刪除。「勞工退休金月提繳分級表」第 26 級上限由 3 萬 300 元改為 3 萬 900 元。\n- 勞保局會主動逕調受影響的投保薪資，投保單位不必另外申報。\n- 逕調名單列在 116 年 1 月份的計費清單，隨繳款單於 116 年 2 月 25 日前寄發。投保單位應詳細核對，不符時在繳款期限內向勞保局反映。\n\n查證方式：打開這份新聞稿，以及它連到的勞保局分級表。2025-11-28 有一份幾乎一樣的公告，講的是 115 年的分級表；請確認回答引用的是 2026-11-27 那一份。"
+  },
+  "mistake": {
+    "en": "The common mistake is acting on a summary from a news article or a LINE group message. Numbers get rounded, dates get mixed up and last year's table gets passed around again. Ask for official links only, open each one, and read the official notice before you change payroll.",
+    "zh": "最常見的錯誤，是看了新聞或 LINE 群組轉傳的摘要就直接照做。數字被四捨五入、日期被搞混，去年的分級表又被轉出來。只採用官方連結，每個都點開，改薪資作業之前先讀完官方公告。"
+  },
+  "basics": [
+    "checking-answers",
+    "writing-a-clear-request",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "note": "Web: + > Web search; responses include citations; Team and Enterprise owners turn web search on or off in Organization settings > Capabilities"
+    },
+    {
+      "url": "https://claude.com/pricing",
+      "note": "Free plan lists web search (\"Search the web, create files, and run code\")"
+    },
+    {
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101409/",
+      "note": "勞動部 press release, 發布日期 2026-11-27: minimum wage 30,900 from 116-01-01; 勞保 and 職災保險 tables level 1 from 29,500 to 30,900, 30,300 removed; 勞退 level 26 upper limit 30,300 to 30,900; 勞保局 逕調 without filing; list with the January bill sent by 116-02-25; employers check and report by the payment deadline"
+    },
+    {
+      "url": "https://www.mol.gov.tw/1607/1632/1633/86680/",
+      "note": "勞動部 press release, 發布日期 2025-11-28: the similar notice for tables from 115-01-01"
+    },
+    {
+      "url": "https://www.bli.gov.tw/0103450.html",
+      "note": "勞保局 常用書表下載, where the press release says the 116 tables are posted"
+    }
+  ]
+}

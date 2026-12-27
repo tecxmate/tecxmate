@@ -3,7 +3,10 @@
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
+
+/** A control in the top bar: 44 to tap on a phone, 40 with a mouse. It keeps its size when pressed and only changes colour. */
+export const BAR_CELL =
+  "inline-flex h-11 min-w-11 md:h-10 md:min-w-10 shrink-0 items-center justify-center gap-2 rounded-[10px] text-base transition-colors hover:bg-[#ebebee] active:bg-foreground active:text-background dark:hover:bg-[#303030] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#8c52ff]"
 
 export function ThemeToggle() {
   // resolvedTheme is the theme actually applied — it collapses "system" to the
@@ -18,30 +21,12 @@ export function ThemeToggle() {
     setMounted(true)
   }, [])
 
-  if (!mounted) {
-    return (
-      <Button variant="ghost" size="icon" className="h-9 w-9">
-        <Sun className="h-4 w-4" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-    )
-  }
-
-  const isDark = resolvedTheme === "dark"
+  const isDark = mounted && resolvedTheme === "dark"
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      className="h-9 w-9"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-    >
-      {isDark ? (
-        <Sun className="h-4 w-4 text-white" />
-      ) : (
-        <Moon className="h-4 w-4" />
-      )}
+    <button type="button" className={BAR_CELL} disabled={!mounted} onClick={() => setTheme(isDark ? "light" : "dark")}>
+      {isDark || !mounted ? <Sun className="h-5 w-5" strokeWidth={1.75} /> : <Moon className="h-5 w-5" strokeWidth={1.75} />}
       <span className="sr-only">Toggle theme</span>
-    </Button>
+    </button>
   )
 }

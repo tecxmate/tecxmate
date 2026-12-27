@@ -1,22 +1,28 @@
+import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import type { Metadata } from "next"
 import Script from "next/script"
 import dynamic from "next/dynamic"
 import { AnimationPauser } from "@/components/animation-pauser"
-import { FinalCta, ProductsHero } from "@/components/products-home"
+import { ProductsHero } from "@/components/products-home"
+import { CtaBlock, TextBlock } from "@/components/page-blocks"
+import { HOME_BLOCKS } from "@/lib/page-blocks"
 
-// The homepage frames TECXMATE as a product company. The order is fixed here;
-// the admin "homepage order" setting only applied to the old sales sections.
+// The homepage frames TECXMATE as a product company. Its blocks, their order and their
+// words come from content/pages/home.json, edited at /cms or by an agent in git.
 const TeamSection = dynamic(() => import("@/components/team-section").then((mod) => ({ default: mod.TeamSection })))
-const StoriesSection = dynamic(() =>
-  import("@/components/campaigns-section").then((mod) => ({ default: mod.StoriesSection })),
+const OurStoriesSection = dynamic(() =>
+  import("@/components/campaigns-section").then((mod) => ({ default: mod.OurStoriesSection })),
+)
+const NewsSection = dynamic(() =>
+  import("@/components/campaigns-section").then((mod) => ({ default: mod.NewsSection })),
 )
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
+const SITE_URL = siteUrl()
 const HOME_TITLE = "TECXMATE — Frontier AI products"
 const HOME_DESCRIPTION =
-  "TECXMATE builds AI-native products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), SkyTecx (dictation for Mac), CoreTecx (enterprise AI infrastructure) and TecxWork (hiring)."
+  "TECXMATE builds frontier AI products: BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator), VoiceTecx (dictation for Mac) and CoreTecx (enterprise AI infrastructure)."
 
 const PRODUCTS_JSONLD = [
   { name: "BizMap", alternateName: "Taiwan Business Map", url: "https://map.tecxmate.com", description: "A map of about 1.7 million businesses registered in Taiwan, with district data from government open datasets." },
@@ -39,7 +45,7 @@ export default function Home() {
             "@type": "Organization",
             "name": "TECXMATE",
             "legalName": "TECXMATE COMPANY LIMITED",
-            "alternateName": ["Tecxmate", "CÔNG TY TNHH TECXMATE"],
+            "alternateName": ["TECXMATE CO., LTD"],
             "url": SITE_URL,
             "logo": `${SITE_URL}/graphics/tecxmate-logo-cropped.png`,
             "image": `${SITE_URL}/graphics/tecxmate-logo-cropped.png`,
@@ -90,11 +96,25 @@ export default function Home() {
           }),
         }}
       />
-      <ProductsHero />
-      <StoriesSection />
       {/* The product cards section is off (Niko, 2026-11-30): the hero's lineup already shows every product. */}
-      <TeamSection />
-      <FinalCta />
+      {HOME_BLOCKS.map((block, i) => {
+        switch (block.type) {
+          case "hero":
+            return <ProductsHero key={i} />
+          case "stories":
+            return <OurStoriesSection key={i} />
+          case "news":
+            return <NewsSection key={i} />
+          case "team":
+            return <TeamSection key={i} />
+          case "text":
+            return <TextBlock key={i} block={block} />
+          case "cta":
+            return <CtaBlock key={i} block={block} />
+          default:
+            return null
+        }
+      })}
       <Footer />
     </main>
   )
@@ -130,13 +150,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
       url: baseUrl,
-      siteName: "Tecxmate",
+      siteName: "TECXMATE",
       locale: "en_US",
       alternateLocale: ["en_TW", "en_VN", "en_CN", "zh_TW", "zh_CN"],
       type: "website",
       images: [
         {
-          url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`,
+          url: `${baseUrl}/graphics/tecxmate-share.png`,
           width: 1200,
           height: 630,
           alt: HOME_TITLE,
@@ -148,7 +168,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
-      images: [`${baseUrl}/graphics/tecxmate-logo-cropped.png`],
+      images: [`${baseUrl}/graphics/tecxmate-share.png`],
       creator: seo.twitterCreator,
     },
   }

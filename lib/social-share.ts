@@ -1,3 +1,4 @@
+import { siteUrl as getSiteUrl } from "@/lib/site-url"
 import type { StoredBlogPost } from "./blog-store"
 
 export type SocialShareResult = {
@@ -14,7 +15,7 @@ type PostizIntegration = {
 }
 
 function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com").replace(/\/$/, "")
+  return getSiteUrl()
 }
 
 function postUrl(post: StoredBlogPost): string {

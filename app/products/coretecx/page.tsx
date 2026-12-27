@@ -1,35 +1,13 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import { ProductStoryPage } from "@/components/product-story-page"
+import { ProductPage, productMetadata } from "@/lib/pages/products"
 import { productSpec } from "@/lib/product-specs"
-import type { Metadata } from "next"
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecxmate.com"
-const spec = productSpec("coretecx")!
-
-export const metadata: Metadata = {
-  title: spec.name,
-  description: spec.metaDescription,
-  alternates: { canonical: `${baseUrl}/products/coretecx` },
-  openGraph: {
-    title: `${spec.name} · ${spec.sub.en}`,
-    description: spec.metaDescription,
-    url: `${baseUrl}/products/coretecx`,
-    siteName: "Tecxmate",
-    type: "website",
-    images: [{ url: `${baseUrl}/graphics/tecxmate-logo-cropped.png`, alt: "TECXMATE" }],
-  },
-}
+export const metadata = productMetadata("coretecx", "en")
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        {/* The VoiceTecx layout for every product page (Niko, 2026-12-02) */}
-        <ProductStoryPage spec={spec} />
-      </main>
-      <Footer />
-    </div>
+    <ProductPage id="coretecx" lang="en">
+      <ProductStoryPage spec={productSpec("coretecx")!} />
+    </ProductPage>
   )
 }

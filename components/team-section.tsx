@@ -20,7 +20,7 @@ const DEFAULT_TEAM: TeamMember[] = [
     photo: "/avatars/niko_ava_color.jpg",
     linkedin: "https://www.linkedin.com/in/nikolasdoan/",
     twitter:
-      "https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AH8HC4wBT4T5k1ixLLhNjPNv_RVi-PwijNu8oMXqf4mh7nL21PUT5zluCMjJkZyOBmcdy1_51pRTnYe7erhljl_XOl2nQ3XXV8TW7isW6-0&user=ffn9iV8AAAAJ",
+      "https://scholar.google.com/citations?user=ffn9iV8AAAAJ&hl=en",
     socialIcon: "academic",
   },
   {
@@ -102,9 +102,9 @@ export function TeamSection() {
             {teamMembers.map((member) => (
               <div key={member.id} className="w-[calc(50%-0.5rem)] md:w-60">
                 <div
-                  className="rounded-none bg-card shadow-sm overflow-hidden h-full hover:shadow-xl md:hover:-translate-y-1 transition-[transform,box-shadow] duration-300 will-change-[transform]"
+                  className="rounded-none bg-card overflow-hidden h-full"
                 >
-                  <div className="w-full aspect-[3/4] bg-[#e3e3e3]">
+                  <div className="w-full aspect-[3/4] overflow-hidden bg-[#f5f5f7]">
                     <Image
                       src={member.photo}
                       alt={member.name}
@@ -121,7 +121,7 @@ export function TeamSection() {
                         <a
                           href={member.linkedin}
                           aria-label="LinkedIn"
-                          className="p-2 rounded-none bg-muted hover:bg-muted/80 transition-colors"
+                          className="p-2 rounded-[8px] bg-muted hover:bg-muted/80 transition-colors"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -132,7 +132,7 @@ export function TeamSection() {
                         <a
                           href={member.twitter}
                           aria-label={member.socialIcon === 'company' ? 'Company' : 'Academic'}
-                          className="p-2 rounded-none bg-muted hover:bg-muted/80 transition-colors"
+                          className="p-2 rounded-[8px] bg-muted hover:bg-muted/80 transition-colors"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
