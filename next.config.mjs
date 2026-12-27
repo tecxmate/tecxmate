@@ -40,6 +40,8 @@ const nextConfig = {
         permanent: false,
       },
       { source: "/support", destination: "/products/voicetecx/support", permanent: false },
+      // Studies made with a product are Case Studies in Blogs; Research is for the models (Niko, 2026-12-28)
+      { source: "/research/:study(cafe-zhongxiao|pharmacy-access|voicetecx-benchmark|voicetecx-taiwan-names)", destination: "/blog/:study", permanent: true },
       { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
       // TecxWork is off the site (Niko, 2026-12-23): its page and its old post go home
       { source: "/blog/introducing-tecxwork", destination: "/", permanent: false },

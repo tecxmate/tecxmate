@@ -1,0 +1,24 @@
+{
+  "slug": "cafe-zhongxiao",
+  "date": "2026-11-26",
+  "image": "/news/cafe-zhongxiao-light.jpg",
+  "imageDark": "/news/cafe-zhongxiao-dark.jpg",
+  "category": "Case Studies",
+  "author": {
+    "en": "Nikolas Doan",
+    "zh": "段皇方"
+  },
+  "order": 1,
+  "en": {
+    "title": "Café positions on Zhongxiao East Road, Section 2",
+    "deck": "A location study with BizMap: many office customers nearby, and many cafés to share them with.",
+    "body": "Someone who wants to open a café has a corner in mind: Zhongxiao East Road, Section 2, between Shandao Temple and Zhongxiao Xinsheng stations in Taipei. We used the business register behind [BizMap](/products/bizmap) to count the customers nearby and the cafés that already serve them.\n\n## Method\n\nWe looked at the 68 cafés within 1 km. Around each café, and around the corner itself, we drew a circle of 250 metres. The offices, companies, clinics and government offices inside the circle give a score for potential customers. We then divided that score by the number of cafés in the circle.\n\n| Within 250 m | This corner | A typical café nearby |\n|---|---|---|\n| Potential customers (score) | 1,382 | 1,063 |\n| Other cafés | 13 | 5 |\n| Potential customers for each café | 99 | 163 |\n\n## Results\n\n**The customers are there.** The corner has more office companies around it than over 80% of the cafés in the study. On weekdays, most people leave the two stations between 8 and 9 in the morning.\n\n**So are the competitors.** Thirteen other cafés share the circle. For each café, the corner ranks 56th of 69 places.\n\n**One or two streets away it looks different.** The number of offices is about the same, but there are far fewer cafés. Cafés 250 to 750 metres away have about 1.7 times as many potential customers each. The best places in the study did not have more customers. They had fewer competitors.\n\n## Limitations\n\nDistances are straight lines, not walking routes. A registered address is not always where people work, and some registered cafés may have closed. The score measures who is nearby, not who will come in.\n\nThe full study, with the maps, station counts and sources, is on [BizMap](https://map.tecxmate.com/research/cafe-zhongxiao). To check a place of your own, start with [Taipei cafés by district](/blog/taipei-cafes-by-district)."
+  },
+  "zh": {
+    "title": "忠孝東路二段咖啡店位置研究",
+    "deck": "用 BizMap 做的選址研究：附近辦公客人多，但要和很多咖啡店分。",
+    "body": "有人想在忠孝東路二段開咖啡店，位置在善導寺站與忠孝新生站之間。我們用 [BizMap](/products/bizmap) 背後的營業登記資料，計算附近有多少客人，以及已經有多少家咖啡店。\n\n## 方法\n\n我們找出 1 公里內的 68 家咖啡店，每家店和這個位置各畫一個 250 公尺的圓。圓內的辦公室、公司、診所和政府機關合成一個「潛在客人」分數，再除以圓內的咖啡店數。\n\n| 250 公尺內 | 這個位置 | 附近一般咖啡店 |\n|---|---|---|\n| 潛在客人（分數） | 1,382 | 1,063 |\n| 其他咖啡店 | 13 | 5 |\n| 每家咖啡店分到的潛在客人 | 99 | 163 |\n\n## 結果\n\n**客人是有的。** 這個位置周圍的辦公室公司，比研究中超過 80% 的咖啡店都多。平日早上 8 點到 9 點，從兩個捷運站出站的人最多。\n\n**對手也很多。** 圓內有 13 家其他咖啡店。以每家店分到的客人來看，這個位置在 69 個位置中排第 56。\n\n**往外一兩條街，情況就不同。** 辦公室數量差不多，咖啡店卻少很多。距離 250 到 750 公尺的咖啡店，每家分到的潛在客人約是 1.7 倍。研究中分數最高的位置，不是客人更多，而是對手更少。\n\n## 限制\n\n距離是直線距離，不是步行距離。公司登記的地址不一定是員工上班的地方，有些登記的咖啡店可能已經歇業。分數代表附近有誰，不代表誰真的會走進店裡。\n\n完整研究有地圖、捷運人流和資料來源，請看 [BizMap](https://map.tecxmate.com/research/cafe-zhongxiao)。想看自己的位置，可以先讀[台北各區咖啡店](/blog/taipei-cafes-by-district)。",
+    "image": "/news/cafe-zhongxiao-zh-light.jpg",
+    "imageDark": "/news/cafe-zhongxiao-zh-dark.jpg"
+  }
+}

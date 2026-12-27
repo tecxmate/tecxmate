@@ -5,7 +5,7 @@ import { ResearchContent } from "@/components/research-content"
 import type { Metadata } from "next"
 
 const baseUrl = siteUrl()
-const description = "Technical reports and studies by TECXMATE."
+const description = "The models TECXMATE builds, with their papers, code and test results."
 
 export const metadata: Metadata = {
   title: "Research",

@@ -117,7 +117,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
         </div>
         <Arrow />
         <div className={PANEL}>
-          <p className={step}>{b("We train only the writing half", "只訓練負責寫字的那一半")}</p>
+          <p className={step}>{b("Training: the writing half only", "訓練：只訓練寫字的那一半")}</p>
           <p className="mt-4 bg-card px-3 py-2 text-center text-[15px] text-muted-foreground">{b("The listening half stays as it was", "負責聽的那一半維持原樣")}</p>
           <ArrowDown className="mx-auto my-1.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
           <p className="bg-primary px-3 py-2 text-center text-[15px] font-semibold text-white">{b("The writing half learns the marks", "負責寫字的那一半學會標點")}</p>
@@ -133,7 +133,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
         </div>
         <Arrow />
         <div className={PANEL}>
-          <p className={step}>{b("After: the marks are there", "之後：標點都在")}</p>
+          <p className={step}>{b("After: words and punctuation", "之後：文字和標點")}</p>
           <p className="mt-1 text-sm text-muted-foreground">{b("VoiceTecx-zh-TW writes", "VoiceTecx-zh-TW 寫出")}</p>
           <ul className="mt-4 space-y-2" lang="zh-Hant">
             {SAID.map((x) => (
@@ -210,8 +210,16 @@ export function ZhTwStory() {
         <header className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold text-primary-dark dark:text-primary-light">{b("TECXMATE Research · December 2026", "TECXMATE 研究 · 2026 年 12 月")}</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl [text-wrap:balance]">
-            {b("Teaching a speech model to punctuate Taiwan Mandarin", "教語音模型寫臺灣華語的標點")}
+            <span className="flex items-center justify-center gap-[0.35em] whitespace-nowrap max-sm:text-[2rem]">
+              {/* The model's own mark, as in the announcement (Niko, 2026-12-28). It is white, so it stands on the brand purple. */}
+              <span className="inline-flex h-[1.35em] w-[1.35em] shrink-0 items-center justify-center rounded-[0.3em] bg-[#7c3aed]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/products/voicetecx-mark.svg" alt="" width={64} height={64} className="h-[1.1em] w-[1.1em]" />
+              </span>
+              VoiceTecx-zh-TW
+            </span>
           </h1>
+          <p className="mt-5 text-2xl font-semibold tracking-tight text-foreground md:text-3xl [text-wrap:balance]">{b("Speech-to-text model for Taiwan Mandarin", "臺灣華語語音轉文字模型")}</p>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">
             {b(
               `One model now writes the words and the punctuation. It is the model inside the ${APP.name} app.`,
@@ -229,7 +237,7 @@ export function ZhTwStory() {
         <GraphicalAbstract zh={zh} />
 
         <div className={read}>
-          <H>{b("Why we did this", "為什麼要做這件事")}</H>
+          <H>{b("Motivation", "研究動機")}</H>
           <P>{b(
             <>MediaTek Research published <a className={A} href="https://huggingface.co/MediaTek-Research/Breeze-ASR-25" target="_blank" rel="noopener noreferrer">Breeze-ASR-25</a>, an open model that hears Taiwan Mandarin very well, also with English mixed in. But it writes almost no punctuation. You speak a whole paragraph and get one long line. Then you add the commas by hand, and most of the time you saved is gone.</>,
             <>聯發創新基地公開了 <a className={A} href="https://huggingface.co/MediaTek-Research/Breeze-ASR-25" target="_blank" rel="noopener noreferrer">Breeze-ASR-25</a>，這套開放模型很會聽臺灣華語，夾雜英文也沒問題。但它幾乎不寫標點。你講完一整段，得到的是一長串字，還要自己補逗號和句號，省下的時間又花回去了。</>,
@@ -239,7 +247,7 @@ export function ZhTwStory() {
             "我們的 App 以前靠第二套模型解決：兩套模型聽同一段錄音，文字取自一套，標點取自另一套。這個做法可行，但檔案要約 2.8 GB，記憶體用得更多，每句話還得辨識兩次。我們希望一套模型就能做完。",
           )}</P>
 
-          <H>{b("What we did", "我們怎麼做")}</H>
+          <H>{b("Method", "方法")}</H>
           <P>{b(
             "A speech model like this has two halves. One listens, the other writes. Breeze already listens well, so we left that half alone. We trained only the half that writes, with small add-on layers called LoRA.",
             "這類語音模型分成兩半，一半負責聽，一半負責寫。Breeze 已經聽得很好，所以那一半我們沒有動，只訓練負責寫的那一半，方法是加上稱為 LoRA 的小型附加層。",
@@ -249,7 +257,7 @@ export function ZhTwStory() {
             "訓練用的語音不是公開資料，就是合成語音。中英夾雜的部分是一套公開的合成資料，句子和聲音由該資料的作者用其他工具產生（見論文 III-G 節）。整個研究在一張顯示卡上跑了約 13 小時，運算費用約新台幣 170 元。小團隊也做得到。",
           )}</P>
 
-          <H>{b("What changed", "結果如何")}</H>
+          <H>{b("Results", "結果")}</H>
           <ul className="mt-6 space-y-4">
             {([
               ["Punctuation went from 1 to 84 out of 100 on a public test, and from 3 to 86 on our own recordings.", "標點分數在公開測試上從 1 分進步到 84 分，在我們自己的錄音上從 3 分進步到 86 分。"],
@@ -260,14 +268,14 @@ export function ZhTwStory() {
             ))}
           </ul>
 
-          <H>{b("Among the most accurate we tested for Taiwan Mandarin mixed with English", "臺灣華語夾雜英文，在我們測試的模型中名列前茅")}</H>
+          <H>{b("Comparison with other open models", "與其他開放模型的比較")}</H>
           <P>{b(
             "People in Taiwan put English words into Mandarin sentences all the time. So the test we care about most is real lectures from a university course in Taiwan, given in both languages at once. We ran our model, Breeze and nine more open models on 500 clips.",
             "在臺灣，講中文時夾幾個英文字很平常。所以我們最看重的測試，是臺灣一門大學課程的真實錄音，老師邊講中文邊夾英文。我們拿 500 段錄音，測了自己的模型、Breeze，以及另外九套開放模型。",
           )}</P>
           <P>{b(
-            "None of the nine was clearly more accurate than ours, and seven made clearly more errors. Those seven got 35 to 68 of every 100 English words wrong. Ours got 21 wrong.",
-            "九套模型沒有一套明顯比我們的準，有七套的錯誤明顯更多。那七套每 100 個英文字會錯 35 到 68 個，我們的是 21 個。",
+            "VoiceTecx-zh-TW is among the most accurate we tested. None of the nine was clearly more accurate than ours, and seven made clearly more errors. Those seven got 35 to 68 of every 100 English words wrong. Ours got 21 wrong.",
+            "VoiceTecx-zh-TW 在我們測試的模型中名列前茅。九套模型沒有一套明顯比我們的準，有七套的錯誤明顯更多。那七套每 100 個英文字會錯 35 到 68 個，我們的是 21 個。",
           )}</P>
         </div>
 
@@ -294,7 +302,7 @@ export function ZhTwStory() {
             <li>{b("On sentences read aloud from Common Voice, four were more accurate: Qwen3-ASR 1.7B, TEA-ASR-1.1 and two helioslm models. For three of them, that data is close to what they were trained on, or probably is.", "在 Common Voice 的朗讀句子上，有四套比它準：Qwen3-ASR 1.7B、TEA-ASR-1.1，以及兩套 helioslm 模型。其中三套的訓練資料與這個測試相近，或很可能相近。")}</li>
           </ul>
 
-          <H>{b("What we don't know yet", "還不知道的事")}</H>
+          <H>{b("Limitations", "限制")}</H>
           <P>{b(
             "Our dictation test is one person reading 25 sentences in Mandarin and 5 in English. We have not tested noisy rooms, long meetings, children, older voices, regional accents or Taiwanese. More speakers come next.",
             "我們的聽寫測試只有一個人，華語 25 句、英文 5 句。吵雜的環境、長時間會議、小孩與長輩的聲音、各地口音和台語，都還沒有測過。下一步是加入更多說話者。",
@@ -317,7 +325,7 @@ export function ZhTwStory() {
             {b("With thanks to MediaTek Research for Breeze-ASR-25 and BreezyVoice, the volunteers of Mozilla Common Voice, the authors of FLEURS, and GPUtw for the training machine.", "感謝聯發創新基地公開 Breeze-ASR-25 與 BreezyVoice、Mozilla Common Voice 的志工、FLEURS 的作者，以及提供訓練主機的 GPUtw。")}
           </p>
 
-          <H>{b("Cite this paper", "引用這篇論文")}</H>
+          <H>{b("Citation", "引用格式")}</H>
           <p className="mt-5 text-lg leading-relaxed text-foreground/90 [overflow-wrap:anywhere]" lang="en">{CITATION}</p>
           <pre className="mt-5 overflow-x-auto bg-panel px-5 py-4 font-mono text-[13px] leading-relaxed text-foreground" tabIndex={0}>{BIBTEX}</pre>
 
