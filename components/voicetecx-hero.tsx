@@ -50,6 +50,8 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
           <a href={onWindows ? VOICETECX_WIN_ZIP : localPath(download.href, language)} className={pageButton(true)}>{onWindows ? tx({ en: "Download for Windows", zh: "下載 Windows 版" }) : tx(download.label)}</a>
         </div>
       )}
+      {/* Intel Macs can't run it, so it is said before the download (Niko, 2026-12-27). */}
+      {download && !onWindows && <p className="text-sm text-muted-foreground">{tx({ en: "Needs an M1 or later and macOS 14 or later. Intel Macs are not supported.", zh: "需要 M1 或更新的晶片、macOS 14 以上。不支援 Intel Mac。" })}</p>}
       <p className="text-sm text-muted-foreground">
         {onLinux && <>{tx(MAC_ONLY_LINE)}<span aria-hidden="true"> · </span></>}
         {ctas.filter((c) => !c.primary && !c.href.endsWith("#pricing")).map((c, i) => (
