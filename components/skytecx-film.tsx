@@ -128,7 +128,7 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
   return (
     <section id="overview" className="light-island bg-white text-[#1d1d1f]">
       {/* Sky comes first, then the app at work (Niko, 2026-12-27) */}
-      <SkyStage line={any.title} scenes={scenes}>
+      <SkyStage scenes={scenes}>
         <div data-fade="words">
           <h1>
             <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
@@ -147,12 +147,42 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
           <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
             <SkyFilm scene={s.key as Exclude<SkySceneKey, "mail">} className="aspect-[3/2] w-full" />
             <figcaption className="px-6 pt-4 text-center">
+              {s.note && <span className="mb-1 block text-sm font-medium text-[#6e6e73]">{s.note}</span>}
               <span className="block text-2xl font-semibold">{s.title}</span>
               <span className="mt-1 block text-base text-[#6e6e73] [text-wrap:balance]">{s.text}</span>
             </figcaption>
           </figure>
         ))}
       </div>
+      <SkyVideo />
     </section>
+  )
+}
+
+/**
+ * The film, the last thing people see before the facts (Niko, 2026-12-27: "the best asset that we have… leave it at the
+ * bottom last scene"). Until it is ready there is only its place, and only on previews: visitors don't see an empty box.
+ */
+type Film = { src: string; poster: string; captions: string }
+const FILM: Record<"zh" | "en", Film> | null = null
+
+function SkyVideo() {
+  const { language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
+  const film = (FILM as Record<"zh" | "en", Film> | null)?.[l]
+  const [preview, setPreview] = useState(false)
+  useEffect(() => setPreview(/workers\.dev$|^localhost$/.test(window.location.hostname)), [])
+  if (!film && !preview) return null
+  return (
+    <div id="film" className="flex min-h-[56vw] items-center justify-center bg-[#141417] md:min-h-[calc(100svh-3rem)]">
+      {film ? (
+        <video key={l} controls playsInline preload="none" poster={film.poster} className="aspect-video max-h-[calc(100svh-3rem)] w-full object-contain">
+          <source src={film.src} type="video/mp4" />
+          <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default />
+        </video>
+      ) : (
+        <p className="px-6 text-center text-lg !text-white/70">{l === "zh" ? "影片會放在這裡（只有預覽看得到）" : "The film goes here (only previews show this)"}</p>
+      )}
+    </div>
   )
 }

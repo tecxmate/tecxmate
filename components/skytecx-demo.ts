@@ -3,7 +3,7 @@
  * code?"). Text is sharp at any size and the demo can go at any speed. One demo is END seconds: the app listens (0.6 to 3.4), writes (3.4 to 4.75), the text is sent (5.9), and a
  * reply or a check mark follows. Everything is a function of the moment, so nothing can come apart.
  */
-export type SkySceneKey = "mail" | "chat" | "social" | "dev"
+export type SkySceneKey = "mail" | "meet" | "offline" | "dev"
 type Two = [string, string]
 type Say = (a: Two) => string
 
@@ -11,7 +11,7 @@ export const SCREEN_W = 1440, SCREEN_H = 900
 /** The email's window and the pill on the screen, and the room around the window when it stands by itself, all sides alike. */
 export const MAIL = { x: 150, y: 158, w: 1140, h: 680, pill: 50, room: 124 }
 /** The demo's length and the moment for a still picture, in seconds. */
-export const END = 9, STILL_AT = 4.6
+export const END = 9, STILL_AT = 4.8
 
 /** The five colours a person can give Sky in the app (tecxmate/voicetecx SkyView.swift, SkyColor): the pill, the face. */
 export const SKIES = {
@@ -23,7 +23,7 @@ let mine: SkyColour = "blue"
 export const pickSky = (c: SkyColour) => { mine = c }
 const others = () => (["peach", "mint", "blue"] as const).filter((c) => c !== mine)
 
-const COLOUR: Record<SkySceneKey, Two> = { mail: ["#b9e3d8", "#1c4f4a"], chat: ["#cfc1ff", "#3b2a73"], social: ["#f5c6dc", "#66294f"], dev: ["#b7d8fa", "#1f3f6b"] }
+const COLOUR: Record<SkySceneKey, Two> = { mail: ["#b9e3d8", "#1c4f4a"], meet: ["#cfc1ff", "#3b2a73"], offline: ["#ffcdb0", "#6e3320"], dev: ["#b7d8fa", "#1f3f6b"] }
 
 const CSS = `
 :host{display:block;position:absolute;left:0;top:0;width:1440px;height:900px;overflow:var(--clip,hidden);transform-origin:0 0;font-family:inherit;color:#1d1d1f;text-align:left;line-height:normal;letter-spacing:normal;-webkit-font-smoothing:antialiased;}
@@ -59,14 +59,15 @@ const CSS = `
 .dev{background:color-mix(in srgb,var(--f) 42%,#08080c);color:#f2f0fa;box-shadow:0 0 0 3px var(--c),0 30px 70px rgba(20,10,60,.35)}.dev .bar{border-color:transparent;background:var(--c);color:var(--f);font-size:20px;font-weight:650}
 .tb{position:absolute;left:0;right:0;top:56px;bottom:92px;overflow:hidden}.tb>div{padding:24px 34px;font:500 27px/1.55 "DejaVu Sans Mono","Noto Sans CJK TC",monospace;white-space:pre-wrap}
 .tb .d{color:color-mix(in srgb,var(--c) 60%,#000)}.tb .a{color:var(--c)}.tb .g{color:#7ee2a0}.tb .y{color:#ffd36b}
-.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--f) 42%,#08080c);padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:var(--c);margin-right:12px}.dev .new{color:var(--c)}.side .tb{bottom:0}.side .tb>div{font-size:25px;padding:18px 24px}.pill.two{background:var(--c);color:var(--f)}.dev .caret{background:var(--c)}
+.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--f) 42%,#08080c);padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:var(--c);margin-right:12px}.dev .new{color:var(--c)}.side .tb{bottom:0}.side .tb>div{font-size:25px;padding:18px 24px}.meet .bar{height:72px;font-size:30px;padding:0 30px}.tag{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:27px;font-weight:600;color:#6e6e73}.lines{padding:26px 40px;display:flex;flex-direction:column;gap:22px}.ln{display:flex;gap:24px;font-size:42px;line-height:1.3;font-weight:500}.ln .av{width:64px;height:64px;font-size:30px;margin-top:6px}.who{font-size:27px;font-weight:700}.who span{color:#a1a1a6;font-weight:500;margin-left:14px}.ok{position:absolute;left:50%;bottom:56px;display:flex;align-items:center;gap:18px;white-space:nowrap;background:#e3f4ea;color:#17613a;font-size:36px;font-weight:650;border-radius:28px;padding:20px 34px}.nonet{height:22px;width:auto}
+.pill.two{background:var(--c);color:var(--f)}.dev .caret{background:var(--c)}
 `
 
 const face = (m: string, bl: number) => `<svg viewBox="110 372 804 280"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${m=='happy'?'<path d="M150 545L235 440L320 545M704 545L789 440L874 545" fill="none" stroke-width="46"/>':`<g stroke="none" transform="translate(0 ${492*(1-bl)}) scale(1 ${bl})"><path d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/><path transform="translate(553.4 0)" d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/></g>`}${m=='write'?'<path d="M440 572H584" fill="none" stroke-width="34"/>':'<path stroke-width="12" d="M403.0 522.3 Q405.7 548.9 421.2 568.2 Q436.7 587.5 460.7 598.5 Q484.6 609.5 512.1 609.5 Q539.4 609.5 563.5 598.5 Q587.5 587.5 602.8 568.2 Q618.1 548.9 620.8 522.3 L640.7 522.3 Q638.3 557.8 620.6 582.1 Q602.8 606.4 572.5 620.7 Q542.3 635.0 512.1 635.0 Q481.7 635.0 451.3 620.7 Q421.0 606.4 403.2 582.0 Q385.5 557.6 383.3 522.3 Z"/>'}</g></svg>`;
 
-const D: Record<SkySceneKey, { app: Two; say: Two }> = {chat:{app:['聊天','Chat'],say:['先去赤崁樓附近吃 brunch，我想喝 oat latte','Brunch near the old fort, I want an oat latte']},
-mail:{app:['郵件','Mail'],say:['下週二的 meeting 可以改到週四下午嗎？我會先把 proposal 寄給您 review，謝謝！',"Could we move Tuesday's meeting to Thursday afternoon? I'll send you the proposal to review first. Thanks!"]},
-social:{app:['瀏覽器','Browser'],say:['看起來好好吃！下次去台南一定要 check 一下，請問要先 booking 嗎？','That looks so good! Next time I am in Tainan I will check it out. Do I need to book?']},
+const D: Record<SkySceneKey, { app: Two; say: Two }> = {mail:{app:['郵件','Mail'],say:['下週二的 meeting 可以改到週四下午嗎？我會先把 proposal 寄給您 review，謝謝！',"Could we move Tuesday's meeting to Thursday afternoon? I'll send you the proposal to review first. Thanks!"]},
+meet:{app:['會議','Meeting'],say:['','']},
+offline:{app:['備忘錄','Notes'],say:['客戶在中山路 16 號 11 樓，三點見。記得帶 sample。','The client is at 16 Zhongshan Road, 11th floor. See you at three. Bring the sample.']},
 dev:{app:['終端機','Terminal'],say:['好，先開一個 PR，title 寫 fix coupon rounding，然後幫我 tag 阿哲 review','Yes, open a PR titled fix coupon rounding, and tag Jay for review']}}
 
 const dots = '<i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>'
@@ -77,16 +78,15 @@ const caret = (t: number) => `<i class="caret" style="opacity:${t % 1 < 0.55 ? 1
 const typed = (t: number, say: string) => say.slice(0, Math.round(say.length * cl((t - 4.0) / 0.75)))
 
 const V: Record<SkySceneKey, (t: number, T: Say, say: string) => string> = {
-chat(t, T, say) { const s=t>=5.9,k=spring(t,5.9),r=t>=7.0,rk=spring(t,7.0);return `<div class="win" style="left:320px;top:158px;width:800px;height:690px"><div class="bar">${dots}<span class="ttl">${T(['阿哲','Jay'])}</span></div>
-<div class="msgs"><div class="scroll"><p class="in">${T(['週六去台南要搭幾點的高鐵？','What time is the train to Tainan on Saturday?'])}</p><p class="out">${T(['9:10 好了，早點出發 OK 嗎？',"Let's take the 9:10, OK?"])}</p><p class="in">${T(['OK！到了先吃什麼？','OK! Where do we eat first?'])}</p>${s?`<p class="out" style="transform:scale(${.7+.3*k});transform-origin:100% 100%;opacity:${cl(k*2)}">${say}</p>`:''}${r?`<p class="in" style="transform:scale(${.7+.3*rk});transform-origin:0 100%;opacity:${cl(rk*2)}">${T(['好耶，我來訂位！',"Yes! I'll book a table."])}</p>`:''}</div></div>
-<div class="type"><div><span class="new">${s?'':typed(t, say)}</span>${caret(t)}</div></div></div>`},
 mail(t, T, say) { const p=e(t,5.7,5.85)-e(t,5.85,6),f=e(t,6,6.6),k=spring(t,6.5);return `<div class="win" style="left:var(--x,150px);top:var(--y,158px);width:1140px;height:var(--h,680px);transform:translateY(${-f*700}px) scale(${1-f*.35});opacity:${1-f}"><div class="bar">${dots}<span class="ttl">${T(['新郵件','New message'])}</span><span class="send" style="transform:scale(${1-p*.12});filter:brightness(${1-p*.2})">${T(['傳送','Send'])}</span></div>
 <div class="fld"><b>${T(['收件人','To'])}</b><span class="chip">${T(['王經理','Ms. Wang'])}</span></div><div class="fld"><b>${T(['主旨','Subject'])}</b><span>${T(['下週 meeting 改期',"Moving next week's meeting"])}</span></div>
 <div class="mb">${T(['王經理您好，','Hi Ms. Wang,'])}<br><span class="new">${typed(t, say)}</span>${caret(t)}</div></div>
 ${t>6.5?`<div class="toast" style="transform:scale(${.6+.4*k});opacity:${cl(k*2)}"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="43" fill="#8c52ff"/><path d="M27 47l13 13 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="${60*(1-e(t,6.65,7.05))}"/></svg>${T(['已傳送','Sent'])}</div>`:''}`},
-social(t, T, say) { const s=t>=5.9,h=spring(t,6.9);return `<div class="win" style="left:250px;top:158px;width:940px;height:${710}px"><div class="bar">${dots}<span class="url">social.example.com</span></div><div class="post"><div class="ph"><div class="av" style="width:54px;height:54px;font-size:23px;background:linear-gradient(135deg,#7cc4ff,#4f7cff)">${T(['佳','M'])}</div><div>${T(['林佳穎','Mia Lin'])}<span>${T(['2 小時前 · 台南','2 hours ago · Tainan'])}</span></div></div>
-<div class="pt">${T(['週末在台南找到超好吃的 brunch，鬆餅跟 oat latte 都很推！','Found the best brunch in Tainan. The pancakes are a must!'])}</div><div class="pi"><span>🥞</span><span>☕</span></div><div class="lk">👍 128　·　${s?T(['留言 24 則','24 comments']):T(['留言 23 則','23 comments'])}</div>
-<div class="cm"><div class="av" style="width:46px;height:46px;font-size:19px;margin-top:6px;background:linear-gradient(135deg,#c4b5fd,#8c52ff)">${T(['我','Me'])}</div><div><div class="cb" style="width:744px;color:${s?'#1d1d1f':'#6d28d9'}">${typed(t, say)}${s?'':caret(t)}${t<4&&!s?`<span style="color:#a1a1a6">${T(['留言⋯','Write a comment…'])}</span>`:''}</div>${s?`<div style="font-size:17px;color:#86868b;padding:7px 22px;opacity:${e(t,5.9,6.2)}">${T(['剛剛','Just now'])}${t>6.9?`<span style="display:inline-block;margin-left:14px;transform:scale(${h})">❤️ ${T(['佳穎','Mia'])}</span>`:''}</div>`:''}</div></div></div></div>`},
+meet(t, T) { const who=[['#7c4dff',T(['說話者 1','Speaker 1'])],['#0a84c6',T(['說話者 2','Speaker 2'])],['#d9730d',T(['說話者 3','Speaker 3'])]],
+L: [number, number, Two, string][]=[[.9,0,['下週一可以交嗎？','Can we ship on Monday?'],'0:38'],[2.3,1,['可以，我先準備報價。','Yes. I will get the quote ready.'],'0:41'],[3.8,2,['那我來聯絡客戶。','Then I will call the client.'],'0:46'],[5.3,0,['好，就這樣決定！','Good, that is settled!'],'0:50']];
+return `<div class="win meet" style="left:70px;top:158px;width:1300px;height:712px"><div class="bar">${dots}<span class="ttl">${T(['專案會議','Project meeting'])}</span><span class="tag"><i class="rec" style="opacity:${(.65+.35*Math.cos(t*4)).toFixed(2)}"></i>${t>7?T(['已存在這台電腦','Saved on this computer']):T(['錄音中 · 3 人','Recording · 3 people'])}</span></div><div class="lines">${L.map(([at,w,say,time])=>{if(t<at)return '';const k=spring(t,at);return `<div class="ln" style="transform:translateY(${((1-k)*30).toFixed(1)}px);opacity:${cl(k*2).toFixed(2)}"><div class="av" style="background:${who[w][0]}">${w+1}</div><div><div class="who" style="color:${who[w][0]}">${who[w][1]}<span>${time}</span></div>${T(say).slice(0,Math.ceil(T(say).length*cl((t-at)/.7)))}</div></div>`}).join('')}</div></div>`},
+offline(t, T, say) { const d=t>=5.9,k=spring(t,5.9);return `<div class="win" style="left:200px;top:158px;width:1040px;height:660px"><div class="bar">${dots}<span class="ttl">${T(['拜訪筆記','Visit notes'])}</span></div><div class="mb" style="font-size:44px;line-height:1.55;padding:40px 52px"><span class="new">${typed(t, say)}</span>${d?'':caret(t)}</div>
+${d?`<div class="ok" style="transform:translateX(-50%) scale(${(.8+.2*k).toFixed(3)});opacity:${cl(k*2).toFixed(2)}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${T(['沒有網路，也沒有傳出去','No internet. Nothing sent out.'])}</div>`:''}</div>`},
 dev(t, T, say) { const s=t>=5.9,d2=t>=6.7,skin=(c: SkyColour)=>`--c:${SKIES[c][0]};--f:${SKIES[c][1]};`,[two,three]=others();return `<div class="win dev" style="${skin(mine)}left:50px;top:158px;width:830px;height:712px"><div class="bar">${dots}<span class="ttl">shop-web</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Found it: the discount is rounded before tax.
 <span class="a">●</span> Fixed the coupon bug in the cart.
 <span class="d">  ⎿</span> npm test  <span class="g">✓ 128 passed</span>
@@ -106,16 +106,16 @@ ${d2?'<span class="g">✓ Done. Deploy it?</span>':`<span class="y">${'◐◓◑
  * writes, the same wave is dim and fills in from the left.
  */
 const BARS = 20, STEP = 0.16
-const loud = (t: number) => {
-  if (t < 0.6 || t > 3.45) return 0
+const loud = (t: number, until = 3.45) => {
+  if (t < 0.6 || t > until) return 0
   const phrase = Math.max(0, Math.sin((t - 0.6) * 1.45 + 0.35)) ** 0.6 * 0.5 + 0.5
   const word = 0.5 + 0.5 * Math.sin(t * 4.4 + 0.9 * Math.sin(t * 1.3))
-  return cl((t - 0.6) / 0.4) * cl((3.45 - t) / 0.3) * phrase * (0.18 + 0.82 * word)
+  return cl((t - 0.6) / 0.4) * cl((until - t) / 0.3) * phrase * (0.18 + 0.82 * word)
 }
-const wave = (t: number, listening: boolean) =>
+const wave = (t: number, listening: boolean, until?: number) =>
   Array.from({ length: BARS }, (_, i) => {
     const age = (BARS - 1 - i) / BARS
-    const l = listening ? loud(t - (BARS - 1 - i) * STEP) : loud(0.7 + (2.7 * i) / (BARS - 1))
+    const l = listening ? loud(t - (BARS - 1 - i) * STEP, until) : loud(0.7 + (2.7 * i) / (BARS - 1))
     const o = listening ? 1 - age * 0.6 : 0.3 + 0.7 * cl(((t - 3.4) / 1.2) * BARS - i)
     return `<i style="height:${(6 + l * 50).toFixed(1)}px;opacity:${o.toFixed(2)}"></i>`
   }).join("")
@@ -125,6 +125,11 @@ const pill = (t: number, scene: SkySceneKey, T: Say) => {
     // another agent is done, in its own colour, as the app gives each session one
     const k = spring(t, 6.7) * (1 - e(t, 8.4, 8.7))
     return `<div class="pill two" style="--c:${SKIES[others()[0]][0]};--f:${SKIES[others()[0]][1]};transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("happy", 1)}<span class="lab">${T(["api-server 做好了，要上線嗎？", "api-server is done. Deploy it?"])}</span></div>`
+  }
+  if (scene === "meet") {
+    const k = spring(t, 0.3) * (1 - e(t, 7, 7.3))
+    if (k <= 0) return ""
+    return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("", Math.abs(t - 2.1) < 0.09 || Math.abs(t - 5) < 0.09 ? 0.12 : 1)}<span class="wave">${wave(t, true, 7)}</span><span class="lab">0:${38 + Math.floor(t * 1.7)}</span></div>`
   }
   if (t <= 0.3 || t >= 5.35) return ""
   const inn = spring(t, 0.3), out = e(t, 5.0, 5.35), listening = t < 3.4, writing = t >= 3.4 && t < 4.75
@@ -158,13 +163,15 @@ function become(to: Node, from: Node) {
 }
 const write = (to: Element, html: string) => { mould!.innerHTML = html; become(to, mould!.content) }
 
+const NO_NET = '<svg class="nonet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.7M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.2-2.7M16.9 11.4A10 10 0 0 1 19 12.9M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>'
+
 /** Makes `host` the app's screen, 1440 by 900, and returns what draws a moment on it. */
 export function makeScreen(host: HTMLElement, scene: SkySceneKey, zh: boolean) {
   const root = host.shadowRoot ?? host.attachShadow({ mode: "open" })
   const T: Say = (a) => a[zh ? 0 : 1]
   host.style.setProperty("--b", COLOUR[scene][0])
   host.style.setProperty("--i", COLOUR[scene][1])
-  root.innerHTML = `<style>${CSS}</style><div class="bg"></div><div class="menubar"><b>${T(D[scene].app)}</b><span>${T(["檔案", "File"])}</span><span>${T(["編輯", "Edit"])}</span><span>${T(["顯示方式", "View"])}</span><div class="r"><span>${T(["週六 上午 9:41", "Sat 9:41 AM"])}</span></div></div><div class="app"></div><div class="top"></div>`
+  root.innerHTML = `<style>${CSS}</style><div class="bg"></div><div class="menubar"><b>${T(D[scene].app)}</b><span>${T(["檔案", "File"])}</span><span>${T(["編輯", "Edit"])}</span><span>${T(["顯示方式", "View"])}</span><div class="r">${scene === "offline" ? NO_NET : ""}<span>${T(["週六 上午 9:41", "Sat 9:41 AM"])}</span></div></div><div class="app"></div><div class="top"></div>`
   const app = root.querySelector<HTMLElement>(".app")!, top = root.querySelector<HTMLElement>(".top")!
   const say = T(D[scene].say)
   let a = "", b = ""
@@ -210,8 +217,8 @@ const photo = (crop: [number, number, number], q: [number, number][], w: { c: [n
   }
 }
 const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
-  chat: photo([-260, 40, 1468], [[429, 176], [1058.5, 122.5], [1083.5, 507], [469, 578.5]], { c: [1590, 60], ang: 152, span: 24, r0: 130, r1: 430 }),
-  social: photo([-1050, 250, 1800], [[88, 720], [1302, 453], [1338, 1180], [232, 1535]], { c: [900, 1640], ang: 270, span: 31, r0: 120, r1: 470 }),
+  meet: photo([-460, 95, 1500], [[691, 669], [1199, 670], [1204, 983], [689, 983]], { c: [945, 520], ang: 90, span: 26, r0: 40, r1: 200 }),
+  offline: photo([-260, 40, 1468], [[429, 176], [1058.5, 122.5], [1083.5, 507], [469, 578.5]], { c: [1590, 60], ang: 152, span: 24, r0: 130, r1: 430 }),
   dev: photo([-430, 58, 1600], [[161, 361], [837, 325], [848, 706], [188, 838]], { c: [1303, 560], ang: 180, span: 24, r0: 130, r1: 400 }, 0.86),
 }
 
@@ -238,18 +245,20 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
   const layout = () => {
     const w = box.clientWidth, h = box.clientHeight
     if (!w || !h) return
-    let W = Math.max(w, (h * 16) / 9), left = 0, top = (h - (W * 9) / 16) * 0.3
+    let W = Math.max(w, (h * 16) / 9), left = 0
     if (close || w / h < 1.3) {
       const [x0, x1] = [screen[3][0], screen[1][0]]
       W = Math.max(W, (w * 0.62) / (x1 - x0))
       left = Math.min(0, Math.max(w - W, w / 2 - ((x0 + x1) / 2) * W))
-      const H = (W * 9) / 16, middle = screen.reduce((n, [, y]) => n + y / 4, 0)
-      top = Math.min(0, Math.max(h - H, h * 0.48 - middle * H))
     }
-    const H = (W * 9) / 16
+    const H = (W * 9) / 16, middle = screen.reduce((n, [, y]) => n + y / 4, 0)
+    const top = Math.min(0, Math.max(h - H, h * 0.48 - middle * H))
     plate.style.width = `${W}px`; plate.style.height = `${H}px`
     plate.style.left = `${left}px`; plate.style.top = `${top}px`
-    host.style.transform = onto(SCREEN_W, SCREEN_H, screen.map(([x, y]) => [x * W, y * H]))
+    // the photo covers a thin rim of its screen (photo.py), so the live screen is drawn a little smaller, inside it
+    const [a, b, c, d] = screen, u = scene === "dev" ? 0 : 9 / SCREEN_W, v = scene === "dev" ? 0 : 9 / SCREEN_H
+    const at = (s: number, t: number): [number, number] => [0, 1].map((i) => (a[i] * (1 - s) + b[i] * s) * (1 - t) + (d[i] * (1 - s) + c[i] * s) * t) as [number, number]
+    host.style.transform = onto(SCREEN_W, SCREEN_H, [at(u, v), at(1 - u, v), at(1 - u, 1 - v), at(u, 1 - v)].map(([x, y]) => [x * W, y * H]))
   }
   const ro = new ResizeObserver(layout)
   ro.observe(box)

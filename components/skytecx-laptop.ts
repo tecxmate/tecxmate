@@ -269,6 +269,9 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
     q0.copy(camera.quaternion)
     camera.quaternion.slerpQuaternions(q0, q1, t)
     camera.position.copy(v0.lerp(v1, t).setLength(far).add(face3))
+    // seen straight on, the metal would be a mirror for the lamp above; it is matt until the camera is round
+    metal.roughness = mix(0.85, 0.3, t)
+    metal.envMapIntensity = mix(0.62, 0.8, t)
     camera.zoom = 1
     camera.clearViewOffset()
     camera.updateMatrixWorld()
@@ -320,6 +323,8 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       camera.zoom = zoom
       camera.updateProjectionMatrix()
       camera.setViewOffset(width, height, 0, (hinge().y - y) * height, width, height)
+      metal.roughness = 0.3
+      metal.envMapIntensity = 0.8
       if (start && start.turn < 1) comeRound(start)
       renderer.render(scene, camera)
       return CORNERS.map(([x, y]) => {

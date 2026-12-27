@@ -88,6 +88,53 @@ function NotifyBox() {
 }
 
 /**
+ * What is free and what is in Premium (Niko, 2026-12-27: "a clear table of what is free, what is in premium"), from
+ * tecxmate/voicetecx business/PRICES.md: what is free today stays free, Premium adds meetings. The released app still counts
+ * 300 minutes; change skp_t_free when the version without the limit is out.
+ */
+const PLAN: { row: Key; free: Key | boolean; premium: Key | boolean; soon?: boolean }[] = [
+  { row: "skp_t_typing", free: "skp_t_free", premium: "skp_t_nolimit" },
+  { row: "skp_t_files", free: true, premium: true },
+  { row: "skp_t_words", free: true, premium: true },
+  { row: "skp_t_agents", free: true, premium: true },
+  { row: "skp_t_offline", free: true, premium: true },
+  { row: "skp_t_meet", free: false, premium: true, soon: true },
+  { row: "skp_t_price", free: "skp_t_zero", premium: "skp_t_later" },
+]
+
+function PlanTable() {
+  const { t } = useLanguage()
+  const cell = (v: Key | boolean, strong: boolean) =>
+    typeof v === "string" ? <span className={strong ? "font-semibold" : ""}>{t(v)}</span>
+    : v ? <><Check className={`mx-auto h-5 w-5 ${strong ? "text-[#6b3fcc] dark:text-[#c7a8ff]" : "text-foreground"}`} strokeWidth={2.5} aria-hidden="true" /><span className="sr-only">{t("skp_yes")}</span></>
+    : <><span className="text-muted-foreground" aria-hidden="true">–</span><span className="sr-only">{t("skp_no")}</span></>
+  return (
+    <table className="w-full table-fixed border border-[#b4b4b9] bg-card text-center text-base leading-6 dark:border-[#58585d]">
+      <colgroup><col className="w-[44%]" /><col /><col /></colgroup>
+      <thead>
+        <tr className="text-sm font-semibold">
+          <th scope="col" className="px-4 py-2.5"><span className="sr-only">{t("skp_feature")}</span></th>
+          <th scope="col" className="px-2 py-2.5">{t("skp_t_h_free")}</th>
+          <th scope="col" className="px-2 py-2.5 text-[#6b3fcc] dark:text-[#c7a8ff]">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PLAN.map((r) => (
+          <tr key={r.row} className="border-t border-border">
+            <th scope="row" className="px-4 py-3 text-left font-normal">
+              {t(r.row)}
+              {r.soon && <span className="block text-sm text-muted-foreground">{t("sky_soon")}</span>}
+            </th>
+            <td className="px-2 py-3">{cell(r.free, false)}</td>
+            <td className="px-2 py-3">{cell(r.premium, true)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/**
  * The pricing section on the SkyTecx page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
  * page"; 2026-12-27: "less text and more uniform padding"): what is free, the email box, the planned price in one line.
  */
@@ -97,7 +144,8 @@ export function SkyTecxPricing() {
     // The family's chapter (Niko, 2026-12-23), centred, with the same heading size as the other chapters.
     <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
       <div className="mx-auto max-w-xl">
-        <NotifyBox />
+        <PlanTable />
+        <div className="mt-6"><NotifyBox /></div>
         {/* No amount until Niko announces it (2026-12-27). When there is one, show the yearly and monthly price together (公平交易法). */}
         <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}</p>
       </div>

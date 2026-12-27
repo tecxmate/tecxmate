@@ -24,7 +24,7 @@ import { END, MAIL, SCREEN_H, SCREEN_W, STILL_AT, makePhoto, makeScreen, onto, t
  * still and opens by itself, and the other scenes are a list below (SkyHero). With reduced motion the laptop is
  * a still picture and the scenes are the same list; without 3D there is an ordinary picture of it.
  */
-export type SkyScene = { key: SkySceneKey; title: string; text: string }
+export type SkyScene = { key: SkySceneKey; title: string; text: string; /** A small line above the title. */ note?: string }
 
 const STILL = 0.52
 /** On phones: the wait before the lid moves, and how long it takes, in seconds. */
@@ -39,7 +39,7 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => { const c = clamp(x); return c * c * (3 - 2 * c) }
 
 /** `scenes[0]` is the email, on the laptop itself. */
-export function SkyStage({ children, line, scenes }: { children: ReactNode; line: string; scenes: SkyScene[] }) {
+export function SkyStage({ children, scenes }: { children: ReactNode; scenes: SkyScene[] }) {
   const { language } = useLanguage()
   const zh = language === "zh"
   const l = zh ? "zh" : "en"
@@ -310,10 +310,10 @@ export function SkyStage({ children, line, scenes }: { children: ReactNode; line
         ))}
         {!flat && (
           <div className="sky-words">
-            <p className="text-base font-medium !text-inherit opacity-80 md:text-lg">{line}</p>
-            <div className="mt-2 grid">
+            <div className="grid">
               {scenes.map((s) => (
                 <div key={s.key} data-words className="sky-word">
+                  {s.note && <p className="mb-2 text-base font-medium !text-inherit opacity-80 md:text-lg">{s.note}</p>}
                   <h2 className="text-4xl font-semibold leading-[1.1] tracking-tight !text-inherit [text-wrap:balance] xl:text-5xl">{s.title}</h2>
                   <p className="mt-4 text-lg leading-relaxed !text-inherit opacity-80 [text-wrap:pretty]">{s.text}</p>
                 </div>

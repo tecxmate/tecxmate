@@ -23,10 +23,11 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  */
 const CARD = "bg-panel"
 
-const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
-  { key: "mail", title: "vt_ev_4_t", text: "vt_ev_4_d" }, // first: it is on the opening's laptop
-  { key: "chat", title: "vt_ev_1_t", text: "vt_ev_1_d" },
-  { key: "social", title: "vt_ev_2_t", text: "vt_ev_2_d" },
+// One value each (Niko, 2026-12-27): fast voice typing, several people recorded, offline and private, many coding agents.
+const SCENES: { key: SkySceneKey; title: Key; text: Key; note?: Key }[] = [
+  { key: "mail", title: "sky_s1_t", text: "sky_s1_d", note: "vt_fn_any_t" }, // first: it is on the opening's laptop
+  { key: "meet", title: "sky_s2_t", text: "sky_s2_d", note: "sky_soon" }, // not in the released app yet
+  { key: "offline", title: "sky_s3_t", text: "sky_s3_d" },
   { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
 ]
 
@@ -76,7 +77,7 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             line={(spec.tagline ?? spec.sub)[l]}
             ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
             any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
-            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
+            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text), note: s.note && t(s.note) }))}
           />
         ),
       }}
