@@ -85,7 +85,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
   const b = (en: string, z: string) => (zh ? z : en)
   const step = "text-lg font-semibold text-foreground"
   return (
-    <figure className="mt-10 max-sm:-mx-4 md:mt-14">
+    <figure className="mb-10 mt-6 max-sm:-mx-4">
       <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <div className={PANEL}>
           <p className={step}>{b("Lack of punctuation", "缺少標點")}</p>
@@ -285,8 +285,8 @@ export function ZhTwPaper() {
     <PaperPage
       paper={PAPER}
       lead={b(
-        `A decoder-only LoRA fine-tune of MediaTek Breeze-ASR-25 that writes the words and Taiwan-style punctuation in one pass. It runs in the ${APP.name} app.`,
-        `以聯發科 Breeze-ASR-25 為基礎，只在解碼器上進行 LoRA 微調，一次辨識就寫出文字與臺灣慣用標點。${APP.name} App 使用的就是這套模型。`,
+        "Speech-to-text model for Taiwan Mandarin. A decoder-only LoRA fine-tune of Breeze-ASR-25 that writes the words and the punctuation in one pass.",
+        "臺灣華語語音轉文字模型。以 Breeze-ASR-25 為基礎，只在解碼器上進行 LoRA 微調，一次辨識就寫出文字與標點。",
       )}
       graphicalAbstract={<GraphicalAbstract zh={zh} />}
       product={{

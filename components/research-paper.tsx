@@ -34,9 +34,9 @@ export const A = "font-semibold text-primary-dark underline-offset-4 hover:under
 
 type PaperPageProps = {
   paper: Paper
-  /** One or two sentences under the title: what was done, and where it is used. */
+  /** One or two sentences under the title: what it is, and what was done. */
   lead: ReactNode
-  /** The paper's graphical abstract, drawn for the page. */
+  /** The paper's graphical abstract, drawn for the page: the first thing in the abstract. */
   graphicalAbstract: ReactNode
   /** The text of every section, made of P, Sub, List, Table and the charts of research-charts.tsx. The headings are given. */
   sections: Record<SectionId, ReactNode>
@@ -49,16 +49,16 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
   const zh = language === "zh"
   const b = (v: Bi) => (zh ? v.zh : v.en)
   const button = (href: string, label: Bi, main = false) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center justify-center gap-1.5 rounded-lg px-5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${main ? "bg-[#8c52ff] text-white hover:bg-foreground hover:text-background" : "bg-[#ebebee] text-foreground hover:bg-foreground hover:text-background dark:bg-[#303030]"}`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[15px] sm:px-5 sm:text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${main ? "bg-[#8c52ff] text-white hover:bg-foreground hover:text-background" : "bg-[#ebebee] text-foreground hover:bg-foreground hover:text-background dark:bg-[#303030]"}`}>
       {b(label)}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
     </a>
   )
   return (
-    <article className="pb-20 pt-28 md:pb-28 md:pt-36">
+    <article className="pb-20 pt-8 md:pb-28 md:pt-16">
       <div className="container max-w-6xl px-4 md:px-6">
         <header className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold text-primary-dark dark:text-primary-light">{b({ en: "TECXMATE Research", zh: "TECXMATE 研究" })} · {b(paperMonth(paper))}</p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl [text-wrap:balance]">
+          {/* A title and one sentence, not five sizes of text (Niko, 2026-12-28). */}
+          <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl [text-wrap:balance]">
             <span className="flex items-center justify-center gap-[0.35em] whitespace-nowrap max-sm:text-[2rem]">
               {/* The model's own mark, as in the announcement (Niko, 2026-12-28). It is white, so it stands on the brand purple. */}
               {paper.mark && (
@@ -70,22 +70,19 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
               {paper.name}
             </span>
           </h1>
-          <p className="mt-5 text-2xl font-semibold tracking-tight text-foreground md:text-3xl [text-wrap:balance]">{b(paper.kind)}</p>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">{lead}</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">{lead}</p>
+          <div className="mt-7 grid grid-cols-2 gap-2.5 [&>a:first-child]:max-sm:col-span-2 sm:flex sm:justify-center sm:gap-3">
             {button(paper.pdf, { en: "Read the paper (PDF)", zh: "閱讀論文（PDF）" }, true)}
             {button(doiUrl(paper.allVersions ?? paper.doi), { en: "Publication page", zh: "論文發表頁" })}
             {paper.code && button(paper.code, { en: "Code and results", zh: "程式碼與結果" })}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             {zh ? "作者：" : "By "}<a className="underline underline-offset-2 hover:text-foreground" href={paper.author.orcid} target="_blank" rel="noopener noreferrer">{b(paper.author.name)}</a>
-            {zh ? "。" : ". "}{b(paper.status)}{zh ? "。" : ". "}DOI {paper.doi}
+            {" · "}{b(paperMonth(paper))}{" · "}{b(paper.status)}{" · "}DOI {paper.doi}
           </p>
         </header>
 
-        {graphicalAbstract}
-
-        <div className="mt-10 lg:mt-16 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
           <Contents zh={zh} />
           <div className="min-w-0 [&>section:first-child>h2]:mt-10 lg:[&>section:first-child>h2]:mt-0">
             {SECTIONS.map((x) => (
@@ -93,6 +90,8 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
                 <h2 id={x.id} className="mx-auto mt-16 max-w-[44rem] scroll-mt-32 text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-4xl lg:scroll-mt-24">
                   {x.n ? `${x.n}. ` : ""}{b(x.title)}
                 </h2>
+                {/* The abstract begins with its picture, so the menu starts at the top of the page (Niko, 2026-12-28). */}
+                {x.id === "abstract" && graphicalAbstract}
                 {x.id === "citation" ? (
                   <div className="mx-auto max-w-[44rem]">
                     <p className="mt-5 text-lg leading-relaxed text-foreground/90 [overflow-wrap:anywhere]" lang="en">{paperCitation(paper)}</p>

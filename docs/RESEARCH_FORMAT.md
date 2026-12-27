@@ -16,10 +16,9 @@ links. A section that is left out is a type error.
 
 | Section | What it says | About how much |
 |---|---|---|
-| Title | The official name with its mark, then what it is, as a noun | |
-| Lead | What was done, and where it is used | 1-2 sentences |
-| Graphical abstract | The problem, the method, the result, with real outputs | 1 figure |
-| Abstract | Base, method, data, main result with its test, what it replaces | 2 paragraphs |
+| Title | The official name with its mark | |
+| Lead | What it is, as a noun, and what was done; the only text between the title and the buttons | 1-2 sentences |
+| Abstract | First the graphical abstract: the problem, the method, the result, with real outputs. Then the text: base, method, data, main result with its test, what it replaces | 1 figure, 2 paragraphs |
 | 1. Motivation | The gap in numbers, the earlier solution and its cost, the research question | 2 paragraphs |
 | 2. Training data | A table of sources and amounts; filters; how test data is kept out | 1 table, 3 points |
 | 3. Method | Why this method; a table of settings; the runs and why one was chosen | 1 table, 1 chart |
