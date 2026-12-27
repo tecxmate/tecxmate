@@ -24,7 +24,7 @@ export type NewsPost = {
   date: string
   image: string
   imageDark?: string
-  category: "Our Stories" | "Our Products" | "AI Guides" | "Industry News"
+  category: "Our Stories" | "Our Products" | "Case Studies" | "AI Guides" | "Industry News"
   /** Left out of the News list and the sitemap; the post still opens at its URL (a hidden product's post). */
   hidden?: boolean
   author?: { en?: string; zh?: string }

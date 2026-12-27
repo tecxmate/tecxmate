@@ -46,7 +46,8 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
-  const onVoiceTecx = englishPath(pathname ?? "").startsWith("/products/skytecx")
+  // the VoiceTecx app's pages, not VoiceTecx Enterprise's
+  const onVoiceTecx = /^\/products\/voicetecx(?!\/enterprise)(?=[/?#]|$)/.test(englishPath(pathname ?? ""))
   // The News section is called Blogs in both languages (Niko, 2026-12-25); its address stays /blog
   const onNews = englishPath(pathname ?? "").startsWith("/blog")
   // Research says Research the same way (Niko, 2026-12-23).
@@ -55,7 +56,7 @@ export function Navbar() {
   // the section whose name stands in the bar
   const section = onNews ? { href: "/blog", label: "nav_news" as const } : onResearch ? { href: "/research", label: "nav_research" as const } : onLearn ? { href: "/learn", label: "nav_learn" as const } : null
   const { language, setLanguage, t } = useLanguage()
-  // On the SkyTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
+  // On the VoiceTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
   // the Mac app everywhere else.
   const [onWindows, setOnWindows] = useState(false)
   const [onLinux, setOnLinux] = useState(false)
@@ -134,7 +135,7 @@ export function Navbar() {
       >
         <div className="container relative flex h-12 max-w-7xl items-center justify-between px-4 md:px-6">
         {/* One rule on every page (Niko, 2026-12-23): the logo always sits top left and always goes home. On a section
-            (Blogs, Research, SkyTecx) it is the X alone, and the section's name follows and links to its front page. */}
+            (Blogs, Research, VoiceTecx) it is the X alone, and the section's name follows and links to its front page. */}
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
@@ -145,8 +146,8 @@ export function Navbar() {
           </Link>
           {(onVoiceTecx || section) && <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />}
           {onVoiceTecx ? (
-            <Link href="/products/skytecx" className="flex min-w-0 items-baseline text-lg md:text-xl" aria-label="SkyTecx">
-              <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
+            <Link href="/products/voicetecx" className="flex min-w-0 items-baseline text-lg md:text-xl" aria-label="VoiceTecx">
+              <ProductWordmark name="VoiceTecx" className="block h-[0.78em] w-auto text-foreground" />
             </Link>
           ) : (
             section && (
@@ -232,14 +233,14 @@ export function Navbar() {
             </Link>
           )}
         </nav>
-        {/* Language, then theme, on phones too, beside the menu button (Niko, 2026-11-29); on SkyTecx they follow Download
+        {/* Language, then theme, on phones too, beside the menu button (Niko, 2026-11-29); on VoiceTecx they follow Download
             (Niko, 2026-12-24). With only two languages the button switches straight to the other one. */}
         {/* the last icon, not its tap area, stands on the edge of the column */}
         <div className="-mr-3 flex shrink-0 items-center md:-mr-2.5">
           {onVoiceTecx && !onLinux && !(onWindows && WINDOWS_PAUSED) && (
             // the bar's one action: purple text, since the logo square is its only solid purple
             <a
-              href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
+              href={onWindows ? VOICETECX_WIN_ZIP : "/products/voicetecx/download"}
               aria-label={t("sky_nav_download")}
               className={`${BAR_CELL} font-semibold text-[#6b3fcc] dark:text-[#c7a8ff] min-[430px]:px-3`}
             >
@@ -247,7 +248,7 @@ export function Navbar() {
               <span className="hidden min-[430px]:inline">{t("sky_nav_download")}</span>
             </a>
           )}
-          {/* under 350px the SkyTecx bar has no room for these two; there they are in the phone menu */}
+          {/* under 350px the VoiceTecx bar has no room for these two; there they are in the phone menu */}
           <div className={onVoiceTecx ? "hidden items-center min-[350px]:flex" : "flex items-center"}>
             <button
               type="button"
@@ -256,9 +257,9 @@ export function Navbar() {
               aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
               title={mounted && language === "zh" ? "English" : "繁體中文"}
             >
-              <Globe className={`h-5 w-5 ${onVoiceTecx ? "max-[389px]:hidden" : "max-[349px]:hidden"}`} strokeWidth={1.75} aria-hidden="true" />
-              {/* The language you are reading (Niko, 2026-12-27). The width is fixed, so nothing beside it moves. */}
-              <span className="min-w-8 text-left md:hidden">{mounted && language === "zh" ? "繁體" : "EN"}</span>
+              <Globe className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              {/* The language you are reading, where there is room; on phones only the globe (Niko, 2026-12-27: "not
+                  show the Chinese or English in this cramped top bar"). The width is fixed, so nothing beside it moves. */}
               <span className="hidden min-w-16 text-left md:inline">{mounted && language === "zh" ? "繁體中文" : "English"}</span>
             </button>
             <ThemeToggle />

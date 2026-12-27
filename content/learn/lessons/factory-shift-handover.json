@@ -16,8 +16,8 @@
     "zh": "要交接給下一班的班長與產線主管"
   },
   "needs": {
-    "en": "- Any Claude plan.\n- Your notes from the shift, typed or dictated. On a Mac, [SkyTecx](https://www.tecxmate.com/products/skytecx) types what you say into any app, with the speech recognized on your own computer. Your phone's voice typing works too.\n- Your plant's handover form, if it has one.",
-    "zh": "- 任何 Claude 方案都可以。\n- 這一班的筆記，打字或用說的都可以。用 Mac 的話，[SkyTecx](https://www.tecxmate.com/products/skytecx) 可以把你說的話直接打進任何 App，語音在你自己的電腦上辨識。手機的語音輸入也可以。\n- 工廠既有的交接表（如果有的話）。"
+    "en": "- Any Claude plan.\n- Your notes from the shift, typed or dictated. On a Mac, [VoiceTecx](https://www.tecxmate.com/products/voicetecx) types what you say into any app, with the speech recognized on your own computer. Your phone's voice typing works too.\n- Your plant's handover form, if it has one.",
+    "zh": "- 任何 Claude 方案都可以。\n- 這一班的筆記，打字或用說的都可以。用 Mac 的話，[VoiceTecx](https://www.tecxmate.com/products/voicetecx) 可以把你說的話直接打進任何 App，語音在你自己的電腦上辨識。手機的語音輸入也可以。\n- 工廠既有的交接表（如果有的話）。"
   },
   "body": {
     "en": "A shift handover log tells the next shift what is running, what is broken, what is unsafe and who does what next. At the end of a long shift, notes come out in the order you remember them. This recipe uses AI to turn a voice note or rough text into a shift handover report with a fixed structure, so the next shift can act on it without calling you.\n\n## Step 1: Fix the structure once\n\nUse your plant's handover form if it has one. If not, this order works:\n\n1. **安全:** anything unsafe, first, even if you mentioned it last.\n2. **各線狀況:** each line running or stopped, output against plan, the reason for any gap.\n3. **未結問題:** machines down, lots on hold, materials short.\n4. **待辦:** each action with an owner and a time.\n5. **交接事項:** visits, deliveries, tools or keys handed over.\n\n## Step 2: Talk or type at the end of the shift\n\nSay it the way you would tell a colleague: line, machine number, part number, lot number, what happened, what is still open. Rough is fine. If you dictate, read the text once for wrong machine numbers before you send it.\n\n## Step 3: Ask Claude to sort it and mark the gaps\n\nAsk Claude to put your notes into the structure, keep every number as you said it, and add nothing you did not say. Any action without an owner or a time gets 「待確認」. Ask it to list what it could not place. The gaps are what the next shift would otherwise have to call you about.\n\n## Step 4: Fill the gaps and read it once\n\nAdd the missing owners and times yourself. Check machine numbers, lot numbers and quantities against the board or the system. The shift leader stays responsible for what the log says. See [Checking an answer before you trust it](/learn/checking-answers).\n\n## Step 5: Share it where the next shift looks\n\nPaste it into the team's LINE group, print it for the board, or save it in your system. Keep injury details and personal health information out of group chats. Those go through your plant's incident report. See [Privacy basics](/learn/privacy-basics).\n\n## Step 6: Reuse the same request every shift\n\nSave the request as a note, or put it in a Project with your handover form, and paste only the new notes each time. The same structure every shift lets the next shift find things in the same place.\n\nWhen a defect from the handover turns into a customer complaint, the same notes help with the [8D report](/learn/factory-8d-report).\n\nRelated: [A first draft of an 8D report from your notes](/learn/factory-8d-report) · [A defect Pareto chart from inspection data](/learn/factory-defect-pareto)",
@@ -42,8 +42,8 @@
   ],
   "sources": [
     {
-      "url": "https://www.tecxmate.com/products/skytecx",
-      "note": "SkyTecx: you talk, it types in any app; speech recognized on your own computer; macOS 14 or later on Apple silicon"
+      "url": "https://www.tecxmate.com/products/voicetecx",
+      "note": "VoiceTecx: you talk, it types in any app; speech recognized on your own computer; macOS 14 or later on Apple silicon"
     },
     {
       "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",

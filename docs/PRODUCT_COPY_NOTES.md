@@ -18,15 +18,15 @@ entry before changing its text, by hand or by agent. Add a fact only with a sour
 - "Built to run every trading day" comes from the News post "AlphaTecx brings Taiwan's market data to AI agents",
   checked against tecxmate/alphatecx.
 
-**SkyTecx** (`voicetecx`), owned by the VoiceTecx session
+**VoiceTecx** (`voicetecx`; briefly named SkyTecx in December 2026), owned by the VoiceTecx session
 - Every row traces to tecxmate/voicetecx (WEBSITE-FACTCHECK.md, eval/results-apple-niko.md).
 - The icon is the white mark on the app's dark tile (Niko, 2026-11-29: the Liquid Glass PNG showed a box in Safari).
 - Tagline: Niko, 2026-12-22. "Transcription" means audio files (.txt, .srt); "Meeting" returns only when the app
   records and transcribes meetings itself.
-- Status: launch shape A (docs/launch/LAUNCH-PLAN.md, 2026-12-22): SkyTecx 1.0, free during launch; Windows stays a beta.
+- Status: launch shape A (docs/launch/LAUNCH-PLAN.md, 2026-12-22): VoiceTecx 1.0, free during launch; Windows stays a beta.
   Whether Windows shows at launch is Niko's open decision.
 - Buttons keep their order: the first two are buttons, the others text links (components/voicetecx-hero.tsx).
-  Download uses our own address, which sends people to the current file (app/products/skytecx/download). The Windows
+  Download uses our own address, which sends people to the current file (app/products/voicetecx/download). The Windows
   link must match `VOICETECX_WIN_ZIP` in lib/product-specs.ts. No payment at launch, so the waitlist takes that place.
 - Put away (Niko, 2026-11-29): "Free use: unlimited for 7 days, then 30 minutes of speech a month".
 - Mac and Windows side by side (Niko, 2026-12-05); Windows facts are from the zip's README.txt (12-04). One row for the

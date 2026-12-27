@@ -19,8 +19,9 @@ lets a quote carry the praise. The copy itself stays calm and plain.
 3. **Deck.** One sentence under the headline that names the partner, programme or product and the main benefit.
 4. **Lead.** One or two sentences, 15 to 25 words each. Starts with "Today," when it is news. Who, what, and why it
    matters to the reader. Give the other party a short descriptor ("Anthropic, the company behind Claude").
-5. **Body.** Two to four short sections, each with a subhead that states a point ("What this means for our
-   customers", "Built on Claude"). Bullets for lists of products or benefits. One concrete fact or number per
+5. **Body.** Two to four short sections, each with a subhead that states a point ("Built on Claude", "Confidential work,
+   transcribed in-house"). Never a question as a title or subhead, and no headings that open with What, How,
+   Why or Where (Niko, 2026-12-23). In Chinese, no 什麼、如何、為什麼、哪裡、意義 headings. Bullets for lists of products or benefits. One concrete fact or number per
    section where we have one.
 6. **Quote.** One, from Niko (name and title), 40 to 80 words, placed after the first section. A partner quote
    only when the partner has written and approved it.
@@ -60,7 +61,7 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 
 - Only verified facts. No amounts, dates or customer names we cannot show.
 - The legal name is TECXMATE COMPANY LIMITED; "TECXMATE" in running text. No ® or ™.
-- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, SkyTecx (the Mac voice app, named VoiceTecx until 2026-12-20; VoiceTecx is now the speech model and VoiceTecx Enterprise), CoreTecx. TecxWork is off the site (Niko, 2026-12-23): do not name it. AlphaTecx is hidden from the site (Niko,
+- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; the app was briefly named SkyTecx, 2026-12-20 to 2026-12-27; Sky is the character in the notch and the pill, never the product's name), CoreTecx. TecxWork is off the site (Niko, 2026-12-23): do not name it. AlphaTecx is hidden from the site (Niko,
   2026-12-05): leave it out of new posts and the boilerplate.
 - Never say we work with 數位發展部. BizMap: name sources, never methods.
 - No slogans and no AI-sounding filler (Niko, 2026-12-22). In Chinese, never 打造、賦能、助力、一站式、全方位、無縫、引領未來 or 開啟…新時代; use plain verbs such as 開發、做、建置. In English, never "unlock", "empower", "seamless", "game-changer" or "the future of". No em dashes, no hashtags in posts, no lists of three adjectives for rhythm.
@@ -71,13 +72,13 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 ## About TECXMATE (boilerplate)
 
 **EN.** TECXMATE builds AI products for businesses in Taiwan: BizMap (Taiwan Business Map), Voltecx (AI-driven power
-electronics and PCB simulator), SkyTecx (on-device dictation for Mac) and CoreTecx (enterprise AI on your own servers).
+electronics and PCB simulator), VoiceTecx (on-device dictation for Mac) and CoreTecx (enterprise AI on your own servers).
 Learn more at www.tecxmate.com.
 
-**中文.** TECXMATE 為臺灣企業開發 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、SkyTecx（Mac 裝置端語音輸入）與 CoreTecx（部署於自有伺服器的企業 AI）。了解更多：www.tecxmate.com。
+**中文.** TECXMATE 為臺灣企業開發 AI 產品，包括 商業地圖（台灣商業地圖）、Voltecx（AI 驅動的電力電子與 PCB 模擬器）、VoiceTecx（Mac 裝置端語音輸入）與 CoreTecx（部署於自有伺服器的企業 AI）。了解更多：www.tecxmate.com。
 
 ## Publishing a post
 
 Posts live in `content/news`, one JSON file per post named after its `slug`, with `en` and `zh` versions (title, deck,
-Markdown body; see docs/PAGE_EDITOR.md for pictures), an author (Nikolas Doan / 段皇方), a date, a category (Our Stories, Our Products or Industry News) and a cover image in `public/news/`. A new post is a pull
+Markdown body; see docs/PAGE_EDITOR.md for pictures), an author (Nikolas Doan / 段皇方), a date, a category (Our Stories, Our Products, Case Studies or Industry News), a title that is a noun phrase and never a question (Niko, 2026-12-28) and a cover image in `public/news/`. A new post is a pull
 request: preview it, then it goes live with the next deploy. There is no WordPress (removed 2026-12-01).

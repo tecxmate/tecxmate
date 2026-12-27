@@ -21,6 +21,10 @@ export function VoiceTecxResearchHeader() {
             <li key={k} className="bg-panel p-5 text-sm text-muted-foreground">{t(k)}</li>
           ))}
         </ul>
+        <Link href="/research/voicetecx-zh-tw" className="mt-8 inline-flex items-center gap-1.5 text-base font-semibold text-primary hover:underline">
+          {t("vr_paper")}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )
@@ -31,7 +35,7 @@ export function VoiceTecxCrossLink({ to }: { to: "product" | "research" }) {
   const { t } = useLanguage()
   const [title, body, cta, href]: [Key, Key, Key, string] =
     to === "product"
-      ? ["vr_app_t", "vr_app_b", "vr_app_cta", "/products/skytecx"]
+      ? ["vr_app_t", "vr_app_b", "vr_app_cta", "/products/voicetecx"]
       : ["vt_rs_t", "vt_rs_b", "vt_rs_cta", "/research/voicetecx"]
   return (
     <section className="py-16 md:py-20 bg-muted">

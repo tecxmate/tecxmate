@@ -39,7 +39,9 @@ const nextConfig = {
         destination: "https://www.tecxmate.com/:path*",
         permanent: false,
       },
-      { source: "/support", destination: "/products/skytecx/support", permanent: false },
+      { source: "/support", destination: "/products/voicetecx/support", permanent: false },
+      // Studies made with a product are Case Studies in Blogs; Research is for the models (Niko, 2026-12-28)
+      { source: "/research/:study(cafe-zhongxiao|pharmacy-access|voicetecx-benchmark|voicetecx-taiwan-names)", destination: "/blog/:study", permanent: true },
       { source: "/careers", destination: "https://work.tecxmate.com", permanent: false },
       // TecxWork is off the site (Niko, 2026-12-23): its page and its old post go home
       { source: "/blog/introducing-tecxwork", destination: "/", permanent: false },
@@ -50,16 +52,20 @@ const nextConfig = {
       { source: "/products/etecx", destination: "/products/voltecx", permanent: true },
       // TecxMap was renamed BizMap (Niko, 2026-12-15)
       { source: "/products/tecxmap", destination: "/products/bizmap", permanent: true },
-      // The Mac app is SkyTecx (Niko, 2026-12-20); VoiceTecx stays the speech model's name. The old addresses keep
-      // working. VoiceTecx Enterprise (the office server) stays at /products/voicetecx/enterprise until Niko names it.
-      { source: "/products/voicetecx", destination: "/products/skytecx", permanent: true },
-      { source: "/products/voicetecx/:page(terms|privacy|refund)", destination: "/products/skytecx/:page", permanent: true },
-      // The specifications and the comparison are on the SkyTecx page again (Niko, 2026-12-26)
-      { source: "/products/skytecx/specs", destination: "/products/skytecx#specs", permanent: false },
-      { source: "/zh/products/skytecx/specs", destination: "/zh/products/skytecx#specs", permanent: false },
-      // No payment at launch: pricing is one short section on the SkyTecx page, with the "Tell me when Premium opens"
+      // The Mac app is VoiceTecx again (Niko, 2026-12-27); it was called SkyTecx from 2026-12-20, and Sky stays the name
+      // of the face in the notch and the pill. The SkyTecx addresses keep working, permanently redirected. The pages are
+      // listed by name because public/products/skytecx/ holds the page's pictures, which must not be redirected.
+      { source: "/products/skytecx", destination: "/products/voicetecx", permanent: true },
+      { source: "/zh/products/skytecx", destination: "/zh/products/voicetecx", permanent: true },
+      // The specifications and the comparison are on the VoiceTecx page again (Niko, 2026-12-26)
+      { source: "/products/:app(voicetecx|skytecx)/specs", destination: "/products/voicetecx#specs", permanent: false },
+      { source: "/zh/products/:app(voicetecx|skytecx)/specs", destination: "/zh/products/voicetecx#specs", permanent: false },
+      // No payment at launch: pricing is one short section on the VoiceTecx page, with the "Tell me when Premium opens"
       // box (Niko, 2026-12-22); the old pricing and founder sign-up pages go there.
-      { source: "/products/:app(voicetecx|skytecx)/:page(pricing|early-bird)", destination: "/products/skytecx#pricing", permanent: false },
+      { source: "/products/:app(voicetecx|skytecx)/:page(pricing|early-bird)", destination: "/products/voicetecx#pricing", permanent: false },
+      { source: "/zh/products/:app(voicetecx|skytecx)/:page(pricing|early-bird)", destination: "/zh/products/voicetecx#pricing", permanent: false },
+      { source: "/products/skytecx/:page(support|whats-new|privacy|terms|refund|download)", destination: "/products/voicetecx/:page", permanent: true },
+      { source: "/zh/products/skytecx/:page(support|whats-new|privacy|terms|refund)", destination: "/zh/products/voicetecx/:page", permanent: true },
     ]
   },
   reactStrictMode: true,

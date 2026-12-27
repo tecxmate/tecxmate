@@ -124,7 +124,7 @@
       postText("en", "English"), postText("zh", "繁體中文"),
       { name: "image", label: "Cover picture", widget: "image", hint: "Wide, 16:9" },
       { name: "imageDark", label: "Cover picture in dark mode", widget: "image", required: false },
-      { name: "category", label: "Category", widget: "select", options: ["Our Stories", "Our Products", "AI Guides", "Industry News"], default: "Our Stories" },
+      { name: "category", label: "Category", widget: "select", options: ["Our Stories", "Our Products", "Case Studies", "AI Guides", "Industry News"], default: "Our Stories" },
       { name: "date", label: "Date", widget: "datetime", default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false },
       {
         name: "author", label: "Author", widget: "object", collapsed: true, summary: "{{fields.en}}", required: false,
@@ -204,7 +204,7 @@
     {
       name: "products", label: "Products", editor: { preview: true },
       files: [
-        product("tecxmap", "BizMap"), product("voltecx", "Voltecx"), product("voicetecx", "SkyTecx"),
+        product("tecxmap", "BizMap"), product("voltecx", "Voltecx"), product("voicetecx", "VoiceTecx"),
         product("voicetecx-enterprise", "VoiceTecx Enterprise"), product("coretecx", "CoreTecx"),
         // hidden from the site (lib/features.ts)
         product("tecxwork", "TecxWork (hidden)"), product("alphatecx", "AlphaTecx (hidden)"),

@@ -6,7 +6,8 @@ import { localPath } from "@/lib/local-path"
 import { SkyFace } from "@/components/skytecx-face"
 import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product-story-page"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
-import { VoiceTecxHeroArt } from "@/components/voicetecx-hero-art"
+import { SkyHero } from "@/components/skytecx-film"
+import type { SkySceneKey } from "@/components/skytecx-demo"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
@@ -14,7 +15,7 @@ import type { ProductSpec } from "@/lib/product-specs"
 type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 
 /**
- * The SkyTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
+ * The VoiceTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
  * One design for every section: a centred heading, one short line, one picture made of the same white cards. Five
  * sections, plus what a careful buyer checks: the test results, the comparison and the specifications (Niko, 2026-12-26:
  * "bring back the testing results… now a bit too simple", then "move the comparison table to the main page, and it used
@@ -22,42 +23,54 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  */
 const CARD = "bg-panel"
 
-const SCENES: { key: string; title: Key }[] = [
-  { key: "chat", title: "vt_ev_1_t" },
-  { key: "mail", title: "vt_ev_4_t" },
-  { key: "social", title: "vt_ev_2_t" },
-  { key: "dev", title: "vt_ev_3_t" },
+// One value each (Niko, 2026-12-27): fast voice typing, several people recorded, offline and private, many coding agents.
+const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
+  { key: "mail", title: "sky_s1_t", text: "sky_s1_d" }, // first: it is on the opening's laptop
+  { key: "meet", title: "sky_s2_t", text: "sky_s2_d" }, // not in the released app yet
+  { key: "offline", title: "sky_s3_t", text: "sky_s3_d" },
+  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
 ]
 
-// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then SkyTecx.
+// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then VoiceTecx.
 const FIXES: { heard: [string, string, string]; wrote: [string, string, string] }[] = [
   { heard: ["高雄市", "林", "雅區"], wrote: ["高雄市", "苓", "雅區"] },
   { heard: ["", "建", "保署寄來一封信"], wrote: ["", "健", "保署寄來一封信"] },
   { heard: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], wrote: ["電話是 ", "0912-345-678", ""] },
 ]
 
-// The model SkyTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
+// The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
 // behind components/voicetecx-content.tsx COMPARE. Sorted by score, whoever is first. Full scale from 0 to 100.
-const RESULTS: { title: Key; rows: { name: Key | "SkyTecx"; value: number; digits: number }[] }[] = [
+// Overall is the plain average of the two scores, and says so. Words a minute is an estimate from published studies, with
+// its sources under it (components/voicetecx-content.tsx WPM). Niko, 2026-12-27: "that one should come back".
+type Bar = { name: Key | "VoiceTecx"; value: number; ours?: boolean; shown?: string }
+const ACCURACY: Bar[] = [
+  { name: "vt_c_breeze", value: 92.8 },
+  { name: "VoiceTecx", value: 92.3, ours: true },
+  { name: "vt_c_whisper", value: 90.2 },
+  { name: "vt_c_macos", value: 87.2 },
+  { name: "vt_c_apple_sa", value: 84.5 },
+]
+const PUNCTUATION: Bar[] = [
+  { name: "VoiceTecx", value: 84, ours: true },
+  { name: "vt_c_whisper", value: 74 },
+  { name: "vt_c_apple_sa", value: 70 },
+  { name: "vt_c_macos", value: 34 },
+  { name: "vt_c_breeze", value: 9 },
+]
+const OVERALL: Bar[] = ACCURACY
+  .map((a) => ({ ...a, value: (a.value + PUNCTUATION.find((x) => x.name === a.name)!.value) / 2 }))
+  .sort((a, b) => b.value - a.value)
+const RESULTS: { title: Key; scale: Key; max: number; digits: number; rows: Bar[]; source?: Key }[] = [
+  { title: "sky_ov_t", scale: "sky_ov_s", max: 100, digits: 0, rows: OVERALL },
+  { title: "vt_c1_title", scale: "vt_c_scale", max: 100, digits: 1, rows: ACCURACY },
+  { title: "vt_c2_title", scale: "vt_c_scale", max: 100, digits: 0, rows: PUNCTUATION },
   {
-    title: "vt_c2_title",
+    title: "vt_c3_title", scale: "vt_c3_scale", max: 160, digits: 0, source: "vt_c3_src",
     rows: [
-      { name: "SkyTecx", value: 84, digits: 0 },
-      { name: "vt_c_whisper", value: 74, digits: 0 },
-      { name: "vt_c_apple_sa", value: 70, digits: 0 },
-      { name: "vt_c_macos", value: 34, digits: 0 },
-      { name: "vt_c_breeze", value: 9, digits: 0 },
-    ],
-  },
-  {
-    title: "vt_c1_title",
-    rows: [
-      { name: "vt_c_breeze", value: 92.8, digits: 1 },
-      { name: "SkyTecx", value: 92.3, digits: 1 },
-      { name: "vt_c_whisper", value: 90.2, digits: 1 },
-      { name: "vt_c_macos", value: 87.2, digits: 1 },
-      { name: "vt_c_apple_sa", value: 84.5, digits: 1 },
+      { name: "vt_w_vtx", value: 148, ours: true, shown: "≈148" },
+      { name: "vt_w_fast", value: 120 },
+      { name: "vt_w_avg", value: 52 },
     ],
   },
 ]
@@ -69,21 +82,18 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
     <ProductStoryPage
       spec={spec}
       brief
-      hero={{ art: <VoiceTecxHeroArt />, ctas: <SkyTecxCtas ctas={spec.ctas} className="items-start" rowClassName="justify-start" /> }}
+      hero={{
+        full: (
+          <SkyHero
+            line={(spec.tagline ?? spec.sub)[l]}
+            ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
+            any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
+            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
+          />
+        ),
+      }}
       chapters={
         <>
-          <StoryChapter id="overview" title={phrases(t("vt_fn_any_t"))} lead={t("sky_any_l")}>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
-              {SCENES.map((s) => (
-                <figure key={s.key} className={`${CARD} overflow-hidden`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/products/skytecx/scene-${s.key}-${l}.webp`} alt="" width={2400} height={1600} loading="lazy" decoding="async" className="block aspect-[3/2] w-full object-cover" />
-                  <figcaption className="px-6 py-5 text-lg font-semibold text-foreground">{t(s.title)}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </StoryChapter>
-
           <StoryChapter id="taiwan" tone="muted" title={phrases(t("vt_fn_twmix_t"))} lead={t("sky_tw_l")}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
               {FIXES.map((f) => (
@@ -103,24 +113,25 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
                 <figure key={c.title} className={`${CARD} p-6 md:p-8`}>
                   <figcaption>
                     <span className="block text-xl font-semibold text-foreground">{t(c.title)}</span>
-                    <span className="block text-sm text-muted-foreground">{t("vt_c_scale")}</span>
+                    <span className="block text-sm text-muted-foreground">{t(c.scale)}</span>
                   </figcaption>
                   <ul className="mt-6 space-y-4">
                     {c.rows.map((r) => {
-                      const ours = r.name === "SkyTecx"
+                      const ours = r.ours
                       return (
                         <li key={r.name} className={ours ? "font-semibold text-foreground" : "text-muted-foreground"}>
                           <div className="flex items-baseline justify-between gap-4">
-                            <span>{r.name === "SkyTecx" ? "SkyTecx" : t(r.name)}</span>
-                            <span className={`tabular-nums ${ours ? "text-xl text-primary" : ""}`}>{r.value.toFixed(r.digits)}</span>
+                            <span>{r.name === "VoiceTecx" ? "VoiceTecx" : t(r.name)}</span>
+                            <span className={`tabular-nums ${ours ? "text-xl text-primary" : ""}`}>{r.shown ?? r.value.toFixed(c.digits)}</span>
                           </div>
                           <div className="mt-1.5 h-2.5 rounded-full bg-foreground/[0.07]" aria-hidden="true">
-                            <div className={`h-full rounded-full ${ours ? "bg-primary" : "bg-[#AEAEB2] dark:bg-[#636366]"}`} style={{ width: `${r.value}%` }} />
+                            <div className={`h-full rounded-full ${ours ? "bg-primary" : "bg-[#AEAEB2] dark:bg-[#636366]"}`} style={{ width: `${(r.value / c.max) * 100}%` }} />
                           </div>
                         </li>
                       )
                     })}
                   </ul>
+                  {c.source && <p className="mt-6 text-sm text-muted-foreground">{t(c.source)}</p>}
                 </figure>
               ))}
             </div>
@@ -135,13 +146,6 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
               <div className="md:w-48"><SkyFace className="mb-4 text-3xl" /><br />{t("vt_pv_computer")}</div>
               <ArrowRight className="h-6 w-6 rotate-90 text-primary md:rotate-0" aria-hidden="true" />
               <div className="md:w-48"><FileText className="mx-auto mb-4 h-10 w-10" strokeWidth={1.5} aria-hidden="true" />{t("vt_pv_text")}</div>
-            </div>
-          </StoryChapter>
-
-          <StoryChapter id="agents" title={phrases(t("sky_ag_t"))} lead={t("sky_ag_l")}>
-            <div className={`${CARD} mx-auto flex max-w-4xl flex-col gap-4 p-6 md:p-12`}>
-              <p className="max-w-[85%] self-start rounded-2xl bg-background px-6 py-4 text-lg text-foreground">{t("vt_ag_says")}</p>
-              <p className="max-w-[85%] self-end rounded-2xl bg-primary px-6 py-4 text-lg text-white">{t("vt_ag_you")}</p>
             </div>
           </StoryChapter>
 
