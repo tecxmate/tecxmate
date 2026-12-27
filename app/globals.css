@@ -832,7 +832,7 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 /* Sky's pill on the SkyTecx page: the sound bars and the blink. */
 @keyframes sky-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
 @keyframes sky-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-.sky-bar { animation: sky-bar 0.9s ease-in-out infinite; }
+.sky-bar { animation: sky-bar 2.6s ease-in-out infinite; }
 .sky-blink { animation: sky-blink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .sky-bar, .sky-blink { animation: none; } }
 .dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
@@ -841,11 +841,26 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 /* The SkyTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
    reduced motion, it is one ordinary screen and the scenes are a list under it. */
 .sky-road { height: var(--sky-road); }
+/* The scenes: the laptop's screen steps aside from the whole window into the frame, and the photos take its place. */
+.sky-stage { --size: 0.64; --left: 33%; --top: 18%; --dx: 15%; --dy: 0%; }
+.sky-screen { border-radius: 36px; }
+.sky-lap { transition: transform 0.8s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.5s; }
+.sky-stage:not([data-step="-1"]) .sky-lap { transform: translate(var(--dx), var(--dy)) scale(var(--size)); }
+.sky-frame { position: absolute; z-index: 5; left: var(--left); top: var(--top); width: calc(var(--size) * 100%); height: calc(var(--size) * 100%); overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 0.45s, visibility 0s 0.45s; }
+.sky-frame[data-on] { visibility: visible; opacity: 1; transition: opacity 0.45s; }
+.sky-words { position: absolute; z-index: 5; left: 5%; top: 50%; width: 25%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.sky-stage:not([data-step="-1"]) .sky-words { opacity: 1; visibility: visible; transition: opacity 0.5s 0.35s; }
+.sky-word { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s; }
+.sky-word[data-on] { opacity: 1; visibility: visible; transition: opacity 0.4s 0.2s; }
+@media (max-width: 1023px) {
+  .sky-stage { --size: 0.68; --left: 16%; --top: 29%; --dx: 0%; --dy: 13%; }
+  .sky-words { left: 8%; width: 84%; top: 13.5%; text-align: center; }
+}
 .sky-list { display: none; }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .sky-road { height: auto; }
   .sky-stage { position: relative; top: 0; max-height: 860px; }
-  .sky-scene { display: none; }
+  .sky-frame, .sky-words { display: none; }
   .sky-list { display: block; }
 }
 html[data-sky-flat] .sky-list { display: block; }

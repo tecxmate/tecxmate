@@ -1,12 +1,12 @@
 import {
-  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh, LinearMipmapLinearFilter,
+  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh,
   Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Scene, Shape, ShapeGeometry,
-  SRGBColorSpace, TorusGeometry, Vector3, VideoTexture, WebGLRenderer, type BufferGeometry, type Material, type Texture,
+  SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
 } from "three"
 
 /**
  * The laptop of the SkyTecx opening, drawn live (Niko, 2026-12-27: a row of rendered pictures shivered while scrolling
- * on a phone). It is one object: the film of the app is the picture on its screen, so the two can't come apart, and
+ * on a phone). `draw` says where the corners of its screen are, and the live app (skytecx-demo.ts) is laid there, so
  * every position of the lid and the camera exists. Lengths are about 2.5 cm; x is right, y is up, z is towards you.
  * No maker's logo: Sky's face is on the lid.
  */
@@ -15,6 +15,7 @@ const SCREEN_W = 13.55, SCREEN_H = SCREEN_W * 10 / 16
 const HINGE = new Vector3(0, 0.46, -(D / 2 - 0.1))
 /** The lid's angle, in degrees back from lying open flat: nearly shut, then open. */
 const SHUT = 166, OPEN = 82
+const CORNERS = [[-1, 1], [1, 1], [1, -1], [-1, -1]]
 const HALF_W = 18 / 51 // half the picture's width at distance 1 (a 51 mm lens)
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
@@ -75,14 +76,15 @@ function studio(renderer: WebGLRenderer) {
 
 export type Laptop = {
   resize(width: number, height: number, ratio: number): void
-  /** p: 0 nearly shut, 1 the film fills the window. `room`: when the laptop stands under the text, the text's share of the height. */
-  draw(p: number, still?: number): void
+  /** p: 0 nearly shut, 1 the screen fills the window. `room`: when the laptop stands under the text, the text's share of the height.
+   *  Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
+  draw(p: number, room?: number): [number, number][]
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
   dispose(): void
 }
 
-export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, poster: HTMLImageElement, small: boolean): Laptop {
+export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "default" })
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = NoToneMapping
@@ -160,12 +162,8 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
   smile.rotation.z = rad(22)
 
   const face = keep(new ShapeGeometry(rounded(SCREEN_W, SCREEN_H, 0.34), 14))
-  const pos = face.attributes.position, uv = face.attributes.uv
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / SCREEN_W + 0.5, pos.getY(i) / SCREEN_H + 0.5)
-  const still = keep(new CanvasTexture(poster))
-  const film = keep(new VideoTexture(video))
-  for (const t of [still, film]) { t.colorSpace = SRGBColorSpace; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = sharp } // or small text flickers as it grows
-  const light = keep(new MeshBasicMaterial({ map: still }))
+  // the screen itself is dark glass: the live app lies over it
+  const light = keep(new MeshBasicMaterial({ color: 0x0d0c12 }))
   const screenY = LID - 0.24 - SCREEN_H / 2
   const screen = new Mesh(face, light)
   screen.position.set(0, screenY, -0.012)
@@ -236,7 +234,6 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
     return b
   }
   let width = 1, height = 1
-  let playing = false
 
   const awake = (p: number) => ease((p - 0.08) / 0.2)
 
@@ -251,8 +248,6 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
       const aspect = width / height, tall = aspect < 1.1
       lid.rotation.x = -Math.PI / 2 + rad(mix(SHUT, OPEN, ease(p / 0.52)))
       const wake = awake(p)
-      if (!playing && video.readyState >= 2 && video.currentTime > 0) { playing = true; light.map = film; light.needsUpdate = true }
-      light.color.setScalar(0.06 + 0.94 * wake)
       shine.opacity = 0.42 * wake
 
       // half the picture's width at distance 1. A tall window is measured by its width, a wide one by its height.
@@ -279,6 +274,11 @@ export function makeLaptop(canvas: HTMLCanvasElement, video: HTMLVideoElement, p
       camera.updateProjectionMatrix()
       camera.setViewOffset(width, height, 0, (hinge().y - y) * height, width, height)
       renderer.render(scene, camera)
+      return CORNERS.map(([x, y]) => {
+        pin.set((x * SCREEN_W) / 2, (y * SCREEN_H) / 2, 0)
+        screen.localToWorld(pin).project(camera)
+        return [((pin.x + 1) / 2) * width, ((1 - pin.y) / 2) * height]
+      })
     },
     dispose() {
       for (const x of trash) x.dispose()

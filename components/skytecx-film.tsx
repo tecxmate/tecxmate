@@ -3,69 +3,60 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { keepPlaying } from "@/components/skytecx-play"
+import { END, STILL_AT, makePhoto, type SkySceneKey } from "@/components/skytecx-demo"
 import { SkyStage, type SkyScene } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
 /**
- * SkyTecx in action (Niko, 2026-12-26: "make each pic animate skytecx in action", "i prefer apple white", "no cat ear
- * anymore, just face and custom colours"). The films are silent loops of what the app does: it listens, it writes, the
- * text is sent. The picture is the film's own frame, so nothing moves when the film takes over; with reduced motion
- * only the picture shows. A film loads and plays only while it is on screen, and has a pause button.
+ * The app in action, in a photo of someone using it (Niko, 2026-12-26: "make each pic animate skytecx in action", "i
+ * prefer apple white", "no cat ear anymore, just face and custom colours"). It plays only while it is on screen and has
+ * a pause button; with reduced motion it stands still at the moment the words are written.
  */
-// The picture is this moment of the film, in seconds: the words have just been written.
-const PICTURE_AT = 4.9
-
-export function SkyFilm({ src, width, height, className = "", mediaClassName = "" }: {
-  /** Without the extension: `${src}.webp` is the picture and `${src}.mp4` the film. */
-  src: string
-  width: number
-  height: number
-  className?: string
-  mediaClassName?: string
-}) {
+function SkyFilm({ scene, className = "" }: { scene: Exclude<SkySceneKey, "mail">; className?: string }) {
   const { language } = useLanguage()
   const zh = language === "zh"
   const box = useRef<HTMLDivElement>(null)
-  const video = useRef<HTMLVideoElement>(null)
-  const [film, setFilm] = useState(false)
   const [paused, setPaused] = useState(false)
-  /** What the film really does, which is what the button shows. */
-  const [playing, setPlaying] = useState(false)
-  const [visible, setVisible] = useState(false)
+  const [still, setStill] = useState(false)
+  const pausedRef = useRef(false)
+  useEffect(() => { pausedRef.current = paused }, [paused])
 
   useEffect(() => {
     const el = box.current
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!el) return
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    setStill(calm)
+    const film = makePhoto(el, scene, zh)
+    let raf = 0, last = 0, t = STILL_AT
+    film.draw(t)
+    const tick = (time: number) => {
+      if (last && !pausedRef.current) { t = (t + Math.min(0.1, (time - last) / 1000)) % END; film.draw(t) }
+      last = time
+      raf = requestAnimationFrame(tick)
+    }
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { film.load(); near.disconnect() } }, { rootMargin: "600px" })
+    near.observe(el)
     const io = new IntersectionObserver(([e]) => {
-      setVisible(e.isIntersecting)
-      if (e.isIntersecting) setFilm(true)
+      cancelAnimationFrame(raf)
+      last = 0
+      if (e.isIntersecting && !calm) raf = requestAnimationFrame(tick)
     }, { threshold: 0.5 })
     io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const v = video.current
-    if (v && visible && !paused) return keepPlaying(v)
-  }, [film, visible, paused, src])
+    return () => { cancelAnimationFrame(raf); near.disconnect(); io.disconnect(); film.dispose() }
+  }, [scene, zh])
 
   return (
-    <div ref={box} className={`relative ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${src}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" className={`block ${mediaClassName}`} />
-      {film && (
-        <>
-          <video ref={video} key={src} src={`${src}.mp4`} onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} muted loop playsInline preload="auto" onLoadedMetadata={(e) => { e.currentTarget.currentTime = PICTURE_AT }} aria-hidden="true" tabIndex={-1} className={`absolute inset-0 ${mediaClassName}`} />
-          <button
-            type="button"
-            onClick={() => setPaused(playing)}
-            aria-label={!playing ? (zh ? "播放動畫" : "Play the animation") : zh ? "暫停動畫" : "Pause the animation"}
-            className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
-          >
-            {!playing ? <Play className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
-          </button>
-        </>
+    <div className={`relative ${className}`}>
+      <div ref={box} className="absolute inset-0 overflow-hidden bg-[#e9e2ff]" aria-hidden="true" />
+      {!still && (
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? (zh ? "播放動畫" : "Play the animation") : zh ? "暫停動畫" : "Pause the animation"}
+          className="absolute bottom-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+        >
+          {paused ? <Play className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
+        </button>
       )}
     </div>
   )
@@ -96,7 +87,7 @@ export function SkyColours() {
         </svg>
         <span className="flex h-10 items-center gap-[5px] md:h-12">
           {BARS.map((h, i) => (
-            <i key={i} className="sky-bar block w-[5px] rounded-full bg-current md:w-1.5" style={{ height: `${h * 100}%`, animationDelay: `${-i * 0.17}s`, animationDuration: `${0.75 + (i % 4) * 0.14}s` }} />
+            <i key={i} className="sky-bar block w-[5px] rounded-full bg-current md:w-1.5" style={{ height: `${h * 100}%`, animationDelay: `${-(BARS.length - i) * 0.22}s` }} />
           ))}
         </span>
       </div>
@@ -141,9 +132,10 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
       <div className="sky-list pt-12">
         <h2 className="px-4 text-center text-4xl font-semibold tracking-tight md:text-6xl">{any.title}</h2>
         <p className="mt-3 px-4 text-center text-lg text-[#6e6e73]">{any.lead}</p>
-        {scenes.map((s) => (
+        {/* the email is on the laptop above */}
+        {scenes.slice(1).map((s) => (
           <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
-            <SkyFilm src={`/products/skytecx/film-${s.key}-${l}`} width={1440} height={960} mediaClassName="aspect-[3/2] h-auto w-full object-cover" />
+            <SkyFilm scene={s.key as Exclude<SkySceneKey, "mail">} className="aspect-[3/2] w-full" />
             <figcaption className="px-6 pt-4 text-center">
               <span className="block text-2xl font-semibold">{s.title}</span>
               <span className="mt-1 block text-base text-[#6e6e73] [text-wrap:balance]">{s.text}</span>

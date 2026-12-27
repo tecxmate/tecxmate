@@ -7,6 +7,7 @@ import { SkyFace } from "@/components/skytecx-face"
 import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product-story-page"
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
 import { SkyHero } from "@/components/skytecx-film"
+import type { SkySceneKey } from "@/components/skytecx-demo"
 import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
@@ -22,8 +23,8 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  */
 const CARD = "bg-panel"
 
-const SCENES: { key: string; title: Key; text: Key }[] = [
-  { key: "mail", title: "vt_ev_4_t", text: "vt_ev_4_d" }, // first: the opening ends inside this film
+const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
+  { key: "mail", title: "vt_ev_4_t", text: "vt_ev_4_d" }, // first: it is on the opening's laptop
   { key: "chat", title: "vt_ev_1_t", text: "vt_ev_1_d" },
   { key: "social", title: "vt_ev_2_t", text: "vt_ev_2_d" },
   { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
