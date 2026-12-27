@@ -1,6 +1,6 @@
 # VoiceTecx Privacy Policy
 
-Effective 25 December 2026 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
+Effective 12 January 2027 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
 
 VoiceTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. VoiceTecx was formerly named VoiceTecx; VoiceTecx is now the name of its speech models.
 

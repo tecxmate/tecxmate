@@ -1,6 +1,6 @@
 # VoiceTecx 退款政策
 
-生效日期：2026 年 12 月 23 日・TECXMATE COMPANY LIMITED
+生效日期：2027 年 1 月 12 日・TECXMATE COMPANY LIMITED
 
 **目前尚未販售任何方案**，因此現在沒有需要退款的項目。本政策自 Premium 開放之日起適用。
 

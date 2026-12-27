@@ -1,6 +1,6 @@
 # VoiceTecx Licence Agreement
 
-VoiceTecx was named SkyTecx from 20 December 2026 until the release of version 1.0.12.
+VoiceTecx was also distributed as SkyTecx from December 2026 until version 1.0.12.
 
 Effective 12 January 2027 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
 
@@ -9,7 +9,7 @@ Voice typing in VoiceTecx, with speech recognised on your own computer, is free 
 stays so when paid plans are offered. Transcribing audio files and the word lists are also free at present.
 Nothing is on sale yet. Paid plans, when they come, will add features; we will announce them at least 30 days ahead
 in the app and on our website, and what is free at that point will be stated there. We may change these terms
-later, with at least 30 days' notice; a change does not take away what you have already paid for. Older versions of the
+later as section 11 (changes) describes, with at least 30 days' notice; a change does not take away what you have already paid for. Older versions of the
 app keep the monthly limit they show until you update to version 1.0.12 or later.
 
 ## 2. Plans and subscriptions
@@ -74,7 +74,13 @@ You may stop using VoiceTecx at any time (Mac: Settings › General › Advanced
 Trash). If
 you break these terms, your licence may end, and you must stop using the app.
 
-## 11. Law and courts
+## 11. Changes to these terms
+We may change these terms. We will post the new terms on this page with a new date, and tell you in the app or by email
+at least 30 days before a change that reduces your rights takes effect. A change required by law, or one that only adds
+features or fixes errors, may take effect sooner. If you do not agree to a change, stop using the app before it takes
+effect; the terms in force when you paid apply to any period you have already paid for.
+
+## 12. Law and courts
 These terms are governed by the laws of the Republic of China (Taiwan). The Taiwan Taipei District Court is the
 court of first instance, unless the law gives you, as a consumer, the right to another court.
 
