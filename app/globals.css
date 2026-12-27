@@ -668,6 +668,9 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 .hbg-ct-shield { stroke: #8c52ff; stroke-width: 3.5; fill: rgb(140 82 255 / 0.08); stroke-linejoin: round; }
 /* the padlock, in the CoreTecx shield and in the kept DataTecx picture (components/hero-bg/datatecx.tsx) */
 .hbg-lock :is(path, rect, line) { stroke: #8c52ff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+.hbg-kit-check { transform-box: fill-box; transform-origin: center; }
+.hbg-kit-check circle { fill: #8c52ff; }
+.hbg-kit-check path { stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hbg-tw-dot { fill: rgb(var(--hero-fg) / 0.22); }
 .hbg-tw-col { fill: rgb(var(--hero-fg) / 0.04); stroke: rgb(var(--hero-fg) / 0.1); stroke-width: 2; }
 .hbg-tw-cross { opacity: 0; }

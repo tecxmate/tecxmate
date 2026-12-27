@@ -204,8 +204,8 @@
     {
       name: "products", label: "Products", editor: { preview: true },
       files: [
-        product("tecxmap", "BizMap"), product("voltecx", "Voltecx"), product("voicetecx", "VoiceTecx"),
-        product("voicetecx-enterprise", "VoiceTecx Enterprise"), product("coretecx", "CoreTecx"),
+        product("voicetecx", "VoiceTecx"), product("voicetecx-enterprise", "VoiceTecx Enterprise"), product("tecxmap", "BizMap"),
+        product("voltecx", "Voltecx"), product("coretecx", "CoreTecx"),
         // hidden from the site (lib/features.ts)
         product("tecxwork", "TecxWork (hidden)"), product("alphatecx", "AlphaTecx (hidden)"),
       ],

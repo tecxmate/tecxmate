@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react"
 import { Flow } from "@/components/hero-bg/flow"
+import { Card, Screen, Shield, fade } from "@/components/hero-bg/kit"
 
 /**
  * Home hero background for CoreTecx: the whole AI system inside the company's wall, from what goes in to what comes
@@ -16,8 +17,6 @@ import { Flow } from "@/components/hero-bg/flow"
  * The data moving along the lines is the transform-moved pill (components/hero-bg/flow.tsx), so the scene paints
  * little. Parts fade in in order: inputs, network, server, its parts, shield, then the screens.
  */
-
-const fade = (s: number) => ({ animationDelay: `${s}s` })
 
 // ---- icons, each drawn around (0, 0) ----
 
@@ -84,40 +83,22 @@ function Wave() {
     </g>
   )
 }
-function Shield() {
-  const d = "M0,-38 L30,-27 V0 C30,22 16,34 0,42 C-16,34 -30,22 -30,0 V-27 Z"
+function Lock() {
   return (
-    <>
-      <path d={d} className="hbg-solid" />
-      <path d={d} className="hbg-ct-shield" />
-      <g className="hbg-lock">
-        <g className="hbg-lock-shackle" style={{ animationDelay: "1.9s" }}>
-          <path d="M-6,-3 V-8 a6,6 0 0 1 12,0 V-3" />
-        </g>
-        <rect x={-10} y={-3} width={20} height={16} rx={4} />
-        <line x1={0} y1={3} x2={0} y2={7} />
+    <g className="hbg-lock">
+      <g className="hbg-lock-shackle" style={{ animationDelay: "1.9s" }}>
+        <path d="M-6,-3 V-8 a6,6 0 0 1 12,0 V-3" />
       </g>
-    </>
-  )
-}
-// a card holding one input
-function Card({ x, y, children }: { x: number; y: number; children: ReactNode }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect x={-55} y={-42} width={110} height={84} rx={12} className="hbg-solid" />
-      <rect x={-55} y={-42} width={110} height={84} rx={12} className="hbg-shape" />
-      {children}
+      <rect x={-10} y={-3} width={20} height={16} rx={4} />
+      <line x1={0} y1={3} x2={0} y2={7} />
     </g>
   )
 }
 
-// a staff screen showing one output: text, an AI analysis or a new document
-function Screen({ x, y, kind }: { x: number; y: number; kind: "text" | "analysis" | "doc" }) {
+// what a staff screen shows: text, an AI analysis or a new document
+function Output({ kind }: { kind: "text" | "analysis" | "doc" }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect x={-75} y={-50} width={150} height={96} rx={10} className="hbg-solid" />
-      <rect x={-75} y={-50} width={150} height={96} rx={10} className="hbg-shape" />
-      <path d="M0,46 V58 M-22,58 H22" className="hbg-line-strong" />
+    <>
       {kind === "text" && <path d="M-50,-26 H44 M-50,-10 H34 M-50,6 H44 M-50,22 H14" className="hbg-ct-text" />}
       {kind === "analysis" && (
         <>
@@ -134,7 +115,7 @@ function Screen({ x, y, kind }: { x: number; y: number; kind: "text" | "analysis
           <path d="M28,-22 V-8 M21,-15 H35" className="hbg-ct-plus" />
         </g>
       )}
-    </g>
+    </>
   )
 }
 
@@ -209,12 +190,12 @@ function Wide() {
       ))}
 
       <g transform={`translate(${sh.x} ${sh.y}) scale(1.6)`}>
-        <g className="hbg-fade-in" style={fade(1.45)}><Shield /></g>
+        <g className="hbg-fade-in" style={fade(1.45)}><Shield><Lock /></Shield></g>
       </g>
 
       {OUTPUTS.map((kind, i) => (
         <g key={kind} className="hbg-fade-in" style={fade(1.6 + i * 0.15)}>
-          <Screen x={outX} y={outY[i]} kind={kind} />
+          <Screen x={outX} y={outY[i]}><Output kind={kind} /></Screen>
         </g>
       ))}
     </svg>
@@ -275,12 +256,12 @@ function Tall() {
       ))}
 
       <g transform={`translate(${sh.x} ${sh.y}) scale(1.05)`}>
-        <g className="hbg-fade-in" style={fade(1.45)}><Shield /></g>
+        <g className="hbg-fade-in" style={fade(1.45)}><Shield><Lock /></Shield></g>
       </g>
 
       {OUTPUTS.map((kind, i) => (
         <g key={kind} className="hbg-fade-in" style={fade(1.6 + i * 0.15)}>
-          <Screen x={outX[i]} y={outY} kind={kind} />
+          <Screen x={outX[i]} y={outY}><Output kind={kind} /></Screen>
         </g>
       ))}
     </svg>
