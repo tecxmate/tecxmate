@@ -18,7 +18,7 @@ links. A section that is left out is a type error.
 |---|---|---|
 | Title | The official name with its mark | |
 | Lead | What it is, as a noun, and what was done; the only text between the title and the buttons | 1-2 sentences |
-| Buttons | The PDF, the product that runs on it, the code. The publication page is the DOI link in the author line | 2-3 |
+| Buttons | The product that runs on it (purple), the PDF, the code. The publication page is the DOI link in the author line | 2-3 |
 | Abstract | First the graphical abstract, above the heading: the problem, the method, the result, with real outputs. Then the heading and the text: base, method, data, main result with its test, what it replaces | 1 figure, 2 paragraphs |
 | 1. Motivation | The gap in numbers, the earlier solution and its cost, the research question | 2 paragraphs |
 | 2. Training data | A table of sources and amounts; filters; how test data is kept out | 1 table, 3 points |
