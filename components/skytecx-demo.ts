@@ -27,9 +27,9 @@ const COLOUR: Record<SkySceneKey, Two> = { mail: ["#b9e3d8", "#1c4f4a"], meet: [
 
 const CSS = `
 :host{display:block;position:absolute;left:0;top:0;width:1440px;height:900px;overflow:var(--clip,hidden);transform-origin:0 0;font-family:inherit;color:#1d1d1f;text-align:left;line-height:normal;letter-spacing:normal;-webkit-font-smoothing:antialiased;}
-.bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff;opacity:var(--bg,1);transition:opacity .5s}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff;opacity:var(--bg,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-.menubar{position:relative;opacity:var(--bg,1);transition:opacity .5s;height:34px;background:rgba(255,255,255,.42);display:flex;align-items:center;padding:0 20px;font-size:16px;gap:24px}
+.menubar{position:relative;opacity:var(--bg,1);height:34px;background:rgba(255,255,255,.42);display:flex;align-items:center;padding:0 20px;font-size:16px;gap:24px}
 .menubar b{font-weight:700}.menubar .r{margin-left:auto;display:flex;gap:18px;align-items:center}
 .win{position:absolute;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 40px 90px rgba(50,30,110,.28);overflow:hidden}
 .bar{height:56px;display:flex;align-items:center;padding:0 22px;gap:10px;border-bottom:1px solid #ececf0;font-size:20px;font-weight:600}

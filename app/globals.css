@@ -857,10 +857,8 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 @keyframes sky-nod { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
 .sky-lap { transition: opacity 0.5s; }
 .sky-side { position: absolute; inset: var(--t) 0 0 var(--l); visibility: hidden; }
-.sky-back { position: absolute; inset: 0; opacity: 0; transition: opacity 0.1s 0.8s; }
+.sky-back { position: absolute; inset: 0; opacity: 0; }
 .sky-back, .sky-picker { background: radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff; }
-.sky-stage:not([data-step="-1"]) .sky-back { opacity: 1; transition: opacity 0.1s; }
-.sky-stage:not([data-step="-1"]) .sky-screen { --bg: 0; --clip: visible; }
 .sky-frame { position: absolute; z-index: 5; inset: var(--t) 0 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 0.45s, visibility 0s 0.45s; }
 .sky-frame[data-on] { visibility: visible; opacity: 1; transition: opacity 0.45s; }
 .sky-words { position: absolute; z-index: 6; color: #1d1d1f; left: 4%; top: 50%; width: 24%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }

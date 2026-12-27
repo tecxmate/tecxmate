@@ -32,8 +32,14 @@ const STILL = 0.52
 const WAIT = 0.5, OPENS = 1.9
 /** The road down the page, in window heights: the laptop until its screen fills the window, a rest there, then each scene. */
 const LAPTOP = 1.8, REST = 0.4, SCENE = 0.9
-/** The least time a scene stays, and the step to the side, in seconds. */
-const STAY = 0.45, GLIDE = 0.8
+/**
+ * Into the screen and to the side is one motion, the same both ways, which only follows the place on the road (Niko,
+ * 2026-12-28: "zoom out is not as smooth as zooming in", and a jerk where the email appears). The laptop's surroundings
+ * turn into the screen's colours before the app leaves the middle, so nothing changes at once. In window heights:
+ */
+const MELT = [1.1, 1.5], BARE = [1.5, 1.72], ASIDE = [1.45, 2.45]
+/** The least time a scene stays, in seconds. */
+const STAY = 0.45
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => { const c = clamp(x); return c * c * (3 - 2 * c) }
@@ -52,6 +58,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
   const down = useRef<() => void>(() => {})
   const ring = useRef<SVGCircleElement>(null)
   const side = useRef<HTMLDivElement>(null)
+  const back = useRef<HTMLDivElement>(null)
   const frames = useRef<(HTMLDivElement | null)[]>([])
   const [state, setState] = useState<"wait" | "live" | "still" | "flat">("wait")
   const [paused, setPaused] = useState(false)
@@ -75,7 +82,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
     let laptop: import("@/components/skytecx-laptop").Laptop | null = null
     let onward = () => {}
     let unlockPage = () => {}
-    let gone = false, raf = 0, now = NaN, speed = 0, last = 0, clock = 0, inView = true, drawn = "", aside = 0
+    let gone = false, raf = 0, now = NaN, speed = 0, last = 0, clock = 0, inView = true, drawn = ""
     /** The scene that is shown (-1: the laptop follows the scroll), its moment, whether it was seen to the end, and how long it has been shown. */
     let step = -1, t = 0, seen = false, since = 0
 
@@ -106,7 +113,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
           const h = Math.min(left, 1 / 240)
           speed += (PULL * PULL * (place - now) - 2 * PULL * speed) * h
           // the way into the screen never runs faster than this (window heights a second), however hard the swipe
-          const most = now < LAPTOP ? 0.95 : 9
+          const most = now < ASIDE[1] ? (place < now ? 1.25 : 1) : 9
           speed = Math.max(-most, Math.min(most, speed))
           now += speed * h
         }
@@ -136,22 +143,26 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
         }
       }
 
-      // the app glides between the whole window and its place at the side
-      aside = flow ? 0 : clamp(aside + (step < 0 ? -dt : dt) / GLIDE)
-      const gliding = aside > 0 && aside < 1
+      // the app's way between the whole window and its place at the side
+      const aside = flow ? 0 : clamp((now - ASIDE[0]) / (ASIDE[1] - ASIDE[0]))
+      const melt = flow ? 0 : ease((now - MELT[0]) / (MELT[1] - MELT[0]))
+      if (back.current) back.current.style.opacity = melt.toFixed(3)
+      // the screen gives up its own colours only when the same ones are behind it; else its dark glass would show
+      sc.style.setProperty("--bg", (flow ? 1 : 1 - ease((now - BARE[0]) / (BARE[1] - BARE[0]))).toFixed(3))
+      sc.style.setProperty("--clip", melt === 1 ? "visible" : "hidden")
 
       // the demo's own time: it begins when Sky and its colours have made room, each time at its beginning
       const playing = !flow && !pausedRef.current && s > 0.35
-      if (s <= 0.35) { t = 0; seen = false }
+      if (s <= 0.18) { t = 0; seen = false } // under Sky and its colours, where it is not seen
       else if (playing) { t += dt; if (t >= END) { t -= END; seen = true; if (!flow && p > 0.985) onward() } }
 
       if (laptop) {
         const w = lap.clientWidth, h = lap.clientHeight, ratio = Math.min(2, window.devicePixelRatio || 1)
-        const id = [w, h, ratio, p, aside, s > 0, words.offsetHeight].join()
+        const id = [w, h, ratio, p, aside, s > 0, melt < 1, words.offsetHeight].join()
         if (id !== drawn) {
           if (!drawn.startsWith([w, h, ratio, ""].join())) laptop.resize(w, h, ratio)
           drawn = id
-          let corners = laptop.draw(p, flow ? 0 : (words.offsetTop + words.offsetHeight + 24) / h, flow ? 0 : 56 / h)
+          let corners = laptop.draw(p, flow ? 0 : (words.offsetTop + words.offsetHeight + 24) / h, flow ? 0 : 56 / h, melt < 1)
           const f = side.current, g = ease(aside)
           sc.parentElement!.style.setProperty("--g", g.toFixed(4))
           if (f) {
@@ -178,7 +189,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       else photos[step - 1].draw(t)
       // the ring around the button fills as the demo plays
       ring.current?.style.setProperty("stroke-dashoffset", String(1 - t / END))
-      if (moving || gliding || playing || (laptop && !still && clock < WAIT + OPENS + 0.6)) wakeUp()
+      if (moving || playing || (laptop && !still && clock < WAIT + OPENS + 0.6)) wakeUp()
       else last = 0
     }
     const wakeUp = () => { if (!raf && !gone && inView) raf = requestAnimationFrame(tick) }
@@ -389,7 +400,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
         {!flat && (
           <div key={l} className={`sky-lap absolute inset-0 overflow-hidden ${state === "wait" ? "opacity-0" : "opacity-100"}`}>
             <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
-            <div className="sky-back" />
+            <div ref={back} className="sky-back" />
             <div ref={side} className="sky-side" />
             <div ref={screen} className="sky-screen">
               <div aria-hidden="true" />

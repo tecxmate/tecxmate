@@ -78,7 +78,7 @@ export type Laptop = {
   resize(width: number, height: number, ratio: number): void
   /** p: 0 nearly shut, 0.52 open, 1 the screen fills the window. `room`: the share of the height that is taken by the words
    *  above the laptop, and `foot` below it. Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
-  draw(p: number, room: number, foot?: number): [number, number][]
+  draw(p: number, room: number, foot?: number, /** false: only the corners, when nothing of the laptop is in sight. */ shown?: boolean): [number, number][]
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
   dispose(): void
@@ -228,7 +228,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
     return { y: (1 - pin.y) / 2, w: side.x }
   }
   const stand = (p: number, half: number, aspect: number, far: number) => {
-    const a = ease(p / 0.5), b = ease((p - 0.42) / 0.56)
+    const a = ease(p / 0.5), b = p < 0.52 ? ease((p - 0.42) / 0.56) : mix(OPENED, 1, ease((p - 0.52) / 0.48))
     near[0].copy(near[1]).addScaledVector(out, far)
     eyeAt.lerpVectors(from[0], middle[0], a).lerp(near[0], b)
     lookAt.lerpVectors(from[1], middle[1], a).lerp(near[1], b)
@@ -253,7 +253,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       renderer.setPixelRatio(ratio)
       renderer.setSize(w, h, false)
     },
-    draw(p, room, foot = 0) {
+    draw(p, room, foot = 0, shown = true) {
       const aspect = width / height, tall = aspect < 1.1
       lid.rotation.x = -Math.PI / 2 + rad(mix(SHUT, OPEN, ease(p / 0.52)))
       const wake = awake(p)
@@ -283,7 +283,8 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       camera.zoom = zoom
       camera.updateProjectionMatrix()
       camera.setViewOffset(width, height, 0, (hinge().y - y) * height, width, height)
-      renderer.render(scene, camera)
+      if (shown) renderer.render(scene, camera)
+      else scene.updateMatrixWorld()
       return CORNERS.map(([x, y]) => {
         pin.set((x * SCREEN_W) / 2, (y * SCREEN_H) / 2, 0)
         screen.localToWorld(pin).project(camera)
