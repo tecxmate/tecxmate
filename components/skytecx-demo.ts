@@ -220,8 +220,9 @@ const photo = (crop: [number, number, number], q: [number, number][], w: { c: [n
 }
 const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
   meet: photo([130, 300, 1390], [[904, 418], [1291, 465.7], [1259.3, 755], [878, 673.3]], { c: [648, 640], ang: -4, span: 24, r0: 34, r1: 190 }, 0.94),
-  // the app's window stands beside the man, straight, so nothing of the photo is hidden or bent
-  offline: { ...photo([-444, 30, 1280], [], { c: [868, 308], ang: 180, span: 22, r0: 44, r1: 270 }), screen: [[-0.036, 0.353], [0.511, 0.353], [0.511, 0.961], [-0.036, 0.961]], over: true },
+  // the app's window stands beside the man, straight, so nothing of the photo is hidden or bent, and where he looks:
+  // at the height of his eyes, next to the plane's window (Niko, 2026-12-27); the words are under it
+  offline: { ...photo([-444, 30, 1280], [], { c: [868, 308], ang: 180, span: 22, r0: 44, r1: 270 }), screen: [[-0.011, 0.014], [0.536, 0.014], [0.536, 0.622], [-0.011, 0.622]], over: true },
   dev: photo([-360, 120, 1400], [[161, 361], [837, 325], [848, 706], [188, 838]], { c: [1236, 535], ang: 178, span: 24, r0: 34, r1: 300 }, 0.86),
 }
 

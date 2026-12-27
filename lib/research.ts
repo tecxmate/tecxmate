@@ -49,6 +49,23 @@ export type Study = {
 
 export const STUDIES: Study[] = [
   {
+    // Its page is a story of its own (app/research/voicetecx-zh-tw), not the common layout; this entry is its card.
+    id: "voicetecx-zh-tw",
+    project: "VoiceTecx",
+    title: { zh: "教語音模型寫臺灣華語的標點", en: "Teaching a speech model to punctuate Taiwan Mandarin" },
+    topic: { zh: "語音辨識", en: "Speech recognition" },
+    month: "2026-12",
+    authors: ["Hoang-Phuong Doan"],
+    finding: { zh: "一套模型就能寫出文字和標點", en: "One model writes the words and the punctuation" },
+    abstract: {
+      zh: "聯發科 Breeze-ASR-25 很會聽臺灣華語，但幾乎不寫標點。我們只訓練它負責寫字的那一半，現在一套模型就能寫出文字和標點。",
+      en: "MediaTek's Breeze-ASR-25 hears Taiwan Mandarin well but writes almost no punctuation. We trained only the half that writes, and one model now does both.",
+    },
+    keyFigures: [{ value: "1 → 84", label: { zh: "標點分數，滿分 100（公開測試集 FLEURS）", en: "punctuation score, out of 100 (FLEURS, a public test)" } }],
+    relatedProduct: { name: "VoiceTecx", url: "/products/voicetecx" },
+    public: true,
+  },
+  {
     id: "cafe-zhongxiao",
     project: "BizMap",
     title: { zh: "忠孝東路二段咖啡店位置研究", en: "Café positions on Zhongxiao East Road, Section 2" },
