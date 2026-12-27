@@ -224,7 +224,7 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
       if (held) return
       if (at < FIRST) {
         const next = at + d / window.innerHeight
-        if (next < FIRST) to(Math.max(0, next))
+        if (next < FIRST) to(next) // below 0 too: that is back up to Sky
         else stop(0)
         return
       }
