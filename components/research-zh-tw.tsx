@@ -216,10 +216,14 @@ const CONTENTS: { id: string; en: string; zh: string }[] = [
 
 /**
  * The page's contents, beside the text and always in sight (Niko, 2026-12-28: "keep this menu bar on the left… 10 to
- * 15% of the left"); on a phone or a narrow window, one row under the top bar. The section being read is marked.
+ * 15% of the left"). The section being read is marked. On a phone or a narrow window they are a row in the page, and
+ * once that has passed, the same row under the top bar. That one is fixed to the window as the bar itself is: a sticky
+ * row shivers against the bar on an iPhone (Niko, 2026-12-28).
  */
 function Contents({ zh }: { zh: boolean }) {
   const [here, setHere] = useState("")
+  const [passed, setPassed] = useState(false)
+  const nav = useRef<HTMLElement>(null)
   useEffect(() => {
     let raf = 0
     const look = () => {
@@ -228,6 +232,8 @@ function Contents({ zh }: { zh: boolean }) {
       const heads = CONTENTS.map((x) => document.getElementById(x.id)).filter((x) => x !== null)
       const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
       setHere(end ? "citation" : heads.findLast((x) => x.getBoundingClientRect().top <= line)?.id ?? "")
+      const all = nav.current?.parentElement?.getBoundingClientRect()
+      setPassed(!!all && all.top < 48 && all.bottom > 140)
     }
     const soon = () => { if (!raf) raf = requestAnimationFrame(look) }
     look()
@@ -235,6 +241,24 @@ function Contents({ zh }: { zh: boolean }) {
     window.addEventListener("resize", soon)
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon) }
   }, [])
+  const label = zh ? "目錄" : "Contents"
+  return (
+    <>
+      <nav ref={nav} aria-label={label} className="border-b border-border max-lg:-mx-4 lg:sticky lg:top-24 lg:self-start lg:border-0">
+        <ContentsList zh={zh} here={here} />
+      </nav>
+      <nav
+        aria-label={label}
+        inert={!passed}
+        className={`fixed inset-x-0 top-12 z-40 border-b border-border bg-background transition-opacity duration-150 lg:hidden ${passed ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
+        <ContentsList zh={zh} here={here} />
+      </nav>
+    </>
+  )
+}
+
+function ContentsList({ zh, here }: { zh: boolean; here: string }) {
   const row = useRef<HTMLUListElement>(null)
   // in the row, the marked name is kept in sight; only the row moves, never the page
   useEffect(() => {
@@ -249,25 +273,23 @@ function Contents({ zh }: { zh: boolean }) {
     history.replaceState(history.state, "", `#${id}`)
   }
   return (
-    <nav aria-label={zh ? "目錄" : "Contents"} className="sticky top-12 z-10 border-b border-border bg-background max-lg:-mx-4 lg:top-24 lg:self-start lg:border-0">
-      <ul ref={row} className="relative flex overflow-x-auto px-4 [scrollbar-width:none] lg:block lg:border-l lg:border-border lg:px-0">
-        {CONTENTS.map((x) => {
-          const on = here === x.id
-          return (
-            <li key={x.id} className="shrink-0">
-              <a
-                href={`#${x.id}`}
-                onClick={(e) => go(e, x.id)}
-                aria-current={on ? "location" : undefined}
-                className={`flex min-h-11 items-center whitespace-nowrap border-b-2 px-3 text-[15px] transition-colors lg:-ml-px lg:min-h-9 lg:border-b-0 lg:border-l-2 lg:pl-4 lg:pr-0 ${on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-              >
-                {zh ? x.zh : x.en}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
+    <ul ref={row} className="relative flex overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block lg:border-l lg:border-border lg:px-0">
+      {CONTENTS.map((x) => {
+        const on = here === x.id
+        return (
+          <li key={x.id} className="shrink-0">
+            <a
+              href={`#${x.id}`}
+              onClick={(e) => go(e, x.id)}
+              aria-current={on ? "location" : undefined}
+              className={`flex min-h-11 items-center whitespace-nowrap border-b-2 px-3 text-[15px] transition-colors lg:-ml-px lg:min-h-9 lg:border-b-0 lg:border-l-2 lg:pl-4 lg:pr-0 ${on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+            >
+              {zh ? x.zh : x.en}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
