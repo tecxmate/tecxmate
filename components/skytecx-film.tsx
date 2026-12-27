@@ -193,7 +193,7 @@ function SkyVideo() {
   const name = l === "zh" ? "VoiceTecx 介紹影片" : "Meet VoiceTecx"
   return (
     // `data-sky-film`: the wheel stops here too (skytecx-stage.tsx)
-    <div id="film" data-sky-film className="relative flex items-center justify-center bg-[#141417] md:h-[calc(100svh-3rem)]">
+    <div id="film" data-sky-film className="relative flex items-center justify-center bg-[#141417] landscape:md:h-[calc(100svh-3rem)]">
       <video ref={video} key={film.src} controls={started} playsInline preload="none" poster={film.poster} onPlay={() => setStarted(true)} aria-label={name} className="aspect-video max-h-full w-full object-contain">
         <source src={film.src} type="video/mp4" />
         <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default={film.captionsOn} />
