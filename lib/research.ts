@@ -30,6 +30,8 @@ export type Study = {
   authors?: string[]
   /** The one-line finding, kept for reference and for cards that have no abstract. */
   finding: Bi
+  /** The line under the title on the card: what the study is about, without figures. `finding` when left out. */
+  subtitle?: Bi
   abstract: Bi
   method?: Bi
   /** At most 3. */
@@ -94,6 +96,7 @@ export const STUDIES: Study[] = [
       zh: "47 個鄉鎮沒有健保藥局，約 28 萬人住在那裡",
       en: "47 townships have no NHI pharmacy; about 284,000 people live there",
     },
+    subtitle: { zh: "哪些鄉鎮沒有健保藥局，住在那裡的人有多少", en: "Which townships have no NHI pharmacy, and how many people live there" },
     abstract: {
       zh: "本研究找出臺灣藥局可近性偏低的鄉鎮。47 個鄉鎮沒有健保藥局，約 28 萬人住在那裡。",
       en: "This study identifies the townships in Taiwan with low pharmacy access. 47 townships have no NHI pharmacy; about 284,000 people live there.",
@@ -136,6 +139,7 @@ export const STUDIES: Study[] = [
       en: "Our November 2026 test, one speaker: about 44% fewer mistakes in Taiwan Mandarin than Mac dictation, and better punctuation (85 vs 34). Apple is faster",
     },
     // BENCHMARK-REPORT.md §5 claims 1 and 6 (Ads OK, On the website); system names and scores as on /research/voicetecx.
+    subtitle: { zh: "VoiceTecx、Breeze、Whisper 和 Apple 的兩套聽寫，在同一台 Mac 上聽同一批錄音", en: "VoiceTecx, Breeze, Whisper and Apple's two dictation systems on the same Mac" },
     abstract: {
       zh: "我們以同一批錄音比較五套在 Mac 上離線執行的語音辨識系統：VoiceTecx、MediaTek Breeze-ASR-25（原版）、OpenAI Whisper turbo（原版）、Apple macOS 聽寫與 Apple SpeechAnalyzer（macOS 26）。在一位說話者朗讀的 25 句臺灣華語上，VoiceTecx 的 11 月版本（標準模式）錯字比 macOS 聽寫少約 44%，標點分數為 85 比 34；與 Apple SpeechAnalyzer 相比，每 100 字錯字為 7.2 比 15.5。Apple 的兩套系統邊說邊寫，因此說完後出字較快。以上結果僅來自一位說話者與我們的測試。App 目前的模型於 2026 年 12 月以同一批錄音測試，字元正確率為 92.3，標點分數為 84。",
       en: "We compared five speech recognition systems that run offline on a Mac, on the same recordings: VoiceTecx, MediaTek Breeze-ASR-25 (original), OpenAI Whisper turbo (original), Apple macOS Dictation and Apple SpeechAnalyzer (macOS 26). On 25 Taiwan Mandarin sentences read by one speaker, the November version of VoiceTecx (Standard mode) made about 44% fewer character errors than macOS Dictation and scored 85 against 34 for punctuation. Against Apple SpeechAnalyzer, it made 7.2 against 15.5 character errors per 100 characters. Both Apple systems transcribe while the speaker is talking, so they finish sooner after speech ends. These results come from one speaker on our tests. The app with its present model, tested on the same recordings in December 2026, scores 92.3 for character accuracy and 84 for punctuation.",
@@ -178,6 +182,7 @@ export const STUDIES: Study[] = [
       en: "368 districts, 35,798 roads, 367 stations, 117 government offices. In our test on 172,221 passages that were already correct, the name corrections changed none",
     },
     // The finding, plus BENCHMARK-REPORT.md §5 claim 8 (Ads OK for the safety; the fix rates are research only).
+    subtitle: { zh: "用內建的臺灣名稱清單改正地名，也檢查會不會改錯原本正確的文字", en: "Correcting names from built-in lists, and checking that correct text is left alone" },
     abstract: {
       zh: "VoiceTecx 以內建的臺灣名稱清單修正辨識結果：368 個鄉鎮市區、35,798 條路名、367 個鐵路與捷運車站、117 個政府機關。我們在測試中把這些修正規則套用在 172,221 段本來就正確的文字上，沒有改動任何一段。這項測試只檢查規則是否會誤改正確的文字，並不衡量它修正錯誤名稱的比率。",
       en: "VoiceTecx corrects its transcripts against built-in lists of Taiwan names: 368 districts, 35,798 roads, 367 rail and MRT stations and 117 government offices. In our test, we ran these correction rules over 172,221 passages that were already correct, and they changed none of them. This test checks only that the rules leave correct text alone; it does not measure how often they fix a wrong name.",
