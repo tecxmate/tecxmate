@@ -39,8 +39,8 @@ links. A section that is left out is a type error.
 - **Say where others are ahead**, in the same section as our own results. Never "the best". Mark a test that is close to
   the training data as in-domain.
 - **Both languages**, complete, with the terms used in Taiwan.
-- **Charts are drawn, never pictures** (Niko: pictures are "not sharp on all screen"). Use `BarPanels`, `PairChart` and
-  `LineChart` from `components/research-charts.tsx` in a `ChartFigure`. Ours is purple, the others grey; every value can
+- **Charts are drawn, never pictures** (Niko: pictures are "not sharp on all screen"). Use `BarPanels`, `ScatterChart` and
+  `LineChart` from `components/research-charts.tsx` in a `ChartFigure`. Ours is purple, the others grey (or the colour of their maker, as in the scatter chart); every value can
   be read as a number. The note says which figure of the paper it follows.
 - **On a phone** figures and tables run edge to edge and the words keep their margin. The components do this.
 - No keys, no client names, nothing that the paper itself does not make public.

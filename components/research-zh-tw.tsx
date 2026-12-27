@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 import { ArrowDown, ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { A, Facts, List, P, PaperPage, Sub, Table, Thanks, X } from "@/components/research-paper"
-import { BarPanels, ChartFigure, LineChart, LineLegend, PairChart, SERIES, type Line } from "@/components/research-charts"
+import { BarPanels, ChartFigure, LineChart, LineLegend, ScatterChart, SERIES, type Dot, type Line } from "@/components/research-charts"
 import { VOICETECX_ZH_TW as PAPER } from "@/lib/papers/voicetecx-zh-tw"
 import { doiUrl } from "@/lib/research-paper"
 
@@ -170,33 +170,68 @@ function Fig1({ zh }: { zh: boolean }) {
   )
 }
 
+// Fig. 2. `at`: the accuracy as drawn in the paper's PDF, with one more digit than its text, so that the circles stand
+// where they stand in the paper. The numbers people read are the text's.
+const MAKERS = { mediatek: "#f29900", openai: "hsl(var(--foreground))", tecxmate: "#8c52ff", apple: "#8a8a90" }
+
 function Fig2({ zh }: { zh: boolean }) {
   const b = (en: string, z: string) => (zh ? z : en)
+  const M = MAKERS, both: [string, string] = [M.mediatek, M.openai], none = b(", no prompt", "，無提示詞"), five = b("VoiceTecx-zh-TW, 5-bit", "VoiceTecx-zh-TW，5 位元")
+  const pair = b("Breeze + Whisper (two models)", "Breeze + Whisper（兩套模型）")
+  const two = (n: number) => Math.round(n * 10) / 10
+  const rows: [string, string, string, string, string][] = [
+    ["VoiceTecx-zh-TW", "94.8", "84.1", "83.9", "1.7 GB"],
+    [five, "95.1", "84.1", "83.8", "1.1 GB"],
+    ["Breeze + Whisper", "94.7", "85.5", "77.6", "2.5 GB"],
+    ["Whisper large-v3-turbo", "94.0", "85.4", "10", "0.9 GB"],
+    ["Breeze-ASR-25", "94.7", "14.8", "1", "1.7 GB"],
+    ["Apple SpeechAnalyzer", "92.2", "69.9", "–", "0.37 GB"],
+    [b("macOS dictation", "macOS 聽寫"), "88.4", "16.7", "–", "0.37 GB"],
+  ]
   return (
     <ChartFigure
-      title={b("Effect of the prompt on punctuation, FLEURS Mandarin", "提示詞對標點的影響，FLEURS 華語")}
-      sub={b("349 clips, raw output. The smaller score is without a prompt.", "349 段錄音，原始輸出。較小的數字是不用提示詞的分數。")}
-      note={b("After Fig. 2 of the paper. Accuracy is 100 − MER, with the prompt where the system takes one; gaps under one point lie inside the 95% intervals. Size is that of the model files loaded. The two Apple systems take no prompt.", "依論文圖 2 繪製。正確率為 100 − MER，可用提示詞的系統為使用提示詞的結果；1 個百分點以內的差距都落在 95% 信賴區間內。大小為載入的模型檔。Apple 的兩套系統不接受提示詞。")}
+      title={b("Accuracy and punctuation of each system, FLEURS Mandarin", "各系統的正確率與標點，FLEURS 華語")}
+      sub={b("349 clips, raw output. The upper right is best.", "349 段錄音，原始輸出。越靠右上越好。")}
+      note={b("After Fig. 2 of the paper. Accuracy gaps under one point lie inside the 95% intervals. The two Apple systems take no prompt. macOS dictation (88.4%, F1 16.7) lies to the left of the chart.", "依論文圖 2 繪製。1 個百分點以內的正確率差距都落在 95% 信賴區間內。Apple 的兩套系統不接受提示詞。macOS 聽寫（88.4%，F1 16.7）在圖的左側範圍之外。")}
     >
-      <PairChart
-        labels={{
-          scale: { en: "Punctuation F1", zh: "標點 F1" },
-          short: { en: "F1", zh: "F1" },
-          full: { en: "With the app's prompt, or no prompt possible", zh: "使用 App 提示詞，或不接受提示詞" },
-          hollow: { en: "Without a prompt", zh: "不用提示詞" },
-          accuracy: { en: "Accuracy", zh: "正確率" },
-          size: { en: "Size", zh: "大小" },
-        }}
-        rows={[
-          { name: "VoiceTecx-zh-TW", ours: true, accuracy: "94.8%", size: "1.7 GB", with: 84.1, without: 83.9 },
-          { name: b("VoiceTecx-zh-TW, 5-bit", "VoiceTecx-zh-TW，5 位元"), ours: true, accuracy: "95.1%", size: "1.1 GB", with: 84.1, without: 83.8 },
-          { name: "Breeze + Whisper", accuracy: "94.7%", size: "2.5 GB", with: 85.5, without: 77.6 },
-          { name: "Whisper large-v3-turbo", accuracy: "94.0%", size: "0.9 GB", with: 85.4, without: 10 },
-          { name: "Breeze-ASR-25", accuracy: "94.7%", size: "1.7 GB", with: 14.8, without: 1 },
-          { name: "Apple SpeechAnalyzer", accuracy: "92.2%", size: "0.37 GB", with: 69.9 },
-          { name: b("macOS dictation", "macOS 聽寫"), accuracy: "88.4%", size: "0.37 GB", with: 16.7 },
-        ]}
+      <ScatterChart
+        label={b("Accuracy against punctuation F1 for each system; the numbers are in the table below", "各系統的正確率與標點 F1，數字列在下方表格")}
+        x={{ min: 91.8, max: 95.4, ticks: [92, 93, 94, 95], title: b("Accuracy, % (100 − MER)", "正確率，%（100 − MER）") }}
+        y={{ ticks: [0, 25, 50, 75, 100], title: b("Punctuation F1", "標點 F1") }}
+        words={{ full: b("With the app's prompt", "使用 App 提示詞"), hollow: b("No prompt", "無提示詞"), size: b("Circle area, model files:", "圓的面積，模型檔大小："), x: b("accuracy", "正確率"), y: b("punctuation F1", "標點 F1") }}
+        legend={[{ name: "MediaTek", color: M.mediatek }, { name: "OpenAI", color: M.openai }, { name: b("Breeze words + Whisper marks", "Breeze 文字 + Whisper 標點"), color: both }, { name: "TECXMATE", color: M.tecxmate }, { name: "Apple", color: M.apple }]}
+        sizes={[0.4, 0.9, 1.7, 2.5]}
+        dots={[
+          { name: `${pair}${none}`, x: 94.58, y: 77.6, size: 2.5, color: both, hollow: true },
+          { name: pair, x: 94.7, y: 85.5, size: 2.5, color: both, label: { text: pair, row: 0 } },
+          { name: "Whisper large-v3-turbo", x: 94.05, y: 85.4, size: 0.9, color: M.openai, label: { text: "Whisper large-v3-turbo", place: "above" } },
+          { name: `Whisper large-v3-turbo${none}`, x: 94.38, y: 10, size: 0.9, color: M.openai, hollow: true, label: { text: `Whisper${none}`, place: "left" } },
+          { name: "Breeze-ASR-25", x: 94.67, y: 14.8, size: 1.7, color: M.mediatek, label: { text: "Breeze-ASR-25", place: "above" } },
+          { name: `Breeze-ASR-25${none}`, x: 94.57, y: 1, size: 1.7, color: M.mediatek, hollow: true, label: { text: `Breeze-ASR-25${none}`, place: "left" } },
+          { name: "Apple SpeechAnalyzer", x: 92.17, y: 69.9, size: 0.37, color: M.apple, label: { text: "Apple SpeechAnalyzer", place: "above" } },
+          { name: `VoiceTecx-zh-TW${none}`, x: 94.97, y: 83.9, size: 1.7, color: M.tecxmate, hollow: true },
+          { name: `${five}${none}`, x: 95.11, y: 83.8, size: 1.1, color: M.tecxmate, hollow: true },
+          { name: "VoiceTecx-zh-TW", x: 94.77, y: 84.1, size: 1.7, color: M.tecxmate, label: { text: "VoiceTecx-zh-TW", row: 1, bold: true } },
+          { name: five, x: 95.1, y: 84.1, size: 1.1, color: M.tecxmate, label: { text: five, row: 2, bold: true } },
+        ].map((d) => ({ ...d, shown: two(d.x) }) as Dot)}
       />
+      <details className="mt-5 text-[13px] text-foreground/85">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary-dark dark:text-primary-light">{b("All numbers", "所有數字")}</summary>
+        <table className="w-full tabular-nums">
+          <thead>
+            <tr className="border-b border-border text-left">
+              {[b("System", "系統"), b("Accuracy, %", "正確率 %"), "F1", b("F1, no prompt", "F1，無提示詞"), b("Size", "大小")].map((h, i) => <th key={h} scope="col" className={`py-2 align-bottom ${i ? "pl-2 text-right" : ""}`}>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r[0]} className="border-b border-border">
+                {r.map((c, i) => (i ? <td key={i} className="whitespace-nowrap py-2 pl-2 text-right">{c}</td> : <th key={i} scope="row" className="py-2 text-left font-normal">{c}</th>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </ChartFigure>
   )
 }
