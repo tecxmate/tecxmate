@@ -73,8 +73,9 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">{lead}</p>
           <div className="mt-7 grid grid-cols-2 gap-2.5 [&>a:first-child]:max-sm:col-span-2 sm:flex sm:justify-center sm:gap-3">
-            {button(paper.pdf, { en: "Read the paper (PDF)", zh: "閱讀論文（PDF）" }, true)}
-            {product && <Link href={product.button.href} className={buttonClass()}>{b(product.button.label)}</Link>}
+            {/* The app first: the page already tells what the paper says (Niko, 2026-12-28). */}
+            {product && <Link href={product.button.href} className={buttonClass(true)}>{b(product.button.label)}</Link>}
+            {button(paper.pdf, { en: "Paper (PDF)", zh: "論文（PDF）" }, !product)}
             {paper.code && button(paper.code, { en: "Code and results", zh: "程式碼與結果" })}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
