@@ -5,7 +5,8 @@ import { StoryChapter } from "@/components/product-story-page"
 
 // Voice typing apps, not computer-use agents (Niko, 2026-12-27: "now this is a voice to text app we need to compare it
 // with other..."). Every cell is from the maker's own pages, read on 27 December 2026; what they don't say is "Not
-// stated". Update the date when a cell changes.
+// stated". Update the date when a cell changes. Prices are all in NT$ (Niko, 2026-12-27): the makers list US$15, US$30
+// and US$8.49 a month, turned at NT$33.03 (27 December 2026) and rounded to ten.
 //   Apple         support.apple.com/guide/mac-help/use-dictation-mh40584/mac, apple.com/macos/feature-availability
 //   Wispr Flow    wisprflow.ai/pricing, wisprflow.ai/data-controls ("Transcription always occurs on the cloud"),
 //                 docs.wisprflow.ai "Flow plans and what's included"
@@ -50,7 +51,7 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
   },
   {
     label: b("Paid, by the month", "付費，月繳"),
-    cells: [b("NT$149, planned", "NT$149（規劃中）"), b("None", "無"), b("US$15", "US$15"), b("US$30", "US$30"), b("US$8.49", "US$8.49")],
+    cells: [b("NT$149, planned", "NT$149（規劃中）"), b("None", "無"), b("About NT$500", "約 NT$500"), b("About NT$990", "約 NT$990"), b("About NT$280", "約 NT$280")],
   },
   {
     label: b("Works on", "支援平台"),
@@ -104,8 +105,8 @@ export function SkyTecxCompare() {
       </div>
       <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted-foreground [text-wrap:balance]">
         {l === "zh"
-          ? "依各公司官網，2026 年 12 月 27 日；「未說明」表示我們查閱的頁面沒有提到。名稱為各公司的商標，與 TECXMATE 無合作關係。"
-          : "From each maker's own website, 27 December 2026. “Not stated” means the pages we read don’t say. Names are their owners' trademarks; TECXMATE is not affiliated with them."}
+          ? "依各公司官網，2026 年 12 月 27 日；「未說明」表示我們查閱的頁面沒有提到。美元價格以 1 美元約 NT$33 換算。名稱為各公司的商標，與 TECXMATE 無合作關係。"
+          : "From each maker's own website, 27 December 2026. “Not stated” means the pages we read don’t say. US dollar prices are turned into NT$ at about 33 to the dollar. Names are their owners' trademarks; TECXMATE is not affiliated with them."}
       </p>
     </StoryChapter>
   )
