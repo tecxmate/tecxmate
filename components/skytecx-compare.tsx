@@ -18,14 +18,14 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 
 // Each app its own colour, so the eye can follow a column. They tell the columns apart; they are not the makers' brand colours.
 const APPS: { name: Bi; color: string }[] = [
-  { name: b("SkyTecx", "SkyTecx"), color: "text-[#6b3fcc] dark:text-[#c7a8ff]" },
+  { name: b("VoiceTecx", "VoiceTecx"), color: "text-[#6b3fcc] dark:text-[#c7a8ff]" },
   { name: b("Apple Dictation", "Apple 內建聽寫"), color: "text-[#0060c0] dark:text-[#7db8ff]" },
   { name: b("Wispr Flow", "Wispr Flow"), color: "text-[#0f6b5f] dark:text-[#6fd3c3]" },
   { name: b("Typeless", "Typeless"), color: "text-[#b03a10] dark:text-[#ffab85]" },
   { name: b("Superwhisper", "Superwhisper"), color: "text-[#8a5a00] dark:text-[#f0c264]" },
 ]
 const NS = b("Not stated", "未說明")
-const MANY = b("One of 100+ languages", "100 多種語言之一")
+const MANY = b("One of 100+ languages", "有支援（100 多種語言）")
 
 // rank: 2 strong (bold, in the app's colour), 1 in between, 0 weak or not stated (faint). Niko, 2026-12-20:
 // "color bold means better, faint means worse", and again on 2026-12-27: "highlights the strengths".
@@ -33,19 +33,19 @@ type Rank = 0 | 1 | 2
 const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     rank: [2, 1, 0, 0, 1],
-    label: b("Where your voice is processed", "語音在哪裡處理"),
+    label: b("Where your voice is processed", "語音在哪裡辨識"),
     cells: [
-      b("On your computer", "你的電腦上"),
-      b("Depends on the language", "依語言而定"),
+      b("On your computer", "自己的電腦"),
+      b("Depends on the language", "看語言而定"),
       b("In the cloud", "雲端"),
       b("In the cloud", "雲端"),
-      b("On your computer, or the cloud", "你的電腦上，或雲端"),
+      b("On your computer, or the cloud", "自己的電腦或雲端"),
     ],
   },
   {
     rank: [2, 1, 1, 1, 1],
-    label: b("Taiwan Mandarin", "臺灣華語"),
-    cells: [b("Our own model, made for it", "自家專屬模型"), b("One of its languages", "支援的語言之一"), MANY, MANY, MANY],
+    label: b("Taiwan Mandarin", "台灣國語"),
+    cells: [b("Our own model, made for it", "有自己訓練的模型"), b("One of its languages", "有支援"), MANY, MANY, MANY],
   },
   {
     rank: [2, 0, 0, 0, 1],
@@ -65,7 +65,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   },
 ]
 
-/** How SkyTecx compares with other voice typing apps. */
+/** How VoiceTecx compares with other voice typing apps. */
 export function SkyTecxCompare() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
@@ -73,7 +73,7 @@ export function SkyTecxCompare() {
     <StoryChapter
       id="compare"
       tone="muted"
-      title={l === "zh" ? <>和其他<span className="whitespace-nowrap">語音輸入</span>比較</> : "How SkyTecx compares"}
+      title={l === "zh" ? <>和其他<span className="whitespace-nowrap">語音輸入</span>比較</> : "How VoiceTecx compares"}
     >
       {/* The table of tecxmate/design BRAND.md: one line round it, fainter lines between the rows. On phones it slides
           sideways and the first column stays. */}
@@ -105,7 +105,7 @@ export function SkyTecxCompare() {
       </div>
       <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted-foreground [text-wrap:balance]">
         {l === "zh"
-          ? "依各公司官網，2026 年 12 月 27 日；「未說明」表示我們查閱的頁面沒有提到。名稱為各公司的商標，與 TECXMATE 無合作關係。"
+          ? "資料來自各公司官網（2026 年 12 月 27 日）。「未說明」是指我們看過的頁面沒有提到。名稱為各公司的商標，與 TECXMATE 無合作關係。"
           : "From each maker's own website, 27 December 2026. “Not stated” means the pages we read don’t say. Names are their owners' trademarks; TECXMATE is not affiliated with them."}
       </p>
     </StoryChapter>

@@ -14,14 +14,14 @@ TECXMATE builds and operates these products:
 
 - **BizMap** (Taiwan Business Map, 台灣商業地圖): a map of the businesses registered in Taiwan
 - **Voltecx**: a power electronics and PCB simulator
-- **SkyTecx**: a private voice app for Mac, with VoiceTecx Enterprise for organisations
+- **VoiceTecx**: a private voice app for Mac, with VoiceTecx Enterprise for organisations
 - **CoreTecx**: enterprise AI that runs on your own servers
 - **TecxWork**: a job board and applicant tracking system
 
 ### 2.1 Product Terms
 A product may have its own terms, privacy notice or refund policy, and an order may set its own terms. Where they exist, they govern your use of that product and take precedence over these Terms where the two differ. Where a product has none, these Terms apply.
 
-SkyTecx has its own [Terms](/products/skytecx/terms), [Privacy Policy](/products/skytecx/privacy) and [Refund Policy](/products/skytecx/refund).
+VoiceTecx has its own [Terms](/products/voicetecx/terms), [Privacy Policy](/products/voicetecx/privacy) and [Refund Policy](/products/voicetecx/refund).
 
 ## 3. Accounts
 
@@ -52,7 +52,7 @@ You are responsible for making sure that the content you provide complies with a
 
 ## 6. Paid Plans and Refunds
 
-Prices, billing and refunds for a paid plan are set out in that product's terms or in your order. For SkyTecx, see the [SkyTecx Refund Policy](/products/skytecx/refund).
+Prices, billing and refunds for a paid plan are set out in that product's terms or in your order. For VoiceTecx, see the [VoiceTecx Refund Policy](/products/voicetecx/refund).
 
 ## 7. Custom Work and Pilots for Organisations
 

@@ -15,7 +15,7 @@ import type { ProductSpec } from "@/lib/product-specs"
 type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 
 /**
- * The SkyTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
+ * The VoiceTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
  * One design for every section: a centred heading, one short line, one picture made of the same white cards. Five
  * sections, plus what a careful buyer checks: the test results, the comparison and the specifications (Niko, 2026-12-26:
  * "bring back the testing results… now a bit too simple", then "move the comparison table to the main page, and it used
@@ -23,42 +23,54 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  */
 const CARD = "bg-panel"
 
-const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
-  { key: "mail", title: "vt_ev_4_t", text: "vt_ev_4_d" }, // first: it is on the opening's laptop
-  { key: "chat", title: "vt_ev_1_t", text: "vt_ev_1_d" },
-  { key: "social", title: "vt_ev_2_t", text: "vt_ev_2_d" },
-  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
+// One value each (Niko, 2026-12-27): fast voice typing, several people recorded, offline and private, many coding agents.
+const SCENES: { key: SkySceneKey; title: Key; text: Key; note?: Key }[] = [
+  { key: "mail", title: "sky_s1_t", text: "sky_s1_d", note: "vt_fn_any_t" }, // first: it is on the opening's laptop
+  { key: "meet", title: "sky_s2_t", text: "sky_s2_d", note: "sky_soon" }, // not in the released app yet
+  { key: "offline", title: "sky_s3_t", text: "sky_s3_d" },
+  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d", note: "sky_prem_later" },
 ]
 
-// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then SkyTecx.
+// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then VoiceTecx.
 const FIXES: { heard: [string, string, string]; wrote: [string, string, string] }[] = [
   { heard: ["高雄市", "林", "雅區"], wrote: ["高雄市", "苓", "雅區"] },
   { heard: ["", "建", "保署寄來一封信"], wrote: ["", "健", "保署寄來一封信"] },
   { heard: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], wrote: ["電話是 ", "0912-345-678", ""] },
 ]
 
-// The model SkyTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
+// The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
 // behind components/voicetecx-content.tsx COMPARE. Sorted by score, whoever is first. Full scale from 0 to 100.
-const RESULTS: { title: Key; rows: { name: Key | "SkyTecx"; value: number; digits: number }[] }[] = [
+// Overall is the plain average of the two scores, and says so. Words a minute is an estimate from published studies, with
+// its sources under it (components/voicetecx-content.tsx WPM). Niko, 2026-12-27: "that one should come back".
+type Bar = { name: Key | "VoiceTecx"; value: number; ours?: boolean; shown?: string }
+const ACCURACY: Bar[] = [
+  { name: "vt_c_breeze", value: 92.8 },
+  { name: "VoiceTecx", value: 92.3, ours: true },
+  { name: "vt_c_whisper", value: 90.2 },
+  { name: "vt_c_macos", value: 87.2 },
+  { name: "vt_c_apple_sa", value: 84.5 },
+]
+const PUNCTUATION: Bar[] = [
+  { name: "VoiceTecx", value: 84, ours: true },
+  { name: "vt_c_whisper", value: 74 },
+  { name: "vt_c_apple_sa", value: 70 },
+  { name: "vt_c_macos", value: 34 },
+  { name: "vt_c_breeze", value: 9 },
+]
+const OVERALL: Bar[] = ACCURACY
+  .map((a) => ({ ...a, value: (a.value + PUNCTUATION.find((x) => x.name === a.name)!.value) / 2 }))
+  .sort((a, b) => b.value - a.value)
+const RESULTS: { title: Key; scale: Key; max: number; digits: number; rows: Bar[]; source?: Key }[] = [
+  { title: "sky_ov_t", scale: "sky_ov_s", max: 100, digits: 0, rows: OVERALL },
+  { title: "vt_c1_title", scale: "vt_c_scale", max: 100, digits: 1, rows: ACCURACY },
+  { title: "vt_c2_title", scale: "vt_c_scale", max: 100, digits: 0, rows: PUNCTUATION },
   {
-    title: "vt_c2_title",
+    title: "vt_c3_title", scale: "vt_c3_scale", max: 160, digits: 0, source: "vt_c3_src",
     rows: [
-      { name: "SkyTecx", value: 84, digits: 0 },
-      { name: "vt_c_whisper", value: 74, digits: 0 },
-      { name: "vt_c_apple_sa", value: 70, digits: 0 },
-      { name: "vt_c_macos", value: 34, digits: 0 },
-      { name: "vt_c_breeze", value: 9, digits: 0 },
-    ],
-  },
-  {
-    title: "vt_c1_title",
-    rows: [
-      { name: "vt_c_breeze", value: 92.8, digits: 1 },
-      { name: "SkyTecx", value: 92.3, digits: 1 },
-      { name: "vt_c_whisper", value: 90.2, digits: 1 },
-      { name: "vt_c_macos", value: 87.2, digits: 1 },
-      { name: "vt_c_apple_sa", value: 84.5, digits: 1 },
+      { name: "vt_w_vtx", value: 148, ours: true, shown: "≈148" },
+      { name: "vt_w_fast", value: 120 },
+      { name: "vt_w_avg", value: 52 },
     ],
   },
 ]
@@ -76,7 +88,7 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             line={(spec.tagline ?? spec.sub)[l]}
             ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
             any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
-            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
+            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text), note: s.note && t(s.note) }))}
           />
         ),
       }}
@@ -101,24 +113,25 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
                 <figure key={c.title} className={`${CARD} p-6 md:p-8`}>
                   <figcaption>
                     <span className="block text-xl font-semibold text-foreground">{t(c.title)}</span>
-                    <span className="block text-sm text-muted-foreground">{t("vt_c_scale")}</span>
+                    <span className="block text-sm text-muted-foreground">{t(c.scale)}</span>
                   </figcaption>
                   <ul className="mt-6 space-y-4">
                     {c.rows.map((r) => {
-                      const ours = r.name === "SkyTecx"
+                      const ours = r.ours
                       return (
                         <li key={r.name} className={ours ? "font-semibold text-foreground" : "text-muted-foreground"}>
                           <div className="flex items-baseline justify-between gap-4">
-                            <span>{r.name === "SkyTecx" ? "SkyTecx" : t(r.name)}</span>
-                            <span className={`tabular-nums ${ours ? "text-xl text-primary" : ""}`}>{r.value.toFixed(r.digits)}</span>
+                            <span>{r.name === "VoiceTecx" ? "VoiceTecx" : t(r.name)}</span>
+                            <span className={`tabular-nums ${ours ? "text-xl text-primary" : ""}`}>{r.shown ?? r.value.toFixed(c.digits)}</span>
                           </div>
                           <div className="mt-1.5 h-2.5 rounded-full bg-foreground/[0.07]" aria-hidden="true">
-                            <div className={`h-full rounded-full ${ours ? "bg-primary" : "bg-[#AEAEB2] dark:bg-[#636366]"}`} style={{ width: `${r.value}%` }} />
+                            <div className={`h-full rounded-full ${ours ? "bg-primary" : "bg-[#AEAEB2] dark:bg-[#636366]"}`} style={{ width: `${(r.value / c.max) * 100}%` }} />
                           </div>
                         </li>
                       )
                     })}
                   </ul>
+                  {c.source && <p className="mt-6 text-sm text-muted-foreground">{t(c.source)}</p>}
                 </figure>
               ))}
             </div>

@@ -4,10 +4,10 @@
 
 ## 1. Introduction
 
-Welcome to TECXMATE. We are TECXMATE COMPANY LIMITED, a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, operating in Taiwan, the US and Vietnam. We build frontier AI products: BizMap, Voltecx, SkyTecx, CoreTecx and TecxWork. This Privacy Policy explains how we collect, use, disclose and safeguard your information when you visit our website, sign up for or use our products, join a waitlist or contact us.
+Welcome to TECXMATE. We are TECXMATE COMPANY LIMITED, a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, operating in Taiwan, the US and Vietnam. We build frontier AI products: BizMap, Voltecx, VoiceTecx, CoreTecx and TecxWork. This Privacy Policy explains how we collect, use, disclose and safeguard your information when you visit our website, sign up for or use our products, join a waitlist or contact us.
 
 ### 1.1 Product Privacy Notices
-A product may have its own privacy notice. Where it does, that notice takes precedence over this Privacy Policy for that product. SkyTecx has its own [Privacy Policy](/products/skytecx/privacy), which explains how SkyTecx handles your voice and audio.
+A product may have its own privacy notice. Where it does, that notice takes precedence over this Privacy Policy for that product. VoiceTecx has its own [Privacy Policy](/products/voicetecx/privacy), which explains how VoiceTecx handles your voice and audio.
 
 By using our website or products, you consent to the data practices described in this policy.
 

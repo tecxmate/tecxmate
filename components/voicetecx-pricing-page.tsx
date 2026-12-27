@@ -11,7 +11,7 @@ type T = ReturnType<typeof useLanguage>["t"]
 type Key = Parameters<T>[0]
 
 /**
- * SkyTecx pricing for a launch without payment (launch shape A, tecxmate/voicetecx docs/launch/LAUNCH-PLAN.md §8,
+ * VoiceTecx pricing for a launch without payment (launch shape A, tecxmate/voicetecx docs/launch/LAUNCH-PLAN.md §8,
  * 2026-12-22): free during launch; the planned price in one line; no buy button until payment is live. Never "free
  * forever": "Free during launch. We tell you 30 days before Premium opens, and a free plan stays."
  */
@@ -77,7 +77,7 @@ function NotifyBox() {
             <input type="checkbox" name="consent" required className="h-6 w-6 shrink-0 rounded-[6px] accent-[#8c52ff]" />
             <span className="pt-0.5">
               {t("skp_notify_consent")}{" "}
-              <Link href="/products/skytecx/privacy" className="underline underline-offset-2 hover:text-foreground">{t("vt_eb_privacy")}</Link>
+              <Link href="/products/voicetecx/privacy" className="underline underline-offset-2 hover:text-foreground">{t("vt_eb_privacy")}</Link>
             </span>
           </label>
           {error && <p className="mt-4 text-sm text-[#d70015] dark:text-[#ff6961]" role="alert">{error}</p>}
@@ -88,7 +88,55 @@ function NotifyBox() {
 }
 
 /**
- * The pricing section on the SkyTecx page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
+ * What is free and what is in Premium (Niko, 2026-12-27: "a clear table of what is free, what is in premium"), from
+ * tecxmate/voicetecx business/PRICES.md: what is free today stays free, Premium adds meetings. This page goes live with the version that has no limit.
+ * Not public, so not here: the number of Macs, summaries, trial meetings.
+ */
+const PLAN: { row: Key; free: Key | boolean; premium: Key | boolean; soon?: Key }[] = [
+  { row: "skp_t_typing", free: "skp_t_nolimit", premium: "skp_t_later" },
+  { row: "skp_t_files", free: true, premium: true },
+  { row: "skp_t_history", free: true, premium: true },
+  { row: "skp_t_agents", free: true, premium: true },
+  { row: "skp_t_hook", free: false, premium: true, soon: "sky_later" },
+  { row: "skp_t_words", free: false, premium: true, soon: "sky_later" },
+  { row: "skp_t_meet", free: false, premium: true, soon: "sky_soon" },
+  { row: "skp_t_price", free: "skp_t_zero", premium: "skp_t_later" },
+]
+
+function PlanTable() {
+  const { t } = useLanguage()
+  const cell = (v: Key | boolean, strong: boolean) =>
+    typeof v === "string" ? <span className={strong ? "font-semibold" : ""}>{t(v)}</span>
+    : v ? <><Check className={`mx-auto h-5 w-5 ${strong ? "text-[#6b3fcc] dark:text-[#c7a8ff]" : "text-foreground"}`} strokeWidth={2.5} aria-hidden="true" /><span className="sr-only">{t("skp_yes")}</span></>
+    : <><span className="text-muted-foreground" aria-hidden="true">–</span><span className="sr-only">{t("skp_no")}</span></>
+  return (
+    <table className="w-full table-fixed border border-[#b4b4b9] bg-card text-center text-base leading-6 dark:border-[#58585d]">
+      <colgroup><col className="w-[44%]" /><col /><col /></colgroup>
+      <thead>
+        <tr className="text-sm font-semibold">
+          <th scope="col" className="px-4 py-2.5"><span className="sr-only">{t("skp_feature")}</span></th>
+          <th scope="col" className="px-2 py-2.5">{t("skp_t_h_free")}</th>
+          <th scope="col" className="px-2 py-2.5 text-[#6b3fcc] dark:text-[#c7a8ff]">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PLAN.map((r) => (
+          <tr key={r.row} className="border-t border-border">
+            <th scope="row" className="px-4 py-3 text-left font-normal">
+              {t(r.row)}
+              {r.soon && <span className="block text-sm text-muted-foreground">{t(r.soon)}</span>}
+            </th>
+            <td className="px-2 py-3">{cell(r.free, false)}</td>
+            <td className="px-2 py-3">{cell(r.premium, true)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/**
+ * The pricing section on the product page itself (Niko, 2026-12-22: "so complex, simplify it and show it on the normal
  * page"; 2026-12-27: "less text and more uniform padding"): what is free, the email box, the planned price in one line.
  */
 export function SkyTecxPricing() {
@@ -97,9 +145,10 @@ export function SkyTecxPricing() {
     // The family's chapter (Niko, 2026-12-23), centred, with the same heading size as the other chapters.
     <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
       <div className="mx-auto max-w-xl">
-        <NotifyBox />
+        <PlanTable />
+        <div className="mt-6"><NotifyBox /></div>
         {/* No amount until Niko announces it (2026-12-27). When there is one, show the yearly and monthly price together (公平交易法). */}
-        <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}<br />{t("skp_keep")}</p>
       </div>
     </StoryChapter>
   )

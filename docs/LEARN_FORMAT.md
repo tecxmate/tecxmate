@@ -48,7 +48,7 @@ quickly and Niko can fix any of them by hand at /cms.
 ```
 - `body` holds the steps. `tryIt` holds the exact prompt to copy. `sample` is optional. `basics` links the Basics
   lessons the recipe relies on.
-- A recipe names one TECXMATE product only where it does the job (BizMap for lead lists and locations, SkyTecx for
+- A recipe names one TECXMATE product only where it does the job (BizMap for lead lists and locations, VoiceTecx for
   dictation, VoiceTecx Enterprise or CoreTecx when data must stay in-house).
 
 ## Search (every lesson and recipe)

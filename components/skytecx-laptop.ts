@@ -1,11 +1,11 @@
 import {
-  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh,
-  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Scene, Shape, ShapeGeometry,
-  SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
+  AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, CurvePath, ExtrudeGeometry, Group, InstancedMesh,
+  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, QuadraticBezierCurve3, Scene, Shape, ShapeGeometry,
+  SRGBColorSpace, SphereGeometry, TubeGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
 } from "three"
 
 /**
- * The laptop of the SkyTecx opening, drawn live (Niko, 2026-12-27: a row of rendered pictures shivered while scrolling
+ * The laptop of the VoiceTecx opening, drawn live (Niko, 2026-12-27: a row of rendered pictures shivered while scrolling
  * on a phone). `draw` says where the corners of its screen are, and the live app (skytecx-demo.ts) is laid there, so
  * every position of the lid and the camera exists. Lengths are about 2.5 cm; x is right, y is up, z is towards you.
  * No maker's logo: Sky's face is on the lid.
@@ -76,9 +76,9 @@ function studio(renderer: WebGLRenderer) {
 
 export type Laptop = {
   resize(width: number, height: number, ratio: number): void
-  /** p: 0 nearly shut, 1 the screen fills the window. `room`: when the laptop stands under the text, the text's share of the height.
-   *  Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
-  draw(p: number, room?: number): [number, number][]
+  /** p: 0 nearly shut, 0.52 open, 1 the screen fills the window. `room`: the share of the height that is taken by the words
+   *  above the laptop, and `foot` below it. Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
+  draw(p: number, room: number, foot?: number): [number, number][]
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
   dispose(): void
@@ -157,9 +157,17 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   add(plate(11.5, 0.34, 0.3, 0.16, 0.04, 6, 2), dark, lid, 0, -0.05, -0.27)
   const eye = keep(new CircleGeometry(0.52, 40))
   for (const x of [-1.39, 1.39]) { const o = new Mesh(eye, ink); o.position.set(x, LID / 2 - 0.17, -0.243); o.rotation.y = Math.PI; lid.add(o) }
-  const smile = add(new TorusGeometry(0.6, 0.085, 8, 40, rad(136)), ink, lid, 0, LID / 2 - 0.06, -0.24)
-  smile.scale.set(1.06, 0.95, 0.06)
-  smile.rotation.z = rad(22)
+  // the mouth is the same drawing as in Sky's pill, so that one can stand in for the other
+  const u = 2.78 / 553.4, on = (x: number, y: number) => new Vector3((x - 512) * u, (y - 492.4) * u, 0)
+  const mouth = new CurvePath<Vector3>()
+  const line = [on(393, 527), on(400, 575), on(440, 600), on(475, 621), on(512, 621), on(549, 621), on(584, 600), on(624, 575), on(631, 527)]
+  for (let i = 0; i < 8; i += 2) mouth.add(new QuadraticBezierCurve3(line[i], line[i + 1], line[i + 2]))
+  const smile = new Group()
+  smile.add(new Mesh(keep(new TubeGeometry(mouth, 64, 17 * u, 8)), ink))
+  for (const end of [line[0], line[8]]) { const o = new Mesh(keep(new SphereGeometry(17 * u, 16, 12)), ink); o.position.copy(end); smile.add(o) }
+  smile.position.set(0, LID / 2 - 0.17, -0.243)
+  smile.scale.z = 0.05
+  lid.add(smile)
 
   const face = keep(new ShapeGeometry(rounded(SCREEN_W, SCREEN_H, 0.34), 14))
   // the screen itself is dark glass: the live app lies over it
@@ -235,6 +243,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   }
   let width = 1, height = 1
 
+  const OPENED = ease((0.52 - 0.42) / 0.56)
   const awake = (p: number) => ease((p - 0.08) / 0.2)
 
   return {
@@ -244,15 +253,14 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       renderer.setPixelRatio(ratio)
       renderer.setSize(w, h, false)
     },
-    draw(p, room) {
+    draw(p, room, foot = 0) {
       const aspect = width / height, tall = aspect < 1.1
       lid.rotation.x = -Math.PI / 2 + rad(mix(SHUT, OPEN, ease(p / 0.52)))
       const wake = awake(p)
       shine.opacity = 0.42 * wake
 
       // half the picture's width at distance 1. A tall window is measured by its width, a wide one by its height.
-      let half = tall ? HALF_W / 1.9 : HALF_W * (9 / 16) * aspect
-      if (room !== undefined) half = Math.max(tall ? HALF_W / 1.7 : 0, (HALF_W * 9 / 16) * aspect * 0.8 / (1 - room))
+      const half = Math.max(tall ? HALF_W / 1.7 : 0, (HALF_W * 9 / 16) * aspect * 0.8 / (1 - room))
       // In the last view the film fills the window from edge to edge, with no border and no laptop (Niko, 2026-12-27).
       // What does not fit is left out at the bottom first: the app's pill is at the top of the film.
       const far = Math.min(SCREEN_W / 2 / half, (SCREEN_H / 2 / half) * aspect) / 1.035
@@ -265,10 +273,12 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       const end = hinge()
       const b = stand(p, half, aspect, far)
       const here = hinge()
-      const open = room !== undefined ? { y: room + (1 - room) * 0.65, w: Math.min(0.74, ((1 - room) * height * 0.95) / width) } : { y: tall ? 0.64 : 0.66, w: tall ? 0.74 : (0.8 * HALF_W * 9 / 16) / half }
-      const zoom = (room !== undefined ? open.w : open.w * Math.pow(end.w / open.w, b)) / here.w
+      const open = { y: room + (1 - room - foot) * 0.65, w: Math.min(0.74, ((1 - room - foot) * height * 0.95) / width) }
+      // nothing but the lid moves until it is open; then the laptop comes nearer until its screen is the window
+      const k = clamp((b - OPENED) / (1 - OPENED))
+      const zoom = (open.w * Math.pow(end.w / open.w, k)) / here.w
       // how far along the hinge's own growth is, so its height and its size move as one
-      const way = room !== undefined ? 0 : (here.w * zoom - open.w) / (end.w - open.w)
+      const way = (here.w * zoom - open.w) / (end.w - open.w)
       const y = mix(open.y, end.y, way)
       camera.zoom = zoom
       camera.updateProjectionMatrix()

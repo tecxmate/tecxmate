@@ -22,7 +22,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       {
         q: b("Install on a Mac", "在 Mac 上安裝"),
         steps: [
-          b("Download SkyTecx for Mac. You need Apple silicon (M1 or later) and macOS 14 or later.", "下載 Mac 版 SkyTecx。需要 Apple 晶片（M1 或更新）與 macOS 14 或更新版本。"),
+          b("Download VoiceTecx for Mac. You need Apple silicon (M1 or later) and macOS 14 or later.", "下載 Mac 版 VoiceTecx。需要 Apple 晶片（M1 或更新）與 macOS 14 或更新版本。"),
           b("Open the file you downloaded, drag the app to Applications, and open it.", "打開下載的檔案，把 App 拖到「應用程式」，再打開它。"),
           b("Choose your language. The language files download once, while you set up: 2.53 GB for Chinese (English included), or 0.87 GB for English only.", "選擇語言。語言檔會在設定時下載，只需一次：中文 2.53 GB（含英文），只要英文 0.87 GB。"),
           b("Allow the two permissions it asks for: Microphone and Accessibility.", "允許 App 要求的兩個權限：「麥克風」與「輔助使用」。"),
@@ -31,7 +31,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       WINDOWS_PAUSED
         ? {
-            q: b("SkyTecx for Windows", "Windows 版 SkyTecx"),
+            q: b("VoiceTecx for Windows", "Windows 版 VoiceTecx"),
             a: b("A new version is coming shortly, so the download is paused. If you have version 0.2.6, it can stop responding when you copy text. If that happens, close it in Task Manager, and update when the new version is out.", "新版即將推出，目前暫停下載。如果你正在使用 0.2.6 版，複製文字時可能會停止回應。遇到時請用「工作管理員」關閉它，等新版推出後再更新。"),
           }
         : {
@@ -40,13 +40,13 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
           b("Download the Windows beta and unzip the whole folder. Keep its files together.", "下載 Windows 測試版，把整個資料夾解壓縮，裡面的檔案要放在一起。"),
           b("Run SkyTecx.exe. Windows may warn that the app is not signed yet: choose More info, then Run anyway.", "執行 SkyTecx.exe。Windows 可能會提醒程式尚未簽章：按「其他資訊」，再按「仍要執行」。"),
           b("Under “No office server?”, choose Dictate on this PC, then Download and start. About 2.5 GB downloads the first time.", "在「沒有辦公室伺服器？」下方，按「在這台電腦上聽寫」，再按「下載並開始」。第一次會下載約 2.5 GB。"),
-          b("If you can't find SkyTecx, look behind the ^ next to the clock.", "找不到 SkyTecx 時，看看時鐘旁邊的 ^ 裡面。"),
+          b("If you can't find VoiceTecx, look behind the ^ next to the clock.", "找不到 VoiceTecx 時，看看時鐘旁邊的 ^ 裡面。"),
           b("Tap Right Ctrl + Right Alt to start, and again to finish. Esc cancels.", "按一下「右 Ctrl + 右 Alt」開始，再按一下結束。Esc 取消。"),
         ],
       },
       {
         q: b("Why does it need Microphone and Accessibility?", "為什麼需要「麥克風」和「輔助使用」？"),
-        a: b("Microphone lets SkyTecx hear you. Accessibility lets it type the text where your cursor is, in any app.", "「麥克風」讓 SkyTecx 聽到你說話。「輔助使用」讓它把文字打在你游標的位置，在任何 App 都可以。"),
+        a: b("Microphone lets VoiceTecx hear you. Accessibility lets it type the text where your cursor is, in any app.", "「麥克風」讓 VoiceTecx 聽到你說話。「輔助使用」讓它把文字打在你游標的位置，在任何 App 都可以。"),
       },
       {
         q: b("Which languages can I speak?", "可以說哪些語言？"),
@@ -54,7 +54,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("Does my voice leave the Mac?", "我的聲音會離開 Mac 嗎？"),
-        a: b("Your speech never does. When you talk to an AI agent you connected, your words go to that agent as text. The app's Privacy tab lists everything that leaves the Mac.", "語音不會。你跟自己連結的 AI agent 說話時，你的話會以文字傳給那個 agent。App 的「隱私」分頁列出所有會離開 Mac 的資料。"),
+        a: b("Your speech never does. If you already use the coding agent connection, your words go to that agent as text when you talk to it. The app's Privacy tab lists everything that leaves the Mac.", "語音不會。如果你已經在用 coding agent 連線，你跟它說的話會以文字傳給那個 agent。App 的「隱私」分頁列出所有會離開 Mac 的資料。"),
       },
     ],
   },
@@ -63,24 +63,28 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     title: b("Fix a problem", "解決問題"),
     items: [
       {
+        q: b("The app on my Mac is called SkyTecx", "我 Mac 上的 App 叫 SkyTecx"),
+        a: b("It is the same app. It shows the name SkyTecx until the next update, in System Settings too.", "是同一個 App。下次更新之前，App 和「系統設定」裡都會顯示 SkyTecx。"),
+      },
+      {
         q: b("The text doesn't appear in my app", "文字沒有出現在 App 裡"),
         steps: [
           b("On your Mac, open System Settings › Privacy & Security › Accessibility.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 輔助使用」。"),
-          b("Switch SkyTecx on.", "把 SkyTecx 打開。"),
+          b("Switch VoiceTecx on.", "把 VoiceTecx 打開。"),
           b("If it is already on, select it, remove it with −, and add it again with +.", "如果已經打開，請選取它，按「−」移除，再按「＋」重新加入。"),
         ],
       },
       {
-        q: b("SkyTecx doesn't hear me", "SkyTecx 聽不到我說話"),
-        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch SkyTecx on. Then check that the right microphone is chosen in System Settings › Sound.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 SkyTecx 打開。再到「系統設定 › 聲音」確認選對了麥克風。"),
+        q: b("VoiceTecx doesn't hear me", "VoiceTecx 聽不到我說話"),
+        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check that the right microphone is chosen in System Settings › Sound.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再到「系統設定 › 聲音」確認選對了麥克風。"),
       },
       {
         q: b("The app says my free minutes are used up", "App 說我的免費時間用完了"),
-        a: b("SkyTecx has no limit for the first 7 days, then 300 free minutes of speech a month. If the app shows a smaller number, update it to get 300. Premium isn't for sale yet, so if you need more, write to us.", "SkyTecx 前 7 天不限時間，之後每月免費 300 分鐘語音。如果 App 顯示的數字比較少，更新後就是 300 分鐘。Premium 尚未開放購買，需要更多時間請寫信給我們。"),
+        a: b("The first 7 days have no limit, then you get 300 free minutes of speech a month. If the app shows fewer, open Settings › General and choose Updates.", "前 7 天不限時間，之後每月免費 300 分鐘語音。如果 App 顯示的數字比較少，請打開「設定 › 一般」，按「更新」。"),
       },
       {
         q: b("Report a problem", "回報問題"),
-        a: b("On your Mac, open SkyTecx Settings › General and choose Feedback. On Windows, write to us and say what happened. Please don't include private text or recordings.", "在 Mac 打開 SkyTecx 的「設定 › 一般」，按「回饋」。Windows 請寫信給我們，說明發生了什麼事。請不要附上私人的文字或錄音。"),
+        a: b("On your Mac, open VoiceTecx Settings › General and choose Feedback. On Windows, write to us and say what happened. Please don't include private text or recordings.", "在 Mac 打開 VoiceTecx 的「設定 › 一般」，按「回饋」。Windows 請寫信給我們，說明發生了什麼事。請不要附上私人的文字或錄音。"),
       },
     ],
   },
@@ -89,13 +93,13 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     title: b("Update or remove", "更新與移除"),
     items: [
       {
-        q: b("Update SkyTecx", "更新 SkyTecx"),
+        q: b("Update VoiceTecx", "更新 VoiceTecx"),
         a: WINDOWS_PAUSED
           ? b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. For Windows, a new version is coming shortly.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 版：新版即將推出。")
-          : b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. On Windows, download the beta again from the SkyTecx page.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 請從 SkyTecx 頁面重新下載測試版。"),
+          : b("On your Mac, open Settings › General and choose Updates. Your version number is on the same page. On Windows, download the beta again from the VoiceTecx page.", "在 Mac 打開「設定 › 一般」，按「更新」。版本號碼也在同一頁。Windows 請從 VoiceTecx 頁面重新下載測試版。"),
       },
       {
-        q: b("Remove SkyTecx and its data from a Mac", "從 Mac 移除 SkyTecx 和資料"),
+        q: b("Remove VoiceTecx and its data from a Mac", "從 Mac 移除 VoiceTecx 和資料"),
         steps: [
           b("If you connected an AI agent, disconnect it in Settings.", "如果連接過 AI 助理，先在設定中中斷連接。"),
           b("Open Settings › General › Advanced and choose Delete All Data…. This can't be undone.", "打開「設定 › 一般 › 進階」，按「刪除所有資料⋯」。刪除後無法復原。"),
@@ -111,7 +115,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       {
         q: b("Do I have to pay?", "需要付費嗎？"),
         a: b("No. You get 300 free minutes a month after a first week with no limit. We will tell you 30 days before Premium opens, and a free plan stays.", "不用。第一週不限時間，之後每月免費 300 分鐘。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
-        link: { href: "/products/skytecx#pricing", label: b("See the planned price", "看規劃中的價格") },
+        link: { href: "/products/voicetecx#pricing", label: b("See what is free", "看免費包含什麼") },
       },
       {
         q: b("Can my company get a 統一發票?", "公司可以拿到統一發票嗎？"),
@@ -120,7 +124,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       {
         q: b("Can I get a refund?", "可以退款嗎？"),
         a: b("When Premium opens, yes: a full refund within 14 days of buying, with no reason needed.", "Premium 開放後可以：購買後 14 天內，不需理由，全額退款。"),
-        link: { href: "/products/skytecx/refund", label: b("Refund policy", "退款政策") },
+        link: { href: "/products/voicetecx/refund", label: b("Refund policy", "退款政策") },
       },
       {
         q: b("Can my whole office use it?", "整個辦公室都可以用嗎？"),
@@ -131,15 +135,15 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
   },
 ]
 
-/** SkyTecx help: installing, permissions, common problems, removing it, and money questions (Niko, 2026-12-23). */
+/** VoiceTecx help: installing, permissions, common problems, removing it, and money questions (Niko, 2026-12-23). */
 export function SkyTecxSupport() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   return (
     <div className="container px-4 md:px-6 max-w-3xl pt-28 pb-20 md:pt-32 md:pb-24">
-      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "SkyTecx 支援" : "SkyTecx support"}</h1>
+      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "VoiceTecx 支援" : "VoiceTecx support"}</h1>
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a href={`mailto:${company.contactEmail}?subject=SkyTecx`} className={pageButton(true)}>
+        <a href={`mailto:${company.contactEmail}?subject=VoiceTecx`} className={pageButton(true)}>
           <Mail className="h-4 w-4" aria-hidden="true" />
           {l === "zh" ? "寫信給我們" : "Email us"}
         </a>

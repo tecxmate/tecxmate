@@ -23,7 +23,7 @@ export const PAPER = {
 }
 
 /** The app that runs the model. */
-const APP = { name: "SkyTecx", href: "/products/skytecx" }
+const APP = { name: "VoiceTecx", href: "/products/voicetecx" }
 
 type Bi = { en: ReactNode; zh: ReactNode }
 
@@ -223,7 +223,7 @@ export function ZhTwStory() {
             {out(PAPER.page, "Publication page", "論文發表頁")}
             {out(PAPER.code, "Code and results", "程式碼與結果")}
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">{b("By ", "作者：")}<a className="underline underline-offset-2 hover:text-foreground" href={PAPER.orcid} target="_blank" rel="noopener noreferrer">{b("Hoang-Phuong Doan", "段皇方")}</a>{b(". A preprint: it has not been peer reviewed. DOI", "。預印本，尚未經同儕審查。DOI")} {DOI}</p>
+          <p className="mt-4 text-sm text-muted-foreground">{b("By ", "作者：")}<a className="underline underline-offset-2 hover:text-foreground" href={PAPER.orcid} target="_blank" rel="noopener noreferrer">{b("Hoang-Phuong Doan", "段皇方")}</a>{b(". Preprint. DOI", "。預印本。DOI")} {DOI}</p>
         </header>
 
         <GraphicalAbstract zh={zh} />
@@ -303,7 +303,7 @@ export function ZhTwStory() {
           <H>{b("Paper, code and data", "論文、程式碼與資料")}</H>
           <dl className="mt-6 divide-y divide-border border-y border-border text-base">
             {([
-              [b("Paper", "論文"), <><a className={A} href={PAPER.pdf} target="_blank" rel="noopener noreferrer">PDF</a>{b(" or the ", "，或")}<a className={A} href={PAPER.page} target="_blank" rel="noopener noreferrer">{b("publication page on Zenodo", "Zenodo 發表頁")}</a>{b(". Free to share under CC BY 4.0.", "。採 CC BY 4.0 授權，可自由分享。")}</>],
+              [b("Paper", "論文"), <><a className={A} href={PAPER.pdf} target="_blank" rel="noopener noreferrer">PDF</a>{b(" or the ", "，或")}<a className={A} href={PAPER.page} target="_blank" rel="noopener noreferrer">{b("publication page on Zenodo", "Zenodo 發表頁")}</a>{b(". Free to share under CC BY 4.0. It uses the app's earlier name, SkyTecx.", "。採 CC BY 4.0 授權，可自由分享。文中的 App 使用舊名 SkyTecx。")}</>],
               [b("Code and results", "程式碼與結果"), <><a className={A} href={PAPER.code} target="_blank" rel="noopener noreferrer">tecxmate/voicetecx-paper</a>{b(": the scoring script and what each system wrote on the public tests, so you can check our numbers. Apache 2.0.", "：計分程式，以及各系統在公開測試上的輸出，你可以自己驗證數字。Apache 2.0 授權。")}</>],
               [b("Test sets", "測試資料"), <ul key="d" className="space-y-2">{DATA.map((d) => <li key={d.name}><a className={A} href={d.href} target="_blank" rel="noopener noreferrer">{d.name}</a><span className="block text-sm text-muted-foreground sm:inline"> {zh ? d.what.zh : d.what.en}</span></li>)}</ul>],
               [b("Model", "模型"), b(`It runs in the ${APP.name} app. The model file is not public.`, `已用在 ${APP.name} App 中。模型檔沒有公開。`)],

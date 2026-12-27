@@ -71,14 +71,17 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    engineers who design power converters, with built-in AI design help. Status:
    in development; interested visitors can [contact us](/quote?product=voltecx).
 
-5. **SkyTecx** — a voice app for the Mac: private voice typing and
+5. **VoiceTecx** — a voice app for the Mac: private voice typing and
    transcription, all on the computer, and a voice for AI coding agents (it
-   reads their replies aloud and takes spoken answers). It was named VoiceTecx
-   until 2026-12-20; **VoiceTecx is now the name of our speech model** (for
-   example VoiceTecx-zh-TW), which SkyTecx and VoiceTecx Enterprise use. If a
-   visitor asks for "the VoiceTecx app", it is SkyTecx. Its page is
-   [tecxmate.com/products/skytecx](/products/skytecx); the Mac download is
-   [/products/skytecx/download](/products/skytecx/download). It is free during
+   reads their replies aloud and takes spoken answers). Its speech models carry
+   the same name (for example VoiceTecx-zh-TW), and VoiceTecx Enterprise uses
+   them on an office server. **Sky** is the character that lives in the app: the
+   face in the Mac's notch and on the floating pill ("Hey Sky", "Talk to Sky").
+   The app was briefly called **SkyTecx** in December 2026 (from 2026-12-20 to
+   2026-12-27); if a visitor asks about SkyTecx, it is the same app, now
+   VoiceTecx again. Its page is
+   [tecxmate.com/products/voicetecx](/products/voicetecx); the Mac download is
+   [/products/voicetecx/download](/products/voicetecx/download). It is free during
    launch, and people can join the Premium waitlist on that page. Do not send
    people to sky.tecxmate.com: that address is kept for online services later.
 
