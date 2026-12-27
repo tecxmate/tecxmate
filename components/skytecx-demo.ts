@@ -286,3 +286,18 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
     dispose() { ro.disconnect() },
   }
 }
+
+/** The app's screen by itself, over the whole box: the email, for the list on phones. */
+export function makeFlat(box: HTMLElement, zh: boolean) {
+  const host = document.createElement("div")
+  box.replaceChildren(host)
+  const paint = makeScreen(host, "mail", zh)
+  const layout = () => {
+    const k = Math.max(box.clientWidth / SCREEN_W, box.clientHeight / SCREEN_H), x = (box.clientWidth - SCREEN_W * k) / 2
+    host.style.transform = `translate(${x}px, 0) scale(${k})`
+  }
+  const ro = new ResizeObserver(layout)
+  ro.observe(box)
+  layout()
+  return { load() {}, draw: paint, dispose() { ro.disconnect() } }
+}

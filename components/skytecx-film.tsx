@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { END, SKIES, STILL_AT, makePhoto, pickSky, type SkyColour, type SkySceneKey } from "@/components/skytecx-demo"
+import { END, SKIES, STILL_AT, makeFlat, makePhoto, pickSky, type SkyColour, type SkySceneKey } from "@/components/skytecx-demo"
 import { SkyStage, type SkyScene } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
@@ -12,7 +12,7 @@ import { ProductWordmark } from "@/components/brand/product-wordmark"
  * prefer apple white", "no cat ear anymore, just face and custom colours"). It plays only while it is on screen and has
  * a pause button; with reduced motion it stands still at the moment the words are written.
  */
-function SkyFilm({ scene, className = "" }: { scene: Exclude<SkySceneKey, "mail">; className?: string }) {
+function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: string }) {
   const { language } = useLanguage()
   const zh = language === "zh"
   const box = useRef<HTMLDivElement>(null)
@@ -26,7 +26,7 @@ function SkyFilm({ scene, className = "" }: { scene: Exclude<SkySceneKey, "mail"
     if (!el) return
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     setStill(calm)
-    const film = makePhoto(el, scene, zh, true)
+    const film = scene === "mail" ? makeFlat(el, zh) : makePhoto(el, scene, zh, true)
     let raf = 0, last = 0, t = STILL_AT
     film.draw(t)
     const tick = (time: number) => {
@@ -69,13 +69,60 @@ const COLOURS = (Object.keys(SKIES) as SkyColour[]).map((id) => ({ id, ...NAMES[
 
 const BARS = [0.45, 0.8, 0.55, 1, 0.65, 0.9, 0.5, 0.85, 0.6, 0.95, 0.4]
 
-/** Sky's pill, live: it blinks, its sound bars move, and it takes the colour you pick, as in the app. */
-export function SkyColours() {
+type Colour = (typeof COLOURS)[number]
+
+/** Sky's pill, live: it blinks and its sound bars move. */
+function SkyPill({ c }: { c: Colour }) {
+  return (
+    <div className="flex h-[88px] items-center gap-6 rounded-full px-9 shadow-[0_18px_44px_rgba(60,40,130,0.2)] transition-colors duration-500" style={{ backgroundColor: c.pill, color: c.face }} aria-hidden="true">
+      <svg viewBox="110 372 804 280" className="h-10 w-auto" fill="currentColor">
+        <g className="sky-blink"><circle cx="235.3" cy="492.4" r="103.4" /><circle cx="788.7" cy="492.4" r="103.4" /></g>
+        <path d="M393 527 Q400 575 440 600 Q475 621 512 621 Q549 621 584 600 Q624 575 631 527" fill="none" stroke="currentColor" strokeWidth="34" strokeLinecap="round" />
+      </svg>
+      <span className="flex h-12 items-center gap-[5px]">
+        {BARS.map((h, i) => (
+          <i key={i} className="sky-bar block w-1.5 rounded-full bg-current" style={{ height: `${h * 100}%`, animationDelay: `${-(BARS.length - i) * 0.22}s` }} />
+        ))}
+      </span>
+    </div>
+  )
+}
+
+/** The colours a person can give Sky, as in the app. */
+function SkySwatches({ c, pick }: { c: Colour; pick: (c: Colour) => void }) {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
-  const [c, setC] = useState<(typeof COLOURS)[number]>(COLOURS[0])
+  return (
+    <>
+      <div role="group" aria-label={l === "zh" ? "Sky 的顏色" : "Sky's colour"} className="flex items-center gap-3">
+        {COLOURS.map((x) => (
+          <button
+            key={x.id}
+            type="button"
+            onClick={() => pick(x)}
+            aria-pressed={x.id === c.id}
+            aria-label={x[l]}
+            className={`h-11 w-11 rounded-full border-[3px] border-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] ${x.id === c.id ? "ring-2 ring-[#1d1d1f]" : "ring-1 ring-black/10 hover:ring-black/40"}`}
+            style={{ backgroundColor: x.pill }}
+          />
+        ))}
+      </div>
+      <p className="text-base font-medium text-[#1d1d1f]">{l === "zh" ? "這是 Sky，幫它選一個顏色" : "This is Sky. Pick a colour."}</p>
+    </>
+  )
+}
+
+/**
+ * The white opening: the name, one big line, the button, and a laptop that opens and shows Sky. Then the scenes of use. The
+ * list of scenes here is for phones and for reduced motion; on a computer they are part of the stage. On phones the
+ * colours stand under the laptop, because on its screen they are too small for a finger.
+ */
+export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: ReactNode; any: { title: string; lead: string }; scenes: SkyScene[] }) {
+  const { language } = useLanguage()
+  const l = language === "zh" ? "zh" : "en"
+  const [c, setC] = useState<Colour>(COLOURS[0])
   /** The colour you pick is Sky's in all the scenes too (Niko, 2026-12-27); before that each scene has its own. */
-  const pick = (x: (typeof COLOURS)[number]) => {
+  const pick = (x: Colour) => {
     setC(x)
     pickSky(x.id)
     document.documentElement.style.setProperty("--sky-pill", x.pill)
@@ -86,68 +133,29 @@ export function SkyColours() {
     document.documentElement.style.removeProperty("--sky-face")
   }, [])
   return (
-    <div className="flex flex-col items-center gap-7">
-      <div className="relative flex h-[72px] items-center gap-5 px-7 transition-colors duration-500 md:h-[88px] md:gap-6 md:px-9" style={{ color: c.face }} aria-hidden="true">
-        <span data-fade="pill" className="absolute inset-0 rounded-full shadow-[0_18px_44px_rgba(60,40,130,0.2)] transition-colors duration-500" style={{ backgroundColor: c.pill }} />
-        <svg data-sky-face viewBox="110 372 804 280" className="relative h-8 w-auto md:h-10" fill="currentColor">
-          <g className="sky-blink"><circle cx="235.3" cy="492.4" r="103.4" /><circle cx="788.7" cy="492.4" r="103.4" /></g>
-          <path d="M393 527 Q400 575 440 600 Q475 621 512 621 Q549 621 584 600 Q624 575 631 527" fill="none" stroke="currentColor" strokeWidth="34" strokeLinecap="round" />
-        </svg>
-        <span data-fade="pill" className="relative flex h-10 items-center gap-[5px] md:h-12">
-          {BARS.map((h, i) => (
-            <i key={i} className="sky-bar block w-[5px] rounded-full bg-current md:w-1.5" style={{ height: `${h * 100}%`, animationDelay: `${-(BARS.length - i) * 0.22}s` }} />
-          ))}
-        </span>
-      </div>
-      <div data-fade="words" role="group" aria-label={l === "zh" ? "Sky 的顏色" : "Sky's colour"} className="flex items-center gap-3">
-        {COLOURS.map((x) => (
-          <button
-            key={x.id}
-            type="button"
-            onClick={() => pick(x)}
-            aria-pressed={x.id === c.id}
-            aria-label={x[l]}
-            className={`h-9 w-9 rounded-full ring-offset-2 ring-offset-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] ${x.id === c.id ? "ring-2 ring-[#1d1d1f]" : "ring-1 ring-black/10 hover:ring-black/30"}`}
-            style={{ backgroundColor: x.pill }}
-          />
-        ))}
-      </div>
-      <p data-fade="words" className="text-base text-[#6e6e73]">{l === "zh" ? "這是 Sky，顏色可以自己選。" : "This is Sky. Pick a colour you like."}</p>
-    </div>
-  )
-}
-
-/**
- * The white opening: the name, one big line, the button and Sky, whose colour you can pick; then a laptop that opens as you
- * scroll and the scenes of use. The list of scenes here is for phones and for reduced motion; on a computer
- * they are part of the stage.
- */
-export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: ReactNode; any: { title: string; lead: string }; scenes: SkyScene[] }) {
-  const { language } = useLanguage()
-  const l = language === "zh" ? "zh" : "en"
-  return (
     <section id="overview" className="light-island bg-white text-[#1d1d1f]">
-      {/* Sky comes first, then the app at work (Niko, 2026-12-27) */}
-      <SkyStage scenes={scenes}>
-        <div data-fade="words">
+      <SkyStage
+        scenes={scenes}
+        picker={<div className="sky-large"><SkyPill c={c} /><div className="sky-onscreen"><SkySwatches c={c} pick={pick} /></div></div>}
+      >
+        <div>
           <h1>
-            <ProductWordmark name="VoiceTecx" className="mx-auto block h-7 w-auto md:h-9" />
+            <ProductWordmark name="VoiceTecx" className="mx-auto block h-7 w-auto md:h-8" />
             <span className="sr-only">VoiceTecx – </span>
-            <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
+            <span className="mt-3 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-6xl lg:text-7xl">{line}</span>
           </h1>
-          <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
+          <div className="mt-5 flex justify-center">{ctas}</div>
         </div>
-        <div className="mt-10 md:mt-12"><SkyColours /></div>
       </SkyStage>
-      <div className="sky-list pb-16 pt-12">
+      <div className="sky-below"><SkySwatches c={c} pick={pick} /></div>
+      <div className="sky-list pb-16 pt-14">
         <h2 className="px-4 text-center text-4xl font-semibold tracking-tight md:text-6xl">{any.title}</h2>
         <p className="mt-3 px-4 text-center text-lg text-[#6e6e73]">{any.lead}</p>
-        {/* the email is on the laptop above */}
-        {scenes.slice(1).map((s) => (
+        {scenes.map((s, i) => (
           <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
-            <SkyFilm scene={s.key as Exclude<SkySceneKey, "mail">} className="aspect-[3/2] w-full" />
+            <SkyFilm scene={s.key} className="aspect-[3/2] w-full" />
             <figcaption className="px-6 pt-4 text-center">
-              {s.note && <span className="mb-1 block text-sm font-medium text-[#6e6e73]">{s.note}</span>}
+              {i > 0 && s.note && <span className="mb-1 block text-sm font-medium text-[#6e6e73]">{s.note}</span>}
               <span className="block text-2xl font-semibold">{s.title}</span>
               <span className="mt-1 block text-base text-[#6e6e73] [text-wrap:balance]">{s.text}</span>
             </figcaption>

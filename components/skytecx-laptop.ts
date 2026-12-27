@@ -1,6 +1,6 @@
 import {
   AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, CurvePath, ExtrudeGeometry, Group, InstancedMesh,
-  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, Object3D, PMREMGenerator, PerspectiveCamera, PlaneGeometry, QuadraticBezierCurve3, Quaternion, Scene, Shape, ShapeGeometry,
+  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, QuadraticBezierCurve3, Scene, Shape, ShapeGeometry,
   SRGBColorSpace, SphereGeometry, TubeGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
 } from "three"
 
@@ -76,13 +76,9 @@ function studio(renderer: WebGLRenderer) {
 
 export type Laptop = {
   resize(width: number, height: number, ratio: number): void
-  /** Sky's face on the lid: shown or not, and its colour. */
-  mark(on: boolean, colour?: string): void
-  /** While shut: how far the camera has come round (`turn`: 0 looking straight at the lid, 1 where the opening starts), with
-   *  Sky's face at first held at x, y, its eyes `eyes` apart, in the window. */
-  /** p: 0 nearly shut, 1 the screen fills the window. `room`: when the laptop stands under the text, the text's share of the height.
-   *  Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
-  draw(p: number, room?: number, start?: { turn: number; x: number; y: number; eyes: number }): [number, number][]
+  /** p: 0 nearly shut, 0.52 open, 1 the screen fills the window. `room`: the share of the height that is taken by the words
+   *  above the laptop, and `foot` below it. Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
+  draw(p: number, room: number, foot?: number): [number, number][]
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
   dispose(): void
@@ -159,9 +155,8 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   add(plate(W, LID, 0.2, 0.55, 0.05, 16), metal, lid, 0, LID / 2, -0.24)
   add(plate(W - 0.08, LID - 0.08, 0.03, 0.52, 0.008, 16, 2), glass, lid, 0, LID / 2, -0.052)
   add(plate(11.5, 0.34, 0.3, 0.16, 0.04, 6, 2), dark, lid, 0, -0.05, -0.27)
-  const marks: Object3D[] = []
   const eye = keep(new CircleGeometry(0.52, 40))
-  for (const x of [-1.39, 1.39]) { const o = new Mesh(eye, ink); o.position.set(x, LID / 2 - 0.17, -0.243); o.rotation.y = Math.PI; lid.add(o); marks.push(o) }
+  for (const x of [-1.39, 1.39]) { const o = new Mesh(eye, ink); o.position.set(x, LID / 2 - 0.17, -0.243); o.rotation.y = Math.PI; lid.add(o) }
   // the mouth is the same drawing as in Sky's pill, so that one can stand in for the other
   const u = 2.78 / 553.4, on = (x: number, y: number) => new Vector3((x - 512) * u, (y - 492.4) * u, 0)
   const mouth = new CurvePath<Vector3>()
@@ -173,7 +168,6 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   smile.position.set(0, LID / 2 - 0.17, -0.243)
   smile.scale.z = 0.05
   lid.add(smile)
-  marks.push(smile)
 
   const face = keep(new ShapeGeometry(rounded(SCREEN_W, SCREEN_H, 0.34), 14))
   // the screen itself is dark glass: the live app lies over it
@@ -249,68 +243,24 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   }
   let width = 1, height = 1
 
-  /** Sky's face on the lid, as drawn now: its middle and the distance of its eyes, in the window. */
-  const face3 = new Vector3(), eye3 = new Vector3()
-  const seenFace = () => {
-    lid.localToWorld(face3.set(0, LID / 2 - 0.17, -0.243))
-    lid.localToWorld(eye3.set(1.39, LID / 2 - 0.17, -0.243))
-    const a = pin.copy(face3).project(camera), x = ((a.x + 1) / 2) * width, y = ((1 - a.y) / 2) * height
-    const c = side.copy(eye3).project(camera)
-    return { x, y, eyes: (((c.x + 1) / 2) * width - x) * 2 }
-  }
-  const q0 = new Quaternion(), q1 = new Quaternion(), v0 = new Vector3(), v1 = new Vector3()
-  /**
-   * The face stays where it is while the lid shows itself around it, then the camera comes round to where the opening
-   * starts (Niko, 2026-12-27: "it doesn't move anywhere, but then we would reveal that the face is on the laptop lid").
-   */
-  const comeRound = ({ turn, x, y, eyes }: { turn: number; x: number; y: number; eyes: number }) => {
-    const end = seenFace(), t = ease(turn)
-    q1.copy(camera.quaternion)
-    v1.copy(camera.position).sub(face3)
-    const far = v1.length()
-    lid.updateWorldMatrix(true, false)
-    v0.set(0, 0, -1).transformDirection(lid.matrixWorld).multiplyScalar(far)
-    camera.up.set(0, -1, 0).transformDirection(lid.matrixWorld)
-    camera.position.copy(face3).add(v0)
-    camera.lookAt(face3)
-    camera.up.set(0, 1, 0)
-    q0.copy(camera.quaternion)
-    camera.quaternion.slerpQuaternions(q0, q1, t)
-    camera.position.copy(v0.lerp(v1, t).setLength(far).add(face3))
-    // seen straight on, the metal would be a mirror for the lamp above; it is matt until the camera is round
-    metal.roughness = mix(0.85, 0.3, t)
-    metal.envMapIntensity = mix(0.62, 0.8, t)
-    camera.zoom = 1
-    camera.clearViewOffset()
-    camera.updateMatrixWorld()
-    camera.zoom = (eyes * Math.pow(end.eyes / eyes, t)) / seenFace().eyes
-    camera.updateProjectionMatrix()
-    const now = seenFace()
-    camera.setViewOffset(width, height, now.x - mix(x, end.x, t), now.y - mix(y, end.y, t), width, height)
-  }
-
+  const OPENED = ease((0.52 - 0.42) / 0.56)
   const awake = (p: number) => ease((p - 0.08) / 0.2)
 
   return {
     awake,
-    mark(on, colour) {
-      for (const m of marks) m.visible = on
-      if (colour) ink.color.set(colour)
-    },
     resize(w, h, ratio) {
       width = w; height = h
       renderer.setPixelRatio(ratio)
       renderer.setSize(w, h, false)
     },
-    draw(p, room, start) {
+    draw(p, room, foot = 0) {
       const aspect = width / height, tall = aspect < 1.1
       lid.rotation.x = -Math.PI / 2 + rad(mix(SHUT, OPEN, ease(p / 0.52)))
       const wake = awake(p)
       shine.opacity = 0.42 * wake
 
       // half the picture's width at distance 1. A tall window is measured by its width, a wide one by its height.
-      let half = tall ? HALF_W / 1.9 : HALF_W * (9 / 16) * aspect
-      if (room !== undefined) half = Math.max(tall ? HALF_W / 1.7 : 0, (HALF_W * 9 / 16) * aspect * 0.8 / (1 - room))
+      const half = Math.max(tall ? HALF_W / 1.7 : 0, (HALF_W * 9 / 16) * aspect * 0.8 / (1 - room))
       // In the last view the film fills the window from edge to edge, with no border and no laptop (Niko, 2026-12-27).
       // What does not fit is left out at the bottom first: the app's pill is at the top of the film.
       const far = Math.min(SCREEN_W / 2 / half, (SCREEN_H / 2 / half) * aspect) / 1.035
@@ -323,17 +273,16 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       const end = hinge()
       const b = stand(p, half, aspect, far)
       const here = hinge()
-      const open = room !== undefined ? { y: room + (1 - room) * 0.65, w: Math.min(0.74, ((1 - room) * height * 0.95) / width) } : { y: tall ? 0.64 : 0.66, w: tall ? 0.74 : (0.8 * HALF_W * 9 / 16) / half }
-      const zoom = (room !== undefined ? open.w : open.w * Math.pow(end.w / open.w, b)) / here.w
+      const open = { y: room + (1 - room - foot) * 0.65, w: Math.min(0.74, ((1 - room - foot) * height * 0.95) / width) }
+      // nothing but the lid moves until it is open; then the laptop comes nearer until its screen is the window
+      const k = clamp((b - OPENED) / (1 - OPENED))
+      const zoom = (open.w * Math.pow(end.w / open.w, k)) / here.w
       // how far along the hinge's own growth is, so its height and its size move as one
-      const way = room !== undefined ? 0 : (here.w * zoom - open.w) / (end.w - open.w)
+      const way = (here.w * zoom - open.w) / (end.w - open.w)
       const y = mix(open.y, end.y, way)
       camera.zoom = zoom
       camera.updateProjectionMatrix()
       camera.setViewOffset(width, height, 0, (hinge().y - y) * height, width, height)
-      metal.roughness = 0.3
-      metal.envMapIntensity = 0.8
-      if (start && start.turn < 1) comeRound(start)
       renderer.render(scene, camera)
       return CORNERS.map(([x, y]) => {
         pin.set((x * SCREEN_W) / 2, (y * SCREEN_H) / 2, 0)
