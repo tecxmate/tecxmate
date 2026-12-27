@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1 
     },
     // The product pages people should find (Niko, 2026-12-22, launched as SkyTecx; VoiceTecx again at /products/voicetecx since 2026-12-27).
-    ...["voicetecx", "voicetecx/support", "voicetecx/whats-new", "voicetecx/enterprise", "bizmap", "coretecx", "voltecx"].map((p) => ({
+    ...["voicetecx", "voicetecx/support", "voicetecx/whats-new", "voicetecx/enterprise", "bizmap", "voltecx", "coretecx"].map((p) => ({
       url: `${rootUrl}/products/${p}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
