@@ -22,11 +22,11 @@ type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
  */
 const CARD = "bg-panel"
 
-const SCENES: { key: string; title: Key }[] = [
-  { key: "mail", title: "vt_ev_4_t" }, // first: the opening ends inside this film
-  { key: "chat", title: "vt_ev_1_t" },
-  { key: "social", title: "vt_ev_2_t" },
-  { key: "dev", title: "vt_ev_3_t" },
+const SCENES: { key: string; title: Key; text: Key }[] = [
+  { key: "mail", title: "vt_ev_4_t", text: "vt_ev_4_d" }, // first: the opening ends inside this film
+  { key: "chat", title: "vt_ev_1_t", text: "vt_ev_1_d" },
+  { key: "social", title: "vt_ev_2_t", text: "vt_ev_2_d" },
+  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
 ]
 
 // Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then SkyTecx.
@@ -75,7 +75,7 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             line={(spec.tagline ?? spec.sub)[l]}
             ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
             any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
-            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title) }))}
+            scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
           />
         ),
       }}

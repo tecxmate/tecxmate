@@ -17,7 +17,7 @@ import { keepPlaying } from "@/components/skytecx-play"
  * under the text and opens by itself, and the scenes are a list below (SkyHero). With reduced motion the laptop is a
  * still picture and the scenes are the same list; without 3D there is an ordinary picture of it.
  */
-export type SkyScene = { key: string; title: string }
+export type SkyScene = { key: string; title: string; text: string }
 
 const STILL = 0.52
 /** On phones: the wait before the lid moves, and how long it takes, in seconds. */
@@ -255,8 +255,9 @@ export function SkyStage({ children, line, scenes }: { children: ReactNode; line
               <video muted loop playsInline preload="none" tabIndex={-1} className={`absolute inset-0 h-full w-full object-cover ${i ? "object-[50%_35%]" : ""}`} />
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-6 pb-20 pt-40 text-center text-white md:pb-16">
-              <p className="text-base font-medium text-white/85 md:text-lg">{line}</p>
+              {i === 0 && <p className="text-base font-medium !text-white/85 md:text-lg">{line}</p>}
               <h2 className="mt-1 text-4xl font-semibold tracking-tight !text-white md:text-6xl">{s.title}</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-lg !text-white/90 [text-wrap:balance] md:text-xl">{s.text}</p>
             </div>
           </div>
         ))}

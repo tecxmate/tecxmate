@@ -144,7 +144,10 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
         {scenes.map((s) => (
           <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
             <SkyFilm src={`/products/skytecx/film-${s.key}-${l}`} width={1440} height={960} mediaClassName="aspect-[3/2] h-auto w-full object-cover" />
-            <figcaption className="px-4 pt-4 text-center text-2xl font-semibold">{s.title}</figcaption>
+            <figcaption className="px-6 pt-4 text-center">
+              <span className="block text-2xl font-semibold">{s.title}</span>
+              <span className="mt-1 block text-base text-[#6e6e73] [text-wrap:balance]">{s.text}</span>
+            </figcaption>
           </figure>
         ))}
       </div>
