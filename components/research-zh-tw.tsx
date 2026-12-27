@@ -268,7 +268,7 @@ export function ZhTwStory() {
         <Table
           head={[b("Lectures in Mandarin and English", "中英夾雜的課程錄音"), b("Errors per 100", "每 100 字的錯誤")]}
           rows={LECTURES.map((x) => ({ ours: x.ours, cells: [x.near ? `${x.name} *` : x.name, x.errors] }))}
-          note={b("Lower is better. ML2021, 500 clips, one lecturer. None of the first four is clearly ahead of ours or behind it. * Trained on recordings of the same course.", "越低越好。ML2021，500 段錄音，同一位老師。前四名和我們的差距都不明顯，分不出高下。＊訓練時用過同一門課的錄音。")}
+          note={b("Lower is better. ML2021, 500 clips, one lecturer; each model in its better setting, with or without the app's prompt. None of the first four is clearly ahead of ours or behind it. * Trained on recordings of the same course.", "越低越好。ML2021，500 段錄音，同一位老師；每套模型取較好的設定，用或不用 App 的提示詞。前四名和我們的差距都不明顯，分不出高下。＊訓練時用過同一門課的錄音。")}
         />
 
         <div className={read}>
@@ -290,8 +290,8 @@ export function ZhTwStory() {
 
           <H>{b("What we don't know yet", "還不知道的事")}</H>
           <P>{b(
-            "Our dictation test is one person reading 30 sentences. We have not tested noisy rooms, long meetings, children, older voices, regional accents or Taiwanese. More speakers come next.",
-            "我們的聽寫測試只有一個人、30 個句子。吵雜的環境、長時間會議、小孩與長輩的聲音、各地口音和台語，都還沒有測過。下一步是加入更多說話者。",
+            "Our dictation test is one person reading 25 sentences in Mandarin and 5 in English. We have not tested noisy rooms, long meetings, children, older voices, regional accents or Taiwanese. More speakers come next.",
+            "我們的聽寫測試只有一個人，華語 25 句、英文 5 句。吵雜的環境、長時間會議、小孩與長輩的聲音、各地口音和台語，都還沒有測過。下一步是加入更多說話者。",
           )}</P>
 
           <H>{b("Paper, code and data", "論文、程式碼與資料")}</H>
