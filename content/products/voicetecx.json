@@ -4,7 +4,7 @@
   "icon": "/products/skytecx-icon.svg",
   "tagline": {
     "en": "Audio Intelligence",
-    "zh": "語音智慧"
+    "zh": "Mac 中文語音輸入"
   },
   "sub": {
     "en": "Private Assistant and Audio Intelligence",
@@ -12,7 +12,7 @@
   },
   "line": {
     "en": "Speak to type in any app and on the web. Traditional Chinese and English, even mixed in one sentence. Voice typing works offline; your audio is not uploaded.",
-    "zh": "用說的打字，任何 App 和網頁都能用。支援繁體中文與英文，一句話中英夾雜也行。語音輸入不需網路，錄音不會上傳。"
+    "zh": "用講的打字，任何 App 和網頁都可以用。支援繁體中文和英文，一句話裡混著講也可以。不用網路，錄音不會上傳。"
   },
   "summary": {
     "en": "Talk with your computer and your AI, built for Taiwan: Traditional Chinese with the punctuation in place, English names spelled right, and your voice never uploaded.",
@@ -20,7 +20,7 @@
   },
   "status": {
     "en": "Free, no limit · Mac",
-    "zh": "免費，不限使用 · Mac"
+    "zh": "免費 · Mac"
   },
   "buttons": [
     {
@@ -70,7 +70,7 @@
           },
           "value": {
             "en": "Taiwan Mandarin, English, or both in one sentence",
-            "zh": "臺灣華語、英文，或一句話裡中英夾雜"
+            "zh": "台灣國語、英文，或中英文混著講"
           }
         }
       ],

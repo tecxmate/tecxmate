@@ -112,7 +112,7 @@ export function SkyColours() {
           />
         ))}
       </div>
-      <p data-fade="words" className="text-base text-[#6e6e73]">{l === "zh" ? "這是 Sky，選一個你喜歡的顏色。" : "This is Sky. Pick a colour you like."}</p>
+      <p data-fade="words" className="text-base text-[#6e6e73]">{l === "zh" ? "這是 Sky，顏色可以自己選。" : "This is Sky. Pick a colour you like."}</p>
     </div>
   )
 }

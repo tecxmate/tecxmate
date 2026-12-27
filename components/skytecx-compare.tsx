@@ -25,7 +25,7 @@ const APPS: { name: Bi; color: string }[] = [
   { name: b("Superwhisper", "Superwhisper"), color: "text-[#8a5a00] dark:text-[#f0c264]" },
 ]
 const NS = b("Not stated", "未說明")
-const MANY = b("One of 100+ languages", "100 多種語言之一")
+const MANY = b("One of 100+ languages", "有支援（100 多種語言）")
 
 // rank: 2 strong (bold, in the app's colour), 1 in between, 0 weak or not stated (faint). Niko, 2026-12-20:
 // "color bold means better, faint means worse", and again on 2026-12-27: "highlights the strengths".
@@ -33,19 +33,19 @@ type Rank = 0 | 1 | 2
 const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
     rank: [2, 1, 0, 0, 1],
-    label: b("Where your voice is processed", "語音在哪裡處理"),
+    label: b("Where your voice is processed", "語音在哪裡辨識"),
     cells: [
-      b("On your computer", "你的電腦上"),
-      b("Depends on the language", "依語言而定"),
+      b("On your computer", "自己的電腦"),
+      b("Depends on the language", "看語言而定"),
       b("In the cloud", "雲端"),
       b("In the cloud", "雲端"),
-      b("On your computer, or the cloud", "你的電腦上，或雲端"),
+      b("On your computer, or the cloud", "自己的電腦或雲端"),
     ],
   },
   {
     rank: [2, 1, 1, 1, 1],
-    label: b("Taiwan Mandarin", "臺灣華語"),
-    cells: [b("Our own model, made for it", "自家專屬模型"), b("One of its languages", "支援的語言之一"), MANY, MANY, MANY],
+    label: b("Taiwan Mandarin", "台灣國語"),
+    cells: [b("Our own model, made for it", "有自己訓練的模型"), b("One of its languages", "有支援"), MANY, MANY, MANY],
   },
   {
     rank: [2, 0, 0, 0, 1],
@@ -105,7 +105,7 @@ export function SkyTecxCompare() {
       </div>
       <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted-foreground [text-wrap:balance]">
         {l === "zh"
-          ? "依各公司官網，2026 年 12 月 27 日；「未說明」表示我們查閱的頁面沒有提到。名稱為各公司的商標，與 TECXMATE 無合作關係。"
+          ? "資料來自各公司官網（2026 年 12 月 27 日）。「未說明」是指我們看過的頁面沒有提到。名稱為各公司的商標，與 TECXMATE 無合作關係。"
           : "From each maker's own website, 27 December 2026. “Not stated” means the pages we read don’t say. Names are their owners' trademarks; TECXMATE is not affiliated with them."}
       </p>
     </StoryChapter>
