@@ -6,7 +6,7 @@ import { PAPER, ZhTwStory } from "@/components/research-zh-tw"
 
 const url = `${siteUrl()}/research/voicetecx-zh-tw`
 const title = "VoiceTecx-zh-TW: speech-to-text model for Taiwan Mandarin"
-const description = "How we taught MediaTek's Breeze-ASR-25 to write Taiwan-style punctuation, why, and how it compares. With the paper, the code and the test sets."
+const description = "A decoder-only LoRA fine-tune of MediaTek Breeze-ASR-25 that writes Taiwan-style punctuation: training data, method, results, error analysis, code and paper."
 
 export const metadata: Metadata = {
   title,
