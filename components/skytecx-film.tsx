@@ -26,7 +26,7 @@ function SkyFilm({ scene, className = "" }: { scene: Exclude<SkySceneKey, "mail"
     if (!el) return
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     setStill(calm)
-    const film = makePhoto(el, scene, zh)
+    const film = makePhoto(el, scene, zh, true)
     let raf = 0, last = 0, t = STILL_AT
     film.draw(t)
     const tick = (time: number) => {
@@ -78,6 +78,16 @@ export function SkyColours() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   const [c, setC] = useState<(typeof COLOURS)[number]>(COLOURS[0])
+  /** The colour you pick is Sky's in all the scenes too (Niko, 2026-12-27); before that each scene has its own. */
+  const pick = (x: (typeof COLOURS)[number]) => {
+    setC(x)
+    document.documentElement.style.setProperty("--sky-pill", x.pill)
+    document.documentElement.style.setProperty("--sky-face", x.face)
+  }
+  useEffect(() => () => {
+    document.documentElement.style.removeProperty("--sky-pill")
+    document.documentElement.style.removeProperty("--sky-face")
+  }, [])
   return (
     <div className="flex flex-col items-center gap-7">
       <div className="flex h-[72px] items-center gap-5 rounded-full px-7 shadow-[0_18px_44px_rgba(60,40,130,0.2)] transition-colors duration-500 md:h-[88px] md:gap-6 md:px-9" style={{ backgroundColor: c.pill, color: c.face }} aria-hidden="true">
@@ -96,7 +106,7 @@ export function SkyColours() {
           <button
             key={x.id}
             type="button"
-            onClick={() => setC(x)}
+            onClick={() => pick(x)}
             aria-pressed={x.id === c.id}
             aria-label={x[l]}
             className={`h-9 w-9 rounded-full ring-offset-2 ring-offset-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] ${x.id === c.id ? "ring-2 ring-[#1d1d1f]" : "ring-1 ring-black/10 hover:ring-black/30"}`}
@@ -110,8 +120,8 @@ export function SkyColours() {
 }
 
 /**
- * The white opening: the name, one big line and the button over a laptop that opens as you scroll, then the scenes of
- * use one after another, then Sky's colours. The list of scenes here is for phones and for reduced motion; on a computer
+ * The white opening: the name, one big line, the button and Sky, whose colour you can pick; then a laptop that opens as you
+ * scroll and the scenes of use. The list of scenes here is for phones and for reduced motion; on a computer
  * they are part of the stage.
  */
 export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: ReactNode; any: { title: string; lead: string }; scenes: SkyScene[] }) {
@@ -119,17 +129,18 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
   const l = language === "zh" ? "zh" : "en"
   return (
     <section id="overview" className="light-island bg-white text-[#1d1d1f]">
-      <SkyStage line={any.title} scenes={scenes}>
-        <div className="container max-w-5xl px-4 text-center md:px-6">
-          <h1>
-            <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
-            <span className="sr-only">SkyTecx – </span>
-            <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
-          </h1>
-          <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
-        </div>
-      </SkyStage>
-      <div className="sky-list pt-12">
+      {/* Sky comes first, then the app at work (Niko, 2026-12-27) */}
+      <div className="sky-intro container flex max-w-5xl flex-col items-center justify-center px-4 py-12 text-center md:px-6">
+        <h1>
+          <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
+          <span className="sr-only">SkyTecx – </span>
+          <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
+        </h1>
+        <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
+        <div className="mt-14 md:mt-16"><SkyColours /></div>
+      </div>
+      <SkyStage line={any.title} scenes={scenes} />
+      <div className="sky-list pb-16 pt-12">
         <h2 className="px-4 text-center text-4xl font-semibold tracking-tight md:text-6xl">{any.title}</h2>
         <p className="mt-3 px-4 text-center text-lg text-[#6e6e73]">{any.lead}</p>
         {/* the email is on the laptop above */}
@@ -143,7 +154,6 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
           </figure>
         ))}
       </div>
-      <div className="px-4 pb-20 pt-16 md:pb-28 md:pt-24"><SkyColours /></div>
     </section>
   )
 }

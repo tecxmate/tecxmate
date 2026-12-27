@@ -9,22 +9,24 @@ type Two = [string, string]
 type Say = (a: Two) => string
 
 export const SCREEN_W = 1440, SCREEN_H = 900
+/** The email's window and the pill on the screen, and the room around the window when it stands by itself, all sides alike. */
+export const MAIL = { x: 150, y: 158, w: 1140, h: 680, pill: 50, room: 124 }
 /** The demo's length; the moment all has been shown; the moment for a still picture. In seconds. */
 export const END = 9, SHOWN = 7.8, STILL_AT = 4.6
 
 const COLOUR: Record<SkySceneKey, Two> = { mail: ["#b9e3d8", "#1c4f4a"], chat: ["#cfc1ff", "#3b2a73"], social: ["#f5c6dc", "#66294f"], dev: ["#b7d8fa", "#1f3f6b"] }
 
 const CSS = `
-:host{display:block;position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden;transform-origin:0 0;font-family:inherit;color:#1d1d1f;text-align:left;line-height:normal;letter-spacing:normal;-webkit-font-smoothing:antialiased;
-background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff}
+:host{display:block;position:absolute;left:0;top:0;width:1440px;height:900px;overflow:var(--clip,hidden);transform-origin:0 0;font-family:inherit;color:#1d1d1f;text-align:left;line-height:normal;letter-spacing:normal;-webkit-font-smoothing:antialiased;}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff;opacity:var(--bg,1);transition:opacity .5s}
 *{box-sizing:border-box;margin:0;padding:0}
-.menubar{height:34px;background:rgba(255,255,255,.42);display:flex;align-items:center;padding:0 20px;font-size:16px;gap:24px}
+.menubar{position:relative;opacity:var(--bg,1);transition:opacity .5s;height:34px;background:rgba(255,255,255,.42);display:flex;align-items:center;padding:0 20px;font-size:16px;gap:24px}
 .menubar b{font-weight:700}.menubar .r{margin-left:auto;display:flex;gap:18px;align-items:center}
 .win{position:absolute;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 40px 90px rgba(50,30,110,.28);overflow:hidden}
 .bar{height:56px;display:flex;align-items:center;padding:0 22px;gap:10px;border-bottom:1px solid #ececf0;font-size:20px;font-weight:600}
 .dot{width:15px;height:15px;border-radius:50%}.bar .ttl{margin-left:16px}
-.pill{position:absolute;left:50%;top:50px;height:84px;border-radius:42px;background:var(--b);color:var(--i);display:flex;align-items:center;gap:20px;padding:0 34px 0 26px;box-shadow:0 18px 44px rgba(60,40,130,.32),inset 0 0 0 1px rgba(59,42,115,.1);transform-origin:50% 0;white-space:nowrap}
-.pill svg{height:37px;width:auto}.wave{display:flex;gap:6px;align-items:center;height:62px}.wave i{display:block;width:6px;border-radius:3px;background:var(--i)}
+.pill{position:absolute;left:var(--cx,50%);top:var(--pt,50px);height:84px;border-radius:42px;background:var(--sky-pill,var(--b));color:var(--sky-face,var(--i));display:flex;align-items:center;gap:20px;padding:0 34px 0 26px;box-shadow:0 18px 44px rgba(60,40,130,.32),inset 0 0 0 1px rgba(59,42,115,.1);transform-origin:50% 0;white-space:nowrap}
+.pill svg{height:37px;width:auto}.wave{display:flex;gap:6px;align-items:center;height:62px}.wave i{display:block;width:6px;border-radius:3px;background:currentColor}
 .lab{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:11px;min-width:104px}.rec{width:14px;height:14px;border-radius:50%;background:#ff3b30}
 .caret{display:inline-block;width:3px;height:1.15em;background:#7c3aed;margin-left:3px;vertical-align:-.2em;border-radius:2px}
 .new{color:#6d28d9}
@@ -38,7 +40,7 @@ background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial
 .fld{display:flex;gap:16px;padding:17px 36px;border-bottom:1px solid #f0f0f3;font-size:27px}.fld b{color:#86868b;font-weight:500;min-width:96px}
 .chip{background:#efe8ff;color:#5b21b6;border-radius:16px;padding:0 14px}.mb{padding:28px 36px;font-size:32px;line-height:1.6}
 .send{margin-left:auto;background:#8c52ff;color:#fff;font-size:19px;font-weight:600;padding:8px 24px;border-radius:20px}
-.toast{position:absolute;left:50%;top:50%;width:300px;margin-left:-150px;margin-top:-110px;height:230px;border-radius:34px;background:rgba(255,255,255,.92);box-shadow:0 30px 80px rgba(50,30,110,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:30px;font-weight:650}
+.toast{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:300px;margin-left:-150px;margin-top:-110px;height:230px;border-radius:34px;background:rgba(255,255,255,.92);box-shadow:0 30px 80px rgba(50,30,110,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:30px;font-weight:650}
 /* social */
 .url{margin-left:18px;flex:1;height:36px;border-radius:18px;background:#f2f2f5;font-size:17px;color:#86868b;display:flex;align-items:center;justify-content:center;font-weight:500}
 .post{padding:20px 60px}.ph{display:flex;gap:14px;align-items:center;font-size:22px;font-weight:650}.ph span{display:block;font-size:17px;color:#86868b;font-weight:400}
@@ -48,10 +50,10 @@ background:radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial
 .dev{background:#17142a;color:#ece8fb}.dev .bar{border-color:#2c2747;background:#211d38;color:#aaa2cc;font-size:18px;font-weight:500}
 .tb{position:absolute;left:0;right:0;top:56px;bottom:92px;overflow:hidden}.tb>div{padding:24px 34px;font:500 27px/1.55 "DejaVu Sans Mono","Noto Sans CJK TC",monospace;white-space:pre-wrap}
 .tb .d{color:#8179a6}.tb .a{color:#b99cff}.tb .g{color:#7ee2a0}.tb .y{color:#ffd36b}
-.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid #2c2747;background:#17142a;padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:#b99cff;margin-right:12px}.dev .new{color:#d9c8ff}.dev .caret{background:#b99cff}
+.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid #2c2747;background:#17142a;padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:#b99cff;margin-right:12px}.dev .new{color:#d9c8ff}.side .tb{bottom:0}.side .tb>div{font-size:25px;padding:18px 24px}.pill.two{background:#ffcdb0;color:#6e3320}.dev .caret{background:#b99cff}
 `
 
-const face = (m: string, bl: number, ink: string) => `<svg viewBox="110 372 804 280"><g fill="${ink}" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">${m=='happy'?'<path d="M150 545L235 440L320 545M704 545L789 440L874 545" fill="none" stroke-width="46"/>':`<g stroke="none" transform="translate(0 ${492*(1-bl)}) scale(1 ${bl})"><path d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/><path transform="translate(553.4 0)" d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/></g>`}${m=='write'?'<path d="M440 572H584" fill="none" stroke-width="34"/>':'<path stroke-width="12" d="M403.0 522.3 Q405.7 548.9 421.2 568.2 Q436.7 587.5 460.7 598.5 Q484.6 609.5 512.1 609.5 Q539.4 609.5 563.5 598.5 Q587.5 587.5 602.8 568.2 Q618.1 548.9 620.8 522.3 L640.7 522.3 Q638.3 557.8 620.6 582.1 Q602.8 606.4 572.5 620.7 Q542.3 635.0 512.1 635.0 Q481.7 635.0 451.3 620.7 Q421.0 606.4 403.2 582.0 Q385.5 557.6 383.3 522.3 Z"/>'}</g></svg>`;
+const face = (m: string, bl: number) => `<svg viewBox="110 372 804 280"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${m=='happy'?'<path d="M150 545L235 440L320 545M704 545L789 440L874 545" fill="none" stroke-width="46"/>':`<g stroke="none" transform="translate(0 ${492*(1-bl)}) scale(1 ${bl})"><path d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/><path transform="translate(553.4 0)" d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/></g>`}${m=='write'?'<path d="M440 572H584" fill="none" stroke-width="34"/>':'<path stroke-width="12" d="M403.0 522.3 Q405.7 548.9 421.2 568.2 Q436.7 587.5 460.7 598.5 Q484.6 609.5 512.1 609.5 Q539.4 609.5 563.5 598.5 Q587.5 587.5 602.8 568.2 Q618.1 548.9 620.8 522.3 L640.7 522.3 Q638.3 557.8 620.6 582.1 Q602.8 606.4 572.5 620.7 Q542.3 635.0 512.1 635.0 Q481.7 635.0 451.3 620.7 Q421.0 606.4 403.2 582.0 Q385.5 557.6 383.3 522.3 Z"/>'}</g></svg>`;
 
 const D: Record<SkySceneKey, { app: Two; say: Two }> = {chat:{app:['聊天','Chat'],say:['先去赤崁樓附近吃 brunch，我想喝 oat latte','Brunch near the old fort, I want an oat latte']},
 mail:{app:['郵件','Mail'],say:['下週二的 meeting 可以改到週四下午嗎？我會先把 proposal 寄給您 review，謝謝！',"Could we move Tuesday's meeting to Thursday afternoon? I'll send you the proposal to review first. Thanks!"]},
@@ -69,22 +71,25 @@ const V: Record<SkySceneKey, (t: number, T: Say, say: string) => string> = {
 chat(t, T, say) { const s=t>=5.9,k=spring(t,5.9),r=t>=7.0,rk=spring(t,7.0);return `<div class="win" style="left:320px;top:158px;width:800px;height:690px"><div class="bar">${dots}<span class="ttl">${T(['阿哲','Jay'])}</span></div>
 <div class="msgs"><div class="scroll"><p class="in">${T(['週六去台南要搭幾點的高鐵？','What time is the train to Tainan on Saturday?'])}</p><p class="out">${T(['9:10 好了，早點出發 OK 嗎？',"Let's take the 9:10, OK?"])}</p><p class="in">${T(['OK！到了先吃什麼？','OK! Where do we eat first?'])}</p>${s?`<p class="out" style="transform:scale(${.7+.3*k});transform-origin:100% 100%;opacity:${cl(k*2)}">${say}</p>`:''}${r?`<p class="in" style="transform:scale(${.7+.3*rk});transform-origin:0 100%;opacity:${cl(rk*2)}">${T(['好耶，我來訂位！',"Yes! I'll book a table."])}</p>`:''}</div></div>
 <div class="type"><div><span class="new">${s?'':typed(t, say)}</span>${caret(t)}</div></div></div>`},
-mail(t, T, say) { const p=e(t,5.7,5.85)-e(t,5.85,6),f=e(t,6,6.6),k=spring(t,6.5);return `<div class="win" style="left:150px;top:158px;width:1140px;height:680px;transform:translateY(${-f*700}px) scale(${1-f*.35});opacity:${1-f}"><div class="bar">${dots}<span class="ttl">${T(['新郵件','New message'])}</span><span class="send" style="transform:scale(${1-p*.12});filter:brightness(${1-p*.2})">${T(['傳送','Send'])}</span></div>
+mail(t, T, say) { const p=e(t,5.7,5.85)-e(t,5.85,6),f=e(t,6,6.6),k=spring(t,6.5);return `<div class="win" style="left:var(--x,150px);top:var(--y,158px);width:1140px;height:var(--h,680px);transform:translateY(${-f*700}px) scale(${1-f*.35});opacity:${1-f}"><div class="bar">${dots}<span class="ttl">${T(['新郵件','New message'])}</span><span class="send" style="transform:scale(${1-p*.12});filter:brightness(${1-p*.2})">${T(['傳送','Send'])}</span></div>
 <div class="fld"><b>${T(['收件人','To'])}</b><span class="chip">${T(['王經理','Ms. Wang'])}</span></div><div class="fld"><b>${T(['主旨','Subject'])}</b><span>${T(['下週 meeting 改期',"Moving next week's meeting"])}</span></div>
 <div class="mb">${T(['王經理您好，','Hi Ms. Wang,'])}<br><span class="new">${typed(t, say)}</span>${caret(t)}</div></div>
 ${t>6.5?`<div class="toast" style="transform:scale(${.6+.4*k});opacity:${cl(k*2)}"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="43" fill="#8c52ff"/><path d="M27 47l13 13 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="${60*(1-e(t,6.65,7.05))}"/></svg>${T(['已傳送','Sent'])}</div>`:''}`},
 social(t, T, say) { const s=t>=5.9,h=spring(t,6.9);return `<div class="win" style="left:250px;top:158px;width:940px;height:${710}px"><div class="bar">${dots}<span class="url">social.example.com</span></div><div class="post"><div class="ph"><div class="av" style="width:54px;height:54px;font-size:23px;background:linear-gradient(135deg,#7cc4ff,#4f7cff)">${T(['佳','M'])}</div><div>${T(['林佳穎','Mia Lin'])}<span>${T(['2 小時前 · 台南','2 hours ago · Tainan'])}</span></div></div>
 <div class="pt">${T(['週末在台南找到超好吃的 brunch，鬆餅跟 oat latte 都很推！','Found the best brunch in Tainan. The pancakes are a must!'])}</div><div class="pi"><span>🥞</span><span>☕</span></div><div class="lk">👍 128　·　${s?T(['留言 24 則','24 comments']):T(['留言 23 則','23 comments'])}</div>
 <div class="cm"><div class="av" style="width:46px;height:46px;font-size:19px;margin-top:6px;background:linear-gradient(135deg,#c4b5fd,#8c52ff)">${T(['我','Me'])}</div><div><div class="cb" style="width:744px;color:${s?'#1d1d1f':'#6d28d9'}">${typed(t, say)}${s?'':caret(t)}${t<4&&!s?`<span style="color:#a1a1a6">${T(['留言⋯','Write a comment…'])}</span>`:''}</div>${s?`<div style="font-size:17px;color:#86868b;padding:7px 22px;opacity:${e(t,5.9,6.2)}">${T(['剛剛','Just now'])}${t>6.9?`<span style="display:inline-block;margin-left:14px;transform:scale(${h})">❤️ ${T(['佳穎','Mia'])}</span>`:''}</div>`:''}</div></div></div></div>`},
-dev(t, T, say) { const s=t>=5.9;return `<div class="win dev" style="left:90px;top:158px;width:1260px;height:712px"><div class="bar">${dots}<span class="ttl">~/shop-web — agent</span></div><div class="tb"><div class="scroll"><span class="d">$</span> agent
-<span class="a">●</span> Found it: the discount is rounded before tax.
+dev(t, T, say) { const s=t>=5.9,d2=t>=6.7;return `<div class="win dev" style="left:50px;top:158px;width:830px;height:712px"><div class="bar">${dots}<span class="ttl">shop-web</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Found it: the discount is rounded before tax.
 <span class="a">●</span> Fixed the coupon bug in the cart.
-<span class="d">  ⎿</span> src/checkout/Cart.tsx  <span class="g">+42</span> <span class="y">-7</span>
 <span class="d">  ⎿</span> npm test  <span class="g">✓ 128 passed</span>
-<span class="a">●</span> Tests pass. Push to main and open a PR?${s?`
+<span class="a">●</span> Tests pass. Open a PR?${s?`
 <span class="d">&gt;</span> <span class="new">${say}</span>`:''}${t>6.5?`
-<span class="a">●</span> Opening the pull request…`:''}${t>7.3?`
-<span class="d">  ⎿</span> <span class="g">✓ PR #128 opened, ${T(['阿哲','Jay'])} asked to review</span>`:''}</div></div><div class="ti"><b>&gt;</b><span class="new">${s?'':typed(t, say)}</span>${caret(t)}</div></div>`}};
+<span class="a">●</span> Opening the pull request…`:''}</div></div><div class="ti"><b>&gt;</b><span class="new">${s?'':typed(t, say)}</span>${caret(t)}</div></div>
+<div class="win dev side" style="left:910px;top:158px;width:480px;height:341px;${d2?'box-shadow:0 0 0 5px #ffcdb0':''}"><div class="bar">${dots}<span class="ttl">api-server</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Upgrading the database
+<span class="d">  ⎿</span> 14 files changed
+${d2?'<span class="g">✓ Done. Deploy it?</span>':`<span class="y">${'◐◓◑◒'[Math.floor(t*4)%4]}</span> Running tests…`}</div></div></div>
+<div class="win dev side" style="left:910px;top:529px;width:480px;height:341px"><div class="bar">${dots}<span class="ttl">docs</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Writing the user guide
+<span class="d">  ⎿</span> page ${3+Math.floor(t/3)} of 12
+<span class="y">${'◐◓◑◒'[Math.floor(t*4+2)%4]}</span> Working…</div></div></div>`}};
 
 /**
  * The wave is the app's own (tecxmate/voicetecx DictationPill.swift; Niko, 2026-12-27: "a bit too rushed compared to the
@@ -107,12 +112,42 @@ const wave = (t: number, listening: boolean) =>
   }).join("")
 
 const pill = (t: number, scene: SkySceneKey, T: Say) => {
+  if (scene === "dev" && t > 6.7) {
+    // another agent is done, in its own colour, as the app gives each session one
+    const k = spring(t, 6.7) * (1 - e(t, 8.4, 8.7))
+    return `<div class="pill two" style="transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("happy", 1)}<span class="lab">${T(["api-server 做好了，要上線嗎？", "api-server is done. Deploy it?"])}</span></div>`
+  }
   if (t <= 0.3 || t >= 5.35) return ""
   const inn = spring(t, 0.3), out = e(t, 5.0, 5.35), listening = t < 3.4, writing = t >= 3.4 && t < 4.75
   const blink = Math.abs(t - 1.55) < 0.09 || Math.abs(t - 2.9) < 0.09 ? 0.12 : 1
   const label = listening ? `<i class="rec" style="opacity:${(0.65 + 0.35 * Math.cos(t * 4)).toFixed(2)}"></i>0:0${Math.max(0, Math.floor(t - 0.55))}` : T(["轉成文字⋯", "Writing…"])
-  return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - inn) - 150 * out).toFixed(1)}px) scale(${(0.8 + 0.2 * inn).toFixed(3)});opacity:${(cl(inn * 2) * (1 - out)).toFixed(2)}">${face(listening ? "" : writing ? "write" : "happy", blink, COLOUR[scene][1])}<span class="wave">${wave(t, listening)}</span><span class="lab">${label}</span></div>`
+  return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - inn) - 150 * out).toFixed(1)}px) scale(${(0.8 + 0.2 * inn).toFixed(3)});opacity:${(cl(inn * 2) * (1 - out)).toFixed(2)}">${face(listening ? "" : writing ? "write" : "happy", blink)}<span class="wave">${wave(t, listening)}</span><span class="lab">${label}</span></div>`
 }
+
+/**
+ * Makes `to` look like `html` by changing only what differs. Writing everything anew made Sky's eyes and mouth flicker
+ * (Niko, 2026-12-27).
+ */
+const mould = typeof document === "undefined" ? null : document.createElement("template")
+function become(to: Node, from: Node) {
+  let a = to.firstChild, b = from.firstChild
+  while (b) {
+    const next = b.nextSibling
+    if (!a) to.appendChild(b)
+    else if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { const after: ChildNode | null = a.nextSibling; to.replaceChild(b, a); a = after }
+    else {
+      if (a instanceof Element && b instanceof Element) {
+        for (const x of Array.from(a.attributes)) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name)
+        for (const x of Array.from(b.attributes)) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value)
+        become(a, b)
+      } else if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue
+      a = a.nextSibling
+    }
+    b = next
+  }
+  while (a) { const next = a.nextSibling; to.removeChild(a); a = next }
+}
+const write = (to: Element, html: string) => { mould!.innerHTML = html; become(to, mould!.content) }
 
 /** Makes `host` the app's screen, 1440 by 900, and returns what draws a moment on it. */
 export function makeScreen(host: HTMLElement, scene: SkySceneKey, zh: boolean) {
@@ -120,7 +155,7 @@ export function makeScreen(host: HTMLElement, scene: SkySceneKey, zh: boolean) {
   const T: Say = (a) => a[zh ? 0 : 1]
   host.style.setProperty("--b", COLOUR[scene][0])
   host.style.setProperty("--i", COLOUR[scene][1])
-  root.innerHTML = `<style>${CSS}</style><div class="menubar"><b>${T(D[scene].app)}</b><span>${T(["檔案", "File"])}</span><span>${T(["編輯", "Edit"])}</span><span>${T(["顯示方式", "View"])}</span><div class="r"><span>${T(["週六 上午 9:41", "Sat 9:41 AM"])}</span></div></div><div class="app"></div><div class="top"></div>`
+  root.innerHTML = `<style>${CSS}</style><div class="bg"></div><div class="menubar"><b>${T(D[scene].app)}</b><span>${T(["檔案", "File"])}</span><span>${T(["編輯", "Edit"])}</span><span>${T(["顯示方式", "View"])}</span><div class="r"><span>${T(["週六 上午 9:41", "Sat 9:41 AM"])}</span></div></div><div class="app"></div><div class="top"></div>`
   const app = root.querySelector<HTMLElement>(".app")!, top = root.querySelector<HTMLElement>(".top")!
   const say = T(D[scene].say)
   let a = "", b = ""
@@ -128,12 +163,12 @@ export function makeScreen(host: HTMLElement, scene: SkySceneKey, zh: boolean) {
     // only what changed is written, so a demo that stands still costs nothing
     const x = V[scene](t, T, say), y = pill(t, scene, T)
     if (x !== a) {
-      app.innerHTML = a = x
+      write(app, (a = x))
       const list = app.querySelector<HTMLElement>(".scroll")
       const over = list ? list.scrollHeight - list.parentElement!.clientHeight : 0
-      if (over > 0) list!.style.transform = `translateY(${-over}px)`
+      if (list) list.style.transform = `translateY(${-Math.max(0, over)}px)`
     }
-    if (y !== b) top.innerHTML = b = y
+    if (y !== b) write(top, (b = y))
     // the last moments fade into the first ones
     app.style.opacity = String(1 - e(t, END - 0.35, END - 0.05))
   }
@@ -154,11 +189,11 @@ export function onto(w: number, h: number, q: [number, number][]) {
 
 /**
  * A photo of someone using the app. The photo has a hole where its screen is, and the live screen lies behind it, so
- * hands and other things stay in front. `screen` holds the screen's corners as parts of the photo's width and height.
+ * hands and other things stay in front. The photos have free room on the left for words; `close` leaves it out. `screen` holds the screen's corners as parts of the photo's width and height.
  */
 type Photo = { screen: [number, number][]; light?: number; waves: { x: number; y: number; angle: number; span: number; from: number; to: number } }
-const photo = (crop: [number, number, number, number], q: [number, number][], w: { c: [number, number]; ang: number; span: number; r0: number; r1: number }, light?: number): Photo => {
-  const [x0, y0, x1, y1] = crop, z = 1440 / (x1 - x0)
+const photo = (crop: [number, number, number], q: [number, number][], w: { c: [number, number]; ang: number; span: number; r0: number; r1: number }, light?: number): Photo => {
+  const [x0, y0, x1] = crop, y1 = y0 + ((x1 - x0) * 9) / 16, z = 1440 / (x1 - x0)
   return {
     screen: q.map(([x, y]) => [(x - x0) / (x1 - x0), (y - y0) / (y1 - y0)]),
     light,
@@ -166,12 +201,12 @@ const photo = (crop: [number, number, number, number], q: [number, number][], w:
   }
 }
 const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
-  chat: photo([200, 40, 1500, 906.7], [[429, 176], [1058.5, 122.5], [1083.5, 507], [469, 578.5]], { c: [1590, 60], ang: 152, span: 24, r0: 130, r1: 430 }),
-  social: photo([0, 350, 1800, 1550], [[88, 720], [1302, 453], [1338, 1180], [232, 1535]], { c: [900, 1640], ang: 270, span: 31, r0: 120, r1: 470 }),
-  dev: photo([0, 0, 1800, 1200], [[158, 357], [840, 322], [851, 728], [192, 862]], { c: [1303, 560], ang: 180, span: 24, r0: 130, r1: 400 }, 0.86),
+  chat: photo([-260, 40, 1468], [[429, 176], [1058.5, 122.5], [1083.5, 507], [469, 578.5]], { c: [1590, 60], ang: 152, span: 24, r0: 130, r1: 430 }),
+  social: photo([-1050, 250, 1800], [[88, 720], [1302, 453], [1338, 1180], [232, 1535]], { c: [900, 1640], ang: 270, span: 31, r0: 120, r1: 470 }),
+  dev: photo([-430, 58, 1600], [[158, 357], [840, 322], [851, 728], [192, 862]], { c: [1303, 560], ang: 180, span: 24, r0: 130, r1: 400 }, 0.86),
 }
 
-export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">, zh: boolean) {
+export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">, zh: boolean, close = false) {
   const { screen, light, waves } = PHOTOS[scene]
   const plate = document.createElement("div"), host = document.createElement("div"), img = document.createElement("img")
   plate.style.cssText = "position:absolute;overflow:hidden"
@@ -180,11 +215,11 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
   img.decoding = "async"
   img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;max-width:none"
   const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg")
-  svg.setAttribute("viewBox", "0 0 1440 960")
+  svg.setAttribute("viewBox", "0 0 1440 810")
   svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%"
   const rings = Array.from({ length: 5 }, () => {
     const p = document.createElementNS(NS, "path")
-    p.setAttribute("fill", "none"); p.setAttribute("stroke", COLOUR[scene][0]); p.setAttribute("stroke-width", "13"); p.setAttribute("stroke-linecap", "round")
+    p.setAttribute("fill", "none"); p.style.stroke = `var(--sky-pill, ${COLOUR[scene][0]})`; p.setAttribute("stroke-width", "13"); p.setAttribute("stroke-linecap", "round")
     svg.append(p)
     return p
   })
@@ -194,9 +229,17 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
   const layout = () => {
     const w = box.clientWidth, h = box.clientHeight
     if (!w || !h) return
-    const W = Math.max(w, h * 1.5), H = W / 1.5
+    let W = Math.max(w, (h * 16) / 9), left = 0, top = (h - (W * 9) / 16) * 0.3
+    if (close || w / h < 1.3) {
+      const [x0, x1] = [screen[3][0], screen[1][0]]
+      W = Math.max(W, (w * 0.62) / (x1 - x0))
+      left = Math.min(0, Math.max(w - W, w / 2 - ((x0 + x1) / 2) * W))
+      const H = (W * 9) / 16, middle = screen.reduce((n, [, y]) => n + y / 4, 0)
+      top = Math.min(0, Math.max(h - H, h * 0.48 - middle * H))
+    }
+    const H = (W * 9) / 16
     plate.style.width = `${W}px`; plate.style.height = `${H}px`
-    plate.style.left = `${(w - W) / 2}px`; plate.style.top = `${(h - H) * 0.35}px`
+    plate.style.left = `${left}px`; plate.style.top = `${top}px`
     host.style.transform = onto(SCREEN_W, SCREEN_H, screen.map(([x, y]) => [x * W, y * H]))
   }
   const ro = new ResizeObserver(layout)
