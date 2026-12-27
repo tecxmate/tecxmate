@@ -2,7 +2,7 @@
 
 VoiceTecx was also distributed as SkyTecx from December 2026 until version 1.0.12.
 
-Effective 12 January 2027 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
+Effective 19 January 2027 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
 
 ## 1. Free use
 Voice typing in VoiceTecx, with speech recognised on your own computer, is free and has no limit on minutes. This

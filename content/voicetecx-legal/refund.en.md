@@ -1,6 +1,6 @@
 # VoiceTecx Refund Policy
 
-Effective 12 January 2027 · TECXMATE COMPANY LIMITED
+Effective 19 January 2027 · TECXMATE COMPANY LIMITED
 
 **Nothing is for sale yet**, so there is nothing to refund today. This policy applies from the day Premium opens.
 
