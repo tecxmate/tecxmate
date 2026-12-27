@@ -715,7 +715,7 @@
   "sky_ag_t": "Talk with your AI",
   "sky_ag_l": "Your coding agent speaks. You answer, hands free.",
   "sky_rs_t": "Test results",
-  "sky_rs_l": "The same 25 Taiwan Mandarin recordings, every system on one Mac.",
+  "sky_rs_l": "Every system heard the same 25 Taiwan Mandarin recordings.",
   "sky_rs_n": "Our own test, November and December 2026: one speaker, 25 sentences. VoiceTecx for Mac with the VoiceTecx-zh-TW model, which is built on MediaTek Breeze-ASR-25.",
   "sky_rs_cta": "See every test and how we did it",
   "vt_m_zhtw": "VoiceTecx-zh-TW (in the app now)",
