@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { ArrowDown, ArrowRight } from "lucide-react"
+import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { A, Facts, List, P, PaperPage, Sub, Table, Thanks, X } from "@/components/research-paper"
 import { BarPanels, ChartFigure, LineChart, LineLegend, ScatterChart, SERIES, type Dot, type Line } from "@/components/research-charts"
@@ -191,16 +191,15 @@ function Fig2({ zh }: { zh: boolean }) {
   return (
     <ChartFigure
       title={b("Accuracy and punctuation of each system, FLEURS Mandarin", "各系統的正確率與標點，FLEURS 華語")}
-      sub={b("349 clips, raw output. The upper right is best.", "349 段錄音，原始輸出。越靠右上越好。")}
-      note={b("After Fig. 2 of the paper. Accuracy gaps under one point lie inside the 95% intervals. The two Apple systems take no prompt. macOS dictation (88.4%, F1 16.7) lies to the left of the chart.", "依論文圖 2 繪製。1 個百分點以內的正確率差距都落在 95% 信賴區間內。Apple 的兩套系統不接受提示詞。macOS 聽寫（88.4%，F1 16.7）在圖的左側範圍之外。")}
+      sub={b("349 clips, raw output. The upper right is best; a larger circle is a larger model.", "349 段錄音，原始輸出。越靠右上越好，圓越大代表模型越大。")}
+      note={b("After Fig. 2 of the paper. Accuracy gaps under one point lie inside the 95% intervals. The prompt is the app's; the two Apple systems take none. macOS dictation (88.4%, F1 16.7) lies to the left of the chart.", "依論文圖 2 繪製。1 個百分點以內的正確率差距都落在 95% 信賴區間內。提示詞指 App 使用的提示詞，Apple 的兩套系統不接受。macOS 聽寫（88.4%，F1 16.7）在圖的左側範圍之外。")}
     >
       <ScatterChart
         label={b("Accuracy against punctuation F1 for each system; the numbers are in the table below", "各系統的正確率與標點 F1，數字列在下方表格")}
         x={{ min: 91.8, max: 95.4, ticks: [92, 93, 94, 95], title: b("Accuracy, % (100 − MER)", "正確率，%（100 − MER）") }}
         y={{ ticks: [0, 25, 50, 75, 100], title: b("Punctuation F1", "標點 F1") }}
-        words={{ full: b("With the app's prompt", "使用 App 提示詞"), hollow: b("No prompt", "無提示詞"), size: b("Circle area, model files:", "圓的面積，模型檔大小："), x: b("accuracy", "正確率"), y: b("punctuation F1", "標點 F1") }}
-        legend={[{ name: "MediaTek", color: M.mediatek }, { name: "OpenAI", color: M.openai }, { name: b("Breeze words + Whisper marks", "Breeze 文字 + Whisper 標點"), color: both }, { name: "TECXMATE", color: M.tecxmate }, { name: "Apple", color: M.apple }]}
-        sizes={[0.4, 0.9, 1.7, 2.5]}
+        words={{ full: b("With prompt", "有提示詞"), hollow: b("No prompt", "無提示詞"), x: b("accuracy", "正確率"), y: b("punctuation F1", "標點 F1") }}
+        legend={[{ name: "MediaTek", color: M.mediatek }, { name: "OpenAI", color: M.openai }, { name: "TECXMATE", color: M.tecxmate }, { name: "Apple", color: M.apple }]}
         dots={[
           { name: `${pair}${none}`, x: 94.58, y: 77.6, size: 2.5, color: both, hollow: true },
           { name: pair, x: 94.7, y: 85.5, size: 2.5, color: both, label: { text: pair, row: 0 } },
@@ -215,8 +214,11 @@ function Fig2({ zh }: { zh: boolean }) {
           { name: five, x: 95.1, y: 84.1, size: 1.1, color: M.tecxmate, label: { text: five, row: 2, bold: true } },
         ].map((d) => ({ ...d, shown: two(d.x) }) as Dot)}
       />
-      <details className="mt-5 text-[13px] text-foreground/85">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary-dark dark:text-primary-light">{b("All numbers", "所有數字")}</summary>
+      <details className="group mt-6 border-t border-border text-[13px] text-foreground/85 max-sm:-mb-3 sm:-mb-4">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+          {b("All numbers", "所有數字")}
+          <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
         <table className="w-full tabular-nums">
           <thead>
             <tr className="border-b border-border text-left">

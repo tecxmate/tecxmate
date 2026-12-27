@@ -78,14 +78,13 @@ export type Dot = {
  * Every system as a circle: two measures and its size, as in the paper (Niko, 2026-12-28: "I want that graph"). As wide as
  * its place, so it can be read on a phone. The nearest circle to the mouse or finger tells its numbers.
  */
-export function ScatterChart({ dots, x, y, label, legend, sizes, words }: {
+export function ScatterChart({ dots, x, y, label, legend, words }: {
   dots: Dot[]
   x: { min: number; max: number; ticks: number[]; title: string }
   y: { ticks: number[]; title: string }
   label: string
-  legend: { name: string; color: string | [string, string] }[]
-  sizes: number[]
-  words: { full: string; hollow: string; size: string; x: string; y: string }
+  legend: { name: string; color: string }[]
+  words: { full: string; hollow: string; x: string; y: string }
 }) {
   const box = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(360)
@@ -163,17 +162,16 @@ export function ScatterChart({ dots, x, y, label, legend, sizes, words }: {
           </div>
         )}
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-foreground/85">
-        {legend.map((g) => <span key={g.name} className="inline-flex items-center gap-1.5">{key(g.color, 5)}{g.name}</span>)}
+      {/* Two short rows, no more (Niko, 2026-12-28: "messy"): the circles have their names on the chart. */}
+      <div className="mt-6 space-y-3 text-[13px] text-foreground/85">
+        <p className="flex justify-between gap-1 max-[380px]:text-[12px] sm:justify-start sm:gap-8">
+          {legend.map((g) => <span key={g.name} className="inline-flex items-center gap-1">{key(g.color, 5)}{g.name}</span>)}
+        </p>
+        <p className="flex gap-6 sm:gap-8">
+          <span className="inline-flex items-center gap-1">{key("#a3a3ab", 5)}{words.full}</span>
+          <span className="inline-flex items-center gap-1">{key("#a3a3ab", 5, true)}{words.hollow}</span>
+        </p>
       </div>
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">{key("#a3a3ab", 5)}{words.full}</span>
-        <span className="inline-flex items-center gap-1.5">{key("#a3a3ab", 5, true)}{words.hollow}</span>
-      </p>
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
-        {words.size}
-        {sizes.map((z) => <span key={z} className="inline-flex items-center gap-1.5">{key("#a3a3ab", rad(z) - 1, true)}{z} GB</span>)}
-      </p>
     </div>
   )
 }
