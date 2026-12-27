@@ -1,26 +1,19 @@
 "use client"
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
-import Link from "@/components/local-link"
+import type { ReactNode } from "react"
+import { ArrowDown, ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { A, Facts, List, P, PaperPage, Sub, Table, Thanks, X } from "@/components/research-paper"
+import { BarPanels, ChartFigure, LineChart, LineLegend, PairChart, SERIES, type Line } from "@/components/research-charts"
+import { VOICETECX_ZH_TW as PAPER } from "@/lib/papers/voicetecx-zh-tw"
+import { doiUrl } from "@/lib/research-paper"
 
 /**
- * The VoiceTecx-zh-TW paper as a page, in the paper's own order and terms (Niko, 2026-12-28: "it doesn't reflect how
- * complex the paper is… get into more technical because this is a research"; headings are nouns, never questions).
- * Every number is the paper's own: https://doi.org/10.5281/zenodo.25640076. Every claim stands with what was tested and
- * with where others are ahead; never "the best", never "more accurate than Breeze" (tecxmate/voicetecx
- * docs/launch/OPEN-MODEL.md).
+ * The VoiceTecx-zh-TW paper in short, in the format of every research page (components/research-paper.tsx,
+ * docs/RESEARCH_FORMAT.md). Every number is the paper's own: https://doi.org/10.5281/zenodo.25640076. Every claim
+ * stands with what was tested and with where others are ahead; never "the best", never "more accurate than Breeze"
+ * (tecxmate/voicetecx docs/launch/OPEN-MODEL.md).
  */
-const DOI = "10.5281/zenodo.25640076"
-export const PAPER = {
-  doi: `https://doi.org/${DOI}`,
-  /** All versions: it always opens the newest one. The citation keeps the DOI of the version we quote. */
-  page: "https://doi.org/10.5281/zenodo.25640075",
-  orcid: "https://orcid.org/0009-0000-5265-7918",
-  pdf: "https://zenodo.org/records/25640076/files/doan-2026-voicetecx-zh-tw.pdf?download=1",
-  code: "https://github.com/tecxmate/voicetecx-paper",
-}
 
 /** The app that runs the model. */
 const APP = { name: "VoiceTecx", href: "/products/voicetecx" }
@@ -39,7 +32,7 @@ const SAID: { plain: string; marked: string[] }[] = [
 // recordings of the same course.
 const LECTURES: { name: string; errors: string; ours?: boolean; near?: boolean }[] = [
   { name: "TEA-ASR-1.1", errors: "4.82", near: true },
-  { name: "MediaTek Breeze-ASR-25", errors: "5.20" },
+  { name: "Breeze-ASR-25", errors: "5.20" },
   { name: "VoiceTecx-zh-TW", errors: "5.54", ours: true },
   { name: "TEA-ASR-1.1-mini", errors: "5.68", near: true },
   { name: "Qwen3-ASR 1.7B", errors: "7.45" },
@@ -58,19 +51,15 @@ const DATA: { name: string; href: string; what: Bi }[] = [
   { name: "ML2021", href: "https://huggingface.co/datasets/ky552/ML2021_ASR_ST", what: { en: "University lectures in Mandarin and English", zh: "大學課程錄音，中英夾雜" } },
 ]
 
-const CITATION = `H.-P. Doan, "VoiceTecx: Fine-Tuning MediaTek Breeze-ASR-25 to Punctuate Taiwan Mandarin with a Decoder-Only LoRA," preprint, Zenodo, Dec. 2026, doi: ${DOI}.`
-const BIBTEX = `@misc{doan2026voicetecx,
-  title  = {VoiceTecx: Fine-Tuning MediaTek Breeze-ASR-25 to Punctuate Taiwan Mandarin with a Decoder-Only LoRA},
-  author = {Doan, Hoang-Phuong},
-  year   = {2026},
-  month  = dec,
-  publisher = {Zenodo},
-  doi    = {${DOI}},
-  url    = {${PAPER.doi}}
-}`
-
-const A = "font-semibold text-primary-dark underline-offset-4 hover:underline dark:text-primary-light"
 const PANEL = "bg-panel p-5 max-sm:px-4 md:p-6"
+
+function Arrow() {
+  return (
+    <div className="flex items-center justify-center text-muted-foreground" aria-hidden="true">
+      <ArrowRight className="hidden h-5 w-5 lg:block" /><ArrowDown className="h-5 w-5 lg:hidden" />
+    </div>
+  )
+}
 
 function Bars({ label, rows, max = 100 }: { label: string; rows: [string, number, boolean][]; max?: number }) {
   return (
@@ -148,212 +137,132 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
   )
 }
 
-/** A table: numbers on the right, or `text` for cells of words. On a phone it scrolls sideways inside its own box. */
-function Table({ head, rows, note, text = false }: { head: ReactNode[]; rows: { ours?: boolean; cells: ReactNode[] }[]; note: ReactNode; text?: boolean }) {
-  const side = text ? "text-left" : "text-right tabular-nums"
-  return (
-    <div className="mx-auto mt-8 max-w-4xl max-sm:-mx-4">
-      <div className="overflow-x-auto" tabIndex={0} role="group">
-        <table className={`w-full border border-[#b4b4b9] bg-card text-left text-[15px] leading-6 dark:border-[#58585d] max-sm:border-x-0 ${head.length > 3 ? "min-w-[38rem]" : ""}`}>
-          <thead>
-            <tr className="text-sm font-semibold">{head.map((h, i) => <th key={i} scope="col" className={`px-4 py-3 align-bottom ${i ? side : ""}`}>{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {rows.map((x, i) => (
-              <tr key={i} className={`border-t border-border ${x.ours ? "bg-primary/10 font-semibold text-foreground" : "text-foreground/90"}`}>
-                {x.cells.map((c, k) => k
-                  ? <td key={k} className={`px-4 py-2.5 align-top ${side}`}>{c}</td>
-                  : <th key={k} scope="row" className={`px-4 py-2.5 align-top ${x.ours ? "font-semibold" : text ? "font-medium" : "font-normal"}`}>{c}</th>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground max-sm:px-4">{note}</p>
-    </div>
-  )
-}
-
-/** A figure of the paper itself, on white as printed; a press opens it at full size. On a phone figures and tables run
- *  edge to edge, as in Blogs (Niko, 2026-12-28); their words keep the margin. */
-function Figure({ src, w, h, alt, children }: { src: string; w: number; h: number; alt: string; children: ReactNode }) {
-  return (
-    <figure className="mx-auto mt-10 max-w-4xl max-sm:-mx-4">
-      <a href={src} target="_blank" rel="noopener noreferrer" className="block border border-border bg-white max-sm:border-x-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} width={w} height={h} alt={alt} loading="lazy" className="block h-auto w-full" />
-      </a>
-      <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground max-sm:px-4">{children}</figcaption>
-    </figure>
-  )
-}
-
-/** Points with a lead-in, as the paper lists them. */
-function List({ items }: { items: [ReactNode, ReactNode][] }) {
-  return (
-    <ul className="mt-6 list-disc space-y-3 pl-6 text-lg leading-relaxed text-foreground/90 marker:text-muted-foreground">
-      {items.map(([k, v], i) => <li key={i}><strong className="font-semibold text-foreground">{k}</strong> {v}</li>)}
-    </ul>
-  )
-}
-
-function X({ href, children }: { href: string; children: ReactNode }) {
-  return <a className={A} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-}
-
-const CONTENTS: { id: string; en: string; zh: string }[] = [
-  { id: "abstract", en: "Abstract", zh: "摘要" },
-  { id: "motivation", en: "Motivation", zh: "研究動機" },
-  { id: "data", en: "Training data", zh: "訓練資料" },
-  { id: "method", en: "Method", zh: "方法" },
-  { id: "setup", en: "Evaluation setup", zh: "評估設定" },
-  { id: "results", en: "Results", zh: "結果" },
-  { id: "limitations", en: "Limitations", zh: "限制" },
-  { id: "future", en: "Future work", zh: "未來研究" },
-  { id: "release", en: "Release", zh: "發布" },
-  { id: "citation", en: "Citation", zh: "引用格式" },
+// Fig. 1: seven systems on the Chinese test sets, in the order of the paper. The punctuation model only adds marks to the
+// output of Breeze and Whisper, so it has a row only where marks are scored. The paper's CV 300 F1 is left out: that set
+// cannot measure punctuation (267 of its 300 references hold no mark).
+const NAMES = ["Breeze-ASR-25", "Whisper large-v3-turbo", "Breeze + Whisper", "VoiceTecx-zh-TW", "macOS dictation", "Apple SpeechAnalyzer"]
+const PANELS: { title: Bi; better: "lower" | "higher"; max: number; digits: number; values: number[]; marked?: string; three?: number }[] = [
+  { title: { en: "CV 300, CER (%)", zh: "CV 300，CER（%）" }, better: "lower", max: 10, digits: 1, values: [6.0, 7.9, 6.0, 4.9, 9.1, 7.8] },
+  { title: { en: "CV16 500, MER (%)", zh: "CV16 500，MER（%）" }, better: "lower", max: 10, digits: 1, values: [5.9, 7.2, 5.9, 5.5, 6.3, 7.4] },
+  { title: { en: "FLEURS, MER (%)", zh: "FLEURS，MER（%）" }, better: "lower", max: 12, digits: 1, values: [5.4, 5.6, 5.4, 5.0, 11.6, 7.8] },
+  { title: { en: "CSZS 500, MER (%)", zh: "CSZS 500，MER（%）" }, better: "lower", max: 52, digits: 1, values: [12.9, 21.2, 12.5, 9.7, 51.1, 36.5], marked: "†" },
+  { title: { en: "FLEURS, punctuation F1", zh: "FLEURS，標點 F1" }, better: "higher", max: 100, digits: 0, values: [1, 10, 78, 84, 17, 70], three: 86 },
+  { title: { en: "Author's voice, punctuation F1", zh: "作者錄音，標點 F1" }, better: "higher", max: 100, digits: 0, values: [64, 82, 84, 84, 34, 70] },
+  { title: { en: "Author's voice, CER (%)", zh: "作者錄音，CER（%）" }, better: "lower", max: 16, digits: 1, values: [7.2, 9.2, 7.2, 7.7, 12.8, 15.5] },
 ]
 
-/**
- * The page's contents, beside the text and always in sight (Niko, 2026-12-28: "keep this menu bar on the left… 10 to
- * 15% of the left"). The section being read is marked. On a phone or a narrow window they are a row in the page, and
- * once that has passed, the same row under the top bar. That one is fixed to the window as the bar itself is: a sticky
- * row shivers against the bar on an iPhone (Niko, 2026-12-28).
- */
-function Contents({ zh }: { zh: boolean }) {
-  const [here, setHere] = useState("")
-  const [passed, setPassed] = useState(false)
-  const nav = useRef<HTMLElement>(null)
-  useEffect(() => {
-    let raf = 0
-    const look = () => {
-      raf = 0
-      const line = window.innerHeight * 0.35
-      const heads = CONTENTS.map((x) => document.getElementById(x.id)).filter((x) => x !== null)
-      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
-      setHere(end ? "citation" : heads.findLast((x) => x.getBoundingClientRect().top <= line)?.id ?? "")
-      const all = nav.current?.parentElement?.getBoundingClientRect()
-      setPassed(!!all && all.top < 48 && all.bottom > 140)
-    }
-    const soon = () => { if (!raf) raf = requestAnimationFrame(look) }
-    look()
-    window.addEventListener("scroll", soon, { passive: true })
-    window.addEventListener("resize", soon)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon) }
-  }, [])
-  const label = zh ? "目錄" : "Contents"
+function Fig1({ zh }: { zh: boolean }) {
+  const b = (en: string, z: string) => (zh ? z : en)
   return (
-    <>
-      <nav ref={nav} aria-label={label} className="border-b border-border max-lg:-mx-4 lg:sticky lg:top-24 lg:self-start lg:border-0">
-        <ContentsList zh={zh} here={here} />
-      </nav>
-      <nav
-        aria-label={label}
-        inert={!passed}
-        className={`fixed inset-x-0 top-12 z-40 border-b border-border bg-background transition-opacity duration-150 lg:hidden ${passed ? "opacity-100" : "pointer-events-none opacity-0"}`}
-      >
-        <ContentsList zh={zh} here={here} />
-      </nav>
-    </>
+    <ChartFigure
+      title={b("Error rates and punctuation on the Chinese test sets", "中文測試集的錯誤率與標點")}
+      sub={b("Author's voice after the app's text layer; all others raw output.", "作者錄音為經過 App 文字處理後的結果，其餘為原始輸出。")}
+      note={b("After Fig. 1 of the paper. † In-domain for VoiceTecx-zh-TW. Without the text layer, Breeze-ASR-25 scores 9 in punctuation on the author's voice.", "依論文圖 1 繪製。† 對 VoiceTecx-zh-TW 屬於訓練領域內。未經文字處理時，Breeze-ASR-25 在作者錄音上的標點為 9 分。")}
+    >
+      <BarPanels
+        panels={PANELS.map((p) => {
+          const rows = p.values.map((value, i) => ({ name: i === 4 ? b(NAMES[i], "macOS 聽寫") : NAMES[i], value, ours: i === 3, mark: i === 3 ? p.marked : undefined }))
+          if (p.three) rows.splice(3, 0, { name: b("Three-model pipeline", "三模型流程"), value: p.three, ours: false, mark: undefined })
+          return { title: b(p.title.en as string, p.title.zh as string), better: p.better, max: p.max, digits: p.digits, rows }
+        })}
+      />
+    </ChartFigure>
   )
 }
 
-function ContentsList({ zh, here }: { zh: boolean; here: string }) {
-  const row = useRef<HTMLUListElement>(null)
-  // in the row, the marked name is kept in sight; only the row moves, never the page
-  useEffect(() => {
-    const ul = row.current, a = ul?.querySelector<HTMLElement>("[aria-current]")
-    if (ul && a && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: "smooth" })
-  }, [here])
-  const go = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
-    const to = document.getElementById(id)
-    if (!to || e.metaKey || e.ctrlKey || e.shiftKey) return
-    e.preventDefault()
-    to.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
-    history.replaceState(history.state, "", `#${id}`)
-  }
+function Fig2({ zh }: { zh: boolean }) {
+  const b = (en: string, z: string) => (zh ? z : en)
   return (
-    <ul ref={row} className="relative flex overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block lg:border-l lg:border-border lg:px-0">
-      {CONTENTS.map((x) => {
-        const on = here === x.id
-        return (
-          <li key={x.id} className="shrink-0">
-            <a
-              href={`#${x.id}`}
-              onClick={(e) => go(e, x.id)}
-              aria-current={on ? "location" : undefined}
-              className={`flex min-h-11 items-center whitespace-nowrap border-b-2 px-3 text-[15px] transition-colors lg:-ml-px lg:min-h-9 lg:border-b-0 lg:border-l-2 lg:pl-4 lg:pr-0 ${on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-            >
-              {zh ? x.zh : x.en}
-            </a>
-          </li>
-        )
-      })}
-    </ul>
+    <ChartFigure
+      title={b("Effect of the prompt on punctuation, FLEURS Mandarin", "提示詞對標點的影響，FLEURS 華語")}
+      sub={b("349 clips, raw output. The smaller score is without a prompt.", "349 段錄音，原始輸出。較小的數字是不用提示詞的分數。")}
+      note={b("After Fig. 2 of the paper. Accuracy is 100 − MER, with the prompt where the system takes one; gaps under one point lie inside the 95% intervals. Size is that of the model files loaded. The two Apple systems take no prompt.", "依論文圖 2 繪製。正確率為 100 − MER，可用提示詞的系統為使用提示詞的結果；1 個百分點以內的差距都落在 95% 信賴區間內。大小為載入的模型檔。Apple 的兩套系統不接受提示詞。")}
+    >
+      <PairChart
+        labels={{
+          scale: { en: "Punctuation F1", zh: "標點 F1" },
+          short: { en: "F1", zh: "F1" },
+          full: { en: "With the app's prompt, or no prompt possible", zh: "使用 App 提示詞，或不接受提示詞" },
+          hollow: { en: "Without a prompt", zh: "不用提示詞" },
+          accuracy: { en: "Accuracy", zh: "正確率" },
+          size: { en: "Size", zh: "大小" },
+        }}
+        rows={[
+          { name: "VoiceTecx-zh-TW", ours: true, accuracy: "94.8%", size: "1.7 GB", with: 84.1, without: 83.9 },
+          { name: b("VoiceTecx-zh-TW, 5-bit", "VoiceTecx-zh-TW，5 位元"), ours: true, accuracy: "95.1%", size: "1.1 GB", with: 84.1, without: 83.8 },
+          { name: "Breeze + Whisper", accuracy: "94.7%", size: "2.5 GB", with: 85.5, without: 77.6 },
+          { name: "Whisper large-v3-turbo", accuracy: "94.0%", size: "0.9 GB", with: 85.4, without: 10 },
+          { name: "Breeze-ASR-25", accuracy: "94.7%", size: "1.7 GB", with: 14.8, without: 1 },
+          { name: "Apple SpeechAnalyzer", accuracy: "92.2%", size: "0.37 GB", with: 69.9 },
+          { name: b("macOS dictation", "macOS 聽寫"), accuracy: "88.4%", size: "0.37 GB", with: 16.7 },
+        ]}
+      />
+    </ChartFigure>
   )
 }
 
-function Arrow() {
+// Fig. 4. The loss is read from the drawing in the paper's PDF: [epoch, loss], every 20 steps. The other values are Table 7's.
+const LOSS: [number, number][][] = [
+  [[0.002,0.604],[0.042,0.521],[0.083,0.179],[0.125,0.140],[0.167,0.097],[0.208,0.092],[0.250,0.098],[0.292,0.102],[0.333,0.083],[0.375,0.110],[0.417,0.114],[0.458,0.099],[0.500,0.101],[0.542,0.093],[0.583,0.115],[0.625,0.085],[0.667,0.088],[0.708,0.100],[0.750,0.096],[0.792,0.074],[0.833,0.106],[0.875,0.073],[0.917,0.096],[0.958,0.082],[1.000,0.082]],
+  [[0.002,0.604],[0.042,0.594],[0.083,0.321],[0.125,0.168],[0.167,0.112],[0.208,0.103],[0.250,0.105],[0.292,0.107],[0.333,0.088],[0.375,0.114],[0.417,0.116],[0.458,0.100],[0.500,0.103],[0.542,0.095],[0.583,0.119],[0.625,0.089],[0.667,0.092],[0.708,0.107],[0.750,0.100],[0.792,0.080],[0.833,0.113],[0.875,0.080],[0.917,0.103],[0.958,0.091],[1.000,0.092]],
+  [[0.002,0.679],[0.031,0.612],[0.061,0.419],[0.092,0.265],[0.122,0.261],[0.152,0.217],[0.182,0.190],[0.213,0.171],[0.243,0.206],[0.274,0.173],[0.304,0.159],[0.335,0.192],[0.365,0.149],[0.395,0.175],[0.425,0.170],[0.456,0.196],[0.486,0.165],[0.517,0.169],[0.547,0.148],[0.578,0.144],[0.608,0.145],[0.638,0.170],[0.668,0.162],[0.699,0.145],[0.729,0.184],[0.760,0.145],[0.790,0.169],[0.821,0.149],[0.851,0.147],[0.882,0.161],[0.912,0.161],[0.942,0.146],[0.972,0.152],[1.003,0.154],[1.033,0.129],[1.064,0.115],[1.094,0.131],[1.125,0.133],[1.155,0.121],[1.185,0.139],[1.216,0.123],[1.246,0.125],[1.277,0.134],[1.307,0.155],[1.338,0.114],[1.368,0.118],[1.398,0.112],[1.428,0.132],[1.459,0.158],[1.489,0.122],[1.520,0.126],[1.550,0.131],[1.581,0.114],[1.611,0.124],[1.642,0.112],[1.672,0.143],[1.702,0.139],[1.732,0.116],[1.763,0.129],[1.793,0.114],[1.824,0.118],[1.854,0.132],[1.885,0.113],[1.915,0.107],[1.945,0.134],[1.975,0.138]],
+  [[0.002,0.575],[0.035,0.632],[0.071,0.399],[0.106,0.219],[0.141,0.156],[0.176,0.161],[0.212,0.166],[0.247,0.141],[0.282,0.145],[0.318,0.169],[0.353,0.177],[0.388,0.128],[0.423,0.130],[0.458,0.137],[0.494,0.107],[0.529,0.155],[0.565,0.145],[0.600,0.140],[0.635,0.132],[0.670,0.126],[0.705,0.138],[0.741,0.123],[0.776,0.136],[0.812,0.127],[0.847,0.131],[0.882,0.126],[0.917,0.164],[0.952,0.113],[0.988,0.119],[1.023,0.122],[1.058,0.106],[1.094,0.117],[1.128,0.102],[1.164,0.097],[1.199,0.100],[1.235,0.141],[1.270,0.104],[1.305,0.101],[1.341,0.112],[1.375,0.116],[1.411,0.097],[1.446,0.105],[1.482,0.119],[1.517,0.127],[1.552,0.103],[1.587,0.108],[1.622,0.108],[1.658,0.110],[1.693,0.142],[1.728,0.108],[1.764,0.124],[1.799,0.115],[1.834,0.091],[1.869,0.105],[1.905,0.126],[1.940,0.095],[1.975,0.114]],
+]
+
+function Fig4({ zh }: { zh: boolean }) {
+  const b = (en: string, z: string) => (zh ? z : en)
+  const runs = [
+    { name: b("Run 1", "第 1 次"), color: SERIES.grey, dashed: true },
+    { name: b("Run 2", "第 2 次"), color: SERIES.orange },
+    { name: b("Run 3", "第 3 次"), color: SERIES.cyan },
+    { name: b("Run 4, VoiceTecx-zh-TW", "第 4 次，VoiceTecx-zh-TW"), short: b("Run 4", "第 4 次"), color: SERIES.violet },
+  ]
+  const kept = [undefined, undefined, 2, 1]
+  const lines = (values: (number[] | null)[], mark = true): Line[] =>
+    runs.flatMap((r, i) => (values[i] ? [{ ...r, points: values[i]!.map((v, e): [number, number] => [e, v]), kept: mark ? kept[i] : undefined }] : []))
+  const epochs: [number, string][] = [0, 1, 2].map((e) => [e, `epoch ${e}`])
+  const x = { min: 0, max: 2, ticks: epochs }
+  const f1 = b("Development punctuation F1", "開發集標點 F1"), rise = b("Rise in development CER (points)", "開發集 CER 上升（百分點）"), mixed = b("Code-switched MER, CSZS 500 (%)", "中英夾雜 MER，CSZS 500（%）"), loss = b("Training loss", "訓練損失")
   return (
-    <div className="flex items-center justify-center text-muted-foreground" aria-hidden="true">
-      <ArrowRight className="hidden h-5 w-5 lg:block" /><ArrowDown className="h-5 w-5 lg:hidden" />
-    </div>
+    <ChartFigure
+      title={b("Training of the four runs", "四次訓練的過程")}
+      sub={b("Epoch 0 is Breeze-ASR-25.", "epoch 0 為 Breeze-ASR-25。")}
+      note={b("After Fig. 4 and Table 7 of the paper. The development sets differ between the runs, so CER is the rise over Breeze-ASR-25 on the same windows. A run stops at its limit: 0.2 points for runs 1 and 2, 0.5 for runs 3 and 4. Run 1 was not tested on CSZS 500.", "依論文圖 4 與表 7 繪製。各次的開發集不同，因此 CER 以相對於 Breeze-ASR-25 在相同視窗上的上升幅度表示。上升超過門檻就停止：第 1、2 次為 0.2 個百分點，第 3、4 次為 0.5。第 1 次沒有在 CSZS 500 上測試。")}
+    >
+      <LineLegend items={runs} kept={b("The epoch kept", "採用的 epoch")} />
+      <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <LineChart title={loss} label={loss} digits={2} x={x} y={{ min: 0, max: 0.7, ticks: [0, 0.2, 0.4, 0.6] }} lines={runs.map((r, i) => ({ ...r, points: LOSS[i] }))} />
+        <LineChart title={f1} label={f1} digits={1} x={x} y={{ min: 0, max: 100, ticks: [0, 25, 50, 75, 100] }} lines={lines([[0, 97.4], [0, 96.8], [14.4, 88.1, 88.5], [11.5, 91.3, 90.7]])} />
+        <LineChart title={rise} label={rise} digits={2} x={x} y={{ min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1] }} refs={[{ at: 0.2, name: b("limit, runs 1–2", "第 1–2 次門檻"), below: true }, { at: 0.5, name: b("limit, runs 3–4", "第 3–4 次門檻") }]} lines={lines([[0, 0.89], [0, 0.43], [0, 0.1, 0.37], [0, 0.49, 0.7]])} />
+        <LineChart title={mixed} label={mixed} digits={2} x={x} y={{ min: 6, max: 15, ticks: [6, 9, 12, 15] }} refs={[{ at: 12.93, name: "Breeze-ASR-25" }]} lines={lines([null, [12.93, 13.7], [12.93, 8.87, 8.6], [12.93, 9.66, 9.53]])} />
+      </div>
+    </ChartFigure>
   )
 }
 
-function H({ id, children }: { id: string; children: ReactNode }) {
-  return <h2 id={id} className="mt-16 scroll-mt-32 lg:scroll-mt-24 text-3xl font-semibold tracking-tight text-foreground md:text-4xl [text-wrap:balance]">{children}</h2>
-}
-const Sub = ({ children }: { children: ReactNode }) => <h3 className="mt-12 text-xl font-semibold tracking-tight text-foreground md:text-2xl">{children}</h3>
-const P = ({ children }: { children: ReactNode }) => <p className="mt-5 text-lg leading-relaxed text-foreground/90">{children}</p>
-
-export function ZhTwStory() {
+export function ZhTwPaper() {
   const { language } = useLanguage()
   const zh = language === "zh"
   const b = (en: ReactNode, z: ReactNode) => (zh ? z : en)
-  const out = (href: string, en: string, z: string, main = false) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center justify-center gap-1.5 rounded-lg px-5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${main ? "bg-[#8c52ff] text-white hover:bg-foreground hover:text-background" : "bg-[#ebebee] text-foreground hover:bg-foreground hover:text-background dark:bg-[#303030]"}`}>
-      {b(en, z)}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-    </a>
-  )
-  const read = "mx-auto max-w-[44rem]"
   return (
-    <article className="pb-20 pt-28 md:pb-28 md:pt-36">
-      <div className="container max-w-6xl px-4 md:px-6">
-        <header className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold text-primary-dark dark:text-primary-light">{b("TECXMATE Research · December 2026", "TECXMATE 研究 · 2026 年 12 月")}</p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl [text-wrap:balance]">
-            <span className="flex items-center justify-center gap-[0.35em] whitespace-nowrap max-sm:text-[2rem]">
-              {/* The model's own mark, as in the announcement (Niko, 2026-12-28). It is white, so it stands on the brand purple. */}
-              <span className="inline-flex h-[1.35em] w-[1.35em] shrink-0 items-center justify-center rounded-[0.3em] bg-[#7c3aed]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/products/voicetecx-mark.svg" alt="" width={64} height={64} className="h-[1.1em] w-[1.1em]" />
-              </span>
-              VoiceTecx-zh-TW
-            </span>
-          </h1>
-          <p className="mt-5 text-2xl font-semibold tracking-tight text-foreground md:text-3xl [text-wrap:balance]">{b("Speech-to-text model for Taiwan Mandarin", "臺灣華語語音轉文字模型")}</p>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">
-            {b(
-              `A decoder-only LoRA fine-tune of MediaTek Breeze-ASR-25 that writes the words and Taiwan-style punctuation in one pass. It runs in the ${APP.name} app.`,
-              `以聯發科 Breeze-ASR-25 為基礎，只在解碼器上進行 LoRA 微調，一次辨識就寫出文字與臺灣慣用標點。${APP.name} App 使用的就是這套模型。`,
-            )}
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-            {out(PAPER.pdf, "Read the paper (PDF)", "閱讀論文（PDF）", true)}
-            {out(PAPER.page, "Publication page", "論文發表頁")}
-            {out(PAPER.code, "Code and results", "程式碼與結果")}
-          </div>
-          <p className="mt-4 text-sm text-muted-foreground">{b("By ", "作者：")}<a className="underline underline-offset-2 hover:text-foreground" href={PAPER.orcid} target="_blank" rel="noopener noreferrer">{b("Hoang-Phuong Doan", "段皇方")}</a>{b(". Preprint. DOI", "。預印本。DOI")} {DOI}</p>
-        </header>
-
-        <GraphicalAbstract zh={zh} />
-
-        <div className="mt-10 lg:mt-16 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
-          <Contents zh={zh} />
-          <div className="min-w-0 [&>div:first-child>h2:first-child]:mt-10 lg:[&>div:first-child>h2:first-child]:mt-0">
-        <div className={read}>
-          <H id="abstract">{b("Abstract", "摘要")}</H>
+    <PaperPage
+      paper={PAPER}
+      lead={b(
+        `A decoder-only LoRA fine-tune of MediaTek Breeze-ASR-25 that writes the words and Taiwan-style punctuation in one pass. It runs in the ${APP.name} app.`,
+        `以聯發科 Breeze-ASR-25 為基礎，只在解碼器上進行 LoRA 微調，一次辨識就寫出文字與臺灣慣用標點。${APP.name} App 使用的就是這套模型。`,
+      )}
+      graphicalAbstract={<GraphicalAbstract zh={zh} />}
+      product={{
+        title: b("Try it on your Mac", "在你的 Mac 上試試看"),
+        line: b(`${APP.name} types what you say in any app, on your own computer.`, `${APP.name} 在你自己的電腦上，把你說的話打進任何 App。`),
+        links: [
+          { href: APP.href, label: b(`See the ${APP.name} app`, `看 ${APP.name} App`) },
+          { href: "/research/voicetecx", label: b("All our test results", "所有測試結果") },
+        ],
+      }}
+      sections={{
+        abstract: (
+          <>
           <P>{b(
             <>MediaTek Research&rsquo;s <a className={A} href="https://huggingface.co/MediaTek-Research/Breeze-ASR-25" target="_blank" rel="noopener noreferrer">Breeze-ASR-25</a>, fine-tuned from OpenAI Whisper large-v2, recognizes Taiwan Mandarin and Mandarin–English code-switching more accurately than general-purpose Whisper models, but it writes almost no punctuation in Chinese. VoiceTecx-zh-TW teaches it Taiwan-style punctuation by training low-rank adapters (LoRA) on the decoder only, on 43.9 hours of public and synthetic speech.</>,
             <>聯發創新基地的 <a className={A} href="https://huggingface.co/MediaTek-Research/Breeze-ASR-25" target="_blank" rel="noopener noreferrer">Breeze-ASR-25</a> 由 OpenAI Whisper large-v2 微調而來，辨識臺灣華語與中英夾雜語音比一般 Whisper 模型準確，但中文輸出幾乎沒有標點。VoiceTecx-zh-TW 只在解碼器（decoder）上訓練低秩適應（LoRA）層，以 43.9 小時的公開語音與合成語音，讓模型學會臺灣慣用的標點。</>,
@@ -362,8 +271,10 @@ export function ZhTwStory() {
             "Punctuation F1 rises from 1 to 84 on FLEURS Mandarin and from 3 to 86 on the author's voice. A paired bootstrap finds no significant difference in word accuracy from Breeze-ASR-25 on any Mandarin test outside the training domain (p > 0.14). The gain in punctuation F1 is significant on every test with punctuated references (p < 0.001). One model file of 1.7 GB takes the place of three with 2.8 GB in total.",
             "標點 F1 在 FLEURS 華語測試上由 1 提高到 84，在作者本人的錄音上由 3 提高到 86。成對拔靴法（paired bootstrap）檢定顯示，在訓練領域以外的所有華語測試中，字詞正確率與 Breeze-ASR-25 沒有顯著差異（p > 0.14）；在參考文本含標點的所有測試中，標點 F1 的提升都達顯著（p < 0.001）。原本合計 2.8 GB 的三個模型檔，由一個 1.7 GB 的檔案取代。",
           )}</P>
-
-          <H id="motivation">{b("1. Motivation", "1. 研究動機")}</H>
+          </>
+        ),
+        motivation: (
+          <>
           <P>{b(
             "On one native speaker's read speech, Breeze-ASR-25 makes 22% fewer character errors than Whisper large-v3-turbo (CER 7.2% against 9.2%). Its raw punctuation F1 on the same speaker is 9 out of 100. In English, Breeze-ASR-25 punctuates as Whisper does (F1 82), so the missing Chinese marks most likely come from the unpunctuated Chinese transcripts it was fine-tuned on.",
             "在一位母語者的朗讀錄音上，Breeze-ASR-25 的字元錯誤比 Whisper large-v3-turbo 少 22%（CER 7.2% 比 9.2%），但同一批錄音的原始標點 F1 只有 9 分（滿分 100）。它的英文標點與 Whisper 相當（F1 82），因此中文缺少標點，很可能是因為微調時使用的中文文本本身沒有標點。",
@@ -372,13 +283,14 @@ export function ZhTwStory() {
             "The app solved this with a pipeline of three models: Breeze-ASR-25 for the characters, Whisper large-v3-turbo on the same audio for the marks, an alignment step that merges them, and a small text model for the marks Whisper missed. That costs a second decoding pass for every utterance, 2.8 GB of files and about 1 GB more memory. The research question is whether the recognizer can learn the marks itself and keep its words.",
             "App 原本以三套模型的流程解決：Breeze-ASR-25 負責文字，Whisper large-v3-turbo 辨識同一段錄音以取得標點，再經對齊合併，最後由一套小型文字模型補上 Whisper 遺漏的標點。代價是每句話要多解碼一次、模型檔共 2.8 GB，記憶體也多用約 1 GB。本研究要探討的是：語音模型能否自己學會標點，同時保持原有的字詞正確率。",
           )}</P>
-
-          <H id="data">{b("2. Training data", "2. 訓練資料")}</H>
+          </>
+        ),
+        data: (
+          <>
           <P>{b(
             "All training audio is public or generated by us. No recordings from the app's users are used. Clips are joined into windows of one to six clips from one speaker, up to 28 seconds long, with 0.3 to 0.8 seconds of silence between them, so that the model learns where one sentence ends and the next begins.",
             "訓練語音全部來自公開資料或由我們合成，沒有使用任何 App 使用者的錄音。同一位說話者的一到六段錄音會接成一個訓練視窗，最長 28 秒，段落之間留 0.3 到 0.8 秒的靜音，讓模型學會一句話在哪裡結束、下一句從哪裡開始。",
           )}</P>
-        </div>
         <Table
           head={[b("Source", "來源"), b("Content", "內容"), b("Hours", "時數"), b("Punctuation target", "標點依據")]}
           text
@@ -390,19 +302,19 @@ export function ZhTwStory() {
           ]}
           note={b("Training windows of run 4, the released model: 43.9 hours. At least 20% of the windows are English or mixed speech.", "第 4 次訓練（發布的模型）所用的訓練視窗，共 43.9 小時。至少 20% 的視窗是英文或中英夾雜。")}
         />
-        <div className={read}>
           <List items={[
             [b("Filter for synthetic speech.", "合成語音篩選。"), b("A clip is kept only if Breeze-ASR-25 transcribes it with a CER of 8% or less against its text. This left 2,086 of 5,881 clips.", "Breeze-ASR-25 辨識結果與原句的 CER 在 8% 以下才保留，5,881 段中留下 2,086 段。")],
             [b("Common Voice targets.", "Common Voice 標點。"), b("Speakers do not always read a prompt exactly. The words of Breeze-ASR-25 are kept, the marks of the prompt are aligned onto them, and clips that differ by more than 10% are dropped.", "說話者不一定完全照稿朗讀，所以文字採用 Breeze-ASR-25 的結果，再把文本的標點對齊上去；兩者差異超過 10% 的錄音不採用。")],
             [b("Hold-out.", "測試資料隔離。"), b("Training text that shares a 10-character Chinese span with a test sentence is dropped, and 3% of the speakers of each source form a development set. The one exception is the later CV16 500 sample: other speakers read most of its sentences in training. On its 105 clips with unseen sentences, the gap is similar (MER 10.1 against 10.7).", "只要與測試句有連續 10 個中文字相同，該訓練文本就會刪除；每個來源保留 3% 的說話者作為開發集。唯一的例外是後來加入的 CV16 500：其中多數句子，訓練資料裡有其他人讀過。只看句子從未出現的 105 段，差距相近（MER 10.1 比 10.7）。")],
           ]} />
-
-          <H id="method">{b("3. Method", "3. 方法")}</H>
+          </>
+        ),
+        method: (
+          <>
           <P>{b(
             "Punctuation is a decision about which tokens to write, and the encoder already represents the audio well. So only the decoder is changed. LoRA adapters are added to the query, key, value and output projections of its self-attention and cross-attention, and to both feed-forward layers. All other weights stay frozen, which also limits how far the model can drift from the words it already knows.",
             "標點取決於要寫出哪些 token，而編碼器（encoder）原本就能充分表示聲音，因此只調整解碼器。LoRA 層加在自注意力與交叉注意力的 query、key、value、output 投影，以及兩個前饋層；其餘權重全部凍結，也藉此限制模型偏離原本已學會的文字。",
           )}</P>
-        </div>
         <Table
           head={[b("Setting", "設定"), b("Value", "數值")]}
           text
@@ -417,7 +329,6 @@ export function ZhTwStory() {
           ]}
           note={b("After training, the adapters are merged into the base weights, and the model is converted to ggml for whisper.cpp. The app loads the 8-bit file (q8_0).", "訓練後將 LoRA 層併入基礎權重，再轉成 whisper.cpp 使用的 ggml 格式。App 載入的是 8 位元版本（q8_0）。")}
         />
-        <div className={read}>
           <P>{b(
             "Half of the training windows carry the app's decoding prompt and half carry none, so the model works both ways. Because the encoder is frozen, its output can be computed once for each window and cached, about 3.8 MB a window, and an epoch then runs only the decoder.",
             "訓練視窗有一半帶有 App 的解碼提示詞，一半沒有，兩種情況模型都能使用。由於編碼器凍結，每個視窗的編碼結果只需計算一次並存成快取（約 3.8 MB），之後每個 epoch 只需執行解碼器。",
@@ -427,15 +338,12 @@ export function ZhTwStory() {
             "Every run learned punctuation within its first epoch. The rise in development CER decided when to stop. Run 2, without mixed speech, sometimes translated a code-switched sentence into one language, so run 3 added 8.0 hours of code-switched speech. Run 3 then wrote amounts in Chinese characters, so run 4 dropped the 126 utterances with such numbers and halved the weight of the rest. Run 4 after its first epoch is VoiceTecx-zh-TW.",
             "每次訓練都在第一個 epoch 內學會標點，何時停止則由開發集 CER 的上升幅度決定。第 2 次訓練沒有中英夾雜語音，模型有時會把夾雜的句子整句翻成單一語言，因此第 3 次加入 8.0 小時的夾雜語音。第 3 次改用中文數字寫金額，因此第 4 次刪去 126 句含這類數字的語音，其餘權重減半。第 4 次訓練的第一個 epoch 即為 VoiceTecx-zh-TW。",
           )}</P>
-        </div>
-        <Figure src="/research/zh-tw-fig4.webp" w={2065} h={1642} alt={zh ? "四次訓練的損失、開發集標點 F1、開發集 CER 上升幅度與中英夾雜錯誤率" : "Training loss, development punctuation F1, development CER rise and code-switched error rate of the four runs"}>
-          {b("Training of all four runs (Fig. 4 of the paper). Epoch 0 is Breeze-ASR-25. The development sets differ between the runs, so CER is shown as the rise over Breeze-ASR-25 on the same windows.", "四次訓練的過程（論文圖 4）。epoch 0 為 Breeze-ASR-25。各次的開發集不同，因此 CER 以相對於 Breeze-ASR-25 在相同視窗上的上升幅度表示。")}
-        </Figure>
-
-        <div className={read}>
-          <H id="setup">{b("4. Evaluation setup", "4. 評估設定")}</H>
+        <Fig4 zh={zh} />
+          </>
+        ),
+        setup: (
+          <>
           <P>{b("One script scores every system under the same rules. No test speaker appears in the training data.", "所有系統都由同一支程式、以同一套規則計分。測試的說話者都沒有出現在訓練資料中。")}</P>
-        </div>
         <Table
           head={[b("Test set", "測試集"), b("Speech", "語音"), b("Size", "數量")]}
           text
@@ -449,31 +357,25 @@ export function ZhTwStory() {
           ]}
           note={b("Run on an Apple M5 MacBook Pro with 16 GB of memory, except CV 300, which ran on the RTX 3090 for our model.", "於 Apple M5 MacBook Pro（16 GB 記憶體）上執行；CV 300 中我們的模型則在 RTX 3090 上執行。")}
         />
-        <div className={read}>
           <List items={[
             ["CER, WER, MER.", b("Character error rate for Chinese, word error rate for English, and mixed error rate, which counts each Chinese character and each English word as one unit.", "中文用字元錯誤率（CER），英文用詞錯誤率（WER）；混合錯誤率（MER）把每個中文字和每個英文字各算一個單位。")],
             [b("Punctuation F1.", "標點 F1。"), b("The harmonic mean of precision and recall over ，。、？！；：, matched by position after the characters are aligned. From 0 to 100.", "先對齊文字，再依位置比對 ，。、？！；：，取精確率與召回率的調和平均，範圍 0 到 100。")],
             [b("Significance.", "顯著性。"), b("A paired bootstrap resamples the outputs of both systems on the same clips 10,000 times, for a 95% interval and a two-sided p-value.", "以成對拔靴法，將兩套系統在相同錄音上的輸出重複抽樣 10,000 次，得到 95% 信賴區間與雙尾 p 值。")],
           ]} />
-
-          <H id="results">{b("5. Results", "5. 結果")}</H>
+          </>
+        ),
+        results: (
+          <>
           <Sub>{b("5.1 Accuracy and punctuation", "5.1 字詞正確率與標點")}</Sub>
           <P>{b(
             "On read speech, VoiceTecx-zh-TW made the fewest errors of the systems in the figure: CER 4.9% on CV 300, against 6.0% for the pipeline of Breeze and Whisper. On FLEURS without a prompt it reached a punctuation F1 of 84, against 1 for Breeze-ASR-25 and 10 for Whisper large-v3-turbo. The full pipeline of three models is 2 points higher there (86). On the author's voice, after the app's text layer, the pipeline makes slightly fewer errors (7.2% against 7.7%), and both reach 84 in punctuation.",
             "在朗讀語音上，VoiceTecx-zh-TW 是圖中錯誤最少的系統：CV 300 的 CER 為 4.9%，Breeze 加 Whisper 的流程為 6.0%。在不加提示詞的 FLEURS 上，標點 F1 為 84，Breeze-ASR-25 為 1，Whisper large-v3-turbo 為 10；完整的三模型流程則高 2 分（86）。在作者本人的錄音上，經過 App 的文字處理後，三模型流程的錯誤略少（7.2% 比 7.7%），兩者的標點同為 84。",
           )}</P>
-        </div>
-        <Figure src="/research/zh-tw-fig1.webp" w={2110} h={1936} alt={zh ? "七套系統在中文測試集上的錯誤率與標點 F1" : "Error rates and punctuation F1 of seven systems on the Chinese test sets"}>
-          {b("Chinese test sets (Fig. 1 of the paper). † In-domain for VoiceTecx-zh-TW. ‡ CV 300 cannot measure punctuation, because 267 of its 300 references hold no mark.", "中文測試集（論文圖 1）。† 對 VoiceTecx-zh-TW 屬於訓練領域內。‡ CV 300 的 300 句參考文本有 267 句沒有標點，因此無法用來評估標點。")}
-        </Figure>
-        <Figure src="/research/zh-tw-fig2.webp" w={2150} h={1480} alt={zh ? "FLEURS 上的正確率與標點 F1，圓的面積代表模型大小" : "Accuracy against punctuation F1 on FLEURS, with circle area showing model size"}>
-          {b("Accuracy (100 − MER) and punctuation F1 on FLEURS (Fig. 2 of the paper). Accuracy gaps under one point lie inside the 95% intervals. Without the prompt, the marks of Breeze-ASR-25 and Whisper almost disappear, and those of VoiceTecx-zh-TW stay (83.9).", "FLEURS 上的正確率（100 − MER）與標點 F1（論文圖 2）。1 個百分點以內的正確率差距都落在 95% 信賴區間內。不加提示詞時，Breeze-ASR-25 與 Whisper 幾乎不寫標點，VoiceTecx-zh-TW 則維持 83.9。")}
-        </Figure>
+        <Fig1 zh={zh} />
+        <Fig2 zh={zh} />
 
-        <div className={read}>
           <Sub>{b("5.2 Significance against Breeze-ASR-25", "5.2 與 Breeze-ASR-25 的顯著性檢定")}</Sub>
           <P>{b("The aim was to change the punctuation and keep the words. On every Mandarin test outside the training domain, the difference in error rate is not significant.", "本研究的目標是改變標點、保留文字。在訓練領域以外的所有華語測試中，錯誤率的差異都不顯著。")}</P>
-        </div>
         <Table
           head={[b("Test", "測試"), b("Error rate difference (points)", "錯誤率差異（百分點）"), "p"]}
           rows={[
@@ -488,13 +390,11 @@ export function ZhTwStory() {
           note={b("VoiceTecx-zh-TW minus Breeze-ASR-25, raw outputs; a negative number means fewer errors for VoiceTecx-zh-TW.", "VoiceTecx-zh-TW 減 Breeze-ASR-25，原始輸出；負值代表 VoiceTecx-zh-TW 的錯誤較少。")}
         />
 
-        <div className={read}>
           <Sub>{b("5.3 Punctuation by mark", "5.3 各標點符號的表現")}</Sub>
           <P>{b(
             "The comma and the full stop make up 90% of the marks in FLEURS. VoiceTecx-zh-TW is careful with the full stop: 95% of those it writes are correct, but it finds fewer of them, because it often joins two sentences with a comma. It finds more of the enumeration commas (、) than the pipeline. When any mark at the right place counts, its pooled F1 rises from 82.4 to 91.3, so about half of its errors are the wrong mark at the right place.",
             "FLEURS 的標點有 90% 是逗號與句號。VoiceTecx-zh-TW 用句號較謹慎：寫出的句號有 95% 正確，但找到的較少，因為它常以逗號連接兩句話。它找到的頓號則比兩模型流程多。若只要求位置正確、不論符號，整體 F1 由 82.4 提高到 91.3，可見約有一半的錯誤是位置對、符號不對。",
           )}</P>
-        </div>
         <Table
           head={[b("Mark", "符號"), b("In references", "參考文本數量"), b("Pipeline P / R", "兩模型流程 P / R"), "VoiceTecx P / R"]}
           rows={[
@@ -505,13 +405,11 @@ export function ZhTwStory() {
           note={b("Precision (P) and recall (R) in %, FLEURS with the app's prompt. Pipeline: Breeze-ASR-25 + Whisper large-v3-turbo. The other marks are too rare here to judge: neither system wrote a semicolon correctly, and there is only one question.", "精確率（P）與召回率（R），單位 %，FLEURS 加 App 提示詞。兩模型流程為 Breeze-ASR-25 加 Whisper large-v3-turbo。其他符號數量太少，無法判斷：兩者都沒有寫對分號，問句也只有一句。")}
         />
 
-        <div className={read}>
           <Sub>{b("5.4 English and mixed speech", "5.4 英文與中英夾雜")}</Sub>
           <P>{b(
             "This test checks whether fine-tuning made the model forget what it knew. On real lectures, the English words are as accurate as before within the intervals. On English read speech, the model is slightly better than the one it started from.",
             "這項測試檢查微調是否讓模型忘記原有能力。在真實課程錄音中，英文字的正確率與原本相近，落在信賴區間內；在英文朗讀上，則略優於原本的模型。",
           )}</P>
-        </div>
         <Table
           head={[b("System", "系統"), b("English, WER", "英文 WER"), b("Lectures, MER", "課程 MER"), b("English words in lectures, WER", "課程中英文字 WER")]}
           rows={[
@@ -522,10 +420,8 @@ export function ZhTwStory() {
           note={b("In %, lower is better. FLEURS en_us, 350 clips; ML2021, 500 clips. * Whisper large-v3-turbo alone, as the app uses it for English.", "單位 %，越低越好。FLEURS en_us 350 段；ML2021 500 段。＊只用 Whisper large-v3-turbo，與 App 處理英文的方式相同。")}
         />
 
-        <div className={read}>
           <Sub>{b("5.5 Size and speed", "5.5 大小與速度")}</Sub>
           <P>{b("The single model needs about 1 GB less memory. The wait is about the same, because the pipeline runs its two recognizers side by side.", "單一模型少用約 1 GB 記憶體。等待時間相近，因為原本的流程是兩套語音模型同時執行。")}</P>
-        </div>
         <Table
           head={[b("System", "系統"), b("Files", "檔案"), b("Memory", "記憶體"), b("Wait, median", "等待時間中位數")]}
           rows={[
@@ -536,9 +432,7 @@ export function ZhTwStory() {
           note={b("Apple M5 MacBook Pro, 16 GB, on battery in Low Power Mode, 25 sentences. A 5-bit version of 1.1 GB scores the same within the 95% intervals.", "Apple M5 MacBook Pro（16 GB），使用電池並開啟低耗電模式，25 句。另有 1.1 GB 的 5 位元版本，分數在 95% 信賴區間內相同。")}
         />
 
-        <div className={read}>
           <Sub>{b("5.6 Error analysis", "5.6 錯誤分析")}</Sub>
-        </div>
         <Table
           head={[b("Case", "類型"), b("Reference", "參考文本"), "VoiceTecx-zh-TW", b("Pipeline", "兩模型流程")]}
           text
@@ -549,7 +443,6 @@ export function ZhTwStory() {
           ]}
           note={b("Examples from FLEURS, both with the app's prompt.", "FLEURS 的實例，兩者都使用 App 提示詞。")}
         />
-        <div className={read}>
           <P>{b(
             "Fine-tuning did not make the model less stable. Clips with output that is empty, far too short, far too long or repeated numbered 2 of 349 on FLEURS, 4 of 500 on CV16 500 and 2 of 500 on the lectures, against 1, 5 and 1 for Breeze-ASR-25.",
             "微調沒有讓模型變得不穩定。輸出空白、過短、過長或重複的錄音，在 FLEURS 349 段中有 2 段、CV16 500 有 4 段、課程錄音 500 段中有 2 段；Breeze-ASR-25 分別是 1、5、1 段。",
@@ -560,19 +453,19 @@ export function ZhTwStory() {
             "Nine more open models ran on the same clips. The ML2021 lectures are the closest of our public tests to how people in Taiwan speak at work: spontaneous, with English inside Mandarin sentences. VoiceTecx-zh-TW is among the most accurate we tested there. No model was significantly more accurate, and seven of the nine made significantly more errors (p < 0.001), with 35 to 68% of the English words wrong, against 20.8%.",
             "另外九套開放模型以相同錄音測試。在我們使用的公開測試中，ML2021 課程錄音最接近臺灣人工作時的說話方式：自然口語，中文句子裡夾著英文。VoiceTecx-zh-TW 在這項測試中名列前茅：沒有模型顯著比它準確，九套中有七套的錯誤顯著較多（p < 0.001），英文字錯誤率為 35% 到 68%，VoiceTecx-zh-TW 為 20.8%。",
           )}</P>
-        </div>
         <Table
           head={[b("Model", "模型"), b("ML2021 lectures, MER (%)", "ML2021 課程 MER（%）")]}
           rows={LECTURES.map((x) => ({ ours: x.ours, cells: [x.near ? `${x.name} *` : x.name, x.errors] }))}
           note={b("Lower is better. 500 clips, one lecturer, each model in its better setting, with or without the app's prompt. The differences among the first four are not significant against VoiceTecx-zh-TW. * Trained on recordings of the same course.", "越低越好。500 段錄音，同一位講者；每套模型取較好的設定，用或不用 App 的提示詞。前四名與 VoiceTecx-zh-TW 的差異都不顯著。＊訓練時用過同一門課的錄音。")}
         />
-        <div className={read}>
           <P>{b(
             "On read Common Voice speech, four models were significantly more accurate: Qwen3-ASR 1.7B (by 1.90 points), TEA-ASR-1.1 (2.40) and the two helioslm models (1.10 and 1.13). That test is in-domain for TEA-ASR and likely for helioslm. On the author's voice, none of the nine was more accurate in words, and Qwen3-ASR 1.7B wrote better punctuation (F1 92 against 86).",
             "在 Common Voice 朗讀語音上，有四套模型顯著較準確：Qwen3-ASR 1.7B（少 1.90 個百分點）、TEA-ASR-1.1（2.40），以及兩套 helioslm 模型（1.10 與 1.13）。這項測試對 TEA-ASR 屬於訓練領域內，對 helioslm 也很可能是。在作者本人的錄音上，九套模型的字詞都沒有更準確，但 Qwen3-ASR 1.7B 的標點較好（F1 92 比 86）。",
           )}</P>
-
-          <H id="limitations">{b("6. Limitations", "6. 限制")}</H>
+          </>
+        ),
+        limitations: (
+          <>
           <List items={[
             [b("One speaker for dictation.", "聽寫只有一位說話者。"), b("The everyday-dictation figures come from one adult male speaker and 30 sentences.", "日常聽寫的數字來自一位成年男性、30 句話。")],
             [b("Synthetic training speech.", "合成訓練語音。"), b("7.7 of the 43.9 hours are synthetic, and synthetic voices pause more regularly than people do.", "43.9 小時中有 7.7 小時是合成語音，而合成語音的停頓比真人規律。")],
@@ -581,46 +474,28 @@ export function ZhTwStory() {
             [b("Short windows.", "視窗較短。"), b("Windows are at most 28 seconds. Long dictation and meetings are not tested.", "訓練視窗最長 28 秒，沒有測試長時間聽寫與會議。")],
             [b("Not measured.", "尚未測試。"), b("Noisy rooms, far microphones, children's and older voices, regional accents, Taiwanese Hokkien, and Macs other than the M5.", "吵雜環境、遠距離麥克風、兒童與長者的聲音、各地口音、台語，以及 M5 以外的 Mac。")],
           ]} />
-
-          <H id="future">{b("7. Future work", "7. 未來研究")}</H>
+          </>
+        ),
+        future: (
+          <>
           <P>{b(
             "The next steps are more speakers, ages and accents with spontaneous dictation, a larger share of real speech in training, the same decoder-only recipe for number style and for Taiwanese Hokkien, and a smaller distilled model for devices with less memory.",
             "後續方向包括：加入更多說話者、年齡層與口音的自然聽寫；提高真實語音在訓練資料中的比例；將只訓練解碼器的方法用於數字寫法與台語；以及蒸餾出較小的模型，供記憶體較少的裝置使用。",
           )}</P>
-
-          <H id="release">{b("8. Release and reproducibility", "8. 發布與可重現性")}</H>
-          <dl className="mt-6 divide-y divide-border border-y border-border text-base">
-            {([
-              [b("Paper", "論文"), <><a className={A} href={PAPER.pdf} target="_blank" rel="noopener noreferrer">PDF</a>{b(" or the ", "，或")}<a className={A} href={PAPER.page} target="_blank" rel="noopener noreferrer">{b("publication page on Zenodo", "Zenodo 發表頁")}</a>{b(". Free to share under CC BY 4.0. It uses the app's earlier name, SkyTecx.", "。採 CC BY 4.0 授權，可自由分享。文中的 App 使用舊名 SkyTecx。")}</>],
+          </>
+        ),
+        release: (
+          <>
+        <Facts rows={[
+              [b("Paper", "論文"), <><a className={A} href={PAPER.pdf} target="_blank" rel="noopener noreferrer">PDF</a>{b(" or the ", "，或")}<a className={A} href={doiUrl(PAPER.allVersions ?? PAPER.doi)} target="_blank" rel="noopener noreferrer">{b("publication page on Zenodo", "Zenodo 發表頁")}</a>{b(". Free to share under CC BY 4.0. It uses the app's earlier name, SkyTecx.", "。採 CC BY 4.0 授權，可自由分享。文中的 App 使用舊名 SkyTecx。")}</>],
               [b("Code and results", "程式碼與結果"), <><a className={A} href={PAPER.code} target="_blank" rel="noopener noreferrer">tecxmate/voicetecx-paper</a>{b(": the scoring script and what each system wrote on the public tests, so you can check our numbers. Apache 2.0.", "：計分程式，以及各系統在公開測試上的輸出，你可以自己驗證數字。Apache 2.0 授權。")}</>],
               [b("Test sets", "測試資料"), <ul key="d" className="space-y-2">{DATA.map((d) => <li key={d.name}><a className={A} href={d.href} target="_blank" rel="noopener noreferrer">{d.name}</a><span className="block text-sm text-muted-foreground sm:inline"> {zh ? d.what.zh : d.what.en}</span></li>)}</ul>],
               [b("Model", "模型"), b(`It runs in the ${APP.name} app. The weights are not public; the author provides them for research on request.`, `已用在 ${APP.name} App 中。模型權重沒有公開，研究用途可向作者索取。`)],
-            ] as [ReactNode, ReactNode][]).map(([k, v], i) => (
-              <div key={i} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <dt className="font-semibold text-foreground">{k}</dt><dd className="leading-relaxed text-foreground/90">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            {b("With thanks to MediaTek Research for Breeze-ASR-25 and BreezyVoice, the volunteers of Mozilla Common Voice, the authors of FLEURS, and GPUtw for the training machine.", "感謝聯發創新基地公開 Breeze-ASR-25 與 BreezyVoice、Mozilla Common Voice 的志工、FLEURS 的作者，以及提供訓練主機的 GPUtw。")}
-          </p>
-
-          <H id="citation">{b("Citation", "引用格式")}</H>
-          <p className="mt-5 text-lg leading-relaxed text-foreground/90 [overflow-wrap:anywhere]" lang="en">{CITATION}</p>
-          <pre className="mt-5 overflow-x-auto bg-panel px-5 py-4 font-mono text-[13px] leading-relaxed text-foreground" tabIndex={0}>{BIBTEX}</pre>
-
-          <div className="mt-16 bg-panel p-6 text-center md:p-8">
-            <p className="text-2xl font-semibold tracking-tight text-foreground">{b("Try it on your Mac", "在你的 Mac 上試試看")}</p>
-            <p className="mt-2 text-base text-muted-foreground">{b(`${APP.name} types what you say in any app, on your own computer.`, `${APP.name} 在你自己的電腦上，把你說的話打進任何 App。`)}</p>
-            <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <Link href={APP.href} className={A}>{b(`See the ${APP.name} app`, `看 ${APP.name} App`)}</Link>
-              <Link href="/research/voicetecx" className={A}>{b("All our test results", "所有測試結果")}</Link>
-            </p>
-          </div>
-        </div>
-          </div>
-        </div>
-      </div>
-    </article>
+            ]} />
+        <Thanks>{b("With thanks to MediaTek Research for Breeze-ASR-25 and BreezyVoice, the volunteers of Mozilla Common Voice, the authors of FLEURS, and GPUtw for the training machine.", "感謝聯發創新基地公開 Breeze-ASR-25 與 BreezyVoice、Mozilla Common Voice 的志工、FLEURS 的作者，以及提供訓練主機的 GPUtw。")}</Thanks>
+          </>
+        ),
+      }}
+    />
   )
 }

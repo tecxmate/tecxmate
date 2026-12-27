@@ -840,6 +840,9 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 
 /* The VoiceTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
    reduced motion, it is one ordinary screen and the scenes are a list under it. */
+/* the grey bars and dots of the charts on research pages (components/research-charts.tsx) */
+:root { --chart-rest: #c9c9cf; --chart-rest-dot: #77777e; }
+.dark { --chart-rest: #5c5c63; --chart-rest-dot: #a3a3ab; }
 .sky-road { height: var(--sky-road); }
 /* The scenes: each fills the whole window (Niko, 2026-12-27: "put the whole thing in full screen and find a place for the
    text"). The email's window steps aside to the right of --l and below --t; the photos have free room on the left. */
