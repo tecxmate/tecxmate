@@ -170,8 +170,8 @@
           },
           {
             "label": {
-              "en": "Place names, sound-alikes, industry words",
-              "zh": "地名、同音字、專業詞庫"
+              "en": "Place names, sound-alikes, your own words",
+              "zh": "地名、同音字、自己的常用詞"
             },
             "left": {
               "en": "Yes",

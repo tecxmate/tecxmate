@@ -28,7 +28,7 @@ const SCENES: { key: SkySceneKey; title: Key; text: Key; note?: Key }[] = [
   { key: "mail", title: "sky_s1_t", text: "sky_s1_d", note: "vt_fn_any_t" }, // first: it is on the opening's laptop
   { key: "meet", title: "sky_s2_t", text: "sky_s2_d", note: "sky_soon" }, // not in the released app yet
   { key: "offline", title: "sky_s3_t", text: "sky_s3_d" },
-  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d", note: "sky_prem" },
+  { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d", note: "sky_prem_later" },
 ]
 
 // Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then VoiceTecx.

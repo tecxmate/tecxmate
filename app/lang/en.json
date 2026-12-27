@@ -738,7 +738,9 @@
   "skp_t_later": "Announced soon",
   "skp_t_history": "History, kept on your computer",
   "skp_t_hook": "Coding agent connection",
-  "sky_prem": "Premium",
   "sky_ov_t": "Overall",
-  "sky_ov_s": "The average of character accuracy and punctuation, out of 100"
+  "sky_ov_s": "The average of character accuracy and punctuation, out of 100",
+  "sky_later": "Coming later",
+  "sky_prem_later": "Premium, coming later",
+  "skp_keep": "If you already use the coding agent connection or professional vocabularies, you keep them until Premium opens."
 }

@@ -2,11 +2,15 @@
 
 VoiceTecx was also distributed as SkyTecx from December 2026 until version 1.0.12.
 
-Effective 19 January 2027 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
+Effective 12 January 2027 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
 
 ## 1. Free use
 Voice typing in VoiceTecx, with speech recognised on your own computer, is free and has no limit on minutes. This
-stays so when paid plans are offered. Transcribing audio files and the word lists are also free at present.
+stays so when paid plans are offered. Transcribing audio files, voice commands, your own word list and your History
+are also free at present. The professional word lists and the connection to coding agents are Premium features: from
+version 1.0.12 they are not offered to new users of the free app. If one of them is turned on in your app when you
+update to version 1.0.12, you keep that feature free until Premium opens; we will tell you at least 30 days before
+that, in the app and on our website.
 Nothing is on sale yet. Paid plans, when they come, will add features; we will announce them at least 30 days ahead
 in the app and on our website, and what is free at that point will be stated there. We may change these terms
 later as section 11 (changes) describes, with at least 30 days' notice; a change does not take away what you have already paid for. Older versions of the

@@ -1,8 +1,8 @@
 # VoiceTecx 隱私權政策
 
-生效日期：2027 年 1 月 19 日・TECXMATE COMPANY LIMITED（越南公司，稅號 0319431089，地址：Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam）
+生效日期：2027 年 1 月 12 日・TECXMATE COMPANY LIMITED（越南公司，稅號 0319431089，地址：Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam）
 
-VoiceTecx 在**您自己的電腦上**把語音轉成文字，也讓您用說的跟自己選擇的 AI 助理溝通。本頁說明 App、Premium 候補名單與我們的商店如何處理您的資料。VoiceTecx 原名 VoiceTecx；VoiceTecx 現為其語音模型的名稱。
+VoiceTecx 在**您自己的電腦上**把語音轉成文字，也讓您用說的跟自己選擇的 AI 助理溝通。本頁說明 App、Premium 候補名單與我們的商店如何處理您的資料。VoiceTecx 曾於 2026 年 12 月起至 1.0.12 版推出前，以 SkyTecx 之名發行。
 
 第一至三節說明 Mac 版。Windows 版為測試版：同樣在電腦本機把語音轉成文字，第一次使用時會從網路下載語音模型。
 

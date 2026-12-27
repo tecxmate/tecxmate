@@ -92,14 +92,14 @@ function NotifyBox() {
  * tecxmate/voicetecx business/PRICES.md: what is free today stays free, Premium adds meetings. This page goes live with the version that has no limit.
  * Not public, so not here: the number of Macs, summaries, trial meetings.
  */
-const PLAN: { row: Key; free: Key | boolean; premium: Key | boolean; soon?: boolean }[] = [
+const PLAN: { row: Key; free: Key | boolean; premium: Key | boolean; soon?: Key }[] = [
   { row: "skp_t_typing", free: "skp_t_nolimit", premium: "skp_t_nolimit" },
   { row: "skp_t_files", free: true, premium: true },
   { row: "skp_t_history", free: true, premium: true },
   { row: "skp_t_agents", free: true, premium: true },
-  { row: "skp_t_hook", free: false, premium: true },
-  { row: "skp_t_words", free: false, premium: true },
-  { row: "skp_t_meet", free: false, premium: true, soon: true },
+  { row: "skp_t_hook", free: false, premium: true, soon: "sky_later" },
+  { row: "skp_t_words", free: false, premium: true, soon: "sky_later" },
+  { row: "skp_t_meet", free: false, premium: true, soon: "sky_soon" },
   { row: "skp_t_price", free: "skp_t_zero", premium: "skp_t_later" },
 ]
 
@@ -124,7 +124,7 @@ function PlanTable() {
           <tr key={r.row} className="border-t border-border">
             <th scope="row" className="px-4 py-3 text-left font-normal">
               {t(r.row)}
-              {r.soon && <span className="block text-sm text-muted-foreground">{t("sky_soon")}</span>}
+              {r.soon && <span className="block text-sm text-muted-foreground">{t(r.soon)}</span>}
             </th>
             <td className="px-2 py-3">{cell(r.free, false)}</td>
             <td className="px-2 py-3">{cell(r.premium, true)}</td>
@@ -148,7 +148,7 @@ export function SkyTecxPricing() {
         <PlanTable />
         <div className="mt-6"><NotifyBox /></div>
         {/* No amount until Niko announces it (2026-12-27). When there is one, show the yearly and monthly price together (公平交易法). */}
-        <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}<br />{t("skp_keep")}</p>
       </div>
     </StoryChapter>
   )

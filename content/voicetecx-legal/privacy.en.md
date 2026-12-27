@@ -1,8 +1,8 @@
 # VoiceTecx Privacy Policy
 
-Effective 19 January 2027 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
+Effective 12 January 2027 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
 
-VoiceTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. VoiceTecx was formerly named VoiceTecx; VoiceTecx is now the name of its speech models.
+VoiceTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. VoiceTecx was also distributed as SkyTecx from December 2026 until version 1.0.12.
 
 Sections 1 to 3 describe VoiceTecx for Mac. VoiceTecx for Windows is a beta: it also turns speech into text on the PC itself, and downloads its speech models from the internet the first time.
 
