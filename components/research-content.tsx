@@ -1,63 +1,43 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { POST_GRID } from "@/components/post-card"
-import { ResearchCover } from "@/components/research-cover"
-import { PROJECTS, monthLabel, publicStudies, type ResearchProject } from "@/lib/research"
+import { monthLabel, publicStudies } from "@/lib/research"
 
-/** The /research index: the TECXMATE technical-report series, one uniform card per public study. */
+/**
+ * The /research index: the models our products are built on, one large card each, with the picture of the model's
+ * announcement (Niko, 2026-12-28: research "has to be at much higher stake"; "so far there should be only one").
+ */
 export function ResearchContent() {
   const { t, language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
-  const studies = publicStudies()
-  // Only projects that have a public study get a filter chip.
-  const projects = PROJECTS.filter((p) => studies.some((s) => s.project === p))
-  const [filter, setFilter] = useState<ResearchProject | "all">("all")
-  const shown = filter === "all" ? studies : studies.filter((s) => s.project === filter)
-  const chip = (active: boolean) =>
-    `h-11 whitespace-nowrap rounded-[11px] px-5 text-base font-medium border transition-colors ${
-      active ? "bg-primary text-white border-primary" : "bg-card text-foreground border-border-medium hover:border-primary"
-    }`
-
   return (
     <section className="pt-24 pb-20 md:pt-28 md:pb-28">
       <div className="container px-4 md:px-6 max-w-6xl">
         {/* The bar already says Research (Niko, 2026-12-23): the page title stays for screen readers and search only. */}
         <h1 className="sr-only">{t("rs_title")}</h1>
-
-        {projects.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto pb-2 mb-8" role="group" aria-label={t("rs_filter")}>
-            <button type="button" aria-pressed={filter === "all"} className={chip(filter === "all")} onClick={() => setFilter("all")}>
-              {t("rs_all")}
-            </button>
-            {projects.map((p) => (
-              <button key={p} type="button" aria-pressed={filter === p} className={chip(filter === p)} onClick={() => setFilter(p)}>
-                {p}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Cards as in Blogs: picture, title, one line. No key figures (Niko, 2026-12-28: "don't show these random numbers"). */}
-        <ul className={POST_GRID}>
-          {shown.map((s) => (
-            <li key={s.id} className="flex">
+        <ul className="space-y-10 max-sm:-mx-4">
+          {publicStudies().map((s) => (
+            <li key={s.id}>
               <Link
                 href={`/research/${s.id}`}
-                className="group flex w-full flex-col overflow-hidden bg-panel transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] active:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+                className="group block overflow-hidden bg-panel transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] active:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
               >
-                <ResearchCover id={s.id} />
-                <div className="flex flex-1 flex-col p-6 max-sm:px-4">
-                  <p className="mb-4 flex items-center gap-2.5 text-[13px] leading-6 text-muted-foreground">
-                    <span className="rounded-[6px] bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">{s.project}</span>
-                    {monthLabel(s.month, lang)}
-                  </p>
-                  <h2 className="mb-2 text-xl font-bold leading-snug tracking-tight decoration-2 underline-offset-[3px] group-hover:underline">
-                    {s.title[lang]}
-                  </h2>
-                  <p className="text-muted-foreground">{(s.subtitle ?? s.finding)[lang]}</p>
+                {s.cover && (
+                  <div className="relative aspect-video md:aspect-[21/9]">
+                    <Image src={s.cover} alt="" fill priority sizes="(max-width: 1152px) 100vw, 1104px" className="object-cover" />
+                  </div>
+                )}
+                <div className="p-6 max-sm:px-4 md:p-10">
+                  <p className="text-sm text-muted-foreground">{monthLabel(s.month, lang, "long")}</p>
+                  <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline md:text-4xl [text-wrap:balance]">{s.title[lang].split(/(?<=[：:] ?)(?=\S)/).map((part) => <span key={part} className="inline-block whitespace-pre-wrap">{part}</span>)}</h2>
+                  <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">{s.abstract[lang]}</p>
+                  <span className="mt-6 inline-flex items-center gap-1 font-medium text-primary">
+                    {t("news_read_more")}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             </li>
