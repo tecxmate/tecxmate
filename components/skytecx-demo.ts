@@ -226,6 +226,9 @@ const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
   dev: photo([-360, 120, 1400], [[161, 361], [837, 325], [848, 706], [188, 838]], { c: [1236, 535], ang: 178, span: 24, r0: 34, r1: 300 }, 0.86),
 }
 
+/** Safari on iOS and iPadOS, and every other browser there: only they know this property. */
+const NO_ZOOM = typeof window !== "undefined" && window.CSS.supports("-webkit-touch-callout", "none")
+
 export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">, zh: boolean, close = false) {
   const { screen, light, waves, over } = PHOTOS[scene]
   const plate = document.createElement("div"), sheet = document.createElement("div"), host = document.createElement("div"), img = document.createElement("img")
@@ -267,7 +270,10 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
     // shrunk by the transform, its text and lines had steps (Niko, 2026-12-27: "the rendered text and elements look jagged").
     const q = screen.map(([x, y]) => [x * W, y * H] as [number, number])
     const k = Math.max(Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), Math.hypot(q[2][0] - q[3][0], q[2][1] - q[3][1])) / SCREEN_W
-    host.style.setProperty("zoom", k.toFixed(4))
+    // On an iPhone and an iPad, zoom shrinks the boxes and not the text, because the site sets text-size-adjust: 100%
+    // (Niko, 2026-12-28: huge letters over the scenes). There a plain scale inside the turned sheet does the same work.
+    if (NO_ZOOM) host.style.transform = `scale(${k.toFixed(4)})`
+    else host.style.setProperty("zoom", k.toFixed(4))
     sheet.style.width = `${SCREEN_W * k}px`; sheet.style.height = `${SCREEN_H * k}px`
     sheet.style.transform = onto(SCREEN_W * k, SCREEN_H * k, q)
   }
