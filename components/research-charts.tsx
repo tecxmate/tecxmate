@@ -70,7 +70,7 @@ export type Dot = {
   /** The colour of the maker; two for a system of two makers. */
   color: string | [string, string]
   hollow?: boolean
-  /** Its name on the chart: above it, beside it, or in a row in the free middle with a line up to it. `lift`: pixels up, off a grid line. */
+  /** Its name on the chart: above it, beside it, or in a row with a line to it: 0 under the circles, 1 and 2 over them (ours, Niko 2026-12-28). `lift`: pixels up, off a grid line. */
   label?: { text: string; place: "above" | "left" | "right"; lift?: number; bold?: boolean } | { text: string; row: number; bold?: boolean }
 }
 
@@ -97,7 +97,7 @@ export function ScatterChart({ dots, x, y, label, legend, words }: {
     return () => ro.disconnect()
   }, [])
   const wide = w > 560
-  const H = wide ? 440 : 390, L = 32, R = wide ? 24 : 12, T = 30, B = 46
+  const H = wide ? 460 : 410, L = 32, R = wide ? 24 : 12, T = 50, B = 46
   const px = (v: number) => L + ((v - x.min) / (x.max - x.min)) * (w - L - R)
   const py = (v: number) => T + (1 - v / 100) * (H - T - B)
   const rad = (gb: number) => (wide ? 8.5 : 7.2) * Math.sqrt(gb)
@@ -117,7 +117,7 @@ export function ScatterChart({ dots, x, y, label, legend, words }: {
   const text = "text-[12px] sm:text-[13px]"
   // The names stand between the grid lines, never on one (Niko, 2026-12-28). No outline in the ground's colour around the
   // letters instead: Safari paints it letter by letter, over the letter before.
-  const rows = [59.5, 42, 33.5]
+  const rows = [59.5, 94, 106.5]
   return (
     <div>
       <div ref={box} className="relative touch-pan-y" onPointerMove={read} onPointerDown={read} onPointerLeave={() => setOn(null)}>
