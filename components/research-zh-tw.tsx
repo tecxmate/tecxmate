@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
 import Link from "@/components/local-link"
 import { useLanguage } from "@/components/language-provider"
@@ -200,6 +200,76 @@ function X({ href, children }: { href: string; children: ReactNode }) {
   return <a className={A} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 }
 
+const CONTENTS: { id: string; en: string; zh: string }[] = [
+  { id: "abstract", en: "Abstract", zh: "摘要" },
+  { id: "motivation", en: "Motivation", zh: "研究動機" },
+  { id: "data", en: "Training data", zh: "訓練資料" },
+  { id: "method", en: "Method", zh: "方法" },
+  { id: "setup", en: "Evaluation setup", zh: "評估設定" },
+  { id: "results", en: "Results", zh: "結果" },
+  { id: "limitations", en: "Limitations", zh: "限制" },
+  { id: "future", en: "Future work", zh: "未來研究" },
+  { id: "release", en: "Release", zh: "發布" },
+  { id: "citation", en: "Citation", zh: "引用格式" },
+]
+
+/**
+ * The page's contents, beside the text and always in sight (Niko, 2026-12-28: "keep this menu bar on the left… 10 to
+ * 15% of the left"); on a phone or a narrow window, one row under the top bar. The section being read is marked.
+ */
+function Contents({ zh }: { zh: boolean }) {
+  const [here, setHere] = useState("")
+  useEffect(() => {
+    let raf = 0
+    const look = () => {
+      raf = 0
+      const line = window.innerHeight * 0.35
+      const heads = CONTENTS.map((x) => document.getElementById(x.id)).filter((x) => x !== null)
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+      setHere(end ? "citation" : heads.findLast((x) => x.getBoundingClientRect().top <= line)?.id ?? "")
+    }
+    const soon = () => { if (!raf) raf = requestAnimationFrame(look) }
+    look()
+    window.addEventListener("scroll", soon, { passive: true })
+    window.addEventListener("resize", soon)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon) }
+  }, [])
+  const row = useRef<HTMLUListElement>(null)
+  // in the row, the marked name is kept in sight; only the row moves, never the page
+  useEffect(() => {
+    const ul = row.current, a = ul?.querySelector<HTMLElement>("[aria-current]")
+    if (ul && a && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: "smooth" })
+  }, [here])
+  const go = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const to = document.getElementById(id)
+    if (!to || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    to.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
+    history.replaceState(history.state, "", `#${id}`)
+  }
+  return (
+    <nav aria-label={zh ? "目錄" : "Contents"} className="sticky top-12 z-10 border-b border-border bg-background max-lg:-mx-4 lg:top-24 lg:self-start lg:border-0">
+      <ul ref={row} className="relative flex overflow-x-auto px-4 [scrollbar-width:none] lg:block lg:border-l lg:border-border lg:px-0">
+        {CONTENTS.map((x) => {
+          const on = here === x.id
+          return (
+            <li key={x.id} className="shrink-0">
+              <a
+                href={`#${x.id}`}
+                onClick={(e) => go(e, x.id)}
+                aria-current={on ? "location" : undefined}
+                className={`flex min-h-11 items-center whitespace-nowrap border-b-2 px-3 text-[15px] transition-colors lg:-ml-px lg:min-h-9 lg:border-b-0 lg:border-l-2 lg:pl-4 lg:pr-0 ${on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+              >
+                {zh ? x.zh : x.en}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
 function Arrow() {
   return (
     <div className="flex items-center justify-center text-muted-foreground" aria-hidden="true">
@@ -209,7 +279,7 @@ function Arrow() {
 }
 
 function H({ id, children }: { id: string; children: ReactNode }) {
-  return <h2 id={id} className="mt-16 scroll-mt-20 text-3xl font-semibold tracking-tight text-foreground md:text-4xl [text-wrap:balance]">{children}</h2>
+  return <h2 id={id} className="mt-16 scroll-mt-32 lg:scroll-mt-24 text-3xl font-semibold tracking-tight text-foreground md:text-4xl [text-wrap:balance]">{children}</h2>
 }
 const Sub = ({ children }: { children: ReactNode }) => <h3 className="mt-12 text-xl font-semibold tracking-tight text-foreground md:text-2xl">{children}</h3>
 const P = ({ children }: { children: ReactNode }) => <p className="mt-5 text-lg leading-relaxed text-foreground/90">{children}</p>
@@ -256,12 +326,9 @@ export function ZhTwStory() {
 
         <GraphicalAbstract zh={zh} />
 
-        <nav aria-label={zh ? "目錄" : "Contents"} className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-1 border-y border-border py-3 text-[15px]">
-          {([["motivation", "Motivation", "研究動機"], ["data", "Training data", "訓練資料"], ["method", "Method", "方法"], ["setup", "Evaluation setup", "評估設定"], ["results", "Results", "結果"], ["limitations", "Limitations", "限制"], ["release", "Release", "發布"], ["citation", "Citation", "引用格式"]] as const).map(([id, en, z]) => (
-            <a key={id} href={`#${id}`} className="inline-flex min-h-9 items-center text-muted-foreground hover:text-foreground">{zh ? z : en}</a>
-          ))}
-        </nav>
-
+        <div className="mt-10 lg:mt-16 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
+          <Contents zh={zh} />
+          <div className="min-w-0 [&>div:first-child>h2:first-child]:mt-10 lg:[&>div:first-child>h2:first-child]:mt-0">
         <div className={read}>
           <H id="abstract">{b("Abstract", "摘要")}</H>
           <P>{b(
@@ -526,6 +593,8 @@ export function ZhTwStory() {
               <Link href={APP.href} className={A}>{b(`See the ${APP.name} app`, `看 ${APP.name} App`)}</Link>
               <Link href="/research/voicetecx" className={A}>{b("All our test results", "所有測試結果")}</Link>
             </p>
+          </div>
+        </div>
           </div>
         </div>
       </div>
