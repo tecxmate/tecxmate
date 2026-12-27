@@ -85,7 +85,7 @@ function GraphicalAbstract({ zh }: { zh: boolean }) {
   const b = (en: string, z: string) => (zh ? z : en)
   const step = "text-lg font-semibold text-foreground"
   return (
-    <figure className="mb-10 mt-6 max-sm:-mx-4">
+    <figure className="mb-10 mt-6 max-sm:-mx-4 lg:mt-0">
       <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <div className={PANEL}>
           <p className={step}>{b("Lack of punctuation", "缺少標點")}</p>
@@ -290,6 +290,7 @@ export function ZhTwPaper() {
       )}
       graphicalAbstract={<GraphicalAbstract zh={zh} />}
       product={{
+        button: { href: APP.href, label: { en: `${APP.name} for Mac`, zh: `${APP.name} Mac 版` } },
         title: b("Try it on your Mac", "在你的 Mac 上試試看"),
         line: b(`${APP.name} types what you say in any app, on your own computer.`, `${APP.name} 在你自己的電腦上，把你說的話打進任何 App。`),
         links: [

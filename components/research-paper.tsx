@@ -40,17 +40,18 @@ type PaperPageProps = {
   graphicalAbstract: ReactNode
   /** The text of every section, made of P, Sub, List, Table and the charts of research-charts.tsx. The headings are given. */
   sections: Record<SectionId, ReactNode>
-  /** The product that runs on it, at the end of the page. */
-  product?: { title: ReactNode; line: ReactNode; links: { href: string; label: ReactNode }[] }
+  /** The product that runs on it: a button under the title (`button`) and a box at the end of the page. */
+  product?: { button: { href: string; label: Bi }; title: ReactNode; line: ReactNode; links: { href: string; label: ReactNode }[] }
 }
 
 export function PaperPage({ paper, lead, graphicalAbstract, sections, product }: PaperPageProps) {
   const { language } = useLanguage()
   const zh = language === "zh"
   const b = (v: Bi) => (zh ? v.zh : v.en)
+  const buttonClass = (main = false) => `inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[15px] sm:px-5 sm:text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${main ? "bg-[#8c52ff] text-white hover:bg-foreground hover:text-background" : "bg-[#ebebee] text-foreground hover:bg-foreground hover:text-background dark:bg-[#303030]"}`
   const button = (href: string, label: Bi, main = false) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[15px] sm:px-5 sm:text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${main ? "bg-[#8c52ff] text-white hover:bg-foreground hover:text-background" : "bg-[#ebebee] text-foreground hover:bg-foreground hover:text-background dark:bg-[#303030]"}`}>
-      {b(label)}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+    <a href={href} target="_blank" rel="noopener noreferrer" className={buttonClass(main)}>
+      {b(label)}<ArrowUpRight className="h-4 w-4 shrink-0 max-[374px]:hidden" aria-hidden="true" />
     </a>
   )
   return (
@@ -73,25 +74,25 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">{lead}</p>
           <div className="mt-7 grid grid-cols-2 gap-2.5 [&>a:first-child]:max-sm:col-span-2 sm:flex sm:justify-center sm:gap-3">
             {button(paper.pdf, { en: "Read the paper (PDF)", zh: "閱讀論文（PDF）" }, true)}
-            {button(doiUrl(paper.allVersions ?? paper.doi), { en: "Publication page", zh: "論文發表頁" })}
+            {product && <Link href={product.button.href} className={buttonClass()}>{b(product.button.label)}</Link>}
             {paper.code && button(paper.code, { en: "Code and results", zh: "程式碼與結果" })}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             {zh ? "作者：" : "By "}<a className="underline underline-offset-2 hover:text-foreground" href={paper.author.orcid} target="_blank" rel="noopener noreferrer">{b(paper.author.name)}</a>
-            {" · "}{b(paperMonth(paper))}{" · "}{b(paper.status)}{" · "}DOI {paper.doi}
+            {" · "}{b(paperMonth(paper))}{" · "}{b(paper.status)}{" · "}<a className="underline underline-offset-2 hover:text-foreground" href={doiUrl(paper.allVersions ?? paper.doi)} target="_blank" rel="noopener noreferrer">DOI {paper.doi}</a>
           </p>
         </header>
 
         <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
           <Contents zh={zh} />
-          <div className="min-w-0 [&>section:first-child>h2]:mt-10 lg:[&>section:first-child>h2]:mt-0">
+          <div className="min-w-0 [&>section:first-child>h2]:mt-10">
             {SECTIONS.map((x) => (
-              <section key={x.id} aria-labelledby={x.id}>
-                <h2 id={x.id} className="mx-auto mt-16 max-w-[44rem] scroll-mt-32 text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-4xl lg:scroll-mt-24">
+              <section key={x.id} id={x.id === "abstract" ? x.id : undefined} aria-labelledby={x.id === "abstract" ? "abstract-title" : x.id} className="scroll-mt-28 lg:scroll-mt-20">
+                {/* The page begins with the paper's picture; the word Abstract comes after it (Niko, 2026-12-28). */}
+                {x.id === "abstract" && graphicalAbstract}
+                <h2 id={x.id === "abstract" ? "abstract-title" : x.id} className="mx-auto mt-16 max-w-[44rem] scroll-mt-32 text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-4xl lg:scroll-mt-24">
                   {x.n ? `${x.n}. ` : ""}{b(x.title)}
                 </h2>
-                {/* The abstract begins with its picture, so the menu starts at the top of the page (Niko, 2026-12-28). */}
-                {x.id === "abstract" && graphicalAbstract}
                 {x.id === "citation" ? (
                   <div className="mx-auto max-w-[44rem]">
                     <p className="mt-5 text-lg leading-relaxed text-foreground/90 [overflow-wrap:anywhere]" lang="en">{paperCitation(paper)}</p>
