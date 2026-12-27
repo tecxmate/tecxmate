@@ -608,7 +608,7 @@
   "vt_ev_2_t": "Comment on any website",
   "vt_ev_2_d": "A post, a review, a form: any text box on any site.",
   "vt_ev_3_t": "Talk to several coding agents",
-  "vt_ev_3_d": "Keep a few terminal windows open. When an agent is done, Sky tells you the gist and you answer by voice.",
+  "vt_ev_3_d": "Keep a few terminal windows open. When an agent is done, Sky tells you the gist and you answer by voice (Premium, coming later).",
   "vt_ev_4_t": "Write an email",
   "vt_ev_4_d": "Say the whole email in your own words, and it's typed out ready to send.",
   "vt_pv_computer": "Your computer",
@@ -722,7 +722,7 @@
   "sky_s1_t": "Type by talking",
   "sky_s1_d": "Emails, messages, documents. When you finish talking, the text is there.",
   "sky_s2_t": "Meeting transcripts",
-  "sky_s2_d": "Records online meetings too, and marks who said each line.",
+  "sky_s2_d": "Records online meetings too, and marks who said each line (coming soon).",
   "sky_s3_t": "Works without internet",
   "sky_s3_d": "Speech is recognised on your computer and recordings are not uploaded. The first time, it downloads the model.",
   "sky_soon": "Coming soon",
@@ -741,7 +741,6 @@
   "sky_ov_t": "Overall",
   "sky_ov_s": "The average of character accuracy and punctuation, out of 100",
   "sky_later": "Coming later",
-  "sky_prem_later": "Premium, coming later",
   "skp_keep": "If you already use the coding agent connection or professional vocabularies, you keep them until Premium opens.",
   "vr_paper": "Read how we taught it punctuation, and the paper"
 }

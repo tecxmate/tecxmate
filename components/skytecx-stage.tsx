@@ -25,7 +25,7 @@ import { END, MAIL, SCREEN_H, SCREEN_W, makePhoto, makeScreen, onto, type SkySce
  * still and opens by itself, and the other scenes are a list below (SkyHero). With reduced motion the laptop is
  * a still picture and the scenes are the same list; without 3D there is an ordinary picture of it.
  */
-export type SkyScene = { key: SkySceneKey; title: string; text: string; /** A small line above the title. */ note?: string }
+export type SkyScene = { key: SkySceneKey; title: string; text: string }
 
 const STILL = 0.52
 /** The wait before the lid moves, and how long it takes, in seconds. */
@@ -396,7 +396,6 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
             <div className="grid">
               {scenes.map((s) => (
                 <div key={s.key} data-words className="sky-word">
-                  {s.note && <p className="mb-2 text-base font-medium !text-inherit opacity-80 md:text-lg">{s.note}</p>}
                   <h2 className="text-4xl font-semibold leading-[1.1] tracking-tight !text-inherit [text-wrap:balance] xl:text-5xl">{s.title}</h2>
                   <p className="mt-4 text-lg leading-relaxed !text-inherit opacity-80 [text-wrap:pretty]">{s.text}</p>
                 </div>

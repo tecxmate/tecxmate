@@ -156,7 +156,6 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
           <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
             <SkyFilm scene={s.key} className="aspect-[3/2] w-full" />
             <figcaption className="px-6 pt-4 text-center">
-              {i > 0 && s.note && <span className="mb-1 block text-sm font-medium text-[#6e6e73]">{s.note}</span>}
               <span className="block text-2xl font-semibold">{s.title}</span>
               <span className="mt-1 block text-base text-[#6e6e73] [text-wrap:balance]">{s.text}</span>
             </figcaption>
