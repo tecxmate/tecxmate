@@ -22,7 +22,8 @@ const jsonLd = {
   description,
   url,
   datePublished: "2026-12-26",
-  author: { "@type": "Person", name: "Hoang-Phuong Doan" },
+  author: { "@type": "Person", name: "Hoang-Phuong Doan", sameAs: PAPER.orcid, affiliation: { "@type": "Organization", name: "TECXMATE Company Limited" } },
+  license: "https://creativecommons.org/licenses/by/4.0/",
   publisher: { "@type": "Organization", name: "TECXMATE" },
   sameAs: PAPER.doi,
 }

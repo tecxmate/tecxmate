@@ -15,10 +15,15 @@ import { useLanguage } from "@/components/language-provider"
 const DOI = "10.5281/zenodo.25640076"
 export const PAPER = {
   doi: `https://doi.org/${DOI}`,
-  page: "https://zenodo.org/records/25640076",
+  /** All versions: it always opens the newest one. The citation keeps the DOI of the version we quote. */
+  page: "https://doi.org/10.5281/zenodo.25640075",
+  orcid: "https://orcid.org/0009-0000-5265-7918",
   pdf: "https://zenodo.org/records/25640076/files/doan-2026-voicetecx-zh-tw.pdf?download=1",
   code: "https://github.com/tecxmate/voicetecx-paper",
 }
+
+/** The app that runs the model. */
+const APP = { name: "VoiceTecx", href: "/products/voicetecx" }
 
 type Bi = { en: ReactNode; zh: ReactNode }
 
@@ -63,6 +68,7 @@ const DATA: { name: string; href: string; what: Bi }[] = [
   { name: "ML2021", href: "https://huggingface.co/datasets/ky552/ML2021_ASR_ST", what: { en: "University lectures in Mandarin and English", zh: "大學課程錄音，中英夾雜" } },
 ]
 
+const CITATION = `H.-P. Doan, "VoiceTecx: Fine-Tuning MediaTek Breeze-ASR-25 to Punctuate Taiwan Mandarin with a Decoder-Only LoRA," preprint, Zenodo, Dec. 2026, doi: ${DOI}.`
 const BIBTEX = `@misc{doan2026voicetecx,
   title  = {VoiceTecx: Fine-Tuning MediaTek Breeze-ASR-25 to Punctuate Taiwan Mandarin with a Decoder-Only LoRA},
   author = {Doan, Hoang-Phuong},
@@ -208,8 +214,8 @@ export function ZhTwStory() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [text-wrap:pretty]">
             {b(
-              "One model now writes the words and the punctuation. It is the model inside the VoiceTecx app.",
-              "現在一套模型就能寫出文字和標點。VoiceTecx App 用的就是這套模型。",
+              `One model now writes the words and the punctuation. It is the model inside the ${APP.name} app.`,
+              `現在一套模型就能寫出文字和標點。${APP.name} App 用的就是這套模型。`,
             )}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
@@ -217,7 +223,7 @@ export function ZhTwStory() {
             {out(PAPER.page, "Publication page", "論文發表頁")}
             {out(PAPER.code, "Code and results", "程式碼與結果")}
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">{b("By Hoang-Phuong Doan. A preprint: it has not been peer reviewed. DOI", "作者：段皇方。預印本，尚未經同儕審查。DOI")} {DOI}</p>
+          <p className="mt-4 text-sm text-muted-foreground">{b("By ", "作者：")}<a className="underline underline-offset-2 hover:text-foreground" href={PAPER.orcid} target="_blank" rel="noopener noreferrer">{b("Hoang-Phuong Doan", "段皇方")}</a>{b(". A preprint: it has not been peer reviewed. DOI", "。預印本，尚未經同儕審查。DOI")} {DOI}</p>
         </header>
 
         <GraphicalAbstract zh={zh} />
@@ -300,7 +306,7 @@ export function ZhTwStory() {
               [b("Paper", "論文"), <><a className={A} href={PAPER.pdf} target="_blank" rel="noopener noreferrer">PDF</a>{b(" or the ", "，或")}<a className={A} href={PAPER.page} target="_blank" rel="noopener noreferrer">{b("publication page on Zenodo", "Zenodo 發表頁")}</a>{b(". Free to share under CC BY 4.0. It uses the app's earlier name, SkyTecx.", "。採 CC BY 4.0 授權，可自由分享。文中的 App 使用舊名 SkyTecx。")}</>],
               [b("Code and results", "程式碼與結果"), <><a className={A} href={PAPER.code} target="_blank" rel="noopener noreferrer">tecxmate/voicetecx-paper</a>{b(": the scoring script and what each system wrote on the public tests, so you can check our numbers. Apache 2.0.", "：計分程式，以及各系統在公開測試上的輸出，你可以自己驗證數字。Apache 2.0 授權。")}</>],
               [b("Test sets", "測試資料"), <ul key="d" className="space-y-2">{DATA.map((d) => <li key={d.name}><a className={A} href={d.href} target="_blank" rel="noopener noreferrer">{d.name}</a><span className="block text-sm text-muted-foreground sm:inline"> {zh ? d.what.zh : d.what.en}</span></li>)}</ul>],
-              [b("Model", "模型"), b("It runs in the VoiceTecx app. The model file is not public.", "已用在 VoiceTecx App 中。模型檔沒有公開。")],
+              [b("Model", "模型"), b(`It runs in the ${APP.name} app. The model file is not public.`, `已用在 ${APP.name} App 中。模型檔沒有公開。`)],
             ] as [ReactNode, ReactNode][]).map(([k, v], i) => (
               <div key={i} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
                 <dt className="font-semibold text-foreground">{k}</dt><dd className="leading-relaxed text-foreground/90">{v}</dd>
@@ -312,13 +318,14 @@ export function ZhTwStory() {
           </p>
 
           <H>{b("Cite this paper", "引用這篇論文")}</H>
+          <p className="mt-5 text-lg leading-relaxed text-foreground/90 [overflow-wrap:anywhere]" lang="en">{CITATION}</p>
           <pre className="mt-5 overflow-x-auto bg-panel px-5 py-4 font-mono text-[13px] leading-relaxed text-foreground" tabIndex={0}>{BIBTEX}</pre>
 
           <div className="mt-16 bg-panel p-6 text-center md:p-8">
             <p className="text-2xl font-semibold tracking-tight text-foreground">{b("Try it on your Mac", "在你的 Mac 上試試看")}</p>
-            <p className="mt-2 text-base text-muted-foreground">{b("Voice typing in VoiceTecx is free and has no limit.", "VoiceTecx 的語音輸入免費，不限使用。")}</p>
+            <p className="mt-2 text-base text-muted-foreground">{b(`${APP.name} types what you say in any app, on your own computer.`, `${APP.name} 在你自己的電腦上，把你說的話打進任何 App。`)}</p>
             <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <Link href="/products/voicetecx" className={A}>{b("See the VoiceTecx app", "看 VoiceTecx App")}</Link>
+              <Link href={APP.href} className={A}>{b(`See the ${APP.name} app`, `看 ${APP.name} App`)}</Link>
               <Link href="/research/voicetecx" className={A}>{b("All our test results", "所有測試結果")}</Link>
             </p>
           </div>
