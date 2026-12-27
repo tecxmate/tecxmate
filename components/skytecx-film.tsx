@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { END, STILL_AT, makePhoto, type SkySceneKey } from "@/components/skytecx-demo"
+import { END, SKIES, STILL_AT, makePhoto, pickSky, type SkyColour, type SkySceneKey } from "@/components/skytecx-demo"
 import { SkyStage, type SkyScene } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
@@ -62,14 +62,10 @@ function SkyFilm({ scene, className = "" }: { scene: Exclude<SkySceneKey, "mail"
   )
 }
 
-// The five colours a person can give Sky in the app (tecxmate/voicetecx SkyView.swift, SkyColor): the pill, the face.
-const COLOURS = [
-  { id: "purple", en: "Purple", zh: "紫", pill: "#cfc1ff", face: "#3b2a73" },
-  { id: "blue", en: "Blue", zh: "藍", pill: "#b7d8fa", face: "#1f3f6b" },
-  { id: "mint", en: "Mint", zh: "薄荷", pill: "#b9e3d8", face: "#1c4f4a" },
-  { id: "peach", en: "Peach", zh: "蜜桃", pill: "#ffcdb0", face: "#6e3320" },
-  { id: "pink", en: "Pink", zh: "粉紅", pill: "#f5c6dc", face: "#66294f" },
-] as const
+const NAMES: Record<SkyColour, { en: string; zh: string }> = {
+  purple: { en: "Purple", zh: "紫" }, blue: { en: "Blue", zh: "藍" }, mint: { en: "Mint", zh: "薄荷" }, peach: { en: "Peach", zh: "蜜桃" }, pink: { en: "Pink", zh: "粉紅" },
+}
+const COLOURS = (Object.keys(SKIES) as SkyColour[]).map((id) => ({ id, ...NAMES[id], pill: SKIES[id][0], face: SKIES[id][1] }))
 
 const BARS = [0.45, 0.8, 0.55, 1, 0.65, 0.9, 0.5, 0.85, 0.6, 0.95, 0.4]
 
@@ -81,6 +77,7 @@ export function SkyColours() {
   /** The colour you pick is Sky's in all the scenes too (Niko, 2026-12-27); before that each scene has its own. */
   const pick = (x: (typeof COLOURS)[number]) => {
     setC(x)
+    pickSky(x.id)
     document.documentElement.style.setProperty("--sky-pill", x.pill)
     document.documentElement.style.setProperty("--sky-face", x.face)
   }
@@ -90,18 +87,19 @@ export function SkyColours() {
   }, [])
   return (
     <div className="flex flex-col items-center gap-7">
-      <div className="flex h-[72px] items-center gap-5 rounded-full px-7 shadow-[0_18px_44px_rgba(60,40,130,0.2)] transition-colors duration-500 md:h-[88px] md:gap-6 md:px-9" style={{ backgroundColor: c.pill, color: c.face }} aria-hidden="true">
-        <svg viewBox="110 372 804 280" className="h-8 w-auto md:h-10" fill="currentColor">
+      <div className="relative flex h-[72px] items-center gap-5 px-7 transition-colors duration-500 md:h-[88px] md:gap-6 md:px-9" style={{ color: c.face }} aria-hidden="true">
+        <span data-fade="pill" className="absolute inset-0 rounded-full shadow-[0_18px_44px_rgba(60,40,130,0.2)] transition-colors duration-500" style={{ backgroundColor: c.pill }} />
+        <svg data-sky-face viewBox="110 372 804 280" className="relative h-8 w-auto md:h-10" fill="currentColor">
           <g className="sky-blink"><circle cx="235.3" cy="492.4" r="103.4" /><circle cx="788.7" cy="492.4" r="103.4" /></g>
           <path d="M393 527 Q400 575 440 600 Q475 621 512 621 Q549 621 584 600 Q624 575 631 527" fill="none" stroke="currentColor" strokeWidth="34" strokeLinecap="round" />
         </svg>
-        <span className="flex h-10 items-center gap-[5px] md:h-12">
+        <span data-fade="pill" className="relative flex h-10 items-center gap-[5px] md:h-12">
           {BARS.map((h, i) => (
             <i key={i} className="sky-bar block w-[5px] rounded-full bg-current md:w-1.5" style={{ height: `${h * 100}%`, animationDelay: `${-(BARS.length - i) * 0.22}s` }} />
           ))}
         </span>
       </div>
-      <div role="group" aria-label={l === "zh" ? "Sky 的顏色" : "Sky's colour"} className="flex items-center gap-3">
+      <div data-fade="words" role="group" aria-label={l === "zh" ? "Sky 的顏色" : "Sky's colour"} className="flex items-center gap-3">
         {COLOURS.map((x) => (
           <button
             key={x.id}
@@ -114,7 +112,7 @@ export function SkyColours() {
           />
         ))}
       </div>
-      <p className="text-base text-[#6e6e73]">{l === "zh" ? "這是 Sky，選一個你喜歡的顏色。" : "This is Sky. Pick a colour you like."}</p>
+      <p data-fade="words" className="text-base text-[#6e6e73]">{l === "zh" ? "這是 Sky，選一個你喜歡的顏色。" : "This is Sky. Pick a colour you like."}</p>
     </div>
   )
 }
@@ -130,16 +128,17 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
   return (
     <section id="overview" className="light-island bg-white text-[#1d1d1f]">
       {/* Sky comes first, then the app at work (Niko, 2026-12-27) */}
-      <div className="sky-intro container flex max-w-5xl flex-col items-center justify-center px-4 py-12 text-center md:px-6">
-        <h1>
-          <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
-          <span className="sr-only">SkyTecx – </span>
-          <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
-        </h1>
-        <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
-        <div className="mt-14 md:mt-16"><SkyColours /></div>
-      </div>
-      <SkyStage line={any.title} scenes={scenes} />
+      <SkyStage line={any.title} scenes={scenes}>
+        <div data-fade="words">
+          <h1>
+            <ProductWordmark name="SkyTecx" className="mx-auto block h-7 w-auto md:h-9" />
+            <span className="sr-only">SkyTecx – </span>
+            <span className="mt-4 block text-5xl font-semibold leading-[1.08] tracking-tight [text-wrap:balance] md:text-7xl lg:text-8xl">{line}</span>
+          </h1>
+          <div className="mt-6 flex justify-center md:mt-8">{ctas}</div>
+        </div>
+        <div className="mt-10 md:mt-12"><SkyColours /></div>
+      </SkyStage>
       <div className="sky-list pb-16 pt-12">
         <h2 className="px-4 text-center text-4xl font-semibold tracking-tight md:text-6xl">{any.title}</h2>
         <p className="mt-3 px-4 text-center text-lg text-[#6e6e73]">{any.lead}</p>

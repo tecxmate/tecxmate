@@ -1,6 +1,6 @@
 import {
   AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, ExtrudeGeometry, Group, InstancedMesh,
-  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Scene, Shape, ShapeGeometry,
+  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, Shape, ShapeGeometry,
   SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material, type Texture,
 } from "three"
 
@@ -76,9 +76,13 @@ function studio(renderer: WebGLRenderer) {
 
 export type Laptop = {
   resize(width: number, height: number, ratio: number): void
+  /** Sky's face on the lid: shown or not, and its colour. */
+  mark(on: boolean, colour?: string): void
+  /** While shut: how far the camera has come round (`turn`: 0 looking straight at the lid, 1 where the opening starts), with
+   *  Sky's face at first held at x, y, its eyes `eyes` apart, in the window. */
   /** p: 0 nearly shut, 1 the screen fills the window. `room`: when the laptop stands under the text, the text's share of the height.
    *  Returns the screen's corners in the window: left top, right top, right bottom, left bottom. */
-  draw(p: number, room?: number): [number, number][]
+  draw(p: number, room?: number, start?: { turn: number; x: number; y: number; eyes: number }): [number, number][]
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
   dispose(): void
@@ -155,9 +159,11 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   add(plate(W, LID, 0.2, 0.55, 0.05, 16), metal, lid, 0, LID / 2, -0.24)
   add(plate(W - 0.08, LID - 0.08, 0.03, 0.52, 0.008, 16, 2), glass, lid, 0, LID / 2, -0.052)
   add(plate(11.5, 0.34, 0.3, 0.16, 0.04, 6, 2), dark, lid, 0, -0.05, -0.27)
+  const marks: Mesh[] = []
   const eye = keep(new CircleGeometry(0.52, 40))
-  for (const x of [-1.39, 1.39]) { const o = new Mesh(eye, ink); o.position.set(x, LID / 2 - 0.17, -0.243); o.rotation.y = Math.PI; lid.add(o) }
+  for (const x of [-1.39, 1.39]) { const o = new Mesh(eye, ink); o.position.set(x, LID / 2 - 0.17, -0.243); o.rotation.y = Math.PI; lid.add(o); marks.push(o) }
   const smile = add(new TorusGeometry(0.6, 0.085, 8, 40, rad(136)), ink, lid, 0, LID / 2 - 0.06, -0.24)
+  marks.push(smile)
   smile.scale.set(1.06, 0.95, 0.06)
   smile.rotation.z = rad(22)
 
@@ -235,16 +241,57 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   }
   let width = 1, height = 1
 
+  /** Sky's face on the lid, as drawn now: its middle and the distance of its eyes, in the window. */
+  const face3 = new Vector3(), eye3 = new Vector3()
+  const seenFace = () => {
+    lid.localToWorld(face3.set(0, LID / 2 - 0.17, -0.243))
+    lid.localToWorld(eye3.set(1.39, LID / 2 - 0.17, -0.243))
+    const a = pin.copy(face3).project(camera), x = ((a.x + 1) / 2) * width, y = ((1 - a.y) / 2) * height
+    const c = side.copy(eye3).project(camera)
+    return { x, y, eyes: (((c.x + 1) / 2) * width - x) * 2 }
+  }
+  const q0 = new Quaternion(), q1 = new Quaternion(), v0 = new Vector3(), v1 = new Vector3()
+  /**
+   * The face stays where it is while the lid shows itself around it, then the camera comes round to where the opening
+   * starts (Niko, 2026-12-27: "it doesn't move anywhere, but then we would reveal that the face is on the laptop lid").
+   */
+  const comeRound = ({ turn, x, y, eyes }: { turn: number; x: number; y: number; eyes: number }) => {
+    const end = seenFace(), t = ease(turn)
+    q1.copy(camera.quaternion)
+    v1.copy(camera.position).sub(face3)
+    const far = v1.length()
+    lid.updateWorldMatrix(true, false)
+    v0.set(0, 0, -1).transformDirection(lid.matrixWorld).multiplyScalar(far)
+    camera.up.set(0, -1, 0).transformDirection(lid.matrixWorld)
+    camera.position.copy(face3).add(v0)
+    camera.lookAt(face3)
+    camera.up.set(0, 1, 0)
+    q0.copy(camera.quaternion)
+    camera.quaternion.slerpQuaternions(q0, q1, t)
+    camera.position.copy(v0.lerp(v1, t).setLength(far).add(face3))
+    camera.zoom = 1
+    camera.clearViewOffset()
+    camera.updateMatrixWorld()
+    camera.zoom = (eyes * Math.pow(end.eyes / eyes, t)) / seenFace().eyes
+    camera.updateProjectionMatrix()
+    const now = seenFace()
+    camera.setViewOffset(width, height, now.x - mix(x, end.x, t), now.y - mix(y, end.y, t), width, height)
+  }
+
   const awake = (p: number) => ease((p - 0.08) / 0.2)
 
   return {
     awake,
+    mark(on, colour) {
+      for (const m of marks) m.visible = on
+      if (colour) ink.color.set(colour)
+    },
     resize(w, h, ratio) {
       width = w; height = h
       renderer.setPixelRatio(ratio)
       renderer.setSize(w, h, false)
     },
-    draw(p, room) {
+    draw(p, room, start) {
       const aspect = width / height, tall = aspect < 1.1
       lid.rotation.x = -Math.PI / 2 + rad(mix(SHUT, OPEN, ease(p / 0.52)))
       const wake = awake(p)
@@ -273,6 +320,7 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
       camera.zoom = zoom
       camera.updateProjectionMatrix()
       camera.setViewOffset(width, height, 0, (hinge().y - y) * height, width, height)
+      if (start && start.turn < 1) comeRound(start)
       renderer.render(scene, camera)
       return CORNERS.map(([x, y]) => {
         pin.set((x * SCREEN_W) / 2, (y * SCREEN_H) / 2, 0)

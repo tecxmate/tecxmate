@@ -862,13 +862,16 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
   .sky-stage[data-step="3"] .sky-words { color: #1d1d1f; }
   .sky-words { left: 8%; width: 84%; top: 16%; text-align: center; }
 }
-.sky-intro { min-height: calc(100svh - 3rem); }
+.sky-intro { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 1rem 2.5rem; text-align: center; }
+@media (max-height: 720px) and (min-width: 768px) { .sky-intro h1 span:last-child { font-size: 4rem; } }
 .sky-list { display: none; }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .sky-road { height: auto; }
-  .sky-intro { min-height: 0; }
-  .sky-stage { position: relative; top: 0; height: min(76vw, 80svh); }
+  .sky-intro { position: relative; padding: 2.5rem 1rem 1rem; }
+  .sky-lap { position: relative; height: min(76vw, 80svh); }
+  .sky-stage { position: relative; top: 0; height: auto; }
   .sky-frame, .sky-words { display: none; }
   .sky-list { display: block; }
 }
+html[data-sky-flat] .sky-intro { position: relative; padding-top: 2.5rem; }
 html[data-sky-flat] .sky-list { display: block; }

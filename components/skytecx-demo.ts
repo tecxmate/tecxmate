@@ -1,7 +1,6 @@
 /**
  * The app at work, drawn in the browser (Niko, 2026-12-27: the films did not "look full resolution… better render it in
- * code?"). Text is sharp at any size and the demo can go at any speed, so it hurries to its end when the page is
- * scrolled on. One demo is END seconds: the app listens (0.6 to 3.4), writes (3.4 to 4.75), the text is sent (5.9), and a
+ * code?"). Text is sharp at any size and the demo can go at any speed. One demo is END seconds: the app listens (0.6 to 3.4), writes (3.4 to 4.75), the text is sent (5.9), and a
  * reply or a check mark follows. Everything is a function of the moment, so nothing can come apart.
  */
 export type SkySceneKey = "mail" | "chat" | "social" | "dev"
@@ -11,8 +10,18 @@ type Say = (a: Two) => string
 export const SCREEN_W = 1440, SCREEN_H = 900
 /** The email's window and the pill on the screen, and the room around the window when it stands by itself, all sides alike. */
 export const MAIL = { x: 150, y: 158, w: 1140, h: 680, pill: 50, room: 124 }
-/** The demo's length; the moment all has been shown; the moment for a still picture. In seconds. */
-export const END = 9, SHOWN = 7.8, STILL_AT = 4.6
+/** The demo's length and the moment for a still picture, in seconds. */
+export const END = 9, STILL_AT = 4.6
+
+/** The five colours a person can give Sky in the app (tecxmate/voicetecx SkyView.swift, SkyColor): the pill, the face. */
+export const SKIES = {
+  purple: ["#cfc1ff", "#3b2a73"], blue: ["#b7d8fa", "#1f3f6b"], mint: ["#b9e3d8", "#1c4f4a"], peach: ["#ffcdb0", "#6e3320"], pink: ["#f5c6dc", "#66294f"],
+} as const
+export type SkyColour = keyof typeof SKIES
+let mine: SkyColour = "blue"
+/** Sky's colour as the person picked it. In the coding scene the other agents get two others, so all three differ. */
+export const pickSky = (c: SkyColour) => { mine = c }
+const others = () => (["peach", "mint", "blue"] as const).filter((c) => c !== mine)
 
 const COLOUR: Record<SkySceneKey, Two> = { mail: ["#b9e3d8", "#1c4f4a"], chat: ["#cfc1ff", "#3b2a73"], social: ["#f5c6dc", "#66294f"], dev: ["#b7d8fa", "#1f3f6b"] }
 
@@ -47,10 +56,10 @@ const CSS = `
 .pt{font-size:25px;line-height:1.4;padding:12px 0}.pi{height:214px;border-radius:18px;background:linear-gradient(135deg,#ffe0b8,#fff3c9 45%,#d5f4d0);display:flex;align-items:center;justify-content:center;font-size:104px;gap:24px}
 .lk{font-size:18px;color:#86868b;padding:12px 0}.cm{display:flex;gap:14px;align-items:flex-start}.cb{flex:1;background:#f2f2f5;border-radius:24px;padding:12px 22px;font-size:25px;line-height:1.4;min-height:60px}
 /* dev */
-.dev{background:#17142a;color:#ece8fb}.dev .bar{border-color:#2c2747;background:#211d38;color:#aaa2cc;font-size:18px;font-weight:500}
+.dev{background:color-mix(in srgb,var(--f) 42%,#08080c);color:#f2f0fa;box-shadow:0 0 0 3px var(--c),0 30px 70px rgba(20,10,60,.35)}.dev .bar{border-color:transparent;background:var(--c);color:var(--f);font-size:20px;font-weight:650}
 .tb{position:absolute;left:0;right:0;top:56px;bottom:92px;overflow:hidden}.tb>div{padding:24px 34px;font:500 27px/1.55 "DejaVu Sans Mono","Noto Sans CJK TC",monospace;white-space:pre-wrap}
-.tb .d{color:#8179a6}.tb .a{color:#b99cff}.tb .g{color:#7ee2a0}.tb .y{color:#ffd36b}
-.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid #2c2747;background:#17142a;padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:#b99cff;margin-right:12px}.dev .new{color:#d9c8ff}.side .tb{bottom:0}.side .tb>div{font-size:25px;padding:18px 24px}.pill.two{background:#ffcdb0;color:#6e3320}.dev .caret{background:#b99cff}
+.tb .d{color:color-mix(in srgb,var(--c) 60%,#000)}.tb .a{color:var(--c)}.tb .g{color:#7ee2a0}.tb .y{color:#ffd36b}
+.ti{position:absolute;left:0;right:0;bottom:0;min-height:92px;border-top:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--f) 42%,#08080c);padding:22px 34px;font-size:29px;line-height:1.6;color:#fff}.ti b{color:var(--c);margin-right:12px}.dev .new{color:var(--c)}.side .tb{bottom:0}.side .tb>div{font-size:25px;padding:18px 24px}.pill.two{background:var(--c);color:var(--f)}.dev .caret{background:var(--c)}
 `
 
 const face = (m: string, bl: number) => `<svg viewBox="110 372 804 280"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${m=='happy'?'<path d="M150 545L235 440L320 545M704 545L789 440L874 545" fill="none" stroke-width="46"/>':`<g stroke="none" transform="translate(0 ${492*(1-bl)}) scale(1 ${bl})"><path d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/><path transform="translate(553.4 0)" d="M235.3 595.7 Q207.0 595.7 183.5 581.7 Q159.9 567.8 146.0 544.3 Q132.0 520.8 132.0 492.4 Q132.0 463.8 146.0 440.4 Q159.9 417.0 183.5 403.0 Q207.0 389.0 235.3 389.0 Q264.0 389.0 287.3 403.0 Q310.7 417.0 324.7 440.4 Q338.7 463.8 338.7 492.4 Q338.7 520.8 324.7 544.3 Q310.7 567.8 287.3 581.7 Q264.0 595.7 235.3 595.7 Z"/></g>`}${m=='write'?'<path d="M440 572H584" fill="none" stroke-width="34"/>':'<path stroke-width="12" d="M403.0 522.3 Q405.7 548.9 421.2 568.2 Q436.7 587.5 460.7 598.5 Q484.6 609.5 512.1 609.5 Q539.4 609.5 563.5 598.5 Q587.5 587.5 602.8 568.2 Q618.1 548.9 620.8 522.3 L640.7 522.3 Q638.3 557.8 620.6 582.1 Q602.8 606.4 572.5 620.7 Q542.3 635.0 512.1 635.0 Q481.7 635.0 451.3 620.7 Q421.0 606.4 403.2 582.0 Q385.5 557.6 383.3 522.3 Z"/>'}</g></svg>`;
@@ -78,16 +87,16 @@ ${t>6.5?`<div class="toast" style="transform:scale(${.6+.4*k});opacity:${cl(k*2)
 social(t, T, say) { const s=t>=5.9,h=spring(t,6.9);return `<div class="win" style="left:250px;top:158px;width:940px;height:${710}px"><div class="bar">${dots}<span class="url">social.example.com</span></div><div class="post"><div class="ph"><div class="av" style="width:54px;height:54px;font-size:23px;background:linear-gradient(135deg,#7cc4ff,#4f7cff)">${T(['佳','M'])}</div><div>${T(['林佳穎','Mia Lin'])}<span>${T(['2 小時前 · 台南','2 hours ago · Tainan'])}</span></div></div>
 <div class="pt">${T(['週末在台南找到超好吃的 brunch，鬆餅跟 oat latte 都很推！','Found the best brunch in Tainan. The pancakes are a must!'])}</div><div class="pi"><span>🥞</span><span>☕</span></div><div class="lk">👍 128　·　${s?T(['留言 24 則','24 comments']):T(['留言 23 則','23 comments'])}</div>
 <div class="cm"><div class="av" style="width:46px;height:46px;font-size:19px;margin-top:6px;background:linear-gradient(135deg,#c4b5fd,#8c52ff)">${T(['我','Me'])}</div><div><div class="cb" style="width:744px;color:${s?'#1d1d1f':'#6d28d9'}">${typed(t, say)}${s?'':caret(t)}${t<4&&!s?`<span style="color:#a1a1a6">${T(['留言⋯','Write a comment…'])}</span>`:''}</div>${s?`<div style="font-size:17px;color:#86868b;padding:7px 22px;opacity:${e(t,5.9,6.2)}">${T(['剛剛','Just now'])}${t>6.9?`<span style="display:inline-block;margin-left:14px;transform:scale(${h})">❤️ ${T(['佳穎','Mia'])}</span>`:''}</div>`:''}</div></div></div></div>`},
-dev(t, T, say) { const s=t>=5.9,d2=t>=6.7;return `<div class="win dev" style="left:50px;top:158px;width:830px;height:712px"><div class="bar">${dots}<span class="ttl">shop-web</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Found it: the discount is rounded before tax.
+dev(t, T, say) { const s=t>=5.9,d2=t>=6.7,skin=(c: SkyColour)=>`--c:${SKIES[c][0]};--f:${SKIES[c][1]};`,[two,three]=others();return `<div class="win dev" style="${skin(mine)}left:50px;top:158px;width:830px;height:712px"><div class="bar">${dots}<span class="ttl">shop-web</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Found it: the discount is rounded before tax.
 <span class="a">●</span> Fixed the coupon bug in the cart.
 <span class="d">  ⎿</span> npm test  <span class="g">✓ 128 passed</span>
 <span class="a">●</span> Tests pass. Open a PR?${s?`
 <span class="d">&gt;</span> <span class="new">${say}</span>`:''}${t>6.5?`
 <span class="a">●</span> Opening the pull request…`:''}</div></div><div class="ti"><b>&gt;</b><span class="new">${s?'':typed(t, say)}</span>${caret(t)}</div></div>
-<div class="win dev side" style="left:910px;top:158px;width:480px;height:341px;${d2?'box-shadow:0 0 0 5px #ffcdb0':''}"><div class="bar">${dots}<span class="ttl">api-server</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Upgrading the database
+<div class="win dev side" style="${skin(two)}left:910px;top:158px;width:480px;height:341px;${d2?'box-shadow:0 0 0 6px var(--c)':''}"><div class="bar">${dots}<span class="ttl">api-server</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Upgrading the database
 <span class="d">  ⎿</span> 14 files changed
 ${d2?'<span class="g">✓ Done. Deploy it?</span>':`<span class="y">${'◐◓◑◒'[Math.floor(t*4)%4]}</span> Running tests…`}</div></div></div>
-<div class="win dev side" style="left:910px;top:529px;width:480px;height:341px"><div class="bar">${dots}<span class="ttl">docs</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Writing the user guide
+<div class="win dev side" style="${skin(three)}left:910px;top:529px;width:480px;height:341px"><div class="bar">${dots}<span class="ttl">docs</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Writing the user guide
 <span class="d">  ⎿</span> page ${3+Math.floor(t/3)} of 12
 <span class="y">${'◐◓◑◒'[Math.floor(t*4+2)%4]}</span> Working…</div></div></div>`}};
 
@@ -115,7 +124,7 @@ const pill = (t: number, scene: SkySceneKey, T: Say) => {
   if (scene === "dev" && t > 6.7) {
     // another agent is done, in its own colour, as the app gives each session one
     const k = spring(t, 6.7) * (1 - e(t, 8.4, 8.7))
-    return `<div class="pill two" style="transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("happy", 1)}<span class="lab">${T(["api-server 做好了，要上線嗎？", "api-server is done. Deploy it?"])}</span></div>`
+    return `<div class="pill two" style="--c:${SKIES[others()[0]][0]};--f:${SKIES[others()[0]][1]};transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("happy", 1)}<span class="lab">${T(["api-server 做好了，要上線嗎？", "api-server is done. Deploy it?"])}</span></div>`
   }
   if (t <= 0.3 || t >= 5.35) return ""
   const inn = spring(t, 0.3), out = e(t, 5.0, 5.35), listening = t < 3.4, writing = t >= 3.4 && t < 4.75
@@ -203,7 +212,7 @@ const photo = (crop: [number, number, number], q: [number, number][], w: { c: [n
 const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
   chat: photo([-260, 40, 1468], [[429, 176], [1058.5, 122.5], [1083.5, 507], [469, 578.5]], { c: [1590, 60], ang: 152, span: 24, r0: 130, r1: 430 }),
   social: photo([-1050, 250, 1800], [[88, 720], [1302, 453], [1338, 1180], [232, 1535]], { c: [900, 1640], ang: 270, span: 31, r0: 120, r1: 470 }),
-  dev: photo([-430, 58, 1600], [[158, 357], [840, 322], [851, 728], [192, 862]], { c: [1303, 560], ang: 180, span: 24, r0: 130, r1: 400 }, 0.86),
+  dev: photo([-430, 58, 1600], [[161, 361], [837, 325], [848, 706], [188, 838]], { c: [1303, 560], ang: 180, span: 24, r0: 130, r1: 400 }, 0.86),
 }
 
 export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">, zh: boolean, close = false) {

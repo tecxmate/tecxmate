@@ -2,7 +2,15 @@
 # shows through), and without the computer maker's name. Lengths are on a photo 1800 wide.
 import cv2,numpy as np,os
 R='/tmp/claude-0/-home-user/14d394c8-7041-54b4-89fd-3fcf81ff4bbd/scratchpad/comp/'
-CHAT=[[429,176],[1058.5,122.5],[1083.5,507],[469,578.5]]; SOC=[[88,720],[1302,453],[1338,1180],[232,1535]]; DEV=[[158,357],[840,322],[851,728],[192,862]]
+CHAT=[[429,176],[1058.5,122.5],[1083.5,507],[469,578.5]]; SOC=[[88,720],[1302,453],[1338,1180],[232,1535]]; DEV=[[161,361],[837,325],[848,706],[188,838]]
+# the monitor's frame, a little larger than the one in the photo, and the laptop that stands before it
+FRAME=[[147,347],[850,310],[863,738],[181,875]]; FRONT=[[352,822],[802,738],[888,1048],[443,1160]]
+def rounded(q,inset,r):
+  # a 1440 by 900 rectangle with round corners, laid on four corners of the photo
+  H=cv2.getPerspectiveTransform(np.float32([[0,0],[1440,0],[1440,900],[0,900]]),np.float32(q)); o=[]
+  for cx,cy,a in ((inset+r,inset+r,180),(1440-inset-r,inset+r,270),(1440-inset-r,900-inset-r,0),(inset+r,900-inset-r,90)):
+    o+=[(cx+r*np.cos(np.radians(a+t)),cy+r*np.sin(np.radians(a+t))) for t in np.linspace(0,90,16)]
+  return cv2.perspectiveTransform(np.float32([o]),H)[0]
 #          photo, screen, left, top, right (the height follows)
 SC={'chat':(R+'full/4064845.jpg',CHAT,(-260,40,1468)),
 'social':(R+'full/4065623.jpg',SOC,(-1050,250,1800)),
@@ -40,11 +48,23 @@ for k,(f,q,(X0,Y0,X1)) in SC.items():
     w=np.clip(1-np.abs(np.arange(OW)-n)/b,0,1)[None,:,None]; w=w*w*(3-2*w); base=base*(1-w)+bl*w
     if k.startswith('dev'):
       d=np.clip((np.arange(OW)/OW-.10)/.24,0,1)[None,:,None]; d=d*d*(3-2*d); base=base*d+np.float32([24,21,20])*(1-d)
-    Q=np.float32([pt(*v) for v in q]); m=np.zeros((OH*2,OW*2),np.uint8); cv2.fillPoly(m,[np.int32(np.round(Q*2))],255); m=cv2.erode(m,np.ones((3,3),np.uint8))
-    m=cv2.resize(m,(OW,OH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
-    if k=='social': m[:,n:]*=cut(lum); m[:,:n]=0
+    def area(points):
+      SS=4; m=np.zeros((OH*SS//2,OW*SS//2),np.uint8); k2=SS/2
+      cv2.fillPoly(m,[np.int32(np.round(np.float32([pt(*v) for v in points])*k2*16))],255,cv2.LINE_AA,4)
+      return cv2.resize(m,(OW,OH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     if k.startswith('dev'):
-      o=np.full((OH*2,OW*2),255,np.uint8); cv2.fillPoly(o,[np.int32([[v*2 for v in pt(x,y)] for x,y in [[352,822],[802,738],[888,1048],[443,1160]]])],0); m*=cv2.resize(o,(OW,OH),interpolation=cv2.INTER_AREA)/255
+      clear=1-area(FRONT); body=area(rounded(FRAME,0,30))*clear; rim=np.clip(body-area(rounded(FRAME,3,28)),0,1)
+      hole=area(rounded(q,0,16)); edge=np.float32([15,13,13])
+      base=base*(1-body[...,None])+(edge+rng.normal(0,1.2,(OH,OW))[...,None])*body[...,None]
+      base=base+rim[...,None]*np.float32([34,32,32])
+    else:
+      # the photo's own screen, up to its real edge, becomes frame; the hole is a little smaller, with round corners
+      real=area(rounded(q,0,1)); hole=area(rounded(q,9,14))
+      if k=='social':
+        l=np.zeros((OH,OW),np.float32); l[:,n:]=cut(lum); real*=l; hole*=l
+      edge=np.float32([27,24,14]) if k=='chat' else np.float32([20,18,12])
+      base=base*(1-real[...,None])+edge*real[...,None]
+    m=hole
     out=np.dstack([np.clip(base,0,255).astype(np.uint8),((1-m)*255).round().astype(np.uint8)])
     cv2.imwrite(f'ph/scene-{k}{suffix}.webp',out,[cv2.IMWRITE_WEBP_QUALITY,82 if OW<2000 else 76])
     if OW<2000: cv2.imwrite(f'ph/v-{k}.png',cv2.resize(out[...,:3],(800,450)))

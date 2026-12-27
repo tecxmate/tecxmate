@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { END, MAIL, SCREEN_H, SCREEN_W, SHOWN, STILL_AT, makePhoto, makeScreen, onto, type SkySceneKey } from "@/components/skytecx-demo"
+import { END, MAIL, SCREEN_H, SCREEN_W, STILL_AT, makePhoto, makeScreen, onto, type SkySceneKey } from "@/components/skytecx-demo"
 
 /**
  * The opening follows the scroll (Niko, 2026-12-27: "make the laptop react to the scroll of the people? so it open and
@@ -12,8 +12,8 @@ import { END, MAIL, SCREEN_H, SCREEN_W, SHOWN, STILL_AT, makePhoto, makeScreen, 
  * come beside it. The other scenes follow, each over the whole window, with the words in the photo's free room.
  *
  * The scenes don't follow the scroll by the pixel (Niko: "constantly being caught in the middle of the next page"): each
- * has its own stretch of the road, and at its edge the whole scene changes by itself. If the page is ahead of the scene,
- * the demo hurries to its end first ("accelerate the demo if they scroll very fast so they can get to the next one").
+ * has its own stretch of the road, and at its edge the whole scene changes by itself. The demos run at their
+ * own speed, always ("because then the user cannot read anything").
  * A scene that has finished gives way to the next by itself.
  * The wheel and the trackpad stop at each scene ("There should be anchor… when I scroll too fast, I don't see anything
  * but flashing"): one swipe is one scene, and what is left of a flick's momentum is not used. The scroll bar and the
@@ -29,16 +29,17 @@ export type SkyScene = { key: SkySceneKey; title: string; text: string }
 const STILL = 0.52
 /** On phones: the wait before the lid moves, and how long it takes, in seconds. */
 const WAIT = 0.5, OPENS = 1.9
-/** The road down the page, in window heights: the laptop until the app fills the window, a rest there, then each scene. */
-const LAPTOP = 2, REST = 0.4, SCENE = 0.9
-/** How long a demo may take to hurry to its end when the page is ahead, and the least time a scene stays, and the step to the side, in seconds. */
-const HURRY = 0.7, STAY = 0.45, GLIDE = 0.8
+/** The road down the page, in window heights: Sky's face becomes the laptop's (AWAY), the laptop until
+ * the app fills the window, a rest there, then each scene. */
+const LAPTOP = 2.8, AWAY = 1, REST = 0.4, SCENE = 0.9
+/** The least time a scene stays, and the step to the side, in seconds. */
+const STAY = 0.45, GLIDE = 0.8
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => { const c = clamp(x); return c * c * (3 - 2 * c) }
 
 /** `scenes[0]` is the email, on the laptop itself. */
-export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] }) {
+export function SkyStage({ children, line, scenes }: { children: ReactNode; line: string; scenes: SkyScene[] }) {
   const { language } = useLanguage()
   const zh = language === "zh"
   const l = zh ? "zh" : "en"
@@ -60,6 +61,7 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
     if (typeof window === "undefined") return // keeps the 3D code out of the server's bundle
     const el = outer.current, st = stage.current, cv = canvas.current, sc = screen.current
     if (!el || !st || !cv || !sc) return
+    const lap = sc.parentElement!
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const alone = !still && window.matchMedia("(pointer: coarse)").matches
     const flow = still || alone
@@ -68,9 +70,9 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
     // 2 / PULL seconds.
     const PULL = 26
     let laptop: import("@/components/skytecx-laptop").Laptop | null = null
-    let gone = false, raf = 0, now = -1, speed = 0, last = 0, clock = 0, inView = true, drawn = "", aside = 0
-    /** The scene that is shown (-1: the laptop follows the scroll), its moment, whether it was seen to the end, and how long the page has been ahead. */
-    let step = -1, t = 0, seen = false, ahead = 0, since = 0
+    let gone = false, raf = 0, now = NaN, speed = 0, last = 0, clock = 0, inView = true, landed: boolean | null = null, drawn = "", aside = 0
+    /** The scene that is shown (-1: the laptop follows the scroll), its moment, whether it was seen to the end, and how long it has been shown. */
+    let step = -1, t = 0, seen = false, since = 0
 
     const mail = makeScreen(sc, "mail", zh)
     const photos = flow ? [] : scenes.slice(1).map((s, i) => makePhoto(frames.current[i]!, s.key as Exclude<SkySceneKey, "mail">, zh))
@@ -78,7 +80,7 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
       // the laptop's screen and the first scene are one demo
       if (Math.max(0, to) !== Math.max(0, step)) { t = 0; seen = false }
       step = to
-      ahead = since = 0
+      since = 0
       st.dataset.step = String(to)
       frames.current.forEach((f, i) => f?.toggleAttribute("data-on", i + 1 <= to))
       st.querySelectorAll("[data-words]").forEach((x, i) => x.toggleAttribute("data-on", i === to))
@@ -86,13 +88,30 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
 
     /** How far down the road the page is, in window heights. */
     const target = () => (st.getBoundingClientRect().top - el.getBoundingClientRect().top) / window.innerHeight
+    /**
+     * The first moments (Niko, 2026-12-27): the words go, Sky's face stays just where it is, its pill melts away and the lid
+     * of the laptop shows itself around it. `q`: 0 at the top of the page, 1 when the laptop is ready to open.
+     */
+    const MELT = 0.45
+    const pose = (q: number) => {
+      const r = face.getBoundingClientRect(), s = lap.getBoundingClientRect(), u = r.width / 804
+      return { turn: clamp((q - MELT) / (1 - MELT)), x: r.left - s.left + 402 * u, y: r.top - s.top + 120.4 * u, eyes: 553.4 * u }
+    }
+    const intro = el.querySelector<HTMLElement>(".sky-intro")!, face = intro.querySelector<SVGElement>("[data-sky-face]")!
+    const reveal = (q: number) => {
+      intro.querySelectorAll<HTMLElement>("[data-fade]").forEach((x) => { x.style.opacity = String(1 - ease(x.dataset.fade === "words" ? q / 0.25 : (q - 0.12) / 0.3)) })
+      intro.style.visibility = q >= MELT ? "hidden" : ""
+      intro.style.pointerEvents = q > 0.12 ? "none" : ""
+      ;(face.firstElementChild as SVGElement).style.animation = q > 0 ? "none" : ""
+      cv.style.opacity = String(ease((q - 0.12) / 0.3))
+    }
     const tick = (time: number) => {
       raf = 0
       const dt = last ? Math.min(0.1, (time - last) / 1000) : 1 / 60
       last = time
       if (alone && laptop) clock += Math.min(0.05, dt)
       const place = flow ? 0 : target()
-      if (now < 0 || flow || Math.abs(place - now) > 3) { now = place; speed = 0 }
+      if (Number.isNaN(now) || flow || Math.abs(place - now) > 3) { now = place; speed = 0 }
       else {
         for (let left = dt; left > 0; left -= 1 / 240) {
           const h = Math.min(left, 1 / 240)
@@ -101,23 +120,19 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
         }
         if (Math.abs(place - now) < 0.0004 && Math.abs(speed) < 0.004) { now = place; speed = 0 }
       }
-      const p = still ? STILL : alone ? STILL * ease((clock - WAIT) / OPENS) : clamp(now / LAPTOP)
+      const p = still ? STILL : alone ? STILL * ease((clock - WAIT) / OPENS) : clamp((now - AWAY) / (LAPTOP - AWAY))
       const moving = alone ? p < STILL : now !== place
       const wake = laptop ? laptop.awake(p) : 0
 
       // which scene the page asks for, and when to give it
-      let hurry = 1
       if (!flow) {
         const want = place < LAPTOP + REST ? -1 : Math.min(scenes.length - 1, Math.floor((place - LAPTOP - REST) / SCENE))
         if (p > 0.3) photos.forEach((x, i) => { if (i <= Math.max(0, step)) x.load() })
         since += dt
         if (want < step) { if (since > STAY || want < 0) go(want) }
         else if (want > step && p > 0.985) {
-          // more than one ahead (the scroll bar, a key): straight there, without flashing through the others
-          if (want - step > 1 && step >= 0) { if (since > STAY) go(want) }
-          else if (step < 0 || seen || t >= SHOWN || ahead >= HURRY || pausedRef.current) go(step + 1)
-          else { hurry = Math.max(1, (SHOWN - t) / Math.max(dt, HURRY - ahead)); ahead += dt }
-        } else ahead = 0
+          if (since > STAY || step < 0) go(want)
+        }
       }
 
       // the app glides between the whole window and its place at the side
@@ -128,15 +143,22 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
       const playing = !still && !pausedRef.current && wake > 0.6 && (!alone || !moving)
       if (still) t = STILL_AT
       else if (wake < 0.02) { t = 0; seen = false }
-      else if (playing) { t += dt * hurry; if (t >= END) { t -= END; seen = true; if (!flow && p > 0.985) onward() } }
+      else if (playing) { t += dt; if (t >= END) { t -= END; seen = true; if (!flow && p > 0.985) onward() } }
 
+      const q = flow ? 1 : clamp(now / AWAY)
+      if (!flow) reveal(q)
+      if (laptop && landed !== q > 0) {
+        landed = q > 0
+        laptop.mark(true, getComputedStyle(document.documentElement).getPropertyValue("--sky-face").trim() || "#3b2a73")
+        drawn = ""
+      }
       if (laptop) {
-        const w = st.clientWidth, h = st.clientHeight, ratio = Math.min(2, window.devicePixelRatio || 1)
-        const id = [w, h, ratio, p, aside].join()
+        const w = lap.clientWidth, h = lap.clientHeight, ratio = Math.min(2, window.devicePixelRatio || 1)
+        const id = [w, h, ratio, p, aside, q].join()
         if (id !== drawn) {
           if (!drawn.startsWith([w, h, ratio, ""].join())) laptop.resize(w, h, ratio)
           drawn = id
-          let corners = laptop.draw(p, flow ? 0 : undefined)
+          let corners = laptop.draw(p, flow ? 0 : undefined, q < 1 ? pose(q) : undefined)
           const f = side.current, g = ease(aside)
           sc.parentElement!.style.setProperty("--g", g.toFixed(4))
           if (f) {
@@ -224,7 +246,7 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
       if (held) return
       if (at < FIRST) {
         const next = at + d / window.innerHeight
-        if (next < FIRST) to(Math.max(0, next))
+        if (next < FIRST) to(next) // below 0 too: that is back up to Sky
         else stop(0)
         return
       }
@@ -270,6 +292,7 @@ export function SkyStage({ line, scenes }: { line: string; scenes: SkyScene[] })
       style={{ "--sky-road": `${((LAPTOP + REST + SCENE * scenes.length + 1) * 100).toFixed(0)}vh` } as React.CSSProperties}
     >
       <div ref={stage} className={`sky-stage overflow-hidden bg-white ${flat ? "relative" : "sticky top-12 h-[calc(100svh-3rem)]"}`}>
+        <div className="sky-intro">{children}</div>
         {!flat && (
           <div key={l} className={`sky-lap absolute inset-0 overflow-hidden ${state === "wait" ? "opacity-0" : "opacity-100"}`} aria-hidden="true">
             <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
