@@ -15,7 +15,7 @@ const MACS: { id: string; label: Key }[] = [
   { id: "no-mac", label: "vt_eb_mac_none" },
   { id: "not-sure", label: "vt_eb_mac_unsure" },
 ]
-const DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
+const DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/VoiceTecx.dmg"
 
 const field =
   "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
@@ -70,7 +70,7 @@ export function VoiceTecxEarlyBird() {
     <section className="pt-28 pb-20 md:pt-32 md:pb-24">
       <div className="container px-4 md:px-6 max-w-5xl grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-10 md:gap-14">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">SkyTecx</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">VoiceTecx</p>
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-4">{t("vt_eb_title")}</h1>
           <p className="text-lg text-muted-foreground mb-8">{t("vt_eb_lead")}</p>
           <ul className="space-y-5">

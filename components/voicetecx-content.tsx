@@ -33,7 +33,7 @@ type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boole
 // Power Mode (Apple's conditions). The original MediaTek and OpenAI rows and Apple's: the 2026-11-27 run on the same
 // recordings in the same conditions (eval/results-latency-apple.md, eval/results-apple-niko.md).
 const COMPARE: { label: Row["label"]; acc: number; punct: number; sec?: number }[] = [
-  // The one model SkyTecx for Mac uses since 1.0.10; same recordings, December 2026 (voicetecx docs/beta/MODEL-RELEASE.md).
+  // The one model VoiceTecx for Mac uses since 1.0.10; same recordings, December 2026 (voicetecx docs/beta/MODEL-RELEASE.md).
   { label: "vt_m_zhtw", acc: 92.3, punct: 84 },
   { label: "vt_m_std", acc: 92.8, punct: 85, sec: 1.92 },
   { label: "vt_m_speed", acc: 92.5, punct: 85, sec: 1.40 },
@@ -294,7 +294,7 @@ function Chapter({
   id, title, lead, dark, muted, children,
 }: { id?: string; title: Key; lead?: Key; dark?: boolean; muted?: boolean; children: ReactNode }) {
   const { t } = useLanguage()
-  // The family's chapter (components/product-story-page.tsx), so SkyTecx and the other product pages share one frame.
+  // The family's chapter (components/product-story-page.tsx), so VoiceTecx and the other product pages share one frame.
   return (
     <StoryChapter id={id} title={phrases(t(title))} lead={lead ? t(lead) : undefined} tone={dark ? "dark" : muted ? "muted" : "plain"}>
       {children}

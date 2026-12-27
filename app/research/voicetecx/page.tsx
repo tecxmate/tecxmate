@@ -8,7 +8,7 @@ import type { Metadata } from "next"
 const baseUrl = siteUrl()
 const title = "VoiceTecx – Speech Recognition Research for Taiwan Mandarin"
 const description =
-  "TECXMATE's speech models for Taiwan Mandarin and Traditional Chinese: how we test them and the results. The SkyTecx Mac app runs on them."
+  "TECXMATE's speech models for Taiwan Mandarin and Traditional Chinese: how we test them and the results. The VoiceTecx Mac app runs on them."
 
 export const metadata: Metadata = {
   title,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 }
 
-// Niko, 2026-12-20: VoiceTecx is the research (the models, benchmarks, methods); SkyTecx is the product. The
+// Niko, 2026-12-20: this page is the research (the models, benchmarks, methods); the app has its own page. The
 // benchmarks moved here from the product page, which links here.
 export default function VoiceTecxResearchPage() {
   return (

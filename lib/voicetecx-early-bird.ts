@@ -135,9 +135,9 @@ async function notifyTeam(record: Record<string, unknown>): Promise<boolean> {
   const { error } = await resend.emails.send({
     from: process.env.RESEND_FROM_EMAIL || "TECXMATE Website <onboarding@resend.dev>",
     to: process.env.VOICETECX_SIGNUP_EMAIL || process.env.QUOTE_NOTIFY_EMAIL || company.contactEmail,
-    subject: "SkyTecx Premium waitlist sign-up",
+    subject: "VoiceTecx Premium waitlist sign-up",
     text: [
-      "New SkyTecx Premium waitlist sign-up from tecxmate.com",
+      "New VoiceTecx Premium waitlist sign-up from tecxmate.com",
       "",
       ...Object.entries(record).map(([k, v]) => `${k.padEnd(10)} ${String(v) || "—"}`),
     ].join("\n"),

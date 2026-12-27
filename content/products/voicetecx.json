@@ -1,6 +1,6 @@
 {
   "id": "voicetecx",
-  "name": "SkyTecx",
+  "name": "VoiceTecx",
   "icon": "/products/skytecx-icon.svg",
   "tagline": {
     "en": "A brand new Human-AI interface",
@@ -28,7 +28,7 @@
         "en": "Download",
         "zh": "下載"
       },
-      "href": "/products/skytecx/download",
+      "href": "/products/voicetecx/download",
       "primary": true
     },
     {
@@ -36,7 +36,7 @@
         "en": "Join the Premium waitlist",
         "zh": "加入 Premium 候補名單"
       },
-      "href": "/products/skytecx#pricing",
+      "href": "/products/voicetecx#pricing",
       "primary": false
     },
     {
@@ -214,5 +214,5 @@
       }
     }
   ],
-  "metaDescription": "SkyTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice never leaves your computer."
+  "metaDescription": "VoiceTecx: talk with your computer and your AI, built for Taiwan Mandarin, English and Traditional Chinese. Private: your voice never leaves your computer."
 }

@@ -45,17 +45,17 @@ export type ProductSpec = {
   metaDescriptionZh?: string
 }
 
-export const VOICETECX_DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
+export const VOICETECX_DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/VoiceTecx.dmg"
 // The Windows early preview (Niko, 2026-12-05: public now, called an early preview): an unsigned zip, on-device.
 export const VOICETECX_WIN_ZIP = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx-Windows-Beta.zip"
 // Windows is paused (Niko, 2026-12-24): the public 0.2.6 freezes when text is copied. No page links to the Windows file
 // while this is true. Set it to false when 0.2.8 is out and checked; every button and help text comes back by itself.
 export const WINDOWS_PAUSED: boolean = true
 /** While Windows is paused, the file's address is swapped for this one, so the page does not carry it at all. */
-export const WINDOWS_PAUSED_HREF = "/products/skytecx/download#windows"
-/** Linux and Chromebooks: there is no SkyTecx for them, so they get no Download button (Niko, 2026-12-27). Android also says "Linux". */
+export const WINDOWS_PAUSED_HREF = "/products/voicetecx/download#windows"
+/** Linux and Chromebooks: there is no VoiceTecx for them, so they get no Download button (Niko, 2026-12-27). Android also says "Linux". */
 export const isLinuxDesktop = (ua: string) => /Linux|CrOS/i.test(ua) && !/Android/i.test(ua)
-export const MAC_ONLY_LINE: Bi = { en: "SkyTecx is available for Mac", zh: "SkyTecx 提供 Mac 版" }
+export const MAC_ONLY_LINE: Bi = { en: "VoiceTecx is available for Mac", zh: "VoiceTecx 提供 Mac 版" }
 export const WINDOWS_PAUSED_LINE: Bi = { en: "Windows: a new version is coming shortly", zh: "Windows 版：新版即將推出" }
 
 /** A product file as the editor saves it: rows are named fields, and optional parts may be missing or left empty. */

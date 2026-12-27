@@ -14,7 +14,7 @@ import type { ProductSpec } from "@/lib/product-specs"
 type Key = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 
 /**
- * The SkyTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
+ * The VoiceTecx page, kept simple (Niko, 2026-12-23: "I expect it to be so simple. We overstated and overcomplicated").
  * One design for every section: a centred heading, one short line, one picture made of the same white cards. Five
  * sections, plus what a careful buyer checks: the test results, the comparison and the specifications (Niko, 2026-12-26:
  * "bring back the testing results… now a bit too simple", then "move the comparison table to the main page, and it used
@@ -29,21 +29,21 @@ const SCENES: { key: string; title: Key }[] = [
   { key: "dev", title: "vt_ev_3_t" },
 ]
 
-// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then SkyTecx.
+// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then VoiceTecx.
 const FIXES: { heard: [string, string, string]; wrote: [string, string, string] }[] = [
   { heard: ["高雄市", "林", "雅區"], wrote: ["高雄市", "苓", "雅區"] },
   { heard: ["", "建", "保署寄來一封信"], wrote: ["", "健", "保署寄來一封信"] },
   { heard: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], wrote: ["電話是 ", "0912-345-678", ""] },
 ]
 
-// The model SkyTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
+// The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
 // behind components/voicetecx-content.tsx COMPARE. Sorted by score, whoever is first. Full scale from 0 to 100.
-const RESULTS: { title: Key; rows: { name: Key | "SkyTecx"; value: number; digits: number }[] }[] = [
+const RESULTS: { title: Key; rows: { name: Key | "VoiceTecx"; value: number; digits: number }[] }[] = [
   {
     title: "vt_c2_title",
     rows: [
-      { name: "SkyTecx", value: 84, digits: 0 },
+      { name: "VoiceTecx", value: 84, digits: 0 },
       { name: "vt_c_whisper", value: 74, digits: 0 },
       { name: "vt_c_apple_sa", value: 70, digits: 0 },
       { name: "vt_c_macos", value: 34, digits: 0 },
@@ -54,7 +54,7 @@ const RESULTS: { title: Key; rows: { name: Key | "SkyTecx"; value: number; digit
     title: "vt_c1_title",
     rows: [
       { name: "vt_c_breeze", value: 92.8, digits: 1 },
-      { name: "SkyTecx", value: 92.3, digits: 1 },
+      { name: "VoiceTecx", value: 92.3, digits: 1 },
       { name: "vt_c_whisper", value: 90.2, digits: 1 },
       { name: "vt_c_macos", value: 87.2, digits: 1 },
       { name: "vt_c_apple_sa", value: 84.5, digits: 1 },
@@ -107,11 +107,11 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
                   </figcaption>
                   <ul className="mt-6 space-y-4">
                     {c.rows.map((r) => {
-                      const ours = r.name === "SkyTecx"
+                      const ours = r.name === "VoiceTecx"
                       return (
                         <li key={r.name} className={ours ? "font-semibold text-foreground" : "text-muted-foreground"}>
                           <div className="flex items-baseline justify-between gap-4">
-                            <span>{r.name === "SkyTecx" ? "SkyTecx" : t(r.name)}</span>
+                            <span>{r.name === "VoiceTecx" ? "VoiceTecx" : t(r.name)}</span>
                             <span className={`tabular-nums ${ours ? "text-xl text-primary" : ""}`}>{r.value.toFixed(r.digits)}</span>
                           </div>
                           <div className="mt-1.5 h-2.5 rounded-full bg-foreground/[0.07]" aria-hidden="true">

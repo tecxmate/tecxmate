@@ -16,8 +16,8 @@ import type { Bi, ProductSpec, SpecCompare, SpecGroup } from "@/lib/product-spec
  * specifications as a plain list, always open; then a closing band with the buttons again.
  * Every word comes from lib/product-specs.ts, so this adds no new claims; each product's team edits its spec there.
  *
- * SkyTecx and VoiceTecx Enterprise join the family (Niko, 2026-12-23) with more to say than a spec sheet. They use the
- * same page and pass what is theirs: `hero.art` (their own picture in place of a home scene), `hero.ctas` (SkyTecx's
+ * VoiceTecx and VoiceTecx Enterprise join the family (Niko, 2026-12-23) with more to say than a spec sheet. They use the
+ * same page and pass what is theirs: `hero.art` (their own picture in place of a home scene), `hero.ctas` (VoiceTecx's
  * Download, which gives the Windows file on Windows), `chapters` (their own chapters, drawn with StoryChapter so the
  * heading scale and rhythm stay one), `afterSpecs` (pricing, questions) and `closing`. Without these props a page
  * renders exactly as before (BizMap, Voltecx, CoreTecx, TecxWork).
@@ -111,7 +111,7 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
 
 
 /**
- * The same hero with a product's own picture (SkyTecx's listening screen, the Enterprise office diagram): the same
+ * The same hero with a product's own picture (VoiceTecx's listening screen, the Enterprise office diagram): the same
  * ground, height and lower-left lock-up as the scene heroes; the picture sits on the right from md up, and above the
  * lock-up on phones, where a scene would fill the top.
  */
@@ -193,7 +193,7 @@ export function StoryChapter({
   )
 }
 
-/** A side-by-side table under a spec list (SkyTecx: Mac and Windows). On phones each row shows both values under their names. */
+/** A side-by-side table under a spec list (VoiceTecx: Mac and Windows). On phones each row shows both values under their names. */
 function CompareTable({ compare, tx }: { compare: SpecCompare; tx: (v: Bi) => string }) {
   return (
     <div className="mt-8" role="table" aria-label={`${tx(compare.cols[0])} / ${tx(compare.cols[1])}`}>
@@ -220,7 +220,7 @@ function CompareTable({ compare, tx }: { compare: SpecCompare; tx: (v: Bi) => st
 
 /**
  * A reference list in the family's two-column frame: the title on the left, hairline rows on the right. Used for the
- * questions (SkyTecx, VoiceTecx Enterprise) and for a product's own list (Enterprise: staff per server).
+ * questions (VoiceTecx, VoiceTecx Enterprise) and for a product's own list (Enterprise: staff per server).
  */
 export function StoryList({
   id, title, lead, rows, note, children,
@@ -305,9 +305,9 @@ function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: 
 }
 
 export type StoryClosing = {
-  /** A picture above the name (SkyTecx: its face). */
+  /** A picture above the name (VoiceTecx: its face). */
   art?: ReactNode
-  /** The band's heading for screen readers, when it is more than the name ("Start SkyTecx"). */
+  /** The band's heading for screen readers, when it is more than the name ("Start VoiceTecx"). */
   heading?: string
   /** The buttons, in place of the first two of spec.ctas. */
   ctas?: ReactNode
@@ -357,7 +357,7 @@ export function ProductStoryPage({
   /** After the specifications, before the closing band: pricing, questions. */
   afterSpecs?: ReactNode
   closing?: StoryClosing
-  /** Only the hero and the product's own chapters: the specifications live on their own page (SkyTecx). */
+  /** Only the hero and the product's own chapters: the specifications live on their own page (VoiceTecx). */
   brief?: boolean
 }) {
   const { language } = useLanguage()

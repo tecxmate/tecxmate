@@ -14,7 +14,7 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // Each maker's own colour on its column's head (Niko, 2026-12-20: "color code this table with company theme colors"):
 // TECXMATE purple (#8c52ff, the site primary), OpenAI green, Anthropic clay, NVIDIA green; Freefall has no published colour, so neutral.
 const TOOLS: { name: string; by: Bi; color: string; us?: boolean }[] = [
-  { name: "SkyTecx", by: b("TECXMATE", "TECXMATE"), color: "hsl(var(--primary))", us: true },
+  { name: "VoiceTecx", by: b("TECXMATE", "TECXMATE"), color: "hsl(var(--primary))", us: true },
   { name: "Skydive", by: b("OpenAI, in ChatGPT for Mac", "OpenAI，ChatGPT Mac 版"), color: "#10a37f" },
   { name: "Claude", by: b("Anthropic: voice mode, quick write, computer use", "Anthropic：語音模式、quick write、電腦操作"), color: "#d97757" },
   { name: "Freefall", by: b("Open source (MIT)", "開源（MIT）"), color: "#64748b" },
@@ -107,7 +107,7 @@ const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   },
 ]
 
-/** How SkyTecx compares with the voice and computer-use agents of December 2026. */
+/** How VoiceTecx compares with the voice and computer-use agents of December 2026. */
 export function SkyTecxCompare() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
@@ -116,11 +116,11 @@ export function SkyTecxCompare() {
     <StoryChapter
       id="compare"
       tone="muted"
-      title={l === "zh" ? <>和其他語音與<span className="whitespace-nowrap">電腦操作 AI</span> 比較</> : "How SkyTecx compares"}
+      title={l === "zh" ? <>和其他語音與<span className="whitespace-nowrap">電腦操作 AI</span> 比較</> : "How VoiceTecx compares"}
       lead={
         l === "zh"
-          ? "SkyTecx 搭配你已經在用的 AI；其他工具多半是單一 AI 自己的功能。"
-          : "SkyTecx works with the AI you already use. Most others are one AI's own feature."
+          ? "VoiceTecx 搭配你已經在用的 AI；其他工具多半是單一 AI 自己的功能。"
+          : "VoiceTecx works with the AI you already use. Most others are one AI's own feature."
       }
     >
         <div className="overflow-x-auto bg-panel">

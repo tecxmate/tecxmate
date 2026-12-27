@@ -54,4 +54,4 @@ Worker secret `CMS_GITHUB_TOKEN`: a fine-grained GitHub token for `tecxmate/tecx
 Fine-grained tokens expire; when the editor says GitHub did not accept the token, make a new one.
 
 ## Not in the editor yet
-Research, About, and the animated sections of the SkyTecx and VoiceTecx Enterprise pages (`app/lang`, their components).
+Research, About, and the animated sections of the VoiceTecx and VoiceTecx Enterprise pages (`app/lang`, their components).
