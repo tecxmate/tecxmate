@@ -72,12 +72,13 @@ const BARS = [0.45, 0.8, 0.55, 1, 0.65, 0.9, 0.5, 0.85, 0.6, 0.95, 0.4]
 type Colour = (typeof COLOURS)[number]
 
 /** Sky's pill, live: it blinks and its sound bars move. */
+// Filled shapes only: strokes break in perspective on a Mac's graphics card (see `face` in skytecx-demo.ts).
 function SkyPill({ c }: { c: Colour }) {
   return (
     <div className="flex h-[88px] items-center gap-6 rounded-full px-9 shadow-[0_18px_44px_rgba(60,40,130,0.2)] transition-colors duration-500" style={{ backgroundColor: c.pill, color: c.face }} aria-hidden="true">
       <svg viewBox="110 372 804 280" className="h-10 w-auto" fill="currentColor">
         <g className="sky-blink"><circle cx="235.3" cy="492.4" r="103.4" /><circle cx="788.7" cy="492.4" r="103.4" /></g>
-        <path d="M393 527 Q400 575 440 600 Q475 621 512 621 Q549 621 584 600 Q624 575 631 527" fill="none" stroke="currentColor" strokeWidth="34" strokeLinecap="round" />
+        <path d="M376.9 533.7L379.8 546.7L382.7 555.6L387.5 567.0L391.9 575.1L398.7 585.2L404.5 592.3L413.2 601.0L420.3 607.0L430.8 614.3L441.1 620.1L454.2 626.2L467.2 631.0L477.7 633.9L491.0 636.5L501.8 637.6L515.3 638.0L526.1 637.3L539.5 635.4L550.1 633.0L563.1 628.8L573.4 624.7L586.5 618.2L597.0 611.8L607.1 604.3L616.6 595.4L622.7 588.6L629.9 578.7L634.5 570.8L639.8 559.7L642.9 550.9L646.2 538.6L648.0 527.5L647.5 523.1L646.0 518.9L643.4 515.3L639.9 512.5L635.9 510.7L631.5 510.0L627.1 510.5L622.9 512.0L621.1 513.2L617.8 516.3L615.5 520.0L614.7 522.1L613.0 531.3L610.5 540.8L607.1 549.5L603.0 557.5L598.1 564.9L594.3 569.5L585.5 578.0L577.8 583.8L570.0 588.4L562.1 592.4L551.6 596.8L543.7 599.4L533.2 602.0L525.3 603.2L514.7 604.0L504.0 603.7L493.4 602.4L482.9 600.2L475.0 597.8L464.5 593.6L454.0 588.4L446.2 583.8L438.5 578.0L429.7 569.5L425.9 564.9L421.0 557.5L416.9 549.5L413.5 540.8L411.0 531.3L409.3 522.1L408.5 520.0L406.2 516.3L404.7 514.6L401.1 512.0L396.9 510.5L392.5 510.0L390.3 510.2L386.0 511.5L382.3 513.8L380.6 515.3L378.0 518.9L376.5 523.1L376.0 527.5Z" fill="currentColor" />
       </svg>
       <span className="flex h-12 items-center gap-[5px]">
         {BARS.map((h, i) => (
