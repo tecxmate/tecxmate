@@ -54,7 +54,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("Does my voice leave the Mac?", "我的聲音會離開 Mac 嗎？"),
-        a: b("Your speech never does. When you talk to an AI agent you connected, your words go to that agent as text. The app's Privacy tab lists everything that leaves the Mac.", "語音不會。你跟自己連結的 AI agent 說話時，你的話會以文字傳給那個 agent。App 的「隱私」分頁列出所有會離開 Mac 的資料。"),
+        a: b("Your speech never does. If you already use the coding agent connection, your words go to that agent as text when you talk to it. The app's Privacy tab lists everything that leaves the Mac.", "語音不會。如果你已經在用 coding agent 連線，你跟它說的話會以文字傳給那個 agent。App 的「隱私」分頁列出所有會離開 Mac 的資料。"),
       },
     ],
   },

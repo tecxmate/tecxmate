@@ -45,7 +45,7 @@ const PAGES = {
     // Niko, 2026-12-23. When the picture changes, give it a new file name: chat apps keep the old one by address.
     title: { en: "VoiceTecx – Private Assistant and Audio Intelligence", zh: "VoiceTecx：私人助理・語音智慧" },
     description: {
-      en: "VoiceTecx: talk with your AI and type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your voice never leaves your computer.",
+      en: "VoiceTecx: type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your recordings are not uploaded.",
       zh: spec("voicetecx").metaDescriptionZh || spec("voicetecx").line.zh,
     },
     // The hero scene (MacBook screen, the person speaking, no shortcut keys, since people set their own), then the app

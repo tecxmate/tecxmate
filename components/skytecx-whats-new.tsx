@@ -9,6 +9,16 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
+    // Draft: the PM completes it with the release candidate on 8 January 2027; the date is the release day.
+    version: "1.0.12",
+    date: b("12 January 2027", "2027 年 1 月 12 日"),
+    notes: [
+      b("The app is called VoiceTecx again.", "App 名稱改回 VoiceTecx。"),
+      b("Voice typing has no limit.", "語音輸入不限使用。"),
+      b("The coding agent connection and the professional word lists will be part of Premium. If you already use them, you keep them until Premium opens; new users don't see them.", "連接 coding agent 與專業詞庫之後屬於 Premium。已經在用的人，在 Premium 開放前可以繼續用；新使用者不會看到。"),
+    ],
+  },
+  {
     version: "1.0.11",
     date: b("26 December 2026", "2026 年 12 月 26 日"),
     notes: [
