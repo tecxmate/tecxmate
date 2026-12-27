@@ -1,5 +1,7 @@
 # Research papers (PDF)
 
+The page of a paper follows `docs/RESEARCH_FORMAT.md`. This file is only about PDFs that we host ourselves.
+
 Each study in the research series (`lib/research.ts`) has its own page at `/research/<id>`. When a study has a full
 paper, the PDF is kept in the site's R2 bucket and the study page lists it under **Downloads**. Until then the page
 says "Full paper: in preparation".
