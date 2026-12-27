@@ -204,7 +204,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
     io.observe(st)
 
     // The stops. A swipe goes on sending ever smaller steps after the fingers are gone; a new one begins after a pause,
-    // turns round, or is suddenly stronger than the last steps; a mouse wheel's steps are all alike.
+    // turns round, or is suddenly stronger than the last steps (a short gap in a fading swipe is only a slow computer); a mouse wheel's steps are all alike.
     const FIRST = LAPTOP + REST, LAST = FIRST + SCENE * scenes.length
     let when = 0, moved = -1e4, size = 0, before = 0, sum = 0, held = false, leaving = false, below = false
     const to = (road: number) => window.scrollTo({ top: window.scrollY + (road - target()) * window.innerHeight, behavior: "instant" })
@@ -224,7 +224,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       if (at >= LAST - 0.002 || el.getBoundingClientRect().top > st.getBoundingClientRect().top + 1) { leaving = false; below = at >= LAST - 0.002; return }
       const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1), time = e.timeStamp
       const strong = Math.abs(d), calm = time - moved > 450
-      const fresh = (calm && time - when > 160) || d * size < 0 || (calm && strong > Math.abs(size) * 1.5 + 6) || (time - moved > 700 && strong >= 60 && d === before)
+      const fresh = (calm && (time - when > 400 || (time - when > 160 && (strong > Math.abs(before) * 1.05 || strong < Math.abs(before) * 0.5)))) || d * size < 0 || (calm && strong > Math.abs(size) * 1.5 + 6) || (time - moved > 700 && strong >= 60 && d === before)
       when = time
       before = d
       size = fresh ? d : size * 0.6 + d * 0.4
