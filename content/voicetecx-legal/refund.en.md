@@ -11,7 +11,7 @@ of buying (or of a yearly renewal), with your order number or the email you boug
   working days to show it.
 - **Cancelling:** you can cancel a subscription at any time. After the 14 days, cancelling stops the next renewal;
   your plan keeps working until the end of the period you have paid for.
-- After a refund the licence key is no longer valid; please remove it in Settings › 授權. Free use continues.
+- After a refund the licence key is no longer valid. Free use continues.
 - Team plans: refunds per unused seat within 14 days; after 14 days, talk to us.
 - After 14 days we do not normally refund, but if something does not work as described, write to us.
 
