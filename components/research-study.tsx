@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { useState, type ReactNode } from "react"
 import { ArrowLeft, Download } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -34,7 +34,7 @@ function CopyBlock({ text, label, t, mono }: { text: string; label: string; t: T
   }
   return (
     <div className="mb-6">
-      <div className="bg-card border border-border px-5 py-4 overflow-x-auto">
+      <div className="bg-panel px-5 py-4 overflow-x-auto">
         {mono ? (
           <pre className="font-mono text-[13px] leading-relaxed text-foreground whitespace-pre">{text}</pre>
         ) : (
@@ -45,7 +45,7 @@ function CopyBlock({ text, label, t, mono }: { text: string; label: string; t: T
         type="button"
         onClick={copy}
         aria-label={`${t("rs_copy")}: ${label}`}
-        className="mt-3 h-11 rounded-full border border-border-medium bg-card px-5 text-[15px] font-medium text-foreground hover:border-primary"
+        className="mt-3 h-11 rounded-[11px] bg-[#ebebee] px-5 text-base font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background dark:bg-[#303030]"
       >
         <span aria-live="polite">{copied ? t("rs_copied") : t("rs_copy")}</span>
       </button>
@@ -169,7 +169,7 @@ export function ResearchStudy({ study: s, base }: { study: Study; base: string }
 
           {/* Scrolls with the page: as a sticky panel it flickered and was cut off in Safari (Niko, 2026-12-23). */}
           <aside className="flex w-full flex-col gap-6 lg:w-80 lg:shrink-0 text-[15px]">
-            <div className="bg-card border border-border p-5">
+            <div className="bg-panel p-5">
               <PanelTitle>{t("rs_downloads")}</PanelTitle>
               {papers.length > 0 ? (
                 <ul>
@@ -193,7 +193,7 @@ export function ResearchStudy({ study: s, base }: { study: Study; base: string }
               )}
             </div>
 
-            <div className="bg-card border border-border p-5">
+            <div className="bg-panel p-5">
               <PanelTitle>{t("rs_details")}</PanelTitle>
               <dl className="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-3">
                 <dt className="text-muted-foreground">{t("rs_d_project")}</dt>

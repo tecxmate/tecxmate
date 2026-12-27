@@ -1,0 +1,89 @@
+{
+  "slug": "owners-competitor-watch",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "A weekly competitor watch that runs on its own",
+    "zh": "每週自動執行的競爭對手追蹤"
+  },
+  "summary": {
+    "en": "Set up a weekly competitor watch with AI: a Claude scheduled task that checks competitors' public websites and news every Monday and writes a short summary with sources.",
+    "zh": "競爭對手的動態怎麼追？用 Claude 的排程任務（scheduled tasks），每週一自動查看對手的公開網站與新聞，整理成附來源的一頁摘要。"
+  },
+  "seo": {
+    "title": {
+      "en": "Competitor analysis with AI: a weekly scheduled task",
+      "zh": "AI 競品分析：每週自動追蹤競爭對手"
+    },
+    "description": {
+      "en": "Weekly competitor monitoring with AI: a Claude scheduled task checks competitors' public sites and news every Monday and sums up the news with sources.",
+      "zh": "用 AI 做競品分析：Claude 排程任務每週一自動查看對手的公開網站與新聞，整理成附來源的摘要。"
+    },
+    "queries": {
+      "en": [
+        "competitor analysis ai",
+        "competitor analysis ai prompt",
+        "competitor monitoring ai",
+        "competitor monitoring dashboard",
+        "claude scheduled tasks",
+        "claude scheduled tasks examples"
+      ],
+      "zh": [
+        "競品分析",
+        "競品分析怎麼做",
+        "競品分析 ai",
+        "競品分析 ai工具",
+        "競爭對手分析",
+        "競品分析報告"
+      ]
+    }
+  },
+  "who": {
+    "en": "Owners and managers who want a short weekly look at three to five competitors",
+    "zh": "想每週快速看一下三到五家競爭對手的老闆與主管"
+  },
+  "needs": {
+    "en": "- A paid Claude plan. Scheduled tasks are available on Pro, Max, Ultra, Team and Enterprise; on Team and Enterprise, access depends on admin settings. They are not on Free.\n- Claude Cowork, where you create the task from **Scheduled** in the left sidebar.\n- Web search turned on. On Team and Enterprise, owners control it under **Organization settings > Capabilities**.\n- A list of three to five competitors and their public web pages.",
+    "zh": "- Claude 付費方案。排程任務開放給 Pro、Max、Ultra、Team 和 Enterprise；Team 和 Enterprise 能否使用，取決於管理員的設定。Free 方案沒有這項功能。\n- Claude Cowork：從左側欄的 **Scheduled** 建立任務。\n- 開啟網頁搜尋（Web search）。Team 和 Enterprise 由擁有者在 **Organization settings > Capabilities** 設定。\n- 三到五家競爭對手的名單，以及他們的公開網頁。"
+  },
+  "body": {
+    "en": "In this recipe you write one competitor analysis prompt that checks your competitors' public pages and recent news, test it by hand, then schedule it to run every Monday morning. A scheduled task in Claude Cowork runs on its cadence even when your computer is asleep, and each run is its own Cowork session.\n\n## Write the watch list\n\n1. **Pick three to five competitors.** More than that and the summary gets too long to read in ten minutes.\n2. **List their public pages.** Official website, price page, news page, and their public social pages. Public information only: prices, new products, new branches, job openings and press coverage.\n3. **Leave people out.** The watch is about businesses. Do not ask it to track employees or owners as individuals, or to read pages that need a login.\n\n## Test it once by hand\n\n4. **Run the prompt below in a normal chat** with web search on. Claude's web answers include citations, so you can open each source.\n5. **Open three of the links.** Check that the page says what the summary says and that the date falls in the past seven days. [Checking an answer before you trust it](/learn/checking-answers) has the routine.\n6. **Tighten the prompt.** Common fixes: limit it to the past seven days, ask it to write \"no change found\" for a quiet competitor, and ask for the date of every item.\n\n## Schedule it\n\n7. **Open Claude Cowork and click Scheduled** in the left sidebar, then **New task**. Choose **Create with Claude** to build it through a few questions, or **Set up manually**.\n8. **Fill in the task:** a name (\"每週競爭對手追蹤\"), the prompt, the approval mode and the frequency (Weekly). A model and a folder are optional. If you choose a folder, **Require this computer** turns on and the task only runs while your computer is awake and Claude Desktop is open; leave the folder empty to let it run remotely.\n9. **Check tool approvals.** If a connector tool is set to **Always ask**, or your organization requires approval, a run may wait for your answer or finish without that tool. A watch that only searches and reads keeps this simple.\n10. **Review the runs.** The **Scheduled** page (or `claude.ai/scheduled-task`) shows upcoming and past runs. You can edit, pause, resume or delete the task, or run it on demand.\n\n## Read it every Monday\n\nEach run is its own session. Keep the summaries together yourself, for example in one document, and pick one action from each. Developers can build the same kind of watch in Claude Code, where cloud scheduled tasks (formerly routines) are in research preview.\n\nRelated: [A weekly sales dashboard as an artifact](/learn/owners-weekly-dashboard) · [Choosing a new shop location with registration data](/learn/owners-new-location)",
+    "zh": "這個食譜教你用 AI 做每週競品分析：寫一段提示詞，查看競爭對手的公開網頁和近期新聞；先手動試一次，再排程成每週一早上自動執行。Claude Cowork 的排程任務會依照設定的頻率執行，電腦休眠時也會照跑，而且每次執行都是一個獨立的 Cowork 工作階段。\n\n## 列出追蹤名單\n\n1. **挑三到五家競爭對手。** 再多的話，摘要就長到十分鐘看不完。\n2. **列出他們的公開網頁。** 官方網站、價目頁、最新消息頁，以及公開的社群專頁。只看公開資訊：價格、新產品、新分店、職缺和媒體報導。\n3. **不追蹤個人。** 追蹤的對象是公司。不要請它追蹤員工或老闆個人，也不要讀需要登入的頁面。\n\n## 先手動試一次\n\n4. **在一般對話中開啟網頁搜尋，執行下面的提示詞。** Claude 的網頁搜尋回答會附上引用來源，每個來源都能點開。\n5. **打開其中三個連結。** 確認網頁內容和摘要一致，日期也在過去七天內。檢查步驟請看〈[先查證，再相信答案](/learn/checking-answers)〉。\n6. **把提示詞修得更明確。** 常見的修改：限定過去七天、沒有動靜的對手寫「本週無變化」、每一則都要附日期。\n\n## 設定排程\n\n7. **打開 Claude Cowork，點左側欄的 Scheduled**，再點 **New task**。選 **Create with Claude** 讓 Claude 問幾個問題幫你建立，或選 **Set up manually** 自己填。\n8. **填寫任務內容：** 名稱（例如「每週競爭對手追蹤」）、提示詞、核准模式（approval mode）和頻率（Weekly）。模型和資料夾可以不選。選了資料夾，**Require this computer** 會自動開啟，任務只會在你的電腦醒著、Claude Desktop 開著的時候執行；資料夾留空，任務就能在遠端執行。\n9. **確認工具的核准設定。** 如果某個連接器工具設成 **Always ask**，或公司規定需要核准，任務可能會停下來等你回覆，或不使用那個工具就結束。只搜尋、只讀取的追蹤任務最單純。\n10. **查看執行紀錄。** **Scheduled** 頁面（或 `claude.ai/scheduled-task`）會列出即將執行和已執行的紀錄，可以編輯、暫停、恢復、刪除任務，或立即執行一次。\n\n## 每週一讀一次\n\n每次執行都是獨立的工作階段，請自己把每週摘要集中存放，例如放在同一份文件裡，每週從中挑一件事來處理。開發人員也可以在 Claude Code 做同樣的追蹤：Claude Code 的雲端排程任務（原名 routines）目前為研究預覽版。\n\n相關食譜：[用 Artifact 做每週營收儀表板](/learn/owners-weekly-dashboard)・[用登記資料挑選新店點](/learn/owners-new-location)"
+  },
+  "tryIt": {
+    "en": "Test this in a normal chat with web search on, then paste it into the scheduled task:\n\n```\nYou are preparing a weekly competitor summary for a small bakery chain in 臺北市 and 新北市.\n\nCompetitors and their public pages:\n1. [Competitor A]: [website], [news page], [public social page]\n2. [Competitor B]: [website], [price page]\n3. [Competitor C]: [website]\n\nSearch the web for news and changes from the past 7 days only. For each competitor, list:\n- New products or price changes\n- New or closed branches\n- Promotions\n- Job openings that suggest growth\n- Press coverage\n\nGive the date and the source link for every item. If you find nothing for a competitor, write \"no change found\". Do not guess and do not include information about individual employees.\n\nEnd with three lines: the one change that matters most to us this week, and why. Write in English, under 300 words, with today's date at the top.\n```",
+    "zh": "先在一般對話中開啟網頁搜尋測試，再貼進排程任務：\n\n```\n你要為一家在臺北市和新北市有分店的小型烘焙連鎖，整理每週競爭對手摘要。\n\n競爭對手和他們的公開網頁：\n1. 〔對手 A〕：〔官網〕、〔最新消息頁〕、〔公開社群專頁〕\n2. 〔對手 B〕：〔官網〕、〔價目頁〕\n3. 〔對手 C〕：〔官網〕\n\n只搜尋過去 7 天的新聞和變化。每家對手列出：\n- 新產品或價格調整\n- 新開或關閉的分店\n- 促銷活動\n- 看得出在擴張的職缺\n- 媒體報導\n\n每一則都附上日期和來源連結。某家對手沒有找到任何消息，就寫「本週無變化」。不要猜測，也不要寫到個別員工的資訊。\n\n最後用三行寫出：本週對我們最重要的一項變化，以及原因。用繁體中文，300 字以內，最上面寫今天的日期。\n```"
+  },
+  "result": {
+    "en": "A good weekly summary is short, dated and sourced. Check it like this:\n\n- Today's date is at the top, and every item has a date within the past seven days.\n- Every item has a link, and the three you open say what the summary says.\n- A quiet competitor gets a single line: \"no change found\".\n- The last three lines name one change and a reason you can act on.\n\nAfter the first scheduled run, open the **Scheduled** page and confirm the run finished. If it waited for an approval, adjust the approval mode or the tool settings.",
+    "zh": "好的每週摘要短、有日期、有來源。這樣檢查：\n\n- 最上面有今天的日期，每一則的日期都在過去七天內。\n- 每一則都有連結，打開其中三個，內容和摘要一致。\n- 沒有動靜的對手寫「本週無變化」，沒有湊字數的內容。\n- 最後三行點出一項變化和原因，你可以據此行動。\n\n第一次排程執行後，打開 **Scheduled** 頁面確認已經執行完成。如果停在等待核准，就調整核准模式或工具設定。"
+  },
+  "mistake": {
+    "en": "Scheduling the task before testing it, then trusting whatever arrives on Monday. An untested prompt often returns old news or items without dates. Run it by hand first, open the links, fix the prompt, and only then schedule it.",
+    "zh": "沒測試就直接排程，週一收到什麼就相信什麼。沒測試過的提示詞，常常會回傳舊新聞或沒有日期的內容。先手動執行一次、點開連結、修好提示詞，再設定排程。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "checking-answers",
+    "connectors"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+      "note": "Scheduled tasks on Pro, Max, Ultra, Team and Enterprise; Team and Enterprise depend on admin settings; Scheduled > New task > Create with Claude or Set up manually; name, prompt, approval mode, frequency, optional model and folder; Require this computer; runs while the computer is asleep; each run is its own Cowork session; Always ask tools may wait; claude.ai/scheduled-task; edit, pause, resume, delete, run on demand"
+    },
+    {
+      "url": "https://claude.com/pricing",
+      "note": "Hand off and schedule tasks listed on Pro, Max and Ultra; Free does not include it"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "note": "Web search answers include citations; owners turn it on or off under Organization settings > Capabilities"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/routines",
+      "note": "Cloud scheduled tasks in Claude Code, formerly routines, are in research preview"
+    }
+  ]
+}

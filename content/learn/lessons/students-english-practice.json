@@ -1,0 +1,81 @@
+{
+  "slug": "students-english-practice",
+  "track": "students",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Practising English conversation and writing",
+    "zh": "練習英文口說與寫作"
+  },
+  "summary": {
+    "en": "Practise English speaking with AI in Claude's voice mode, then get feedback on your writing: role-plays, a list of your own mistakes, and rewrites you do yourself.",
+    "zh": "用 AI 練英文口說和寫作：在 Claude 的語音模式練對話，再請它批改英文作文，整理你常犯的錯誤，由你自己改寫。"
+  },
+  "who": {
+    "en": "Students practising English for class, exams, exchange or work",
+    "zh": "為上課、考試、交換或工作練英文的學生"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Voice mode is available on all plans on the Claude mobile app, Claude Desktop and the web, and works best on your phone.\n- A quiet place for speaking, or push-to-talk mode when it is noisy.\n- Your own writing: a paragraph, an essay or an email you wrote.",
+    "zh": "- 任何 Claude 方案都可以。所有方案都能在 Claude 手機 App、Claude Desktop 和網頁版使用語音模式，用手機效果最好。\n- 口說練習找安靜的地方；環境吵的話，改用按住說話模式。\n- 你自己寫的英文：一段文字、一篇作文或一封信。"
+  },
+  "body": {
+    "en": "This recipe shows how to practise English speaking and writing with AI. You talk with Claude in voice mode for conversation practice, then work on your writing with feedback that points out mistakes and leaves the rewriting to you. A project keeps a running list of your own common mistakes.\n\n## Step 1: Make an English practice project\n\nCreate a project named English practice. In the instructions, write your level and goal in one or two lines, such as 「I am a high school student in Taiwan. I want to speak more fluently for a 交換學生 interview.」 Add rules: short replies, one question at a time, and feedback at the end of each session.\n\n## Step 2: Start a voice conversation\n\nOpen a chat in the project and tap the sound wave icon to start voice mode. In a quiet room, hands-free mode works: Claude listens and replies when you pause. In a noisy café or on the MRT, switch to push-to-talk, where you hold a button while you speak.\n\nPick a role-play with a clear goal:\n\n- A 交換學生 or scholarship interview, with Claude as the interviewer.\n- Ordering food or asking for directions while travelling.\n- Questions after your class presentation.\n- Small talk with a new classmate from abroad.\n\nAsk Claude to play the other person and to keep each reply to two or three sentences, so you do most of the talking.\n\n## Step 3: Ask for feedback after the talk\n\nWhen you finish, switch to text in the same chat and ask for feedback: three mistakes you made, each with your sentence and a better one, and two useful phrases for next time. Say the better sentences out loud a few times. For pronunciation, ask your teacher or a classmate to listen.\n\n## Step 4: Write first, then ask for corrections\n\nFor writing, write your own paragraph first, on paper or on screen, with a time limit if you are practising for an exam essay. Then paste it with the prompt below. It asks Claude to mark each error, name the rule, and give a short hint, so you fix it yourself.\n\nRewrite the paragraph with your fixes. Paste the new version and ask what is still wrong.\n\n## Step 5: Keep a list of your own mistakes\n\nAfter each session, ask Claude to add your mistakes to a short list in a fixed format: mistake, rule, your example, correct example. Paste the list into the project instructions. Many Taiwanese learners repeat the same few patterns, such as missing articles (a, the), tense, or plural -s. Your list shows which ones are yours.\n\n## Step 6: Follow the rules for graded work\n\nPractice is yours to do as you like. For graded essays, check your teacher's AI rules first, and see [Writing a report with AI and keeping it your own work](/learn/students-honest-writing).\n\nRelated: [Writing a report with AI and keeping it your own work](/learn/students-honest-writing) · [A 履歷 and 自傳 for your first job or internship](/learn/students-cv-and-autobiography)",
+    "zh": "這份食譜教你用 AI 練英文口說和寫作。用 Claude 的語音模式練對話，寫作則請它指出錯誤、改寫留給你自己。另外用一個專案，持續整理你自己常犯的錯誤。\n\n## 第一步：開一個英文練習專案\n\n建立一個叫 English practice 的專案。指示裡用一兩行寫你的程度和目標，例如「I am a high school student in Taiwan. I want to speak more fluently for a 交換學生 interview.」再加幾條規則：回覆要短、一次只問一個問題、每次練完給回饋。\n\n## 第二步：開始語音對話\n\n在專案裡開新對話，點聲波圖示進入語音模式。在安靜的房間可以用免持模式：你停頓時，Claude 就會回話。在吵雜的咖啡店或捷運上，改用按住說話模式，說話時按住按鈕。\n\n選一個有明確目標的情境：\n\n- 交換學生或獎學金面試，Claude 當面試官。\n- 旅行時點餐或問路。\n- 你上台報告後的提問時間。\n- 和剛認識的外國同學閒聊。\n\n請 Claude 扮演對方，每次回覆只說兩三句，讓大部分時間是你在說。\n\n## 第三步：說完後請它給回饋\n\n結束後，在同一個對話切回文字，請它給回饋：你犯的三個錯誤，每個附上你原本的句子和比較好的說法，再加兩個下次用得上的句型。把好的說法大聲唸幾次。發音的部分，請老師或同學聽聽看。\n\n## 第四步：先寫，再請它批改\n\n寫作的話，先自己寫一段，紙上或螢幕上都可以；練考試作文就限時寫。寫完和下面的指令一起貼上。這段指令請 Claude 標出每個錯誤、說明是哪條規則、給一個簡短提示，讓你自己改。\n\n改好之後重寫一遍，把新版本貼上，再問還有哪裡不對。\n\n## 第五步：整理你自己的錯誤清單\n\n每次練完，請 Claude 用固定格式把你的錯誤加進清單：錯誤、規則、你的例句、正確例句。把清單貼進專案指示。很多台灣學生會重複犯同幾類錯，例如漏掉冠詞（a、the）、時態，或複數的 -s。你的清單會告訴你，哪幾類是你的。\n\n## 第六步：要打分數的作業照規定來\n\n練習怎麼用都可以。要打分數的作文，先看老師的 AI 規定，也可以看[用 AI 寫報告，作品仍是你自己的](/learn/students-honest-writing)。\n\n相關食譜：[用 AI 寫報告，作品仍是你自己的](/learn/students-honest-writing) · [第一份工作或實習的履歷與自傳](/learn/students-cv-and-autobiography)"
+  },
+  "tryIt": {
+    "en": "For writing practice, paste your own paragraph below the prompt.\n\n```\nI am practising English writing. My level: [for example, high school, B1].\nCheck my paragraph below.\n- Mark each error by copying the phrase in **bold**.\n- For each error, name the rule in a few words and give a hint. Do not give the corrected sentence yet.\n- Then list one thing I did well.\n- Last, add my mistakes to this table: mistake | rule | my example | correct example.\nWrite the explanations in Traditional Chinese and keep the examples in English.\n\nMy paragraph:\n[paste your paragraph]\n```\n\nFor speaking, start voice mode in the project and say: `Let's role-play a 交換學生 interview. You are the interviewer. Ask one question at a time and keep your replies short.`",
+    "zh": "練寫作時，把你自己寫的段落貼在指令下面。\n\n```\nI am practising English writing. My level: [例如 high school, B1].\n請檢查我下面這段英文。\n- 把每個錯誤的片語用**粗體**抄出來。\n- 每個錯誤用幾個字說明是哪條規則，並給一個提示。先不要給改好的句子。\n- 接著寫出一個我寫得好的地方。\n- 最後把我的錯誤加進這個表格：錯誤 | 規則 | 我的例句 | 正確例句。\n說明用繁體中文，例句保留英文。\n\n我的段落：\n[貼上你的段落]\n```\n\n練口說時，在專案裡開語音模式，說：`Let's role-play a 交換學生 interview. You are the interviewer. Ask one question at a time and keep your replies short.`"
+  },
+  "result": {
+    "en": "For writing: each error marked in bold with a rule and a hint, one strength, and a table of your mistakes, with no corrected paragraph handed to you. For speaking: short replies that keep you talking, then three of your sentences with better versions. Check it by rewriting the paragraph yourself and pasting it back; the second check should find fewer errors.",
+    "zh": "寫作：每個錯誤用粗體標出，附規則和提示，一個優點，以及一份你的錯誤表格，而且沒有直接給你改好的段落。口說：簡短的回覆讓你一直說下去，結束後給三句你說過的句子和比較好的說法。查證方式：自己重寫段落再貼回去，第二次檢查找到的錯誤應該比較少。"
+  },
+  "mistake": {
+    "en": "The common mistake is pasting a paragraph and asking Claude to fix it, then reading the polished version and learning little from it. Ask for marks and hints, rewrite the paragraph yourself, and keep a list of your own repeated mistakes in the project.",
+    "zh": "最常見的錯誤，是把段落貼上去請 Claude 改好，讀完漂亮的版本卻沒學到什麼。請它只標錯誤和給提示，段落自己重寫，並在專案裡持續整理你自己重複犯的錯。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+      "note": "Voice mode on all plans (Free, Pro, Max, Ultra, Team, Enterprise) on mobile, Desktop and web, best on phone; hands-free and push-to-talk; switch between text and voice in one conversation; sound wave icon"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+      "note": "Projects available to all users, Free accounts up to five projects; project instructions apply only to chats in that project"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "Practice English with AI: speaking and writing",
+      "zh": "AI 練英文：口說對話與作文批改"
+    },
+    "description": {
+      "en": "Practise English speaking with AI in Claude's voice mode and get writing feedback that marks errors with hints, so you rewrite it yourself.",
+      "zh": "用 Claude 語音模式練英文口說，英文作文請它標錯誤、給提示，由你自己改寫。附指令。"
+    },
+    "queries": {
+      "en": [
+        "practice english with ai",
+        "ai english speaking practice",
+        "practice english with ai speaking",
+        "practice english with ai tutor",
+        "ai essay writing in english",
+        "practice english with ai voice"
+      ],
+      "zh": [
+        "ai 英文口說",
+        "ai 練英文",
+        "ai 練英文口說",
+        "ai 英文作文 批改",
+        "英文口說 ai prompt",
+        "ai 英文口說 練習",
+        "ai 學習英文"
+      ]
+    }
+  }
+}

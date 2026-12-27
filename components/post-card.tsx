@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { ThemedImage } from "@/components/themed-image"
@@ -22,6 +22,8 @@ export function formatPostDate(date: string, language: string) {
 export const POST_GRID = "grid grid-cols-1 gap-6 sm:grid-cols-2 max-sm:-mx-4 max-sm:gap-0"
 
 /**
+ * Cards and pictures are sharp and have no outline; what one presses is rounded (Niko, 2026-12-27).
+ *
  * The picture stays still, as on news sites: with a mouse only the headline reacts, and on a phone the card dims while
  * it is pressed (Niko, 2026-12-24: the purple border and zoom felt unnatural).
  *
@@ -33,7 +35,7 @@ export function PostCard({ post }: { post: BlogPost }) {
     <Link
       href={`/blog/${post.slug}`}
       data-post-card
-      className="group flex h-full flex-col overflow-hidden border border-border bg-card text-card-foreground shadow-sm transition-opacity duration-150 max-sm:border-0 max-sm:shadow-none [-webkit-tap-highlight-color:transparent] active:opacity-60"
+      className="group flex h-full flex-col overflow-hidden bg-panel text-card-foreground transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] active:opacity-60"
     >
       <div className="relative aspect-video w-full overflow-hidden">
         <ThemedImage
@@ -54,13 +56,13 @@ export function PostCard({ post }: { post: BlogPost }) {
           data-card-meta
           className="mb-4 flex h-6 flex-wrap items-center gap-x-2.5 gap-y-2 overflow-hidden whitespace-nowrap text-[13px] leading-6 text-muted-foreground"
         >
-          <span className="inline-block shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+          <span className="inline-block shrink-0 rounded-[6px] bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
             {categoryLabel(post.category, t)}
           </span>
           <span>{formatPostDate(post.date, language)}</span>
           <span>{post.readTime}</span>
         </div>
-        <h3 className="mb-2 line-clamp-2 text-xl font-bold leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline">
+        <h3 className="mb-2 line-clamp-2 text-xl font-bold leading-snug tracking-tight decoration-2 underline-offset-[3px] group-hover:underline">
           {post.title}
         </h3>
         <p className="mb-6 line-clamp-3 text-muted-foreground">{post.excerpt}</p>

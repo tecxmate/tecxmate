@@ -1,12 +1,13 @@
 "use client"
 
+import { localPath } from "@/lib/local-path"
 import { SkyFaceMark } from "@/components/skytecx-face"
 import {
   ArrowDown, ArrowRight, Building2, DatabaseZap, FileAudio, FileText, Landmark, Laptop, Mic,
   Monitor, Scale, ServerCog, ShieldCheck, Stethoscope, Trash2, Type, Users, type LucideIcon,
 } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { pillButton } from "@/components/ui/pill-button"
+import { pageButton } from "@/components/ui/page-button"
 import { ProductStoryPage, StoryChapter, StoryFaq, StoryList } from "@/components/product-story-page"
 import { productSpec, type ProductSpec } from "@/lib/product-specs"
 
@@ -134,7 +135,7 @@ function OfficeDiagram() {
             <>
               <rect x="-44" y="-34" width="88" height="56" rx="7" fill="#0b0b0c" stroke="rgba(255,255,255,0.14)" />
               <rect x="-39" y="-29" width="78" height="46" rx="3" className="fill-[#f5f5f7] dark:fill-[#2c2c2e]" />
-              {/* SkyTecx's icon is the face •‿• on its dark pill (Niko, 2026-12-22) */}
+              {/* VoiceTecx's icon is the face •‿• on its dark pill (Niko, 2026-12-22) */}
               <rect x="-16" y="-14" width="32" height="16" rx="8" fill="#1c1530" />
               <SkyFaceMark className="text-white" x={-9.5} y={-10} width={19} height={8} />
               <path d="M-54 22 H54 L48 30 H-48 Z" className="fill-zinc-400 dark:fill-zinc-500" />
@@ -155,12 +156,12 @@ function OfficeDiagram() {
 }
 
 /**
- * The page on the family layout (Niko, 2026-12-23: SkyTecx and VoiceTecx Enterprise read as members of the same family
+ * The page on the family layout (Niko, 2026-12-23: VoiceTecx and VoiceTecx Enterprise read as members of the same family
  * as BizMap): the hero lock-up with the office diagram, then the page's own chapters in the family's frame
  * (StoryChapter), staff per server as the hairline list, the questions, and the closing band.
  */
 export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")! }: { spec?: ProductSpec }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   return (
     <ProductStoryPage
       spec={spec}
@@ -171,7 +172,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
           <StoryChapter title={t("vte_who_t")} lead={t("vte_who_d")} tone="muted">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {WHO.map(({ icon: Icon, title, body }) => (
-                <article key={title} className="rounded-3xl bg-card border border-border p-6">
+                <article key={title} className="bg-panel p-6">
                   <Icon className="h-7 w-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
                   <h3 className="text-lg font-semibold text-foreground mb-1">{t(title)}</h3>
                   <p className="text-sm text-muted-foreground">{t(body)}</p>
@@ -184,7 +185,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
           <StoryChapter title={t("vte_f_t")} lead={t("vte_f_d")}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {FEATURES.map(({ icon: Icon, title, body, soon }) => (
-                <article key={title} className={`rounded-3xl bg-muted p-6 ${soon ? "opacity-80" : ""}`}>
+                <article key={title} className={`bg-panel p-6 ${soon ? "opacity-80" : ""}`}>
                   <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </span>
@@ -204,7 +205,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
 
           {/* Part of CoreTecx: the voice input for the AI system on the same server */}
           <StoryChapter id="coretecx" title={t("vte_dt_t")} lead={t("vte_dt_d")} kicker={t("vte_part_of")} tone="muted">
-            <div className="rounded-3xl border-2 border-dashed border-primary/40 p-4 md:p-6">
+            <div className="border-2 border-dashed border-primary/40 p-4 md:p-6">
               <p className="mb-4 text-sm font-semibold text-primary">{t("vte_dt_box")}</p>
               <ol className="flex flex-col md:flex-row md:items-stretch gap-3">
                 {FLOW.map(({ icon: Icon, title, body, soon }, i) => (
@@ -215,7 +216,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
                         <ArrowRight className="hidden h-5 w-5 md:block" />
                       </span>
                     )}
-                    <div className={`flex-1 rounded-2xl border p-5 ${i === 2 ? "border-[#16151c] bg-[#16151c] text-white" : "border-border bg-card"}`}>
+                    <div className={`flex-1 p-5 ${i === 2 ? "bg-black text-white" : "bg-panel"}`}>
                       <Icon className="h-7 w-7 mb-3 text-primary" strokeWidth={1.75} aria-hidden="true" />
                       <h3 className={`text-lg font-semibold mb-1 ${i === 2 ? "text-white" : "text-foreground"}`}>
                         {t(title)}
@@ -231,7 +232,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
             </div>
             <p className="mt-6 text-center text-sm text-muted-foreground">{t("vte_dt_note")}</p>
             <p className="mt-4 text-center">
-              <a href="/products/coretecx" className="inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
+              <a href={localPath("/products/coretecx", language)} className="inline-block text-sm font-semibold text-primary hover:underline">{t("vte_dt_link")} ›</a>
             </p>
           </StoryChapter>
 
@@ -239,7 +240,7 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
           <StoryChapter title={t("vte_how_t")} lead={t("vte_how_d")}>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {STEPS.map(({ title, body }, i) => (
-                <li key={title} className="rounded-3xl bg-muted p-6 md:p-8">
+                <li key={title} className="bg-panel p-6 md:p-8">
                   <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white font-semibold tabular-nums">{i + 1}</span>
                   <h3 className="text-lg font-semibold text-foreground mb-1.5">{t(title)}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
@@ -266,19 +267,19 @@ export function VoiceTecxEnterprise({ spec = productSpec("voicetecx-enterprise")
                 ["5", "vte_pilot_seats"],
                 ["30", "vte_pilot_days"],
               ] as const).map(([n, label]) => (
-                <div key={label} className="rounded-3xl bg-[#2a2833] p-6 md:p-8">
+                <div key={label} className="bg-[#1f1f1f] p-6 md:p-8">
                   <p className="text-5xl md:text-6xl font-semibold text-white tabular-nums">{n}</p>
                   <p className="mt-1 text-white/70">{t(label)}</p>
                 </div>
               ))}
-              <div className="col-span-2 md:col-span-1 flex items-center gap-3 rounded-3xl bg-[#2a2833] p-6 text-white/80">
+              <div className="col-span-2 md:col-span-1 flex items-center gap-3 bg-[#1f1f1f] p-6 text-white/80">
                 <ServerCog className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
                 <span className="text-sm">{t("vte_pilot_hw")}</span>
               </div>
             </div>
             <p className="mt-8 text-center text-base text-white/60">{t("vte_price")}</p>
             <div className="mt-8 flex justify-center">
-              <a href={PILOT} className={pillButton(true)}>{t("vte_cta_pilot")}</a>
+              <a href={PILOT} className={pageButton(true, true)}>{t("vte_cta_pilot")}</a>
             </div>
           </StoryChapter>
         </>

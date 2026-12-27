@@ -159,7 +159,7 @@ export function DeckViewer() {
                 <li key={i}>{pickLocale(c, language)}</li>
               ))}
             </ul>
-            <Button size="lg" className="rounded-full px-8" asChild>
+            <Button size="lg" asChild>
               <a href={salesDeck.bookingUrl} target="_blank" rel="noopener noreferrer">
                 {pickLocale(cta.button, language)}
               </a>
@@ -352,7 +352,7 @@ export function DeckViewer() {
             <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl">
               {pickLocale(cta.body, language)}
             </p>
-            <Button size="lg" className="rounded-full px-8" asChild>
+            <Button size="lg" asChild>
               <a href={salesDeck.bookingUrl} target="_blank" rel="noopener noreferrer">
                 {pickLocale(cta.button, language)}
               </a>

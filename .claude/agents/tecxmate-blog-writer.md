@@ -36,7 +36,7 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **A customer section ties the news to customers**, under a subhead that states the benefit, in two or three sentences.
 - **"Looking ahead" is one or two sentences** with a link or a call to book a call. Dates only when committed.
 - **Close with the About TECXMATE boilerplate and the media contact**, exactly as in the style guide, in the product
-  order BizMap, Voltecx, SkyTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko, 2026-12-05):
+  order BizMap, Voltecx, VoiceTecx, CoreTecx, TecxWork. AlphaTecx is hidden from the site (Niko, 2026-12-05):
   leave it out.
 - **Length:** about 350 to 550 English words. Short paragraphs, two to four sentences each.
 - **Chinese is written natively**, in Traditional characters and Taiwan usage (臺灣, 程式, 資料, 專案), with
@@ -55,7 +55,7 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **Plain verbs.** joins, launches, brings, builds, opens, connects. Never "revolutionise", "unleash",
   "game-changing", "cutting-edge", "leverage", "seamless".
 - The legal name is TECXMATE COMPANY LIMITED; in running text, TECXMATE. No ® or ™.
-- Product names exactly: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; never TecxMap, Taiwan Atlas or 臺灣地圖集), Voltecx, SkyTecx (the Mac voice app; VoiceTecx is the speech model and VoiceTecx Enterprise), CoreTecx, TecxWork.
+- Product names exactly: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; never TecxMap, Taiwan Atlas or 臺灣地圖集), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; never SkyTecx, its name for a week in December 2026; Sky is the character in the notch and the pill), CoreTecx, TecxWork.
 - Never say we work with 數位發展部. For BizMap, name sources, never methods.
 - People join programmes "with" TECXMATE; never phrase it as if anyone left TECXMATE to join something else.
 - No Vietnamese anywhere. No partner logos.

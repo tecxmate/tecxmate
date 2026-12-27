@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useCallback, useEffect } from "react"
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { BrandMark, Wordmark } from "@/components/brand/logo"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 import { Menu, X, Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
@@ -9,11 +9,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
 import { useLanguage, type Language } from "@/components/language-provider"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { BAR_CELL, ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
-import { SHOW_PRODUCTS } from "@/lib/features"
+import { englishPath, localPath } from "@/lib/local-path"
+import { SHOW_LEARN, SHOW_PRODUCTS } from "@/lib/features"
 import { NAV_PRODUCTS } from "@/lib/products-nav"
-import { VOICETECX_WIN_ZIP } from "@/lib/product-specs"
+import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, isLinuxDesktop } from "@/lib/product-specs"
 
 const DEFAULT_SECTIONS: SectionVisibility = {
   hero: true,
@@ -34,25 +35,36 @@ const DEFAULT_SECTIONS: SectionVisibility = {
   tecxbook: true,
 }
 
+/** A link in the middle of the bar. The page you are on is semi-bold. */
+const navLink = (current: boolean) => ({
+  className: `text-base underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] ${current ? "font-semibold" : ""}`,
+  "aria-current": current ? ("page" as const) : undefined,
+})
+
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [sections, setSections] = useState<SectionVisibility>(DEFAULT_SECTIONS)
   const pathname = usePathname()
-  const onVoiceTecx = pathname?.startsWith("/products/skytecx") ?? false
-  // The News pages say News in the bar, in Sora like the wordmarks; plain "News", since TecxNews read like a product
-  // name (Niko, 2026-12-02)
-  const onNews = pathname?.startsWith("/blog") ?? false
+  // the VoiceTecx app's pages, not VoiceTecx Enterprise's
+  const onVoiceTecx = /^\/products\/voicetecx(?!\/enterprise)(?=[/?#]|$)/.test(englishPath(pathname ?? ""))
+  // The News section is called Blogs in both languages (Niko, 2026-12-25); its address stays /blog
+  const onNews = englishPath(pathname ?? "").startsWith("/blog")
   // Research says Research the same way (Niko, 2026-12-23).
   const onResearch = pathname?.startsWith("/research") ?? false
+  const onLearn = englishPath(pathname ?? "").startsWith("/learn")
+  // the section whose name stands in the bar
+  const section = onNews ? { href: "/blog", label: "nav_news" as const } : onResearch ? { href: "/research", label: "nav_research" as const } : onLearn ? { href: "/learn", label: "nav_learn" as const } : null
   const { language, setLanguage, t } = useLanguage()
-  // On the SkyTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
+  // On the VoiceTecx pages the bar always carries a Download button (Niko, 2026-12-22): the Windows beta on Windows,
   // the Mac app everywhere else.
   const [onWindows, setOnWindows] = useState(false)
+  const [onLinux, setOnLinux] = useState(false)
 
   useEffect(() => {
     setMounted(true)
     setOnWindows(/Windows/i.test(navigator.userAgent))
+    setOnLinux(isLinuxDesktop(navigator.userAgent))
   }, [])
 
   useEffect(() => {
@@ -71,11 +83,6 @@ export function Navbar() {
     en: "English",
     zh: "繁體中文",
   }
-  const shortLabels: Record<Language, string> = {
-    en: "EN",
-    zh: "繁體",
-  }
-
   const isActive = useCallback((path: string) => {
     if (!mounted) return false
     // For homepage hash links, they are only "active" if we are on the homepage AND the hash matches
@@ -102,79 +109,66 @@ export function Navbar() {
 
   return (
     <>
+      {/* 48 high, without a line or a shadow, in the colour of the page. Its two ends stand exactly on the edges of the
+          content column (Niko, 2026-12-26): the bar of a web app such as BizMap goes edge to edge, a website's does not. */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border/40 md:bg-background/80 md:backdrop-blur-2xl shadow-sm ${
-          isMenuOpen ? "bg-background" : "bg-background/95"
+        className={`fixed top-0 left-0 right-0 z-50 w-full md:backdrop-blur-xl md:backdrop-saturate-150 ${
+          isMenuOpen ? "bg-background" : "bg-background/95 md:bg-background/80"
         }`}
       >
-        <div className="container relative flex h-16 items-center justify-between px-4 md:px-6">
-        {/* One rule on every page (Niko, 2026-12-23): the TECXMATE wordmark always sits top left and always goes
-            home. On a section (News, Research, SkyTecx) the section's name follows it after a thin rule and links to
-            that section's front page, as on Apple Newsroom. */}
-        <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
-          <Link href="/" className={`flex shrink-0 items-baseline`} aria-label="TECXMATE home">
-            {onVoiceTecx || onNews || onResearch ? (
-              <>
-                {/* A section bar shows the X mark, then the section's name (Niko, 2026-12-23). */}
-                <span className="text-primary dark:text-white">
-                  <BrandMark className="block h-6 w-6" />
-                </span>
-              </>
-            ) : (
-              <span className="text-2xl text-primary dark:text-white">
-                <Wordmark className="block h-[0.78em] w-auto" />
-              </span>
-            )}
-          </Link>
-          {(onVoiceTecx || onNews || onResearch) && (
-            <>
-              <span aria-hidden="true" className="h-5 w-px shrink-0 self-center bg-border" />
-              {onVoiceTecx ? (
-                <Link href="/products/skytecx" className="flex min-w-0 items-baseline" aria-label="SkyTecx">
-                  <span className="text-lg md:text-xl">
-                    <ProductWordmark name="SkyTecx" className="block h-[0.78em] w-auto text-foreground" />
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  href={onNews ? "/blog" : "/research"}
-                  className="truncate font-accent text-lg font-bold tracking-tight text-foreground md:text-xl"
-                >
-                  {t(onNews ? "nav_news" : "nav_research")}
-                </Link>
-              )}
-            </>
-          )}
-        </div>
-        <nav className="hidden lg:flex gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
+        <div className="container relative flex h-12 max-w-7xl items-center justify-between px-4 md:px-6">
+        {/* One rule on every page (Niko, 2026-12-23): the logo always sits top left and always goes home. On a section
+            (Blogs, Research, VoiceTecx) it is the X alone, and the section's name follows and links to its front page. */}
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
-            className={`text-sm font-medium transition-colors ${isActive("/") ? "text-primary" : "hover:text-primary"}`}
+            className="flex h-12 shrink-0 items-center text-2xl text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] dark:text-white"
+            aria-label="TECXMATE home"
+          >
+            {onVoiceTecx || section ? <BrandMark className="block h-6 w-6" /> : <Wordmark className="block h-[0.78em] w-auto" />}
+          </Link>
+          {(onVoiceTecx || section) && <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />}
+          {onVoiceTecx ? (
+            <Link href="/products/voicetecx" className="flex min-w-0 items-baseline text-lg md:text-xl" aria-label="VoiceTecx">
+              <ProductWordmark name="VoiceTecx" className="block h-[0.78em] w-auto text-foreground" />
+            </Link>
+          ) : (
+            section && (
+              <Link href={section.href} className="truncate font-accent text-lg font-bold tracking-tight text-foreground md:text-xl">
+                {t(section.label)}
+              </Link>
+            )
+          )}
+        </div>
+        <nav className="hidden h-12 items-center lg:flex gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
+          <Link
+            href="/"
+            {...navLink(isActive("/"))}
           >
             {t("home")}
           </Link>
           {sections.projects && (
             <Link
               href="/#portfolio"
-              className={`text-sm font-medium transition-colors ${isActive("/#portfolio") ? "text-primary" : "hover:text-primary"}`}
+              {...navLink(isActive("/#portfolio"))}
             >
               {t("projects")}
             </Link>
           )}
           {SHOW_PRODUCTS && sections.products && (
             <DropdownMenu>
-              <DropdownMenuTrigger className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+              <DropdownMenuTrigger className="inline-flex items-center gap-1 h-12 text-base underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-[#8c52ff]">
                 {t("nav_products")}
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-72 p-1.5">
+              <DropdownMenuContent align="start" className="w-72 rounded-xl p-2">
                 {NAV_PRODUCTS.map((p) => (
-                  <DropdownMenuItem key={p.id} asChild className="cursor-pointer flex-col items-start gap-0.5 px-2.5 py-2 text-left">
+                  <DropdownMenuItem key={p.id} asChild className="cursor-pointer flex-col items-start gap-0.5 rounded-[10px] px-3 py-2 text-left">
                     <a
-                      href={p.href}
+                      href={localPath(p.href, language)}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      <span className="flex items-center gap-1 text-sm font-semibold text-foreground">
+                      <span className="flex items-center gap-1 text-base font-semibold text-foreground">
                         {p.name}
                         {p.external && <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />}
                       </span>
@@ -188,89 +182,79 @@ export function Navbar() {
           {sections.team && (
             <Link
               href="/#team"
-              className={`text-sm font-medium transition-colors ${isActive("/#team") ? "text-primary" : "hover:text-primary"}`}
+              {...navLink(isActive("/#team"))}
             >
               {t("team")}
             </Link>
           )}
           <Link
             href="/research"
-            className={`text-sm font-medium transition-colors ${onResearch ? "text-primary" : "hover:text-primary"}`}
+            {...navLink(onResearch)}
           >
             {t("nav_research")}
           </Link>
+          {SHOW_LEARN && (
+            <Link
+              href="/learn"
+              {...navLink(onLearn)}
+            >
+              {t("nav_learn")}
+            </Link>
+          )}
           <Link
             href="/blog"
-            className={`text-sm font-medium transition-colors ${onNews ? "text-primary" : "hover:text-primary"}`}
+            {...navLink(onNews)}
           >
             {t("nav_news")}
           </Link>
           {sections.about && (
             <Link
               href="/about"
-              className={`text-sm font-medium transition-colors ${isActive("/about") ? "text-primary" : "hover:text-primary"}`}
+              {...navLink(isActive("/about"))}
             >
               {t("about")}
             </Link>
           )}
         </nav>
-        {/* Language, then theme, in the bar on phones too, beside the menu button (Niko, 2026-11-29). With only two
-            languages the language button switches straight to the other one; no menu. A fixed minimum width keeps it the same
-            size in both languages, so nothing beside it moves. */}
-        {/* the SkyTecx bar holds four controls, so below 380px they sit closer and lose the globe */}
-        <div className={`flex items-center md:gap-2 ${onVoiceTecx ? "gap-0 min-[380px]:gap-1" : "gap-1"}`}>
-          {onVoiceTecx && (
+        {/* Language, then theme, on phones too, beside the menu button (Niko, 2026-11-29); on VoiceTecx they follow Download
+            (Niko, 2026-12-24). With only two languages the button switches straight to the other one. */}
+        {/* the last icon, not its tap area, stands on the edge of the column */}
+        <div className="-mr-3 flex shrink-0 items-center md:-mr-2.5">
+          {onVoiceTecx && !onLinux && !(onWindows && WINDOWS_PAUSED) && (
+            // the bar's one action: purple text, since the logo square is its only solid purple
             <a
-              href={onWindows ? VOICETECX_WIN_ZIP : "/products/skytecx/download"}
+              href={onWindows ? VOICETECX_WIN_ZIP : "/products/voicetecx/download"}
               aria-label={t("sky_nav_download")}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#8c52ff] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#7a3ff0] sm:w-auto sm:px-4 md:h-10 lg:px-5"
+              className={`${BAR_CELL} font-semibold text-[#6b3fcc] dark:text-[#c7a8ff] min-[430px]:px-3`}
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{t("sky_nav_download")}</span>
+              <Download className="h-5 w-5 min-[430px]:hidden" strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden min-[430px]:inline">{t("sky_nav_download")}</span>
             </a>
           )}
-          {/* Language and theme as two icons to the right of Download, from the width where the links show; below it they are in
-              the phone menu (Niko, 2026-12-23). */}
-          {onVoiceTecx && (
-            <div className="hidden items-center lg:flex">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-9 w-9"
-                onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
-                aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
-                title={mounted && language === "zh" ? "English" : "繁體中文"}
-              >
-                <Globe className="h-4 w-4" />
-              </Button>
-              <ThemeToggle />
-            </div>
-          )}
-          {!onVoiceTecx && (
-            <>
-          <Button
-            variant="ghost"
-            className={`flex items-center justify-center gap-1.5 h-11 text-sm md:h-10 ${onVoiceTecx ? "min-w-0 px-1 min-[380px]:px-2.5 lg:min-w-[8.5rem]" : "min-w-[5.25rem] px-3 md:min-w-[8.5rem]"} md:gap-2 md:px-4`}
-            onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
-            aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
-          >
-            <Globe className={`h-3.5 w-3.5 md:h-4 md:w-4 ${onVoiceTecx ? "hidden min-[380px]:block" : ""}`} />
-            <span className={onVoiceTecx ? "lg:hidden" : "md:hidden"}>{mounted ? shortLabels[language] : shortLabels.en}</span>
-            <span className={onVoiceTecx ? "hidden lg:inline" : "hidden md:inline"}>{mounted ? languageLabels[language] : languageLabels.en}</span>
-          </Button>
-          <div className="flex">
+          {/* under 350px the VoiceTecx bar has no room for these two; there they are in the phone menu */}
+          <div className={onVoiceTecx ? "hidden items-center min-[350px]:flex" : "flex items-center"}>
+            <button
+              type="button"
+              className={`${BAR_CELL} px-2 md:px-3`}
+              onClick={() => handleLanguageSelect(language === "zh" ? "en" : "zh")}
+              aria-label={mounted && language === "zh" ? "Switch to English" : "切換為繁體中文"}
+              title={mounted && language === "zh" ? "English" : "繁體中文"}
+            >
+              <Globe className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              {/* The language you are reading, where there is room; on phones only the globe (Niko, 2026-12-27: "not
+                  show the Chinese or English in this cramped top bar"). The width is fixed, so nothing beside it moves. */}
+              <span className="hidden min-w-16 text-left md:inline">{mounted && language === "zh" ? "繁體中文" : "English"}</span>
+            </button>
             <ThemeToggle />
           </div>
-            </>
-          )}
-          <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden" onClick={toggleMenu}>
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          <button type="button" className={`${BAR_CELL} lg:hidden`} onClick={toggleMenu} aria-expanded={isMenuOpen}>
+            {isMenuOpen ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Menu className="h-5 w-5" strokeWidth={1.75} />}
             <span className="sr-only">Toggle menu</span>
-          </Button>
+          </button>
         </div>
       </div>
       {isMenuOpen && (
-        <div className="container max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 lg:hidden">
+        <div className="container max-w-7xl max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain px-4 md:px-6 lg:hidden">
           <nav className="flex flex-col px-0 py-2">
             <Link
               href="/"
@@ -295,7 +279,7 @@ export function Navbar() {
                   {NAV_PRODUCTS.map((p) => (
                     <a
                       key={p.id}
-                      href={p.href}
+                      href={localPath(p.href, language)}
                       {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       // name in bold, what it is under it: the same line the desktop menu shows
                       className="group flex min-h-11 flex-col justify-center gap-0.5 py-2 transition-colors"
@@ -324,6 +308,15 @@ export function Navbar() {
             >
               {t("nav_research")}
             </Link>
+            {SHOW_LEARN && (
+              <Link
+                href="/learn"
+                className={`py-3 text-base font-medium transition-colors ${onLearn ? "text-primary" : "hover:text-primary"}`}
+                onClick={closeMenu}
+              >
+                {t("nav_learn")}
+              </Link>
+            )}
             <Link
               href="/blog"
               className={`py-3 text-base font-medium transition-colors ${onNews ? "text-primary" : "hover:text-primary"}`}
@@ -341,7 +334,7 @@ export function Navbar() {
               </Link>
             )}
             {onVoiceTecx && (
-              <div className="mt-2 flex items-center justify-between border-t border-border py-2">
+              <div className="mt-2 flex min-[350px]:hidden items-center justify-between border-t border-border py-2">
                 <Button
                   variant="ghost"
                   className="h-11 gap-2 px-0 text-base font-medium"
@@ -358,7 +351,7 @@ export function Navbar() {
       )}
       </header>
       {/* Spacer so page content is not hidden under fixed navbar */}
-      <div className="h-16 shrink-0" aria-hidden />
+      <div className="h-12 shrink-0" aria-hidden />
     </>
   )
 }

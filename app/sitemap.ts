@@ -2,7 +2,20 @@ import type { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import { siteUrl } from "@/lib/site-url"
+import { LEARN_TRACKS } from "@/lib/learn"
+import { isLocalizedPath, languageLinks, localPath } from "@/lib/local-path"
 import { publicStudies } from "@/lib/research"
+
+/** News and Learn pages are listed once per language, each entry naming both addresses. */
+function bothLanguages(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  const root = siteUrl()
+  return entries.flatMap((entry) => {
+    const path = entry.url.slice(root.length)
+    if (!isLocalizedPath(path)) return [entry]
+    const alternates = { languages: languageLinks(root, path) }
+    return [{ ...entry, alternates }, { ...entry, url: root + localPath(path, "zh"), alternates }]
+  })
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await readContent({ revalidate: 60 })
@@ -20,12 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily", 
       priority: 1 
     },
-    // The product pages people should find (Niko, 2026-12-22: SkyTecx launched at /products/skytecx).
-    ...["skytecx", "skytecx/support", "skytecx/whats-new", "voicetecx/enterprise", "bizmap", "coretecx", "voltecx"].map((p) => ({
+    // The product pages people should find (Niko, 2026-12-22, launched as SkyTecx; VoiceTecx again at /products/voicetecx since 2026-12-27).
+    ...["voicetecx", "voicetecx/support", "voicetecx/whats-new", "voicetecx/enterprise", "bizmap", "coretecx", "voltecx"].map((p) => ({
       url: `${rootUrl}/products/${p}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
-      priority: p === "skytecx" ? 0.9 : 0.8,
+      priority: p === "voicetecx" ? 0.9 : 0.8,
     })),
     {
       url: `${rootUrl}/research/voicetecx`,
@@ -39,6 +52,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    // TECXMATE Learn: nothing while it is off (lib/features.ts); drafts are never listed
+    ...(LEARN_TRACKS.length ? ["", ...LEARN_TRACKS.flatMap((t) => t.lessons.filter((l) => !l.draft).map((l) => `/${l.slug}`))] : []).map((path) => ({
+      url: `${rootUrl}/learn${path}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     // One page per public study (lib/research.ts).
     ...publicStudies().map((s) => ({
       url: `${rootUrl}/research/${s.id}`,
@@ -86,7 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let postUrls: MetadataRoute.Sitemap = []
   try {
-    if (!blogEnabled) return staticUrls
+    if (!blogEnabled) return bothLanguages(staticUrls)
 
     const posts = await getAllPosts()
     postUrls = posts.map((p) => ({
@@ -100,6 +120,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // ignore and return static urls
   }
 
-  return [...staticUrls, ...postUrls]
+  return bothLanguages([...staticUrls, ...postUrls])
 }
 

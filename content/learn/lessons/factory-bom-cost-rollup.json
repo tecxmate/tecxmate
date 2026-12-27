@@ -1,0 +1,81 @@
+{
+  "slug": "factory-bom-cost-rollup",
+  "track": "factory",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "A clean BOM with a cost roll-up",
+    "zh": "整理 BOM 並計算成本"
+  },
+  "summary": {
+    "en": "How to check a BOM and calculate BOM cost with AI: upload your bill of materials to Claude, find duplicate lines, unit mismatches, missing prices and quantity typos, then get a cost roll-up you can check.",
+    "zh": "BOM 成本怎麼算：把物料清單（BOM）上傳到 Claude，先找出重複料號、單位不一致、缺單價和用量打錯，再拿到可以核對的成本合計。"
+  },
+  "who": {
+    "en": "Design, purchasing and cost engineers who keep a product's BOM",
+    "zh": "負責產品 BOM 的設計、採購與成本工程師"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Create and edit files** turned on in Settings > Capabilities. On Team and Enterprise, an owner manages it in Organization settings > Capabilities. Claude needs it to read .xlsx files and to make the Excel file with formulas.\n- Your BOM as .xlsx or .csv, with prices. To practise, download the sample below.",
+    "zh": "- 任何 Claude 方案都可以。\n- 在 Settings > Capabilities 開啟 **Create and edit files**。Team 和 Enterprise 由 Owner 在 Organization settings > Capabilities 管理。Claude 要靠它讀 .xlsx，並做出含公式的 Excel 檔。\n- 含單價的 BOM（.xlsx 或 .csv）。想先練習，可以下載下面的範例檔。"
+  },
+  "body": {
+    "en": "A bill of materials (BOM) is only as good as each of its lines. One duplicate row or one price per kilogram read as a price per piece can move the product cost a long way. This recipe uses AI to check a BOM first and then calculate the BOM cost. The sample is a made-up 13-line BOM for a made-up control box, TX-200, with four problems planted in it.\n\n## Step 1: Export the columns you need\n\nExport 項次, 料號, 品名, 規格, 用量, 單位, 單價, 計價單位 and a supplier code. Write down whether prices are 未稅 or 含稅 and that they are in 新臺幣. Use supplier codes in place of supplier names, and leave 統一編號 out if the file will be shared. See [Privacy basics](/learn/privacy-basics).\n\n## Step 2: Ask for a check before any total\n\nAsk Claude to look for four kinds of problems and to change nothing yet:\n\n1. the same 料號 on more than one line\n2. a 單位 that differs from the 計價單位, such as pcs against kg\n3. a missing 單價\n4. a 用量 that looks out of place for the product, such as 10 top covers on one box\n\nAsk for one table with 項次, the problem and the reason. Claude can spot a quantity that looks odd. Only your drawing can say it is wrong.\n\n## Step 3: Decide each problem yourself\n\n- **Duplicate line:** a copy error, or the part used in two places? The design engineer decides. If it is used twice, merge it into one line with the total quantity.\n- **Unit mismatch:** you need a conversion factor from the supplier or a weighed sample. In the sample, the note says about 1,200 pcs per kg.\n- **Missing price:** ask purchasing. Until then, the roll-up lists the line as missing. Counting it as zero makes the cost look lower than it is.\n- **Quantity typo:** check the drawing or the assembly instruction.\n\nTell Claude your decisions in plain words.\n\n## Step 4: Ask for the roll-up\n\nAsk for the cost per line (用量 × 單價, after conversion), a subtotal per group, and the total per unit. In the sample, the 料號 prefix gives the group: ME for mechanical, EL for electrical, HW for hardware, PK for packing. Ask Claude to list the lines left out of the total. Then ask for an Excel file with formulas, so each cost is a formula you can click and read.\n\n## Step 5: Check two lines and the total\n\nRecalculate two lines by hand, including the converted one. Count the lines in the file against your original BOM, minus the merged duplicate. If you have last quarter's cost, compare the totals and ask Claude to explain each large change line by line. See [Checking an answer before you trust it](/learn/checking-answers).\n\n## Step 6: Work level by level for a multi-level BOM\n\nFor a BOM with subassemblies, ask Claude to roll up from the lowest level to the top and show each subassembly's subtotal. Check one subassembly before you trust the top number.\n\nRelated: [Two spec sheets compared in one table](/learn/factory-spec-sheet-compare) · [RFQs and delay notices to Japanese and German suppliers](/learn/factory-supplier-rfq-email)",
+    "zh": "BOM（物料清單）準不準，要看每一行是不是乾淨。只要一行重複，或是把每公斤的單價當成每個的單價，產品成本就會差很多。這份食譜用 AI 先檢查 BOM，再計算 BOM 成本。範例檔是虛構產品 TX-200 控制盒的 13 行虛構 BOM，裡面藏了四個問題。\n\n## 第一步：匯出需要的欄位\n\n匯出項次、料號、品名、規格、用量、單位、單價、計價單位和供應商代號。記下單價是未稅還是含稅，幣別是新臺幣。供應商用代號就好，檔案要分享出去的話，統一編號不要放。請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第二步：先檢查，再加總\n\n請 Claude 找出四類問題，先不要改任何資料：\n\n1. 同一個料號出現在不只一行\n2. 單位和計價單位不同，例如 pcs 對 kg\n3. 單價空白\n4. 用量和產品不合理，例如一個控制盒用 10 個上蓋\n\n請它做成一張表：項次、問題、理由。Claude 能看出用量怪怪的，但到底對不對，要看你的圖面。\n\n## 第三步：每個問題由你決定\n\n- **重複料號：**是複製錯誤，還是同一個零件用在兩個地方？由設計工程師判斷。真的用兩處的話，合併成一行，用量相加。\n- **單位不一致：**需要供應商提供換算係數，或自己秤樣品。範例檔的備註寫約 1,200 pcs/kg。\n- **缺單價：**請採購詢價。在那之前，成本表要把這一行列為缺漏。當成 0 元的話，成本會看起來比實際低。\n- **用量打錯：**對照圖面或組裝作業標準書。\n\n用一般的話告訴 Claude 你的決定。\n\n## 第四步：請它計算成本\n\n請它算出每一行的成本（用量 × 單價，換算後）、各類小計和每台總成本。範例檔可以用料號開頭分類：ME 機構件、EL 電子件、HW 五金、PK 包材。請它列出沒有算進總數的行。接著請它做成含公式的 Excel 檔，每個成本都是公式，點進去就看得懂。\n\n## 第五步：核對兩行和總數\n\n自己手算兩行，其中一行要是換算過的那行。核對檔案的行數，應該等於原本的 BOM 減掉合併的重複行。手上有上一季成本的話，比較兩個總數，請 Claude 逐行說明差異大的地方。請看[先查證，再相信答案](/learn/checking-answers)。\n\n## 第六步：多階 BOM 一階一階算\n\n有半成品的多階 BOM，請 Claude 從最底層往上加總，並列出每個半成品的小計。先核對一個半成品，再相信最上層的總數。\n\n相關食譜：[兩份規格書整理成一張比較表](/learn/factory-spec-sheet-compare) · [寫給日本與德國供應商的詢價與交期信](/learn/factory-supplier-rfq-email)"
+  },
+  "tryIt": {
+    "en": "Download the sample BOM, upload it in a new chat, then send this.\n\n```\nThe attached file is the BOM for one TX-200 control box. Prices are in New Taiwan dollars, before tax (未稅).\nRow 1 is a note; headers are on row 2.\nPart 1: check the BOM and change nothing yet. Make one table with 項次, the problem and your reason for:\n- the same 料號 on more than one line\n- 單位 different from 計價單位\n- missing 單價\n- a 用量 that looks wrong for one control box\nPart 2: after the table, use these decisions and roll up the cost:\n- 項次 10 is a copy of 項次 8. Remove it.\n- 項次 9: convert using the note in 備註.\n- 項次 1: 用量 should be 1.\n- 項次 11 has no price yet. Leave it out of the total and list it as missing.\nGive the cost per line, a subtotal per group (料號 prefix ME, EL, HW, PK) and the total per box.\nThen make an Excel file where each line cost and each total is a formula.\nAnswer in English.\n```",
+    "zh": "下載範例 BOM，在新對話中上傳，再送出下面這段。\n\n```\n附件是一台 TX-200 控制盒的 BOM，單價為新臺幣、未稅。\n第 1 列是說明，第 2 列才是欄位名稱。\n第一部分：先檢查 BOM，不要改任何資料。做一張表，列出項次、問題和理由：\n- 同一個料號出現在不只一行\n- 單位和計價單位不同\n- 單價空白\n- 以一台控制盒來說不合理的用量\n第二部分：表格之後，依照下面的決定計算成本：\n- 項次 10 和項次 8 重複，刪掉。\n- 項次 9 依「備註」的換算係數換算。\n- 項次 1 的用量應該是 1。\n- 項次 11 還沒有單價，不要算進總數，列為缺漏。\n列出每一行的成本、各類小計（依料號開頭 ME、EL、HW、PK）和每台總成本。\n最後做成 Excel 檔，每一行的成本和每個合計都用公式。\n用繁體中文回答。\n```"
+  },
+  "result": {
+    "en": "Part 1 should find exactly four problems in the sample: 項次 10 repeats 項次 8 (TX-HW-0301 screw); 項次 9 (M3 nut) is used in pcs but priced at NT$480 per kg; 項次 11 (silicone gasket) has no price; 項次 1 asks for 10 top covers where the box has 1 bottom cover.\n\nAfter the fixes, the roll-up per box, 未稅, is:\n\n| Group | Subtotal (NT$) |\n|---|---|\n| ME | 80.00 |\n| EL | 897.60 |\n| HW | 5.20 (screws 3.60, nuts 4 × 480 ÷ 1,200 = 1.60) |\n| PK | 11.70 |\n| **Total** | **994.50**, with 項次 11 missing |\n\nMultiplying the file as it stands gives NT$3,258.50, which is how much the four problems move the number. Check it by recalculating the nut line by hand and by counting 12 lines in the cleaned file.",
+    "zh": "第一部分應該在範例檔找到四個問題：項次 10 和項次 8 重複（TX-HW-0301 螺絲）；項次 9（M3 螺帽）用量單位是 pcs，單價卻是每 kg 新臺幣 480 元；項次 11（防水墊圈）沒有單價；項次 1 上蓋用量是 10，而同一台的下蓋只有 1。\n\n修正後，每台成本（未稅）是：\n\n| 類別 | 小計（新臺幣） |\n|---|---|\n| ME | 80.00 |\n| EL | 897.60 |\n| HW | 5.20（螺絲 3.60，螺帽 4 × 480 ÷ 1,200 = 1.60） |\n| PK | 11.70 |\n| **合計** | **994.50**，不含項次 11 |\n\n如果直接拿原本的檔案相乘，會得到 3,258.50 元，這就是四個問題造成的差距。查證方式：自己手算螺帽那一行，並確認整理後的檔案剩 12 行。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking for the total straight away. Claude then has to guess what to do with the duplicate, the kg price and the blank price, and the total hides the guesses. Ask for the check first, decide each problem yourself, then ask for the roll-up with the missing lines listed.",
+    "zh": "最常見的錯誤，是一開始就要總數。Claude 只好自己猜重複行、每公斤單價和空白單價要怎麼處理，而總數會把這些猜測藏起來。先請它檢查，每個問題由你決定，再請它計算，並列出缺漏的行。"
+  },
+  "sample": "/learn/samples/bom-sample.xlsx",
+  "basics": [
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "+ button to upload; PDF, DOCX, CSV, XLSX and JPEG/PNG images supported; XLSX upload needs code execution and file creation turned on; up to 20 files per chat"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "Code execution and file creation on Free, Pro, Max, Ultra, Team and Enterprise; Settings > Capabilities (Create and edit files); Team and Enterprise owners use Organization settings > Capabilities; makes Excel files with working formulas, Word and PDF files"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI BOM cost: check a bill of materials and roll up cost",
+      "zh": "AI 算 BOM 成本：檢查物料清單再加總"
+    },
+    "description": {
+      "en": "Check a BOM with AI for duplicate lines, unit mismatches, missing prices and typos, then get a BOM cost roll-up in Excel with formulas you can check.",
+      "zh": "用 AI 檢查 BOM 的重複料號、單位不一致、缺單價和用量錯誤，再做出含公式、可以核對的成本合計。"
+    },
+    "queries": {
+      "en": [
+        "bom cost calculation",
+        "bom cost analysis",
+        "bom costing excel",
+        "bill of materials cost",
+        "bill of materials costing template"
+      ],
+      "zh": [
+        "bom表",
+        "bom表範例",
+        "bom表 excel",
+        "bom表怎麼做",
+        "物料清單(bom)",
+        "物料清單範例"
+      ]
+    }
+  }
+}

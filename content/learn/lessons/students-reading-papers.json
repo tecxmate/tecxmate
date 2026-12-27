@@ -1,0 +1,84 @@
+{
+  "slug": "students-reading-papers",
+  "track": "students",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Reading an English paper faster",
+    "zh": "更快讀懂英文論文"
+  },
+  "summary": {
+    "en": "Use AI to read an English research paper: upload the PDF, get a map of the paper with page numbers, a 中英 glossary, and answers you check on the page.",
+    "zh": "用 AI 讀英文論文：上傳 PDF，請 Claude 整理出附頁碼的論文架構和中英名詞表，有問題就問，答案回原文那一頁核對。"
+  },
+  "who": {
+    "en": "University students and graduate students who read English papers",
+    "zh": "要讀英文論文的大學生與研究生"
+  },
+  "needs": {
+    "en": "- Any Claude plan. PDF upload works in chat and in project files.\n- The paper as a PDF you have access to, for example through your university library.\n- For a literature review with many papers, a project to keep them together. Projects are available on all plans; a Free account can have up to five.",
+    "zh": "- 任何 Claude 方案都可以。對話和專案檔案都能上傳 PDF。\n- 你有權限取得的論文 PDF，例如透過學校圖書館下載。\n- 要做文獻回顧、讀很多篇的話，開一個專案放在一起。所有方案都能用專案，免費帳號最多五個。"
+  },
+  "body": {
+    "en": "This recipe shows how to use AI to read an English research paper faster and still understand it. You upload the PDF, ask Claude for a map of the paper with page numbers, build a 中英 glossary, and check every answer on the page it came from. It suits a 專題 reading list, a 碩士 literature review or a paper your professor assigned.\n\n## Step 1: Read the abstract yourself first\n\nSpend three minutes on the title, abstract and figures. Write one line in your own words: what the paper seems to be about. This gives you something to compare with Claude's map, and it keeps you in charge of the reading.\n\n## Step 2: Upload the PDF\n\nDrag the PDF into a chat. Claude reads text, tables, charts and figures in PDFs of 100 pages or fewer. For longer files it reads the text only, so upload just the article itself, without the full journal issue. When you refer to a page, use the page number your PDF viewer shows.\n\nFor many papers on one topic, make a project and put them in its files. Then you can ask questions across papers in any chat in that project.\n\n## Step 3: Ask for a map with page numbers\n\nUse the prompt below. It asks for the research question, method, data, main findings and limitations, each with a page number. Page numbers are the important part. They turn the summary into a guide you can check.\n\n## Step 4: Build a glossary\n\nAsk for the field's terms with a short Traditional Chinese meaning and the page where each first appears. Keep the English term beside the Chinese one. Your report and your professor will use the English terms, and different Chinese translations exist for many of them.\n\n## Step 5: Read section by section and ask questions\n\nRead the method and results yourself, one section at a time. When a sentence is hard, paste it and ask Claude to explain it in simpler English, then in Chinese. Ask about a figure: 「Figure 3 的縱軸代表什麼？」 Ask Claude to point to the page for every answer.\n\n## Step 6: Check, then write your own notes\n\nOpen each page number and confirm the point is there. Summaries can mix up numbers, drop a condition or overstate a finding. When you write about the paper, cite the paper itself, after you have read the part you cite. Your notes should be in your own words; see [Writing a report with AI and keeping it your own work](/learn/students-honest-writing) for the rules on disclosure.\n\nIf you use Claude to compare several papers, ask for a table with one row per paper: question, method, sample, result, limitation, and page numbers. Then check each cell.\n\nRelated: [Writing a report with AI and keeping it your own work](/learn/students-honest-writing) · [Study notes from a lecture recording](/learn/students-lecture-notes)",
+    "zh": "這份食譜教你用 AI 更快讀懂英文論文，而且真的看懂。上傳 PDF，請 Claude 整理出附頁碼的論文架構，做一份中英名詞表，每個答案都回到原文那一頁核對。專題的閱讀清單、碩士的文獻回顧、教授指定的論文都適用。\n\n## 第一步：自己先讀摘要\n\n花三分鐘看標題、摘要和圖表。用自己的話寫一行：這篇論文大概在講什麼。這樣你就有東西可以跟 Claude 的整理比較，主導閱讀的人也還是你。\n\n## 第二步：上傳 PDF\n\n把 PDF 拖進對話。100 頁以內的 PDF，Claude 會讀文字、表格、圖表和圖片；更長的檔案只讀文字，所以只上傳那篇文章，不要上傳整本期刊。提到頁數時，用 PDF 閱讀器上顯示的頁碼。\n\n同一個主題有很多篇，就開一個專案，把論文放進專案檔案。之後在專案裡的任何對話，都能跨論文提問。\n\n## 第三步：請它整理附頁碼的架構\n\n用下面的指令。它會請 Claude 列出研究問題、方法、資料、主要發現和研究限制，每一項附頁碼。頁碼是重點，有了頁碼，摘要才變成一份可以查證的導讀。\n\n## 第四步：做一份名詞表\n\n請它列出這個領域的專有名詞，每個附一句繁體中文說明和第一次出現的頁碼。英文原文要留在中文旁邊。你的報告和教授都會用英文名詞，而且很多名詞的中文譯法不只一種。\n\n## 第五步：一節一節讀，有問題就問\n\n方法和結果要自己讀，一次一節。遇到難懂的句子，貼上來請 Claude 先用比較簡單的英文解釋，再用中文解釋。也可以問圖表：「Figure 3 的縱軸代表什麼？」每個答案都請它標出頁碼。\n\n## 第六步：核對之後，寫自己的筆記\n\n照頁碼一頁一頁打開，確認內容真的在那裡。摘要可能把數字弄混、漏掉條件，或把結論說得太滿。寫到這篇論文時，引用的是論文本身，而且是你讀過的那一段。筆記用自己的話寫；註明 AI 使用的方式，請看[用 AI 寫報告，作品仍是你自己的](/learn/students-honest-writing)。\n\n如果要請 Claude 比較好幾篇論文，就請它做成表格，一篇一列：研究問題、方法、樣本、結果、限制，都附頁碼。然後逐格核對。\n\n相關食譜：[用 AI 寫報告，作品仍是你自己的](/learn/students-honest-writing) · [把課堂錄音整理成讀書筆記](/learn/students-lecture-notes)"
+  },
+  "tryIt": {
+    "en": "Upload the PDF, then send this.\n\n```\nI am a [year and major] student. Help me read the attached paper.\n1. A map of the paper: research question, method, data or sample, main findings, limitations. One to three lines each, with the PDF page number.\n2. A glossary of up to 15 terms: English term, a one-line meaning in Traditional Chinese, the page where it first appears.\n3. Three questions I should be able to answer after reading the method and results.\nUse only what is in the paper. If something is not stated, write \"not stated\". Do not add outside sources.\n```",
+    "zh": "上傳 PDF，再送出這段。\n\n```\n我是[年級與科系]學生，請幫我讀附件這篇論文。\n1. 論文架構：研究問題、方法、資料或樣本、主要發現、研究限制。各寫一到三行，附 PDF 頁碼。\n2. 名詞表，最多 15 個：英文名詞、一句繁體中文說明、第一次出現的頁碼。\n3. 讀完方法和結果之後，我應該答得出來的三個問題。\n只用論文裡的內容。論文沒寫的，就寫「未提及」。不要加入外部資料。\n```"
+  },
+  "result": {
+    "en": "A short map of the paper with a page number on every line, a glossary that keeps the English terms, and three questions to test your reading. Check it by opening three of the page numbers at random: the point should be there, with the same numbers. Anything marked \"not stated\" is a gap worth noting in your review.",
+    "zh": "一份每行都附頁碼的簡短論文架構、保留英文原文的名詞表，以及三個檢驗你讀懂沒有的問題。查證方式：隨機挑三個頁碼打開，內容和數字應該都在那一頁。標成「未提及」的，就是值得寫進文獻回顧的缺口。"
+  },
+  "mistake": {
+    "en": "The common mistake is citing a paper from Claude's summary without reading the part you cite, and repeating a number or claim the paper does not make. Ask for page numbers on every point, open those pages, and cite only what you read yourself.",
+    "zh": "最常見的錯誤，是只看 Claude 的摘要就引用論文，沒讀過你引用的那一段，結果寫出論文裡沒有的數字或結論。每個重點都要求附頁碼，打開那幾頁看，只引用你自己讀過的內容。"
+  },
+  "basics": [
+    "working-with-files",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "Supported upload types (PDF, DOCX, CSV, TXT and others; images); up to 20 files per chat; Claude reads visuals in PDFs of 100 pages or fewer and text only from 101 to 1000 pages; files can go in a project's Files section"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+      "note": "Projects available to all users, Free accounts up to five projects; project instructions apply only to chats in that project"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "note": "Claude can give incorrect or misleading answers, including quotes with no basis in fact; do not rely on it as a single source of truth"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "AI to read research papers: an English paper, faster",
+      "zh": "AI 讀論文：更快讀懂英文論文"
+    },
+    "description": {
+      "en": "Use AI to read an English research paper: upload the PDF, get a map with page numbers and a glossary, ask questions and check every point on the page.",
+      "zh": "用 Claude 讀英文論文：整理附頁碼的架構、中英名詞表，有問題就問，每個重點回原文核對。附指令。"
+    },
+    "queries": {
+      "en": [
+        "ai to read research papers",
+        "ai summarize research paper",
+        "ai tools to read research papers",
+        "ai that reads research papers and answers questions",
+        "ai prompt to summarize research paper",
+        "ai to help read research papers"
+      ],
+      "zh": [
+        "ai 讀論文",
+        "ai 讀論文 prompt",
+        "讀論文 ai 工具",
+        "英文論文 ai",
+        "論文 摘要 ai",
+        "讀論文 ai 指令"
+      ]
+    }
+  }
+}

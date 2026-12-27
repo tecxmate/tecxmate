@@ -1,0 +1,82 @@
+{
+  "slug": "factory-supplier-rfq-email",
+  "track": "factory",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "RFQs and delay notices to Japanese and German suppliers",
+    "zh": "寫給日本與德國供應商的詢價與交期信"
+  },
+  "summary": {
+    "en": "How to write an RFQ email to a supplier in Japanese or German with AI, and a delivery-delay email: give Claude the part number, drawing revision, quantities and units, and check every number in a back-translation.",
+    "zh": "詢價信、交期延誤信怎麼寫：把料號、圖面版次、數量和單位交給 Claude，請它寫出日文敬語或德文正式的詢價信與交期信，再用回譯逐項核對數字。"
+  },
+  "who": {
+    "en": "Purchasing, engineering and production-control staff who buy parts from Japan or Germany",
+    "zh": "向日本或德國供應商採購零件的採購、工程與生管人員"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- The part facts: part number, drawing number and revision, material, tolerances, quantities, required date.\n- Optional: the drawing as a PDF. Claude reads text and drawings in PDFs of 100 pages or fewer.\n- For a first RFQ, a colleague who reads Japanese or German.",
+    "zh": "- 任何 Claude 方案都可以。\n- 零件資料：料號、圖號與版次、材質、公差、數量、需求日期。\n- 可選：圖面 PDF。100 頁以內的 PDF，Claude 會讀文字，也會看圖。\n- 第一次詢價，最好有一位懂日文或德文的同事幫忙看。"
+  },
+  "body": {
+    "en": "This recipe shows how to write a technical RFQ email to a Japanese or German supplier with AI, and a delivery-delay email when a shipment runs late. You write the facts once in Chinese. Claude writes a polite Japanese version in 敬語 and a formal German version with Sie, and you check every number in a back-translation.\n\nThe basics of writing to buyers abroad are in [Emails to overseas buyers in English and Japanese](/learn/sales-overseas-buyer-email). This recipe adds what a supplier needs to quote a part correctly.\n\n## Step 1: List the part facts\n\nWrite one fact per line. A supplier can only quote what is on the list.\n\n1. Part number and name, for example TX-2041-03 bracket.\n2. Drawing number and revision, for example DWG-2041 Rev. C. Say that the drawing revision rules when the email and drawing differ.\n3. Material and finish, for example A6061-T6, clear anodised.\n4. Critical tolerances with units: ±0.05 mm, Ra 1.6 µm.\n5. Quantities: the first order and the yearly forecast, with the word \"forecast\".\n6. Required date at your factory, and the delivery address city, such as 臺中市.\n7. Delivery terms: name the Incoterms rule and place your company uses. Your logistics colleague confirms them.\n8. Quote currency (JPY or EUR) and what the price must include: tooling, packing, certificates.\n\nKeep your company's 統一編號, bank details and your own customer's name out of the chat. If the drawing shows your customer's logo in the title block, cover it before you upload. See [Privacy basics for AI at work](/learn/privacy-basics).\n\n## Step 2: Ask for each language with its own rules\n\nState the input and output languages, and ask for writing as a native speaker would write it. Anthropic's multilingual guidance recommends both. Then add the rules for each reader:\n\n- **Japanese.** Formal business 敬語. Address the company as A社 御中 and a person with the family name and 様. Write dates as 2027年3月15日.\n- **German.** Formal Sie throughout, with \"Sehr geehrte Frau\" or \"Sehr geehrter Herr\" and the family name, and \"Mit freundlichen Grüßen\" at the end. German writes decimals with a comma: 0,05 mm. Thousands use a point: 2.000 Stück. Dates are 15.03.2027.\n\nAsk Claude to keep part numbers, drawing numbers and revision letters exactly as you wrote them, untranslated.\n\n## Step 3: Write the delay email the same way\n\nWhen a supplier tells you a shipment is late, list the facts again: the purchase order number, part number, the date they confirmed, the new date they gave, and what you need. Usually that is a firm new date, a partial shipment of the quantity your line needs first, and the reason in writing. Ask for a calm, factual tone. In Japanese, ask for polite wording that still makes the request clear.\n\n## Step 4: Check every number in the back-translation\n\nAsk Claude to translate each draft back into Traditional Chinese and to list every number with its unit in a table. Compare that table with your fact list. Look hardest at decimal commas in German, at mm and µm, and at the revision letter.\n\n## Step 5: Send with the drawing\n\nAttach the drawing PDF yourself and name it with the part number and revision. For a first RFQ, ask a colleague who reads the language to read it once. Save the final emails as templates for the next part.\n\nFor checking answers, see [Checking an answer before you trust it](/learn/checking-answers).\n\nRelated: [Emails to overseas buyers in English and Japanese](/learn/sales-overseas-buyer-email) · [Two spec sheets compared in one table](/learn/factory-spec-sheet-compare)",
+    "zh": "這份食譜教你用 AI 寫給日本或德國供應商的技術詢價信（RFQ），以及出貨延誤時的交期信。你用中文把重點寫一次，Claude 寫出日文敬語版本和使用 Sie 的德文正式版本，再用回譯核對每一個數字。\n\n寫信給國外對象的基本功，請看[寫給海外買家的英文與日文信](/learn/sales-overseas-buyer-email)。這份食譜補上供應商正確報價需要的資料。\n\n## 第一步：列出零件資料\n\n一行寫一項。清單上沒有的，供應商就沒辦法報價。\n\n1. 料號和品名，例如 TX-2041-03 支架。\n2. 圖號和版次，例如 DWG-2041 Rev. C。寫明信件和圖面不一致時，以圖面版次為準。\n3. 材質和表面處理，例如 A6061-T6，本色陽極處理。\n4. 重要公差，要寫單位：±0.05 mm、Ra 1.6 µm。\n5. 數量：首批訂單和年度預估量，預估量要寫明「預估」。\n6. 到廠需求日期，以及交貨地點的縣市，例如臺中市。\n7. 交貨條件：寫出公司採用的 Incoterms 條件和地點，請物流同事確認。\n8. 報價幣別（日圓或歐元），以及價格要包含的項目：模具、包裝、證明文件。\n\n公司的統一編號、銀行帳號和你自己客戶的名稱，都不要放進對話。圖框裡如果有客戶的商標，上傳前先遮掉。請看[工作上使用 AI 的隱私基本功](/learn/privacy-basics)。\n\n## 第二步：每種語言用它自己的規則\n\n寫清楚輸入和輸出的語言，並請它用母語人士的寫法。Anthropic 的多語言說明建議這兩件事都要做。接著加上每位收信人的規則：\n\n- **日文**：正式的商業敬語。公司寫「A社 御中」，個人用姓加「様」。日期寫成 2027年3月15日。\n- **德文**：全文用 Sie，開頭用「Sehr geehrte Frau」或「Sehr geehrter Herr」加姓氏，結尾用「Mit freundlichen Grüßen」。德文的小數點是逗號：0,05 mm；千分位用句點：2.000 Stück。日期寫成 15.03.2027。\n\n請 Claude 把料號、圖號和版次字母照你寫的原樣保留，不要翻譯。\n\n## 第三步：交期信用同樣的方法寫\n\n供應商通知出貨會延誤時，再列一次重點：採購單號、料號、原本確認的日期、對方給的新日期，以及你需要什麼。通常是一個確定的新日期、產線最先需要的數量先分批出貨，以及書面說明原因。請它用冷靜、就事論事的語氣。日文要請它寫得有禮貌，同時把請求說清楚。\n\n## 第四步：用回譯核對每一個數字\n\n請 Claude 把每封草稿翻回繁體中文，並把所有數字和單位列成一張表。拿這張表和你的重點清單對照。特別注意德文的小數逗號、mm 和 µm，以及版次字母。\n\n## 第五步：附上圖面再寄出\n\n圖面 PDF 由你自己附上，檔名寫上料號和版次。第一次詢價，請一位懂該語言的同事看過一次。定稿後存成範本，下一個零件可以直接用。\n\n怎麼查證答案，請看[先查證，再相信答案](/learn/checking-answers)。\n\n相關食譜：[寫給海外買家的英文與日文信](/learn/sales-overseas-buyer-email) · [兩份規格書整理成一張比較表](/learn/factory-spec-sheet-compare)"
+  },
+  "tryIt": {
+    "en": "Replace the facts with your own and send this in a new chat. Attach the drawing PDF if you have one.\n\n```\nI buy machined parts for a factory in Taichung, Taiwan.\nWrite two emails. Keep part numbers, drawing numbers and revision letters exactly as written.\n\nEmail 1: an RFQ in Japanese to Company A in Japan, a first contact.\nEmail 2: the same RFQ in German to Company B in Germany, a first contact.\n\nRFQ facts:\n- Part: TX-2041-03 bracket, drawing DWG-2041 Rev. C (the drawing rules if anything differs)\n- Material and finish: A6061-T6, clear anodised\n- Critical tolerances: ±0.05 mm on the two bore positions, surface Ra 1.6 µm\n- Quantity: first order 2,000 pcs; yearly forecast about 12,000 pcs (forecast only)\n- Required at our factory in Taichung by 15 March 2027\n- Delivery terms: the Incoterms rule and place in our standard terms (I will fill these in)\n- Please quote in the supplier's currency, with tooling, packing and material certificate shown separately\n- Please reply with price, lead time and any questions by 15 January 2027\n\nRules:\n- Japanese: formal business keigo, address 「A社 御中」, the contact by family name with 様, dates as 2027年3月15日.\n- German: formal Sie, \"Sehr geehrte Damen und Herren\" if no name, \"Mit freundlichen Grüßen\", German number style (0,05 mm; 2.000 Stück), dates as 15.03.2027.\n- Write each as a native speaker would.\n\nThen:\n1. Translate each email back into Traditional Chinese, sentence by sentence.\n2. Make a table of every number and unit in each email, next to the fact it came from.\n3. List anything you were unsure about.\n```\n\nFor a delay email, keep the same rules and replace the facts: purchase order number, part number, the confirmed date, the new date the supplier gave, and what you need (a firm date, a partial shipment, the reason in writing).",
+    "zh": "把重點換成你自己的，在新對話中送出。有圖面 PDF 的話一起附上。\n\n```\n我在臺中一家工廠負責採購機械加工件。\n請寫兩封信。料號、圖號和版次字母一律照原樣保留。\n\n第一封：用日文寫給日本 A 公司的詢價信，第一次聯絡。\n第二封：同一份詢價，用德文寫給德國 B 公司，第一次聯絡。\n\n詢價重點：\n- 零件：TX-2041-03 支架，圖號 DWG-2041 Rev. C（內容不一致時以圖面為準）\n- 材質與表面處理：A6061-T6，本色陽極處理\n- 重要公差：兩個孔位 ±0.05 mm，表面粗糙度 Ra 1.6 µm\n- 數量：首批 2,000 個；年度預估約 12,000 個（僅為預估）\n- 需於 2027 年 3 月 15 日前送達我們在臺中的工廠\n- 交貨條件：依我們標準條款中的 Incoterms 條件和地點（我會自己填入）\n- 請以供應商的幣別報價，模具、包裝和材質證明分開列出\n- 請在 2027 年 1 月 15 日前回覆價格、交期和任何問題\n\n規則：\n- 日文：正式商業敬語，抬頭寫「A社 御中」，聯絡人用姓加「様」，日期寫成 2027年3月15日。\n- 德文：全文用 Sie，不知道姓名時用「Sehr geehrte Damen und Herren」，結尾「Mit freundlichen Grüßen」，數字用德文寫法（0,05 mm；2.000 Stück），日期寫成 15.03.2027。\n- 每封信都要像該語言的母語人士寫的。\n\n接著：\n1. 把每封信逐句翻回繁體中文。\n2. 把每封信裡所有的數字和單位列成一張表，旁邊寫出對應的重點。\n3. 列出你不確定的地方。\n```\n\n要寫交期信，規則不變，把重點換成：採購單號、料號、原本確認的日期、供應商給的新日期，以及你需要的事（確定的新日期、先分批出貨、書面說明原因）。"
+  },
+  "result": {
+    "en": "Two emails with the same facts. The Japanese one opens with a formal greeting to A社 御中 and closes politely. The German one uses Sie throughout and writes 0,05 mm, 2.000 Stück and 15.03.2027. TX-2041-03, DWG-2041 and Rev. C appear unchanged in both. The number table matches your fact list line by line. Check it by reading the table against your list, and look again at every decimal in the German text.",
+    "zh": "兩封內容一致的信。日文信以正式的問候開頭，抬頭寫「A社 御中」，結尾有禮貌。德文信全文用 Sie，寫成 0,05 mm、2.000 Stück 和 15.03.2027。兩封信裡的 TX-2041-03、DWG-2041 和 Rev. C 都沒有被改動。數字表和你的重點清單逐行對得上。查證方式：拿數字表對照你的清單，德文信裡的每個小數再看一次。"
+  },
+  "mistake": {
+    "en": "The common mistake is a short RFQ with no drawing revision and no units, so each supplier quotes a different part. List the part number, revision, tolerances with units and quantities first, and check the number table before you send.",
+    "zh": "最常見的錯誤，是詢價信太簡短，沒寫圖面版次也沒寫單位，結果每家供應商報的是不同的零件。先列出料號、版次、帶單位的公差和數量，寄出前先核對數字表。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "working-with-files",
+    "checking-answers",
+    "privacy-basics"
+  ],
+  "seo": {
+    "title": {
+      "en": "AI for RFQ emails to Japanese and German suppliers",
+      "zh": "AI 寫日文、德文詢價信與交期延誤信"
+    },
+    "description": {
+      "en": "Write an RFQ email to a supplier in Japanese keigo or formal German with Claude, plus a delay email, and check every number and part number.",
+      "zh": "用 Claude 寫日文敬語、德文正式的詢價信和交期延誤信，料號、版次和數字逐項核對。"
+    },
+    "queries": {
+      "en": [
+        "rfq email to supplier format",
+        "request for quotation email to supplier",
+        "rfq email template",
+        "shipment delay email to supplier",
+        "japanese business email format",
+        "german formal email format"
+      ],
+      "zh": [
+        "詢價信件範例",
+        "詢價 日文",
+        "詢價單 日文",
+        "交期延誤 英文",
+        "日文 商業 email",
+        "德文 email"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support",
+      "note": "State input and output languages explicitly; ask for idiomatic speech as a native speaker; use native scripts; consider cultural context"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "PDF upload; text and visual elements analysed in PDFs of 100 pages or fewer"
+    }
+  ]
+}

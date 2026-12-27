@@ -101,7 +101,7 @@ function Link({ vertical }: { vertical?: boolean }) {
   )
 }
 
-// SkyTecx itself: the •‿• face on its pill (the product's icon everywhere, Niko 2026-12-22), rings pulsing out
+// VoiceTecx itself: the •‿• face on its pill (the product's icon everywhere, Niko 2026-12-22), rings pulsing out
 function Model() {
   return (
     <div className="relative grid shrink-0 place-items-center">

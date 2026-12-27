@@ -1,5 +1,7 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
+import { localPath } from "@/lib/local-path"
 import dynamic from "next/dynamic"
 import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
@@ -15,7 +17,7 @@ import { NAV_PRODUCTS } from "@/lib/products-nav"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, SkyTecx: 0.05, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
+const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
 // The hero's order: TecxMap, Voltecx, VoiceTecx, CoreTecx, then the rest (Niko, 2026-12-02). The Products menu keeps its own order.
 const HERO_ORDER = ["tecxmap", "voltecx", "voicetecx", "coretecx", "alphatecx", "tecxwork"]
 const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
@@ -73,7 +75,7 @@ function usePrefersReducedMotion() {
 }
 
 export function HeroLineup() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const products = HERO_PRODUCTS
   // Slide 0 is the intro ("Frontier AI products" and the five names); slides 1..N are one product each, showing only
   // its name, so the headline never repeats (Niko, 2026-11-29).
@@ -241,7 +243,7 @@ export function HeroLineup() {
     const p = products[i - 1]
     // every product's button opens its own page first, never a form, a booking page or a download; those are on the
     // product page (Niko, 2026-12-22)
-    const a = p ? { label: t("ph_read_more"), href: p.href } : { label: t("hero_intro_cta"), href: "#" }
+    const a = p ? { label: t("ph_read_more"), href: localPath(p.href, language) } : { label: t("hero_intro_cta"), href: "#" }
     return (
       <div
         className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-20 before:-inset-y-20 md:before:-inset-x-32 md:before:-inset-y-28 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.92)_0%,rgb(var(--hero-bg)/0.86)_45%,rgb(var(--hero-bg)/0.5)_72%,rgb(var(--hero-bg)/0)_100%)] before:content-['']"
@@ -255,7 +257,7 @@ export function HeroLineup() {
         {p ? (
           <div className="max-w-md">
             <a
-              href={p.href}
+              href={localPath(p.href, language)}
               {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#8c52ff]"
             >
@@ -286,7 +288,7 @@ export function HeroLineup() {
             href={a.href}
             // the intro's "Explore" shows the first product (the Products section below is off, Niko 2026-11-30)
             onClick={!p ? (e) => { e.preventDefault(); feature(1) } : undefined}
-            className="inline-flex items-center gap-2 rounded-full bg-[#8c52ff] hover:bg-[#7a42ee] px-6 py-3 text-base font-semibold text-white whitespace-nowrap transition-colors [text-shadow:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className={pageButton(true)}
           >
             {a.label}
             <span aria-hidden="true">→</span>
@@ -301,7 +303,7 @@ export function HeroLineup() {
   return (
     <section
       ref={sectionRef}
-      className={`${userPaused || !onScreen ? "hero-paused " : ""}relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[880px]`}>
+      className={`${userPaused || !onScreen ? "hero-paused " : ""}relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-3rem)] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[880px]`}>
       {/* backgrounds, cross-fading; on desktop the picture sits on the right, the text in the lower left */}
       {/* On phones the scenes fill the top of the frame and fade out before the text (the TecxMap island runs a little
           under it). On wider screens every scene fills the whole frame, its main subject on the right; what runs
@@ -358,7 +360,7 @@ export function HeroLineup() {
       >
         {Array.from({ length: slides }, (_, i) => (
           <div key={i} inert={i !== active} className="h-full w-full shrink-0 overflow-hidden snap-start [scroll-snap-stop:always]">
-            <div className="container h-full px-5 md:px-8 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+            <div className="container h-full px-4 md:px-6 max-w-7xl pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
               {pane(i)}
             </div>
           </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/local-link"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 
@@ -18,9 +18,13 @@ export function VoiceTecxResearchHeader() {
         <p className="mt-6 text-lg md:text-xl text-muted-foreground">{t("vr_lead")}</p>
         <ul className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
           {(["vr_p1", "vr_p2", "vr_p3"] as Key[]).map((k) => (
-            <li key={k} className="rounded-2xl bg-card border border-border p-5 text-sm text-muted-foreground">{t(k)}</li>
+            <li key={k} className="bg-panel p-5 text-sm text-muted-foreground">{t(k)}</li>
           ))}
         </ul>
+        <Link href="/research/voicetecx-zh-tw" className="mt-8 inline-flex items-center gap-1.5 text-base font-semibold text-primary hover:underline">
+          {t("vr_paper")}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )
@@ -31,7 +35,7 @@ export function VoiceTecxCrossLink({ to }: { to: "product" | "research" }) {
   const { t } = useLanguage()
   const [title, body, cta, href]: [Key, Key, Key, string] =
     to === "product"
-      ? ["vr_app_t", "vr_app_b", "vr_app_cta", "/products/skytecx"]
+      ? ["vr_app_t", "vr_app_b", "vr_app_cta", "/products/voicetecx"]
       : ["vt_rs_t", "vt_rs_b", "vt_rs_cta", "/research/voicetecx"]
   return (
     <section className="py-16 md:py-20 bg-muted">

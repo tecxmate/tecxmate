@@ -178,7 +178,7 @@ export function ProofSection() {
   }
 
   return (
-    <section id="proof" ref={sectionRef} className="bg-muted/30">
+    <section id="proof" ref={sectionRef} className="bg-muted">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl pt-16 md:pt-20">
         <h2 className="text-3xl font-semibold md:text-4xl lg:text-5xl tracking-tight text-foreground mb-3">
           {pickLocale(proof.title, language)}

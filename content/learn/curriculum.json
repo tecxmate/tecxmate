@@ -1,0 +1,122 @@
+{
+  "tracks": [
+    {
+      "id": "basics",
+      "title": {
+        "en": "Basics",
+        "zh": "基本功"
+      },
+      "audience": {
+        "en": "The six skills every recipe uses",
+        "zh": "每個食譜都會用到的六項基本功"
+      },
+      "lessons": [
+        "writing-a-clear-request",
+        "working-with-files",
+        "checking-answers",
+        "privacy-basics",
+        "artifacts",
+        "connectors"
+      ]
+    },
+    {
+      "id": "sales",
+      "title": {
+        "en": "Sales",
+        "zh": "業務"
+      },
+      "audience": {
+        "en": "Sales reps and sales managers",
+        "zh": "業務與業務主管"
+      },
+      "lessons": [
+        "sales-lead-list-by-district",
+        "sales-line-follow-ups",
+        "sales-price-list-to-quote",
+        "sales-customer-visit-brief",
+        "sales-overseas-buyer-email",
+        "sales-weekly-report"
+      ]
+    },
+    {
+      "id": "admin",
+      "title": {
+        "en": "Admin and accounting",
+        "zh": "行政與會計"
+      },
+      "audience": {
+        "en": "Office admin, accounting and HR staff",
+        "zh": "行政、會計與人事同仁"
+      },
+      "lessons": [
+        "admin-invoice-check",
+        "admin-receipts-to-expenses",
+        "admin-bank-reconciliation",
+        "admin-labour-insurance-updates",
+        "admin-gongwen-reply",
+        "admin-meeting-minutes",
+        "admin-sop-handbook"
+      ]
+    },
+    {
+      "id": "factory",
+      "title": {
+        "en": "Factory and engineering",
+        "zh": "工廠與工程"
+      },
+      "audience": {
+        "en": "Production, quality, purchasing and design engineers",
+        "zh": "生產、品管、採購與設計工程師"
+      },
+      "lessons": [
+        "factory-supplier-rfq-email",
+        "factory-spec-sheet-compare",
+        "factory-8d-report",
+        "factory-defect-pareto",
+        "factory-bom-cost-rollup",
+        "factory-shift-handover",
+        "factory-power-design-checks"
+      ]
+    },
+    {
+      "id": "owners",
+      "title": {
+        "en": "Owners and managers",
+        "zh": "老闆與主管"
+      },
+      "audience": {
+        "en": "Business owners and team leads",
+        "zh": "企業主與團隊主管"
+      },
+      "lessons": [
+        "owners-weekly-dashboard",
+        "owners-read-before-you-sign",
+        "owners-new-location",
+        "owners-competitor-watch",
+        "owners-hiring",
+        "owners-ai-policy",
+        "owners-ai-costs"
+      ]
+    },
+    {
+      "id": "students",
+      "title": {
+        "en": "Students",
+        "zh": "學生"
+      },
+      "audience": {
+        "en": "High school and university students",
+        "zh": "高中與大學生"
+      },
+      "lessons": [
+        "students-lecture-notes",
+        "students-exam-practice",
+        "students-honest-writing",
+        "students-reading-papers",
+        "students-english-practice",
+        "students-coding-homework",
+        "students-cv-and-autobiography"
+      ]
+    }
+  ]
+}

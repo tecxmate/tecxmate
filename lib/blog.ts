@@ -12,6 +12,8 @@ export type BlogPost = {
   date: string
   readTime: string
   category: string
+  /** Always in its category's row on the home page. */
+  home?: boolean
   coverImage: string
   /** the cover's dark-theme version, when it has one */
   coverImageDark?: string

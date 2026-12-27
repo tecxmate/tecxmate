@@ -1,0 +1,85 @@
+{
+  "slug": "factory-power-design-checks",
+  "track": "factory",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "Checking a power converter calculation step by step",
+    "zh": "逐步檢查電源轉換器計算"
+  },
+  "summary": {
+    "en": "How to check buck converter calculations with AI: give Claude your hand calculation for duty cycle, inductor ripple and output capacitor, and get each step back with the formula, the units and the numbers rechecked.",
+    "zh": "buck 降壓轉換器的電感、duty cycle、輸出電容怎麼算才對：把手算過程交給 Claude，請它逐步列出公式、檢查單位並重算數字，最後再用模擬和量測驗證。"
+  },
+  "who": {
+    "en": "Hardware and power electronics engineers who size DC-DC converters",
+    "zh": "負責設計 DC-DC 轉換器的硬體與電力電子工程師"
+  },
+  "needs": {
+    "en": "- Any Claude plan.\n- **Code execution and file creation** turned on (Settings > Capabilities, called **Create and edit files** in the updated layout), so Claude can recompute the numbers with code. On Team and Enterprise, an owner manages it.\n- Your design targets and hand calculation, and the controller IC's datasheet if you use one.\n- Your circuit simulator and a bench setup for the final check.",
+    "zh": "- 任何 Claude 方案都可以。\n- 開啟 **Code execution and file creation**（Settings > Capabilities，新版設定畫面叫 **Create and edit files**），讓 Claude 能用程式重算數字。Team 和 Enterprise 由 Owner 管理。\n- 你的設計目標和手算過程；有用控制 IC 的話，加上它的規格書。\n- 最後驗證要用的電路模擬軟體和量測設備。"
+  },
+  "body": {
+    "en": "This recipe shows how to check buck converter calculations with AI. You give Claude your hand calculation for the duty cycle, inductor ripple and output capacitor. Claude writes each formula, checks the units at every step and recomputes the numbers with code. You still confirm the design in simulation and on the bench.\n\nThe example below uses standard textbook formulas for an ideal buck converter in continuous conduction mode. We computed it and checked the ripple numbers with a small time-step model in Python.\n\n## Step 1: Write the targets with units\n\nList every input with its unit: Vin 12 V, Vout 3.3 V, Iout 2 A, fsw 500 kHz, inductor ripple 30 % of Iout, output ripple 10 mV peak to peak. Most unit errors start with a missing \"k\" or \"µ\" here.\n\n## Step 2: Paste your hand calculation\n\nPaste the steps as you wrote them, errors included. Ask Claude to check each line in order and to stop at the first wrong line, then continue with the corrected value.\n\nThe textbook steps for the example:\n\n1. Duty cycle: D = Vout / Vin = 3.3 / 12 = 0.275. Losses push the real duty cycle a little higher.\n2. Inductor: L = Vout × (1 − D) / (fsw × ΔIL) = 3.3 V × 0.725 / (500 000 Hz × 0.6 A) = 7.98 µH. The next standard value is 8.2 µH.\n3. Ripple with 8.2 µH: ΔIL = 3.3 × 0.725 / (500 000 × 8.2 µH) = 0.58 A. Peak current = 2 + 0.58 / 2 = 2.29 A, which the inductor's saturation rating must cover.\n4. Output capacitor: C ≥ ΔIL / (8 × fsw × ΔV) = 0.58 / (8 × 500 000 × 0.01) = 14.6 µF. With 22 µF the capacitive ripple is 6.6 mV, and an ESR of 5 mΩ adds up to 2.9 mV.\n\n## Step 3: Ask for units at every step\n\nAsk Claude to carry units through each line, for example V / (Hz × A) = V·s / A = H. If you write fsw as 500 and drop the kHz, the inductor comes out as 7.98 mH, a thousand times too large. A unit check finds this at once.\n\n## Step 4: Ask for a code check\n\nAsk Claude to recompute every number in code and show the code. Then compare the printed results with your sheet. If the controller IC's datasheet gives its own formulas or limits, give Claude those pages and follow the datasheet.\n\n## Step 5: Verify in simulation and on the bench\n\nClaude checks the arithmetic and the method. It cannot see your layout, parts or parasitics. Simulate the circuit, then measure inductor current and output ripple on the board. Check ceramic capacitors at their DC bias with the maker's curve, since effective capacitance at 3.3 V can be well below the label. For mains or high-voltage designs, have a qualified engineer review the design.\n\nVoltecx, an AI-driven power electronics and PCB simulator for desktop and web, is in development at TECXMATE. To ask about it, [contact us](https://www.tecxmate.com/products/voltecx).\n\nFor checking answers, see [Checking an answer before you trust it](/learn/checking-answers).\n\nRelated: [Two spec sheets compared in one table](/learn/factory-spec-sheet-compare)",
+    "zh": "這份食譜教你用 AI 檢查 buck 降壓轉換器的計算。把 duty cycle、電感漣波和輸出電容的手算過程交給 Claude，它會寫出每一條公式，逐步檢查單位，並用程式重算數字。設計還是要由你用模擬和實際量測確認。\n\n下面的例子用的是教科書上理想 buck 轉換器、連續導通模式（CCM）的標準公式。我們自己算過一次，並用 Python 寫了簡單的時間步進模型核對漣波數字。\n\n## 第一步：寫出設計目標和單位\n\n每個輸入都寫上單位：Vin 12 V、Vout 3.3 V、Iout 2 A、fsw 500 kHz、電感漣波為 Iout 的 30 %、輸出漣波 10 mV 峰對峰值。大部分單位錯誤，都是從這裡少寫一個「k」或「µ」開始的。\n\n## 第二步：貼上你的手算過程\n\n照你原本寫的步驟貼上，錯的也照貼。請 Claude 依序檢查每一行，遇到第一個錯誤就停下來，改正後再繼續。\n\n範例的教科書步驟：\n\n1. Duty cycle：D = Vout / Vin = 3.3 / 12 = 0.275。實際電路有損耗，duty cycle 會稍微高一點。\n2. 電感：L = Vout × (1 − D) / (fsw × ΔIL) = 3.3 V × 0.725 /（500 000 Hz × 0.6 A）= 7.98 µH。往上取標準值 8.2 µH。\n3. 用 8.2 µH 的漣波：ΔIL = 3.3 × 0.725 /（500 000 × 8.2 µH）= 0.58 A。峰值電流 = 2 + 0.58 / 2 = 2.29 A，電感的飽和電流規格要涵蓋這個值。\n4. 輸出電容：C ≥ ΔIL /（8 × fsw × ΔV）= 0.58 /（8 × 500 000 × 0.01）= 14.6 µF。用 22 µF 時，電容造成的漣波是 6.6 mV；ESR 5 mΩ 最多再加 2.9 mV。\n\n## 第三步：要求每一步都帶單位\n\n請 Claude 每一行都帶著單位算，例如 V /（Hz × A）= V·s / A = H。如果 fsw 只寫 500、少了 kHz，電感會算成 7.98 mH，大了一千倍。檢查單位馬上就看得出來。\n\n## 第四步：請它用程式核對\n\n請 Claude 用程式重算每一個數字，並把程式碼列出來。再拿結果和你的計算表對照。如果控制 IC 的規格書有自己的公式或限制，把那幾頁交給 Claude，以規格書為準。\n\n## 第五步：用模擬和量測驗證\n\nClaude 檢查的是算式和方法，它看不到你的佈線、零件和寄生效應。先做電路模擬，再到板子上量電感電流和輸出漣波。陶瓷電容要用原廠的直流偏壓曲線確認，在 3.3 V 下的實際電容值可能比標示值低很多。市電或高壓設計，請合格的工程師審查。\n\nVoltecx 是 TECXMATE 開發中的 AI 驅動電力電子與 PCB 模擬器，有桌面版與網頁版。想了解可以[聯絡我們](https://www.tecxmate.com/products/voltecx)。\n\n怎麼查證答案，請看[先查證，再相信答案](/learn/checking-answers)。\n\n相關食譜：[兩份規格書整理成一張比較表](/learn/factory-spec-sheet-compare)"
+  },
+  "tryIt": {
+    "en": "Replace the targets and steps with your own and send this in a new chat. This example has one unit error on purpose.\n\n```\nI am sizing a synchronous buck converter. Check my hand calculation step by step.\n\nTargets: Vin 12 V, Vout 3.3 V, Iout 2 A, fsw 500 kHz,\ninductor ripple 30 % of Iout, output ripple 10 mV peak to peak.\n\nMy calculation:\n1. D = Vout / Vin = 3.3 / 12 = 0.275\n2. ΔIL = 0.3 × 2 = 0.6 A\n3. L = Vout × (1 − D) / (fsw × ΔIL) = 3.3 × 0.725 / (500 × 0.6) = 7.98 mH, so I chose 8.2 mH\n4. With the chosen inductor, ΔIL = 0.58 A and peak current = 2.29 A\n5. Cout ≥ ΔIL / (8 × fsw × ΔV) = 0.58 / (8 × 500 000 × 0.01) = 14.6 µF, so I chose 22 µF ceramic, ESR 5 mΩ\n\nPlease:\n1. For each step, write the formula, put in the numbers with units, and show the unit of the result.\n2. Mark each step correct or wrong. At the first wrong step, explain the error and carry the corrected value forward.\n3. Recompute every number with code and show the code.\n4. State the assumptions behind the formulas (ideal parts, continuous conduction mode).\n5. List what I must still check in simulation, on the bench and in the part datasheets.\n```",
+    "zh": "把設計目標和步驟換成你自己的，在新對話中送出。這個例子故意留了一個單位錯誤。\n\n```\n我在設計一個同步 buck 降壓轉換器，請逐步檢查我的手算過程。\n\n設計目標：Vin 12 V、Vout 3.3 V、Iout 2 A、fsw 500 kHz、\n電感漣波為 Iout 的 30 %、輸出漣波 10 mV 峰對峰值。\n\n我的計算：\n1. D = Vout / Vin = 3.3 / 12 = 0.275\n2. ΔIL = 0.3 × 2 = 0.6 A\n3. L = Vout × (1 − D) / (fsw × ΔIL) = 3.3 × 0.725 / (500 × 0.6) = 7.98 mH，所以我選 8.2 mH\n4. 用選定的電感，ΔIL = 0.58 A，峰值電流 = 2.29 A\n5. Cout ≥ ΔIL / (8 × fsw × ΔV) = 0.58 / (8 × 500 000 × 0.01) = 14.6 µF，所以我選 22 µF 陶瓷電容，ESR 5 mΩ\n\n請：\n1. 每一步都寫出公式，帶入含單位的數字，並寫出結果的單位。\n2. 標出每一步是對還是錯。遇到第一個錯誤，說明錯在哪裡，並用改正後的數值繼續算。\n3. 用程式重算每一個數字，並列出程式碼。\n4. 說明這些公式的假設（理想元件、連續導通模式）。\n5. 列出我還需要在模擬、實際量測和零件規格書中確認的事項。\n```"
+  },
+  "result": {
+    "en": "A good answer marks steps 1 and 2 correct. It flags step 3: fsw must be 500 000 Hz, so L = 7.98 µH, and 8.2 mH would be about a thousand times too large. It then uses 8.2 µH and confirms step 4 (ΔIL 0.58 A, peak 2.29 A) and step 5 (14.6 µF minimum; with 22 µF about 6.6 mV from capacitance plus up to 2.9 mV from ESR). It shows the code and its printed results, and lists checks such as inductor saturation current, capacitor DC-bias derating and a ripple measurement. Check it by running the code yourself or recomputing one line on a calculator.",
+    "zh": "好的回答會標出第 1、2 步正確，並指出第 3 步有錯：fsw 要用 500 000 Hz，所以 L = 7.98 µH，選 8.2 mH 大了約一千倍。接著用 8.2 µH 往下算，確認第 4 步（ΔIL 0.58 A、峰值 2.29 A）和第 5 步（最少 14.6 µF；用 22 µF 時電容漣波約 6.6 mV，ESR 最多再加 2.9 mV）。它會列出程式碼和執行結果，也會列出待確認事項，例如電感飽和電流、陶瓷電容的直流偏壓衰減和實際量測漣波。查證方式：自己執行一次程式碼，或用計算機重算其中一行。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking Claude for the final component values and building the board from them. Give it your own steps to check, ask for units on every line and a code recheck, and confirm the design in simulation and on the bench.",
+    "zh": "最常見的錯誤，是直接請 Claude 給出元件數值，就照著做板子。把你自己的計算步驟交給它檢查，要求每一行都帶單位、用程式重算，再用模擬和實際量測確認設計。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "checking-answers",
+    "working-with-files"
+  ],
+  "seo": {
+    "title": {
+      "en": "AI for power electronics: check a buck converter calculation",
+      "zh": "AI 檢查 buck 電感、duty cycle 與電容計算"
+    },
+    "description": {
+      "en": "Check buck converter duty cycle, inductor and output capacitor calculations with Claude: formulas shown, units checked, numbers recomputed in code.",
+      "zh": "用 Claude 逐步檢查 buck 降壓轉換器的 duty cycle、電感與輸出電容計算，公式、單位和數字都核對。"
+    },
+    "queries": {
+      "en": [
+        "buck converter inductor calculation",
+        "buck converter duty cycle formula",
+        "buck converter output capacitor calculation",
+        "buck converter calculator",
+        "ai for power electronics design",
+        "ai tools for power electronics"
+      ],
+      "zh": [
+        "buck 電感 計算 公式",
+        "buck converter 電感 計算",
+        "duty cycle 計算",
+        "ai 電源設計",
+        "降壓轉換器",
+        "dc-dc 降壓轉換器"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "note": "Code execution and file creation on all plans (Free, Pro, Max, Ultra, Team, Enterprise); Settings > Capabilities, called Create and edit files in the updated layout; Team and Enterprise owners manage it in Organization settings > Capabilities"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "note": "Upload a controller IC datasheet as PDF"
+    },
+    {
+      "url": "https://www.tecxmate.com/products/voltecx",
+      "note": "Voltecx: AI-driven power electronics and PCB simulator, desktop and web; status In development (開發中); call to action Contact us"
+    }
+  ]
+}

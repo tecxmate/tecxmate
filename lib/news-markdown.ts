@@ -1,4 +1,5 @@
 import { Marked } from "marked"
+import { localPath } from "./local-path"
 import { safeHtml } from "./safe-html"
 
 /**
@@ -51,6 +52,8 @@ const markdown = new Marked({
   ],
 })
 
-export function newsHtml(text: string): string {
-  return safeHtml(markdown.parse(text || "", { async: false }))
+export function newsHtml(text: string, lang: "en" | "zh" = "en"): string {
+  const html = safeHtml(markdown.parse(text || "", { async: false }))
+  // a link to another post or lesson stays in the text's language
+  return html.replace(/ href="(\/[^"]*)"/g, (_, path) => ` href="${localPath(path, lang)}"`)
 }

@@ -3,175 +3,111 @@
 import { useLanguage } from "@/components/language-provider"
 import { StoryChapter } from "@/components/product-story-page"
 
-// Niko, 2026-12-20: "it shall compare features between all these computer use agentic tools between openai claude
-// nvidia freefall". Facts as of 20 December 2026 from each maker's announcement and press coverage (OpenAI Skydive,
-// 14 Dec; Claude quick write, 17 Dec; Freefall 0.3.0 README, 17 Dec; NVIDIA NOCA, 16–18 Dec). Only what we could
-// check: anything not stated publicly says so. Update the date when a cell changes.
+// Voice typing apps, not computer-use agents (Niko, 2026-12-27: "now this is a voice to text app we need to compare it
+// with other..."). Every cell is from the maker's own pages, read on 27 December 2026; what they don't say is "Not
+// stated". Update the date when a cell changes. No price rows until our own price
+// is announced (Niko, 2026-12-27); then all in US dollars, with the free plans.
+//   Apple         support.apple.com/guide/mac-help/use-dictation-mh40584/mac, apple.com/macos/feature-availability
+//   Wispr Flow    wisprflow.ai/pricing, wisprflow.ai/data-controls ("Transcription always occurs on the cloud"),
+//                 docs.wisprflow.ai "Flow plans and what's included"
+//   Typeless      typeless.com/pricing, typeless.com/data-controls ("Transcription is performed on the cloud")
+//   Superwhisper  superwhisper.com, superwhisper.com/docs: Plans & Pricing, Voice models
 
 type Bi = { en: string; zh: string }
 const b = (en: string, zh: string): Bi => ({ en, zh })
 
-// Each maker's own colour on its column's head (Niko, 2026-12-20: "color code this table with company theme colors"):
-// TECXMATE purple (#8c52ff, the site primary), OpenAI green, Anthropic clay, NVIDIA green; Freefall has no published colour, so neutral.
-const TOOLS: { name: string; by: Bi; color: string; us?: boolean }[] = [
-  { name: "SkyTecx", by: b("TECXMATE", "TECXMATE"), color: "hsl(var(--primary))", us: true },
-  { name: "Skydive", by: b("OpenAI, in ChatGPT for Mac", "OpenAI，ChatGPT Mac 版"), color: "#10a37f" },
-  { name: "Claude", by: b("Anthropic: voice mode, quick write, computer use", "Anthropic：語音模式、quick write、電腦操作"), color: "#d97757" },
-  { name: "Freefall", by: b("Open source (MIT)", "開源（MIT）"), color: "#64748b" },
-  { name: "NOCA", by: b("NVIDIA, open source (Apache 2.0)", "NVIDIA，開源（Apache 2.0）"), color: "#76b900" },
+// Each app its own colour, so the eye can follow a column. They tell the columns apart; they are not the makers' brand colours.
+const APPS: { name: Bi; color: string }[] = [
+  { name: b("VoiceTecx", "VoiceTecx"), color: "text-[#6b3fcc] dark:text-[#c7a8ff]" },
+  { name: b("Apple Dictation", "Apple 內建聽寫"), color: "text-[#0060c0] dark:text-[#7db8ff]" },
+  { name: b("Wispr Flow", "Wispr Flow"), color: "text-[#0f6b5f] dark:text-[#6fd3c3]" },
+  { name: b("Typeless", "Typeless"), color: "text-[#b03a10] dark:text-[#ffab85]" },
+  { name: b("Superwhisper", "Superwhisper"), color: "text-[#8a5a00] dark:text-[#f0c264]" },
 ]
+const NS = b("Not stated", "未說明")
+const MANY = b("One of 100+ languages", "有支援（100 多種語言）")
 
-const YES = b("Yes", "有")
-const NO = b("No", "沒有")
-const NS = b("Not stated", "未公開")
-
-// rank: 2 better (bold, in the maker's colour), 1 in between, 0 worse or not public (faint) (Niko, 2026-12-20:
-// "color bold means better, faint means worse")
+// rank: 2 strong (bold, in the app's colour), 1 in between, 0 weak or not stated (faint). Niko, 2026-12-20:
+// "color bold means better, faint means worse", and again on 2026-12-27: "highlights the strengths".
 type Rank = 0 | 1 | 2
 const ROWS: { label: Bi; cells: Bi[]; rank: Rank[] }[] = [
   {
-    label: b("Voice typing in any app", "任何 App 都能語音輸入"),
-    cells: [YES, NS, b("Yes (beta)", "有（測試版）"), NS, NO],
-    rank: [2, 0, 2, 0, 0],
-  },
-  {
-    label: b("Talk with your coding agents", "用聲音和程式助理對話"),
+    rank: [2, 1, 0, 0, 1],
+    label: b("Where your voice is processed", "語音在哪裡辨識"),
     cells: [
-      b("Yes: replies read aloud, answer by voice", "有：朗讀回覆、用聲音回答"),
-      b("ChatGPT and Codex", "ChatGPT 與 Codex"),
-      b("Claude apps; not in Claude Code", "Claude App；Claude Code 不支援"),
-      NS,
-      NO,
+      b("On your computer", "自己的電腦"),
+      b("Depends on the language", "看語言而定"),
+      b("In the cloud", "雲端"),
+      b("In the cloud", "雲端"),
+      b("On your computer, or the cloud", "自己的電腦或雲端"),
     ],
-    rank: [2, 2, 1, 0, 0],
   },
   {
-    label: b("Several sessions at once", "同時多個工作階段"),
-    cells: [b("Yes: each says its project's name", "有：每個都會先說專案名稱"), NS, NS, NS, NS],
-    rank: [2, 0, 0, 0, 0],
+    rank: [2, 1, 1, 1, 1],
+    label: b("Taiwan Mandarin", "台灣國語"),
+    cells: [b("Our own model, made for it", "有自己訓練的模型"), b("One of its languages", "有支援"), MANY, MANY, MANY],
   },
   {
-    label: b("Operates your computer (clicks, types)", "操作你的電腦（點擊、輸入）"),
+    rank: [2, 0, 0, 0, 1],
+    label: b("Audio files to text", "錄音檔轉文字"),
+    cells: [b("Yes", "有"), NS, NS, NS, b("Paid plan", "付費方案")],
+  },
+  {
+    rank: [1, 1, 2, 2, 2],
+    label: b("Works on", "支援平台"),
     cells: [
-      // Not this one: you talk with your AI and it does the work (Niko, 2026-12-22: not stable enough to take over).
-      b("No: your AI does the work, you talk with it", "不會：由你的 AI 動手，你跟它對話"),
-      b("Yes, live screen video", "有，即時畫面串流"),
-      b("Yes (beta, in Cowork and Claude Code)", "有（測試版，在 Cowork 與 Claude Code）"),
-      YES,
-      b("Yes, on a separate machine", "有，在另一台機器上"),
+      b("Mac; Windows soon", "Mac；Windows 即將推出"),
+      b("Apple devices", "Apple 裝置"),
+      b("Mac, Windows, Linux, phones", "Mac、Windows、Linux、手機"),
+      b("Mac, Windows, Linux, phones", "Mac、Windows、Linux、手機"),
+      b("Mac, Windows, Linux, phones", "Mac、Windows、Linux、手機"),
     ],
-    rank: [0, 2, 1, 2, 1],
-  },
-  {
-    label: b("Speech recognized on your Mac", "語音在你的 Mac 上辨識"),
-    cells: [YES, b("No, streamed to OpenAI", "沒有，傳送到 OpenAI"), b("No, reported", "沒有（據報導）"), b("Depends on the model you pick", "依你選的模型而定"), NS],
-    rank: [2, 0, 0, 1, 0],
-  },
-  {
-    label: b("Speech model made for Traditional Chinese", "專為繁體中文打造的語音模型"),
-    cells: [b("Yes: VoiceTecx-zh-TW, our own Traditional Chinese model, fine-tuned from MediaTek's Breeze-ASR-25", "有：VoiceTecx-zh-TW，我們自己的繁體中文模型，以聯發科 Breeze-ASR-25 微調而成"), NO, NO, NO, NO],
-    rank: [2, 0, 0, 0, 0],
-  },
-  {
-    label: b("Which AI", "使用哪個 AI"),
-    cells: [
-      b("Yours: Claude Code, OpenAI Codex, or Google Antigravity", "你自己的：Claude Code、OpenAI Codex 或 Google Antigravity"),
-      b("OpenAI only", "只有 OpenAI"),
-      b("Claude only", "只有 Claude"),
-      b("OpenAI, Anthropic, Gemini, OpenRouter or a local model", "OpenAI、Anthropic、Gemini、OpenRouter 或本機模型"),
-      b("A toolkit for developers", "給開發者的工具組"),
-    ],
-    rank: [2, 0, 0, 2, 1],
-  },
-  {
-    label: b("Mac needed", "Mac 需求"),
-    cells: [
-      b("macOS 14+, Apple silicon", "macOS 14 以上，Apple 晶片"),
-      b("macOS 26+", "macOS 26 以上"),
-      b("macOS 14+ for dictation", "語音輸入需 macOS 14 以上"),
-      b("macOS 14+, Apple silicon; Windows and Linux in preview", "macOS 14 以上，Apple 晶片；Windows、Linux 預覽版"),
-      b("Not a Mac app", "不是 Mac App"),
-    ],
-    rank: [2, 0, 2, 2, 0],
-  },
-  {
-    label: b("Price", "價格"),
-    cells: [
-      b("Free: 300 minutes a month", "免費：每月 300 分鐘"),
-      b("ChatGPT Pro or Business Premium", "ChatGPT Pro 或 Business Premium"),
-      b("Dictation free; computer use on paid plans", "語音輸入免費；電腦操作需付費方案"),
-      b("Free; you pay your AI provider", "免費；AI 費用另計"),
-      b("Free", "免費"),
-    ],
-    rank: [2, 0, 1, 1, 2],
   },
 ]
 
-/** How SkyTecx compares with the voice and computer-use agents of December 2026. */
+/** How VoiceTecx compares with other voice typing apps. */
 export function SkyTecxCompare() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   return (
-    // The family's chapter: the same heading size as every other chapter (it was one step smaller).
     <StoryChapter
       id="compare"
       tone="muted"
-      title={l === "zh" ? "和其他語音與電腦操作 AI 比較" : "How SkyTecx compares"}
-      lead={
-        l === "zh"
-          ? "SkyTecx 搭配你已經在用的 AI；其他工具多半是單一 AI 自己的功能。"
-          : "SkyTecx works with the AI you already use. Most others are one AI's own feature."
-      }
+      title={l === "zh" ? <>和其他<span className="whitespace-nowrap">語音輸入</span>比較</> : "How VoiceTecx compares"}
     >
-        <div className="overflow-x-auto rounded-3xl border border-border bg-card">
-          <table className="w-full min-w-[56rem] table-fixed text-sm">
-            {/* equal columns, so the makers line up and no one column takes the room (Niko, 2026-12-20: "table
-                alignment not the best") */}
-            <colgroup>
-              <col className="w-[16%]" />
-              {TOOLS.map((t) => (
-                <col key={t.name} className="w-[16.8%]" />
+      {/* The table of tecxmate/design BRAND.md: one line round it, fainter lines between the rows. On phones it slides
+          sideways and the first column stays. */}
+      <div role="region" tabIndex={0} aria-label={l === "zh" ? "語音輸入比較表" : "Comparison of voice typing apps"} className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] border border-[#b4b4b9] bg-card dark:border-[#58585d]">
+        <table className="w-full min-w-[52rem] table-fixed text-left text-base leading-6">
+          <colgroup>
+            <col className="w-28 md:w-[17%]" />
+            {APPS.map((a) => <col key={a.name.en} />)}
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" className="sticky left-0 z-10 bg-card px-4 py-2.5"><span className="sr-only">{l === "zh" ? "項目" : "What"}</span></th>
+              {APPS.map((a) => (
+                <th key={a.name.en} scope="col" className={`px-4 py-2.5 align-bottom text-sm font-semibold ${a.color}`}>{a.name[l]}</th>
               ))}
-            </colgroup>
-            <thead>
-              <tr className="border-b border-border">
-                <th scope="col" className="p-4 text-left align-top font-medium text-muted-foreground" />
-                {TOOLS.map((t) => (
-                  // names on one line and makers on the next, all from the top (Niko, 2026-12-20: "align the top app name and
-                  // company names"); a bar in the maker's colour above each
-                  <th key={t.name} scope="col" className={`p-4 pt-0 text-left align-top ${t.us ? "bg-primary/5" : ""}`}>
-                    <span className="block h-1 -mx-4 mb-4 rounded-b" style={{ backgroundColor: t.color }} aria-hidden="true" />
-                    <span className="block text-base font-semibold" style={{ color: t.color }}>{t.name}</span>
-                    <span className="block mt-0.5 text-xs font-normal text-muted-foreground">{t.by[l]}</span>
-                  </th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((r) => (
+              <tr key={r.label.en} className="border-t border-border">
+                <th scope="row" className="sticky left-0 z-10 bg-card px-4 py-3 align-top text-sm font-normal leading-6 text-muted-foreground">{r.label[l]}</th>
+                {r.cells.map((c, i) => (
+                  <td key={APPS[i].name.en} className={`px-4 py-3 align-top ${r.rank[i] === 2 ? `font-bold ${APPS[i].color}` : r.rank[i] === 1 ? "font-medium text-foreground" : "text-muted-foreground"}`}>{c[l]}</td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {ROWS.map((r) => (
-                <tr key={r.label.en} className="border-b border-border last:border-0">
-                  <th scope="row" className="p-4 text-left align-top font-medium text-foreground">{r.label[l]}</th>
-                  {r.cells.map((c, i) => (
-                    <td
-                      key={TOOLS[i].name}
-                      className={`p-4 align-top ${TOOLS[i].us ? "bg-primary/5" : ""} ${
-                        r.rank[i] === 2 ? "font-semibold" : r.rank[i] === 1 ? "text-foreground/80" : "text-muted-foreground/50"
-                      }`}
-                      style={r.rank[i] === 2 ? { color: TOOLS[i].color } : undefined}
-                    >
-                      {c[l]}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-xs text-muted-foreground max-w-4xl">
-          {l === "zh"
-            ? "粗體彩色表示較好，淡色表示較弱或未公開。截至 2026 年 12 月 20 日，依各公司公告與媒體報導整理；未公開的項目標為「未公開」。各名稱為其所有者的商標，TECXMATE 與它們沒有合作或背書關係。"
-            : "Bold and coloured: better; faint: weaker or not public. As of 20 December 2026, from each maker's announcements and press coverage; what isn't public is marked “Not stated”. Names are trademarks of their owners; TECXMATE is not affiliated with or endorsed by them."}
-        </p>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted-foreground [text-wrap:balance]">
+        {l === "zh"
+          ? "資料來自各公司官網（2026 年 12 月 27 日）。「未說明」是指我們看過的頁面沒有提到。名稱為各公司的商標，與 TECXMATE 無合作關係。"
+          : "From each maker's own website, 27 December 2026. “Not stated” means the pages we read don’t say. Names are their owners' trademarks; TECXMATE is not affiliated with them."}
+      </p>
     </StoryChapter>
   )
 }

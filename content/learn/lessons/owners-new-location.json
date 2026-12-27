@@ -1,0 +1,87 @@
+{
+  "slug": "owners-new-location",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "track": "owners",
+  "title": {
+    "en": "Choosing a new shop location with registration data",
+    "zh": "用登記資料挑選新店點"
+  },
+  "summary": {
+    "en": "Choosing a shop location (開店選址) with AI: use the BizMap connector in Claude to compare business registrations by district, then check your short list on the street.",
+    "zh": "開店選址怎麼做？在 Claude 用商業地圖（BizMap）連接器比較各行政區的登記家數與行業集中度，再到現場確認候選地點。"
+  },
+  "seo": {
+    "title": {
+      "en": "Retail site selection with AI and business registrations",
+      "zh": "開店選址與商圈分析：用登記資料挑新店點"
+    },
+    "description": {
+      "en": "Choose a shop location with AI: compare business registrations by district with the BizMap connector in Claude, then check your short list on the street.",
+      "zh": "用 AI 做開店選址：在 Claude 用商業地圖（BizMap）比較各區登記家數與行業集中度，再到現場確認。"
+    },
+    "queries": {
+      "en": [
+        "retail site selection",
+        "retail site selection process",
+        "store location analysis",
+        "how to choose a coffee shop location",
+        "selecting a business location"
+      ],
+      "zh": [
+        "商圈分析",
+        "商圈分析範例",
+        "開店 地點 評估",
+        "開店 地點 分析",
+        "開店 地點 選擇",
+        "開店 評估 表"
+      ]
+    }
+  },
+  "who": {
+    "en": "Owners planning a new shop, branch or office in Taiwan",
+    "zh": "準備在臺灣開新店、分店或辦公室的老闆"
+  },
+  "needs": {
+    "en": "- Claude with connectors. Web connectors are available for all users on Claude, Cowork, Claude Desktop and Claude Mobile ([Connectors](/learn/connectors)).\n- The BizMap (商業地圖) connector from Claude's Connectors Directory. Its free tools include business search, businesses near a point, district summaries and industry concentration (location quotient).\n- Or the free public map at `map.tecxmate.com`.\n- Optional: a paid BizMap plan adds tools such as place reports (地段報告). Prices are at `map.tecxmate.com/pricing`.",
+    "zh": "- 可以使用連接器的 Claude。網頁版連接器在 Claude、Cowork、Claude Desktop 和 Claude Mobile 上開放給所有使用者（請看〈[連接器](/learn/connectors)〉）。\n- Claude 連接器目錄裡的商業地圖（BizMap）連接器。免費工具包括商家搜尋、某個地點附近的商家、行政區摘要，以及行業集中度（區位商數）。\n- 也可以直接用免費的公開地圖 `map.tecxmate.com`。\n- 選用：BizMap 付費方案另有地段報告等工具，價格請看 `map.tecxmate.com/pricing`。"
+  },
+  "body": {
+    "en": "In this recipe you choose a shop location with business registration data: you narrow a few candidate districts down to a short list, then go and look. The data tells you where businesses in your industry are registered. Your own visit tells you about rent, foot traffic and which shops are actually trading.\n\n## Know what the data is\n\nBizMap draws on the Ministry of Finance business-tax register (財政部稅籍登記) and other government open datasets: about 1.7 million registrations, about 1.57 million of them placed on the map. Every answer names its source and date.\n\nA registration shows that a business is registered at an address. It does not show that the shop is open, its opening hours or its reviews. A registered address can be a home or an accountant's office. 嘉義市, 南投縣, 宜蘭縣 and 連江縣 publish no house-number data, so their businesses are not placed on the map. A count of zero there means \"no data\".\n\n## Set the question\n\n1. **Name your industry in the register's words.** The register says 咖啡館 for a café; 咖啡飲料製造 is a different business. Ask Claude to list the matching descriptions first.\n2. **Pick the city and two to four 行政區** you would consider, using official names (臺北市, 臺中市).\n3. **Decide what you want.** Some businesses do better near similar shops (a food street); others want fewer of them. Write it down before you look at numbers.\n\n## Compare districts\n\n4. **Turn on the BizMap connector** for the chat and paste the prompt below.\n5. **Read the location quotient (區位商數).** It compares an industry's share of registrations in a district with its share in the whole city. 1 means the same share as the city; 2 means twice. It measures concentration only; the reasons behind it need your own research.\n6. **Keep the source and date with every number.** For example, on 2026-12-24 BizMap returned 2,352 food-group registrations out of 24,254 in 臺中市西屯區, a location quotient of 0.94 against 臺中市 (source: 財政部財政資訊中心 全國營業(稅籍)登記資料集). Write numbers like that into your notes with the date.\n\n## Look closer, then go\n\n7. **Check the area around each address.** Ask for registrations in your industry within a few hundred metres of each candidate.\n8. **Walk the street** at the hours you would open. Count the shops that are trading, note the rent signs and watch who walks past.\n9. **Read the lease before you sign.** [Reading a contract or supplier quote before you sign](/learn/owners-read-before-you-sign) shows how to prepare questions for your lawyer.\n\n## Respect privacy\n\n獨資 and 合夥 registrations belong to individuals. Use counts, and do not build lists of them or try to identify the owner. The connector does not give 統一編號 or full addresses; open a company's card on `map.tecxmate.com` when you need details.\n\nRelated: [Reading a contract or supplier quote before you sign](/learn/owners-read-before-you-sign) · [A weekly competitor watch that runs on its own](/learn/owners-competitor-watch)",
+    "zh": "這個食譜教你做開店選址：用商業登記資料做初步的商圈分析，把幾個候選行政區縮小成一份短名單，再到現場看。資料告訴你同業登記在哪裡；租金、人潮，以及哪些店真的在營業，要靠你自己去看。\n\n## 先了解資料的性質\n\n商業地圖（BizMap）的資料來自財政部稅籍登記和其他政府開放資料：約 170 萬筆登記，其中約 157 萬筆標在地圖上。每個回答都會註明來源和日期。\n\n一筆登記代表有一家商業登記在某個地址，不代表那家店正在營業，也沒有營業時間或評價。登記地址可能是住家或會計師事務所。嘉義市、南投縣、宜蘭縣和連江縣沒有公布門牌資料，所以這幾個縣市的商家沒有標在地圖上；那裡顯示 0，意思是「沒有資料」。\n\n## 先把問題定清楚\n\n1. **用登記資料的用語寫出你的行業。** 登記上咖啡店是「咖啡館」，「咖啡飲料製造」是另一種行業。先請 Claude 列出符合的行業描述。\n2. **選定縣市和兩到四個行政區**，用官方名稱（臺北市、臺中市）。\n3. **想清楚你要的條件。** 有些生意適合開在同業聚集的地方（例如美食街），有些希望同業少一點。看數字之前先寫下來。\n\n## 比較各行政區\n\n4. **在對話中開啟商業地圖連接器**，貼上下面的提示詞。\n5. **看懂區位商數（LQ）。** 它比較某個行業在一個行政區的登記占比，和在全市的占比。1 代表和全市一樣，2 代表是全市的兩倍。它只衡量集中程度，背後的原因要你自己了解。\n6. **每個數字都附上來源和日期。** 例如 2026-12-24 查詢，臺中市西屯區的餐飲類登記有 2,352 筆，占全區 24,254 筆，相對臺中市的區位商數為 0.94（來源：財政部財政資訊中心 全國營業(稅籍)登記資料集）。筆記裡也照這樣寫，連日期一起記下來。\n\n## 再看細一點，然後到現場\n\n7. **查看每個候選地址周邊。** 請 Claude 查每個候選地點幾百公尺內的同業登記。\n8. **在你打算營業的時段走一趟那條街。** 數一數正在營業的店，留意招租看板，看看經過的是哪些人。\n9. **簽租約前先讀懂。** 〈[簽約前先讀懂合約與供應商報價](/learn/owners-read-before-you-sign)〉教你準備要問律師的問題。\n\n## 尊重個人隱私\n\n獨資和合夥的登記屬於個人。請使用家數統計，不要整理成名單，也不要試著找出負責人是誰。連接器不提供統一編號和完整地址；需要細節時，請到 `map.tecxmate.com` 打開該公司的資料卡。\n\n相關食譜：[簽約前先讀懂合約與供應商報價](/learn/owners-read-before-you-sign)・[每週自動執行的競爭對手追蹤](/learn/owners-competitor-watch)"
+  },
+  "tryIt": {
+    "en": "Turn on the BizMap connector, then send:\n\n```\nI am planning a second café in 臺中市. I am considering 西屯區, 南屯區 and 北屯區.\n\nUsing BizMap:\n1. First list the registered industry descriptions that match a café, so I can confirm the right ones.\n2. For each district, give the number of registrations in those descriptions and the location quotient for the food group against 臺中市.\n3. Put the results in one table, with the source and the as-of date under it.\n4. In two or three sentences, say which district has the highest and lowest concentration.\n\nThese are registrations, so do not describe them as open shops. Do not list 獨資 or 合夥 businesses by name.\n```",
+    "zh": "開啟商業地圖（BizMap）連接器，送出：\n\n```\n我打算在臺中市開第二家咖啡店，考慮西屯區、南屯區和北屯區。\n\n請用商業地圖：\n1. 先列出符合咖啡店的登記行業描述，讓我確認用哪幾個。\n2. 每個行政區列出這些行業的登記家數，以及餐飲類相對臺中市的區位商數。\n3. 整理成一張表，表格下方註明資料來源和日期。\n4. 用兩三句話說明哪個行政區集中度最高、哪個最低。\n\n這些是登記資料，請不要說成正在營業的店。不要列出獨資或合夥商號的名稱。\n```"
+  },
+  "result": {
+    "en": "A good answer has one table with a count and a location quotient for each district, and the source and as-of date below it. Check it like this:\n\n- The counts are called registrations (登記), and the answer does not say how many shops are open.\n- The source names the Ministry of Finance register and gives a date.\n- The industry descriptions are the ones you confirmed in step 1.\n- No individual 獨資 or 合夥 businesses are listed by name.\n\nThen take your top two districts to the street.",
+    "zh": "好的回覆有一張表，列出每個行政區的登記家數和區位商數，表格下方有來源和資料日期。這樣檢查：\n\n- 數字稱為「登記」，回覆沒有說有幾家店正在營業。\n- 來源寫出財政部的登記資料，並附上日期。\n- 用的行業描述是你在第 1 步確認過的。\n- 沒有列出任何獨資或合夥商號的名稱。\n\n接著帶著前兩名的行政區，到現場看。"
+  },
+  "mistake": {
+    "en": "Reading registration counts as the number of open competitors and choosing a district from the table alone. Some registrations are homes, offices or businesses that no longer trade. Use the data to pick where to look, then count the open shops yourself on the street.",
+    "zh": "把登記家數當成正在營業的競爭對手數，只看表格就決定行政區。有些登記地址是住家、辦公室，或已經沒在營業的商號。用資料決定去哪裡看，再到現場自己數正在營業的店。"
+  },
+  "basics": [
+    "connectors",
+    "checking-answers"
+  ],
+  "sources": [
+    {
+      "url": "https://www.tecxmate.com/products/bizmap",
+      "note": "Data sources (財政部稅籍登記, government open datasets), about 1.7 million registrations and about 1.57 million placed, the four areas not placed, free and paid tools, no 統一編號 or full addresses through the connector"
+    },
+    {
+      "url": "https://www.tecxmate.com/blog/bizmap-in-claude-connector-directory",
+      "note": "BizMap in Claude's Connectors Directory; free tools (search, near a point, area summaries, location quotient); paid tools include place reports; prices at map.tecxmate.com/pricing; every answer names source and date"
+    },
+    {
+      "url": "https://map.tecxmate.com",
+      "note": "Free public map; registered addresses are often homes for sole traders, partnerships and small companies"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "note": "Web connectors available for all users on Claude, Cowork, Claude Desktop and Claude Mobile"
+    }
+  ]
+}

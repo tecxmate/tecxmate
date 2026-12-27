@@ -1,0 +1,75 @@
+{
+  "slug": "sales-line-follow-ups",
+  "track": "sales",
+  "checkedOn": "2026-12-24",
+  "draft": true,
+  "title": {
+    "en": "LINE follow-ups that sound like you",
+    "zh": "寫出像你自己的 LINE 跟進訊息"
+  },
+  "summary": {
+    "en": "A LINE customer follow-up template in your own voice: set up a Claude project with your past messages, then draft follow-ups after a visit, a quote or a quiet week.",
+    "zh": "LINE 客戶跟進範本：用你以前傳過的訊息設定一個 Claude 專案，之後拜訪完、報完價或客戶沒回時，都能寫出像你自己的跟進訊息。"
+  },
+  "seo": {
+    "title": {
+      "en": "LINE customer follow-up messages with AI, in your voice",
+      "zh": "LINE 客戶跟進範本：用 AI 寫出像你的訊息"
+    },
+    "description": {
+      "en": "Draft LINE follow-up messages to customers with AI: set up a Claude project with your past messages, then draft follow-ups after a visit or a quote.",
+      "zh": "用 AI 寫 LINE 客戶跟進訊息：拿你傳過的訊息設定 Claude 專案，拜訪後、報價後或客戶沒回時都能用。"
+    },
+    "queries": {
+      "en": [
+        "follow up message to customer",
+        "follow up message to client",
+        "sales follow up message",
+        "follow up email to client after sending quotation",
+        "customer follow up template"
+      ],
+      "zh": [
+        "line 客戶 管理",
+        "如何 後續 追蹤 客戶",
+        "追蹤 客戶",
+        "業務 話術",
+        "業務 話術 技巧",
+        "業務 line"
+      ]
+    }
+  },
+  "who": {
+    "en": "Sales reps who follow up with customers on LINE",
+    "zh": "用 LINE 跟客戶聯絡的業務"
+  },
+  "needs": {
+    "en": "- Any Claude plan. Projects are available on all plans; a Free account can have up to five.\n- 5 to 10 LINE messages you sent to customers before, with names and numbers removed.\n- LINE, to send the message yourself. Claude writes the draft; you send it.",
+    "zh": "- 任何 Claude 方案都可以。所有方案都能用專案（Projects），免費帳號最多五個。\n- 5 到 10 則你以前傳給客戶的 LINE 訊息，先拿掉名字和電話。\n- LINE，由你自己傳送。Claude 寫草稿，你負責送出。"
+  },
+  "body": {
+    "en": "You will set up one Claude project that knows how you write to customers on LINE, then use it each time you need a follow-up message. The aim is a draft you can send after a small edit, in your words.\n\n## Step 1: Collect your own messages\n\n1. Open LINE and copy 5 to 10 follow-ups you sent before: after a visit, after a quote, a gentle reminder.\n2. Pick ones that got a reply. They show what works with your customers.\n3. Remove the customer's name, company, phone number and any prices. Write 王經理 as [客戶], the company as [公司].\n\nRead [Privacy basics](/learn/privacy-basics) before you paste anything from a customer chat.\n\n## Step 2: Make a project for follow-ups\n\nCreate a project named LINE 跟進. Project instructions apply only to chats in that project, so your follow-up rules stay out of your other work. Put two things in the instructions:\n\n1. Your examples, pasted under a heading such as 我寫過的訊息.\n2. A few rules in plain words. For example: 稱呼用「王經理」「陳小姐」; 一則訊息不超過 80 字; 最多一個表情符號; 用台灣的說法; 結尾給客戶一個簡單的下一步.\n\nLINE messages are short. Say how short. If you never use 「親」 or 「呦」, say that too.\n\n## Step 3: Describe the situation in one or two lines\n\nIn a new chat inside the project, write what happened and what you want next:\n\n- 昨天拜訪完，對方說月底前要比價。\n- 報價寄出五天，還沒回。\n- 客戶說下季再談，想三週後再問一次。\n\nAdd one detail only you know, such as the product they liked or the date they mentioned. That detail makes the message sound personal.\n\n## Step 4: Ask for three short versions\n\nAsk for three drafts: one friendly, one more formal, one shortest. Pick one and change a word or two so it is yours. Read it once on your phone screen before you send it.\n\n## Step 5: Keep the project up to date\n\nWhen a draft works well, add it to the examples. When Claude uses a phrase you would never say, add a rule. After a few weeks the drafts need fewer edits.\n\nNever let a follow-up promise a price, a discount or a delivery date you have not checked. Claude only knows what you told it.\n\nRelated: [From a price list to a 報價單](/learn/sales-price-list-to-quote) · [A lead list for one district with BizMap and Claude](/learn/sales-lead-list-by-district)",
+    "zh": "這份食譜帶你設定一個 Claude 專案，讓它熟悉你平常怎麼在 LINE 跟客戶說話，之後每次要跟進客戶，都在這裡寫。目標是一則稍微改一下就能送出、讀起來像你自己的草稿。\n\n## 第一步：收集你自己的訊息\n\n1. 打開 LINE，複製 5 到 10 則你以前傳過的跟進訊息：拜訪後、報價後、溫和的提醒。\n2. 挑有得到回覆的那幾則，它們最能代表你和客戶之間行得通的說法。\n3. 拿掉客戶的名字、公司、電話和價格。「王經理」改成 [客戶]，公司名稱改成 [公司]。\n\n從客戶對話貼東西進來之前，先讀一下[隱私基本功](/learn/privacy-basics)。\n\n## 第二步：開一個跟進專用的專案\n\n新增一個專案，命名為「LINE 跟進」。專案指示只會套用在這個專案裡的對話，跟進的規則不會影響你其他工作。指示裡放兩樣東西：\n\n1. 你的範例訊息，放在「我寫過的訊息」這類標題下面。\n2. 幾條白話規則，例如：稱呼用「王經理」「陳小姐」；一則訊息不超過 80 字；最多一個表情符號；用台灣的說法；結尾給客戶一個簡單的下一步。\n\nLINE 訊息要短，請寫清楚要多短。如果你從來不說「親」或「呦」，也一併寫上。\n\n## 第三步：用一兩句話說明狀況\n\n在專案裡開新對話，寫下發生了什麼事、你希望接下來怎樣：\n\n- 昨天拜訪完，對方說月底前要比價。\n- 報價寄出五天，還沒回。\n- 客戶說下季再談，想三週後再問一次。\n\n加一個只有你知道的細節，例如對方喜歡的那款產品，或他提到的日期。有這個細節，訊息讀起來才像你本人寫的。\n\n## 第四步：請它給三個短版本\n\n請它寫三個版本：一個親切、一個正式一點、一個最短。挑一個，改一兩個字讓它變成你的。送出前，先在手機畫面上讀一遍。\n\n## 第五步：持續更新專案\n\n哪則草稿效果好，就加進範例。Claude 用了你絕對不會說的詞，就加一條規則。用了幾週之後，草稿需要改的地方會越來越少。\n\n跟進訊息裡，不要承諾你還沒確認過的價格、折扣或交期。Claude 只知道你告訴它的事。\n\n相關食譜：[從價目表到報價單](/learn/sales-price-list-to-quote) · [用商業地圖與 Claude 整理一個行政區的開發名單](/learn/sales-lead-list-by-district)"
+  },
+  "tryIt": {
+    "en": "Paste this into the instructions of a new project, with your own examples. Then start a chat in the project and describe the situation.\n\n```\nYou help me write LINE follow-up messages to my customers in Taiwan.\nWrite in Traditional Chinese with Taiwan wording, in my voice. My past messages are below.\nRules:\n- Address the customer as I do in the examples (for example 王經理, 陳小姐).\n- At most 80 characters per message, at most one emoji.\n- End with one simple next step for the customer.\n- Never promise a price, discount or delivery date I did not give you.\n- Give three versions: friendly, more formal, shortest.\n\nMy past messages:\n[paste 5 to 10 messages, with names, companies, phone numbers and prices removed]\n```\n\nA situation to try in the chat: `Quote sent five days ago, no reply yet. They liked the M8 stainless screws.`",
+    "zh": "把下面這段貼進新專案的指示，換上你自己的範例。然後在專案裡開對話，說明狀況。\n\n```\n你幫我寫給台灣客戶的 LINE 跟進訊息。\n用繁體中文、台灣的說法，語氣要像我。下面是我以前傳過的訊息。\n規則：\n- 稱呼照我範例裡的方式（例如王經理、陳小姐）。\n- 一則訊息不超過 80 字，最多一個表情符號。\n- 結尾給客戶一個簡單的下一步。\n- 我沒給你的價格、折扣或交期，一律不要承諾。\n- 給三個版本：親切、正式一點、最短。\n\n我以前傳過的訊息：\n[貼上 5 到 10 則，先拿掉名字、公司、電話和價格]\n```\n\n可以在對話裡試這個狀況：`報價寄出五天還沒回，對方之前對 M8 不鏽鋼螺絲有興趣。`"
+  },
+  "result": {
+    "en": "Three short drafts in Traditional Chinese that use your way of addressing customers, stay under the length you set, mention the detail you gave, and end with one next step. Check it by reading it aloud: if a phrase is one you would never say, change it and add a rule to the project.",
+    "zh": "三則繁體中文短訊息，稱呼方式和你一樣，長度在你設定的範圍內，有提到你給的細節，結尾有一個下一步。查證方式：念出來聽聽看，哪句話你平常絕對不會說，就改掉，並在專案裡加一條規則。"
+  },
+  "mistake": {
+    "en": "The common mistake is asking for a follow-up with no examples and getting a long, stiff message that reads like a letter. Give Claude your own past messages and a length limit, and describe the situation with one detail only you know.",
+    "zh": "最常見的錯誤，是沒給範例就請它寫跟進，結果拿到一則又長又生硬、像公文的訊息。把你自己以前傳過的訊息和字數限制給 Claude，再用一個只有你知道的細節說明狀況。"
+  },
+  "basics": [
+    "writing-a-clear-request",
+    "privacy-basics"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+      "note": "Projects available to all users, Free accounts up to five projects; project instructions apply only to chats in that project"
+    }
+  ]
+}

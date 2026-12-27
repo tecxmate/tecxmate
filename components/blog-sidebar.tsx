@@ -4,13 +4,14 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { ThemedImage } from "@/components/themed-image"
 import { Search } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import type { BlogPost } from "@/lib/blog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { formatPostDate } from "@/components/post-card"
-import { categoryLabel } from "@/lib/blog-categories"
+import { categoryLabel, ownNewsFirst } from "@/lib/blog-categories"
 
 interface BlogSidebarProps {
   currentPostSlug?: string
@@ -55,13 +56,13 @@ export function BlogSidebar({ currentPostSlug, excludeSlug }: BlogSidebarProps) 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 
-  // Get recent posts (excluding current post, limit to 3)
+  // Recent posts: three, our own news first, without the one being read
   const excludeSlugValue = currentPostSlug || excludeSlug
-  const recentPosts = allPosts
+  const recentPosts = ownNewsFirst(allPosts)
     .filter(post => !excludeSlugValue || post.slug !== excludeSlugValue)
     .slice(0, 3)
 

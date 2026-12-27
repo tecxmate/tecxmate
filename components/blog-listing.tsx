@@ -6,10 +6,11 @@ import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { formatPostDate, POST_GRID, PostCard } from "@/components/post-card"
 import { Search, X } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/local-link"
+import { localPath } from "@/lib/local-path"
 import { Input } from "@/components/ui/input"
 import type { BlogPost } from "@/lib/blog"
-import { BLOG_CATEGORY_TABS, categoryLabel, postsForTab } from "@/lib/blog-categories"
+import { BLOG_CATEGORY_TABS, categoryLabel, ownNewsFirst, postsForTab } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
 // sidebar strings that have no key in the site dictionaries
@@ -102,7 +103,9 @@ export function BlogListingView({
     )
   }
 
-  const displayPosts: BlogPost[] = filteredPosts
+  // the whole list puts our own news first; a section, tag or search keeps the newest first
+  const filtered = Boolean((selectedCategory && selectedCategory !== "All") || selectedTag || searchQuery || searchParam)
+  const displayPosts: BlogPost[] = filtered ? filteredPosts : ownNewsFirst(filteredPosts)
 
   // Extract unique categories
   const categories = ["All", ...Array.from(new Set(allPosts.map((post) => post.category)))]
@@ -110,7 +113,7 @@ export function BlogListingView({
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      window.location.href = `/blog?search=${encodeURIComponent(searchQuery.trim())}`
+      window.location.href = localPath(`/blog?search=${encodeURIComponent(searchQuery.trim())}`, language)
     }
   }
 
@@ -124,7 +127,7 @@ export function BlogListingView({
       <div className="w-full max-sm:px-4">
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-4">
             {/* Section tabs, so a reader can see which part of the blog they are in */}
-            <div className="flex flex-wrap items-center gap-1 border-b border-border lg:col-span-3">
+            <div className="flex items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] max-sm:-mx-4 max-sm:px-1 lg:col-span-3 [&::-webkit-scrollbar]:hidden [&_a]:shrink-0 [&_a]:whitespace-nowrap max-sm:[&_a]:px-3">
               {/* a section with no posts gets no tab */}
               {BLOG_CATEGORY_TABS.filter((tab) => postsForTab(allPosts, tab).length > 0).map((tab) => {
                 const isActive = activeTab?.id === tab.id
@@ -132,7 +135,7 @@ export function BlogListingView({
                   <Link
                     key={tab.id}
                     href={`/blog?category=${encodeURIComponent(tab.wpCategory)}`}
-                    className={`-mb-px border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
+                    className={`border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                       isActive
                         ? "border-primary text-primary"
                         : "border-transparent text-muted-foreground hover:text-foreground"
@@ -223,7 +226,7 @@ export function BlogListingView({
                   </div>
                   <div className="space-y-2">
                     {selectedCategory && selectedCategory !== "All" && (
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-[8px] text-sm">
                         <span className="text-primary">{categoryLabel(selectedCategory, t)}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />
@@ -231,7 +234,7 @@ export function BlogListingView({
                       </div>
                     )}
                     {selectedTag && (
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full text-sm">
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-[8px] text-sm">
                         <span className="text-primary">{selectedTag}</span>
                         <Link href="/blog" className="text-primary hover:text-primary-dark">
                           <X className="h-3 w-3" />
@@ -265,7 +268,7 @@ export function BlogListingView({
               <div>
                 <h3 className="mb-4 text-lg font-semibold">{t("news_recent")}</h3>
                 <ul className="space-y-4">
-                  {displayPosts.slice(0, 3).map((post) => (
+                  {ownNewsFirst(allPosts).slice(0, 3).map((post) => (
                     <li key={post.id}>
                       <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60">
                         <div className="relative aspect-video w-24 shrink-0 self-start overflow-hidden">
