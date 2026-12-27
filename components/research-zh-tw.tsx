@@ -223,7 +223,7 @@ export function ZhTwStory() {
             {out(PAPER.page, "Publication page", "論文發表頁")}
             {out(PAPER.code, "Code and results", "程式碼與結果")}
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">{b("By ", "作者：")}<a className="underline underline-offset-2 hover:text-foreground" href={PAPER.orcid} target="_blank" rel="noopener noreferrer">{b("Hoang-Phuong Doan", "段皇方")}</a>{b(". A preprint: it has not been peer reviewed. DOI", "。預印本，尚未經同儕審查。DOI")} {DOI}</p>
+          <p className="mt-4 text-sm text-muted-foreground">{b("By ", "作者：")}<a className="underline underline-offset-2 hover:text-foreground" href={PAPER.orcid} target="_blank" rel="noopener noreferrer">{b("Hoang-Phuong Doan", "段皇方")}</a>{b(". Preprint. DOI", "。預印本。DOI")} {DOI}</p>
         </header>
 
         <GraphicalAbstract zh={zh} />
