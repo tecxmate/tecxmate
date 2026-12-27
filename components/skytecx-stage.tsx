@@ -218,17 +218,33 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       if (i > 0 && i < STOPS.length - 1 && performance.now() - when > 800) { to(STOPS[i + 1]); moved = performance.now() }
     }
     down.current = () => stop(1)
+    let atFilm = false
+    const toFilm = (film: HTMLElement, behavior: ScrollBehavior = "smooth") => window.scrollTo({ top: window.scrollY + film.getBoundingClientRect().top - 48, behavior })
     const wheel = (e: WheelEvent) => {
       if (!laptop || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return
-      const at = target()
-      if (at >= LAST - 0.002 || el.getBoundingClientRect().top > st.getBoundingClientRect().top + 1) { leaving = false; below = at >= LAST - 0.002; return }
       const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1), time = e.timeStamp
+      const at = target()
+      // the film after the scenes is a stop as well
+      const film = document.querySelector<HTMLElement>("[data-sky-film]"), off = film ? film.getBoundingClientRect().top - 48 : 0
+      if (!film) atFilm = false
+      if (!atFilm && at >= LAST - 0.002 && film && d < 0 && off < 0 && off - d >= 0) { toFilm(film); atFilm = held = true; moved = when = time; before = size = d; if (e.cancelable) e.preventDefault(); return }
+      if (!atFilm && (at >= LAST - 0.002 || el.getBoundingClientRect().top > st.getBoundingClientRect().top + 1)) { leaving = false; below = at >= LAST - 0.002; return }
       const strong = Math.abs(d), calm = time - moved > 450
       const fresh = (calm && (time - when > 400 || (time - when > 160 && (strong > Math.abs(before) * 1.05 || strong < Math.abs(before) * 0.5)))) || d * size < 0 || (calm && strong > Math.abs(size) * 1.5 + 6) || (time - moved > 700 && strong >= 60 && d === before)
       when = time
       before = d
       size = fresh ? d : size * 0.6 + d * 0.4
       if (fresh) { held = false; sum = 0 }
+      if (atFilm && film) {
+        if (held || !calm) { if (e.cancelable) e.preventDefault(); else if (time - moved > 700) toFilm(film, "instant"); return }
+        atFilm = false
+        if (d > 0) { leaving = true; return }
+        if (e.cancelable) e.preventDefault()
+        window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom - window.innerHeight - 2, behavior: "smooth" })
+        held = true
+        moved = time
+        return
+      }
       if (leaving && d > 0) return
       leaving = false
       const i = nearest(at)
@@ -245,6 +261,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       const way = Math.sign(d)
       if (i + way < 0) to(0)
       else if (i + way < STOPS.length) stop(i + way)
+      else if (film) { to(LAST - 0.001); toFilm(film); atFilm = held = true; moved = time }
       else { to(LAST - 0.001); leaving = true; moved = time }
     }
     if (!flow) window.addEventListener("wheel", wheel, { passive: false })

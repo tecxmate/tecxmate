@@ -184,15 +184,26 @@ function SkyVideo() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   const [preview, setPreview] = useState(false)
+  const [started, setStarted] = useState(false)
+  const video = useRef<HTMLVideoElement>(null)
   useEffect(() => setPreview(/workers\.dev$|^localhost$/.test(window.location.hostname)), [])
   const film = (FILM as Record<"zh" | "en", Film> | null)?.[l] ?? (preview ? FILM_DRAFT[l] : null)
   if (!film) return null
+  const name = l === "zh" ? "VoiceTecx 介紹影片" : "Meet VoiceTecx"
   return (
-    <div id="film" className="flex min-h-[56vw] items-center justify-center bg-[#141417] md:min-h-[calc(100svh-3rem)]">
-      <video key={film.src} controls playsInline preload="none" poster={film.poster} className="aspect-video max-h-[calc(100svh-3rem)] w-full object-contain">
+    // `data-sky-film`: the wheel stops here too (skytecx-stage.tsx)
+    <div id="film" data-sky-film className="relative flex items-center justify-center bg-[#141417] md:h-[calc(100svh-3rem)]">
+      <video ref={video} key={film.src} controls={started} playsInline preload="none" poster={film.poster} onPlay={() => setStarted(true)} aria-label={name} className="aspect-video max-h-full w-full object-contain">
         <source src={film.src} type="video/mp4" />
         <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default={film.captionsOn} />
       </video>
+      {!started && (
+        <button type="button" onClick={() => video.current?.play()} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 px-4 text-center text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white md:gap-5">
+          <span className="text-3xl font-semibold tracking-tight md:text-6xl">{name}</span>
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1d1d1f] transition-transform group-hover:scale-105 md:h-24 md:w-24"><Play className="ml-1 h-7 w-7 md:h-10 md:w-10" fill="currentColor" aria-hidden="true" /></span>
+          <span className="text-base md:text-xl">{l === "zh" ? "看影片，1 分 28 秒" : "Watch the film, 1 min 28 s"}</span>
+        </button>
+      )}
     </div>
   )
 }

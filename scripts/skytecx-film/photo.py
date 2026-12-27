@@ -13,11 +13,11 @@ def rounded(q,inset,r):
   return cv2.perspectiveTransform(np.float32([o]),H)[0]
 #          photo, screen, left, top, right (the height follows)
 MEET=[[904,418],[1291,465.7],[1259.3,755],[878,673.3]]
-SC={'offline':(R+'full/4064845.jpg',CHAT,(-260,40,1468)),
+SC={'offline':(R+'full/4064845.jpg',CHAT,(-150,60,1300)),
 # Pexels 6937858 (Niko's choice, 2026-12-27, "zoom in")
-'meet':(R+'full/6937858.jpg',MEET,(-130,230,1420)),
-'dev-zh':(R+'full/dev_zh.png',DEV,(-430,58,1600)),
-'dev-en':(R+'full/dev_en.png',DEV,(-430,58,1600))}
+'meet':(R+'full/6937858.jpg',MEET,(130,300,1390)),
+'dev-zh':(R+'full/dev_zh.png',DEV,(-360,120,1400)),
+'dev-en':(R+'full/dev_en.png',DEV,(-360,120,1400))}
 NAME={'offline':[[748,559],[820,548],[823,564],[751,576]]}
 rng=np.random.default_rng(1)
 os.makedirs('ph',exist_ok=True)
@@ -32,20 +32,22 @@ for k,(f,q,(X0,Y0,X1)) in SC.items():
   Y1=Y0+(X1-X0)*9/16; assert Y1*s<=ph.shape[0]+1,(k,Y1,ph.shape[0]/s)
   for OW,suffix in ((2880,'-large'),(1600,'')):
     OH=OW*9//16; z=OW/(X1-X0); pt=lambda x,y:((x-X0)*z,(y-Y0)*z)
-    cut=lambda im:cv2.resize(im[int(Y0*s):int(Y1*s),0:int(X1*s)],(OW-int(-X0*z),OH),interpolation=cv2.INTER_AREA)
+    cut=lambda im:cv2.resize(im[int(Y0*s):int(Y1*s),int(max(0,X0)*s):int(X1*s)],(OW-int(max(0,-X0)*z),OH),interpolation=cv2.INTER_AREA)
     pic=cut(ph).astype(np.float32); n=OW-pic.shape[1]
-    # the new part goes on from the photo's left edge, softer and softer, with the photo's own grain
-    edge=cv2.GaussianBlur(pic[:,:int(30*z)].mean(1,keepdims=True),(1,0),0,sigmaX=1,sigmaY=14*z) if False else pic[:,:int(24*z)].mean(1)
-    far=cv2.GaussianBlur(edge[:,None],(1,2*int(60*z)+1),0,sigmaY=30*z)[:,0]; near=cv2.GaussianBlur(edge[:,None],(1,2*int(12*z)+1),0,sigmaY=5*z)[:,0]
-    t=np.clip(np.arange(n)[::-1]/(140*z),0,1)[None,:,None]
-    new=near[:,None]*(1-t)+far[:,None]*t
-    slope=(pic[:,:int(24*z)].mean((0,1))-pic[:,int(60*z):int(84*z)].mean((0,1)))/60/z if k!='dev' else 0
-    if not k.startswith('dev'): new=new+np.clip(slope,-.02,.02)*np.minimum(np.arange(n)[::-1],200*z)[None,:,None]
-    new=new+rng.normal(0,1.6,(OH,n))[...,None]
-    base=np.concatenate([new,pic],1)
-    # melt the seam
-    b=int(40*z); bl=cv2.GaussianBlur(base,(0,0),10*z/2)
-    w=np.clip(1-np.abs(np.arange(OW)-n)/b,0,1)[None,:,None]; w=w*w*(3-2*w); base=base*(1-w)+bl*w
+    if n==0: base=pic
+    else:
+      # the new part goes on from the photo's left edge, softer and softer, with the photo's own grain
+      edge=cv2.GaussianBlur(pic[:,:int(30*z)].mean(1,keepdims=True),(1,0),0,sigmaX=1,sigmaY=14*z) if False else pic[:,:int(24*z)].mean(1)
+      far=cv2.GaussianBlur(edge[:,None],(1,2*int(60*z)+1),0,sigmaY=30*z)[:,0]; near=cv2.GaussianBlur(edge[:,None],(1,2*int(12*z)+1),0,sigmaY=5*z)[:,0]
+      t=np.clip(np.arange(n)[::-1]/(140*z),0,1)[None,:,None]
+      new=near[:,None]*(1-t)+far[:,None]*t
+      slope=(pic[:,:int(24*z)].mean((0,1))-pic[:,int(60*z):int(84*z)].mean((0,1)))/60/z if k!='dev' else 0
+      if not k.startswith('dev'): new=new+np.clip(slope,-.02,.02)*np.minimum(np.arange(n)[::-1],200*z)[None,:,None]
+      new=new+rng.normal(0,1.6,(OH,n))[...,None]
+      base=np.concatenate([new,pic],1)
+      # melt the seam
+      b=int(40*z); bl=cv2.GaussianBlur(base,(0,0),10*z/2)
+      w=np.clip(1-np.abs(np.arange(OW)-n)/b,0,1)[None,:,None]; w=w*w*(3-2*w); base=base*(1-w)+bl*w
     if k!='offline':
       d=np.clip((np.arange(OW)/OW-(.2 if k=='meet' else .10))/(.18 if k=='meet' else .24),0,1)[None,:,None]; d=d*d*(3-2*d); base=base*d+np.float32([24,21,20])*(1-d)
     def area(points):
@@ -58,8 +60,8 @@ for k,(f,q,(X0,Y0,X1)) in SC.items():
       base=base*(1-body[...,None])+(edge+rng.normal(0,1.2,(OH,OW))[...,None])*body[...,None]
       base=base+rim[...,None]*np.float32([34,32,32])
     else:
-      # the photo's own screen, and a little of its real edge, becomes frame; the hole is smaller, with round corners
-      real=area(rounded(q,-9,10)); hole=area(rounded(q,9,16)); edge=np.float32([27,24,14]) if k=='offline' else np.float32([10,8,8])
+      # the photo's own screen, and a little of its real edge, becomes frame; the hole is its screen, up to the real edge, with round corners
+      real=area(rounded(q,-4,10)); hole=area(rounded(q,1,12)); edge=np.float32([27,24,14]) if k=='offline' else np.float32([10,8,8])
       base=base*(1-real[...,None])+edge*real[...,None]
     m=hole
     out=np.dstack([np.clip(base,0,255).astype(np.uint8),((1-m)*255).round().astype(np.uint8)])
