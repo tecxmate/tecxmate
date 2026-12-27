@@ -5,14 +5,14 @@ import { Footer } from "@/components/footer"
 import { PAPER, ZhTwStory } from "@/components/research-zh-tw"
 
 const url = `${siteUrl()}/research/voicetecx-zh-tw`
-const title = "Teaching a speech model to punctuate Taiwan Mandarin"
-const description = "How we taught MediaTek's Breeze-ASR-25 to write Taiwan-style punctuation, why, and how it compares. With the paper, the code and the test sets."
+const title = "VoiceTecx-zh-TW: speech-to-text model for Taiwan Mandarin"
+const description = "A decoder-only LoRA fine-tune of MediaTek Breeze-ASR-25 that writes Taiwan-style punctuation: training data, method, results, error analysis, code and paper."
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: "TECXMATE", type: "article", images: [{ url: `${siteUrl()}/graphics/tecxmate-share.png`, width: 1200, height: 630 }] },
+  openGraph: { title, description, url, siteName: "TECXMATE", type: "article", images: [{ url: `${siteUrl()}/news/introducing-voicetecx-light.jpg`, width: 2400, height: 1350 }] },
 }
 
 const jsonLd = {

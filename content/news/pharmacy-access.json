@@ -1,0 +1,24 @@
+{
+  "slug": "pharmacy-access",
+  "date": "2026-11-26",
+  "image": "/news/pharmacy-access-light.jpg",
+  "imageDark": "/news/pharmacy-access-dark.jpg",
+  "category": "Case Studies",
+  "author": {
+    "en": "Nikolas Doan",
+    "zh": "段皇方"
+  },
+  "order": 2,
+  "en": {
+    "title": "Townships with low pharmacy access in Taiwan",
+    "deck": "Taiwan Atlas maps the townships with no NHI pharmacy, and how far people must travel for medicine.",
+    "body": "In 47 of Taiwan's 368 townships there is no pharmacy with a National Health Insurance (NHI) contract. About 284,000 people live there, and about 59,000 of them are 65 or older. This study shows where those townships are, for teams that plan mobile health services.\n\n## Background\n\nTaiwan has 10,244 NHI pharmacies, so the average looks fine. An average hides the places that have none. We put the official NHI list, the population figures and the township borders on one map, then calculated the drive to the nearest pharmacy on the real road network.\n\n## Results\n\n- **The gap is in the mountains and on the islands.** 35 of the 47 are among the 100 most thinly populated townships.\n- **A typical drive is 12 minutes.** From Daren in Taitung it is 58 minutes: 28 km in a straight line, but 41 km by road.\n- **On eight islands people need a boat or a plane** to reach the nearest NHI pharmacy.\n\n## Use in planning\n\nA health team can see which places are far away, not only which places have no pharmacy. A township with none may still have one just across the border.\n\n## Limitations\n\nThe count uses the NHI list of 7 November 2026. Pharmacies without a contract, or opened later, may be missing. Drive times are by car, and buses take longer. The study is for planning and gives no medical advice.\n\nA team of National Taiwan University students prepared the report for the GBSN Social Logistics Challenge 2026. Read it in full, with the maps and sources, at [Taiwan Atlas](https://health.tecxmate.com/)."
+  },
+  "zh": {
+    "title": "臺灣藥局可近性偏低鄉鎮研究",
+    "deck": "臺灣地圖集標出沒有健保藥局的鄉鎮，以及居民要走多遠才能領藥。",
+    "body": "臺灣 368 個鄉鎮市區中，有 47 個沒有健保特約藥局。約 28 萬 4 千人住在那裡，其中約 5 萬 9 千人年滿 65 歲。這項研究標出這些鄉鎮在哪裡，供規劃巡迴醫療的團隊參考。\n\n## 背景\n\n全臺有 10,244 家健保藥局，平均起來不算少，但平均數看不出哪些地方一家都沒有。我們把健保署名單、人口資料和鄉鎮界線放在同一張地圖上，再依實際道路計算到最近藥局的車程。\n\n## 結果\n\n- **缺口在山區和離島。** 47 個鄉鎮中，有 35 個屬於人口密度最低的 100 個鄉鎮。\n- **一般車程是 12 分鐘。** 從臺東達仁出發要 58 分鐘：直線距離 28 公里，實際道路 41 公里。\n- **有八個離島鄉必須搭船或搭飛機，**才能到最近的健保藥局。\n\n## 規劃用途\n\n醫療團隊看得到哪些地方真的遠，而不只是哪些地方沒有藥局。有些鄉鎮雖然沒有藥局，隔壁鄉鎮就有一家。\n\n## 限制\n\n名單以健保署 2026 年 11 月 7 日的資料為準，沒有健保特約或之後才開業的藥局可能沒有列入。車程以開車計算，搭公車會更久。研究供規劃使用，不是醫療建議。\n\n這份報告由臺灣大學學生團隊為 GBSN Social Logistics Challenge 2026 製作。完整內容、地圖與資料來源請看[臺灣地圖集](https://health.tecxmate.com/)。",
+    "image": "/news/pharmacy-access-zh-light.jpg",
+    "imageDark": "/news/pharmacy-access-zh-dark.jpg"
+  }
+}

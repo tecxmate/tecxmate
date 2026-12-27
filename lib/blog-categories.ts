@@ -22,6 +22,14 @@ export const BLOG_CATEGORY_TABS = [
     tags: ["projects"],
   },
   {
+    // Studies made with our products; the models themselves are on /research (Niko, 2026-12-28).
+    id: "case-studies",
+    wpCategory: "Case Studies",
+    labelKey: "blog_tab_case_studies",
+    aliases: [],
+    tags: [],
+  },
+  {
     id: "ai-guides",
     wpCategory: "AI Guides",
     labelKey: "blog_tab_ai_guides",
