@@ -169,28 +169,30 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
 
 /**
  * The film, the last thing people see before the facts (Niko, 2026-12-27: "the best asset that we have… leave it at the
- * bottom last scene"). Until it is ready there is only its place, and only on previews: visitors don't see an empty box.
+ * bottom last scene"). Until it is approved, only previews show it: fill in FILM then.
  */
-type Film = { src: string; poster: string; captions: string }
+type Film = { src: string; captions: string; poster: string; /** Off where the film has its words in the picture. */ captionsOn: boolean }
 const FILM: Record<"zh" | "en", Film> | null = null
+/** The film before Niko has approved it: put beside a preview by hand, never in the repository or on the live site. */
+const DRAFT = "/products/film-preview"
+const FILM_DRAFT: Record<"zh" | "en", Film> = {
+  zh: { src: `${DRAFT}/sky-film.mp4`, captions: `${DRAFT}/sky-film.zh-TW.vtt`, poster: `${DRAFT}/poster.jpg`, captionsOn: false },
+  en: { src: `${DRAFT}/sky-film-en.mp4`, captions: `${DRAFT}/sky-film-en.vtt`, poster: `${DRAFT}/poster.jpg`, captionsOn: true },
+}
 
 function SkyVideo() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
-  const film = (FILM as Record<"zh" | "en", Film> | null)?.[l]
   const [preview, setPreview] = useState(false)
   useEffect(() => setPreview(/workers\.dev$|^localhost$/.test(window.location.hostname)), [])
-  if (!film && !preview) return null
+  const film = (FILM as Record<"zh" | "en", Film> | null)?.[l] ?? (preview ? FILM_DRAFT[l] : null)
+  if (!film) return null
   return (
     <div id="film" className="flex min-h-[56vw] items-center justify-center bg-[#141417] md:min-h-[calc(100svh-3rem)]">
-      {film ? (
-        <video key={l} controls playsInline preload="none" poster={film.poster} className="aspect-video max-h-[calc(100svh-3rem)] w-full object-contain">
-          <source src={film.src} type="video/mp4" />
-          <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default />
-        </video>
-      ) : (
-        <p className="px-6 text-center text-lg !text-white/70">{l === "zh" ? "影片會放在這裡（只有預覽看得到）" : "The film goes here (only previews show this)"}</p>
-      )}
+      <video key={film.src} controls playsInline preload="none" poster={film.poster} className="aspect-video max-h-[calc(100svh-3rem)] w-full object-contain">
+        <source src={film.src} type="video/mp4" />
+        <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default={film.captionsOn} />
+      </video>
     </div>
   )
 }

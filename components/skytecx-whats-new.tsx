@@ -13,6 +13,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     date: b("26 December 2026", "2026 年 12 月 26 日"),
     notes: [
       b("Downloading the language files is steadier: if one address is blocked, VoiceTecx tries another, and it continues when your network is back.", "下載語言檔更穩定：某個下載位址連不上時會改用另一個，網路恢復後會繼續下載。"),
+      b("Safer sending: a take that was too quiet, too short or failed can no longer make the next one press Return by itself.", "更安全的送出：前一段太小聲、太短或失敗時，下一段不會再自動按下 Return。"),
       b("“Don't keep” now also removes your dictated texts from clipboard history.", "選擇「不保存」時，也會從剪貼簿紀錄中移除你說的文字。"),
       b("If you delete the English model, it stays deleted until you download it again.", "刪除英文模型後不會自動重新下載，要用時再下載即可。"),
       b("Text on Sky's colours is easier to read.", "Sky 各種顏色上的文字更清楚易讀。"),
