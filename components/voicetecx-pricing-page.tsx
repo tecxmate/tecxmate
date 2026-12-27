@@ -98,7 +98,7 @@ export function SkyTecxPricing() {
     <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
       <div className="mx-auto max-w-xl">
         <NotifyBox />
-        {/* The planned price, in full: 「年繳」, the yearly and the monthly price together (公平交易法). */}
+        {/* No amount until Niko announces it (2026-12-27). When there is one, show the yearly and monthly price together (公平交易法). */}
         <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}</p>
       </div>
     </StoryChapter>

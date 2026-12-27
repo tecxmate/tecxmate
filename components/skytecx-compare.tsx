@@ -6,7 +6,7 @@ import { StoryChapter } from "@/components/product-story-page"
 // Voice typing apps, not computer-use agents (Niko, 2026-12-27: "now this is a voice to text app we need to compare it
 // with other..."). Every cell is from the maker's own pages, read on 27 December 2026; what they don't say is "Not
 // stated". Update the date when a cell changes. Prices are all in US dollars (Niko, 2026-12-27: "some buyers may be from
-// Singapore or some other Southeast Asian"); ours is NT$149 a month at about 33 to the dollar.
+// Singapore or some other Southeast Asian"); ours is "announced soon" until Niko sets it.
 //   Apple         support.apple.com/guide/mac-help/use-dictation-mh40584/mac, apple.com/macos/feature-availability
 //   Wispr Flow    wisprflow.ai/pricing, wisprflow.ai/data-controls ("Transcription always occurs on the cloud"),
 //                 docs.wisprflow.ai "Flow plans and what's included"
@@ -51,7 +51,7 @@ const ROWS: { label: Bi; cells: Bi[] }[] = [
   },
   {
     label: b("Paid, by the month", "付費，月繳"),
-    cells: [b("About US$4.50, planned", "約 US$4.50（規劃中）"), b("None", "無"), b("US$15", "US$15"), b("US$30", "US$30"), b("US$8.49", "US$8.49")],
+    cells: [b("Announced soon", "即將公布"), b("None", "無"), b("US$15", "US$15"), b("US$30", "US$30"), b("US$8.49", "US$8.49")],
   },
   {
     label: b("Works on", "支援平台"),
