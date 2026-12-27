@@ -14,7 +14,7 @@ export function ResearchContent() {
   const { t, language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
   return (
-    <section className="pt-24 pb-20 md:pt-28 md:pb-28">
+    <section className="pt-6 pb-20 md:pt-12 md:pb-28">
       <div className="container px-4 md:px-6 max-w-6xl">
         {/* The bar already says Research (Niko, 2026-12-23): the page title stays for screen readers and search only. */}
         <h1 className="sr-only">{t("rs_title")}</h1>
