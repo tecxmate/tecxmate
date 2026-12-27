@@ -718,5 +718,6 @@
   "sky_rs_l": "同樣 25 段臺灣華語錄音，在同一台 Mac 上交給每套系統辨識。",
   "sky_rs_n": "我們自己的測試，2026 年 11 月與 12 月：一位說話者、25 句。SkyTecx Mac 版使用 VoiceTecx-zh-TW 模型，以聯發科 Breeze-ASR-25 為基礎。",
   "sky_rs_cta": "查看所有測試與測試方式",
-  "vt_m_zhtw": "VoiceTecx-zh-TW（SkyTecx 目前使用）"
+  "vt_m_zhtw": "VoiceTecx-zh-TW（SkyTecx 目前使用）",
+  "vr_paper": "看我們怎麼教它寫標點，以及論文"
 }
