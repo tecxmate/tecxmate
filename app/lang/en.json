@@ -180,7 +180,7 @@
   "vt_price_cmp": "For comparison, cloud dictation subscriptions cost around NT$480 a month — and upload your voice to do it.",
   "vt_faq_title": "Questions",
   "vt_q1": "Does it need the internet?",
-  "vt_q1_a": "Only once, to download the language files: about 2.5 GB for Chinese (English included), about 0.9 GB for English alone. After that VoiceTecx works fully offline — on a plane, in a meeting room, anywhere.",
+  "vt_q1_a": "Only once, to download the language files: about 1.7 GB for Chinese and about 0.9 GB for English. After that VoiceTecx works fully offline — on a plane, in a meeting room, anywhere.",
   "vt_q2": "Which apps does it work in?",
   "vt_q2_a": "Any app with a text cursor: LINE, Word, Mail, Notes, Slack, your browser. Press your shortcut, speak, and the text appears where you are typing.",
   "vt_q9": "Which languages can I speak?",
@@ -730,11 +730,15 @@
   "skp_t_typing": "Voice typing",
   "skp_t_nolimit": "No limit",
   "skp_t_files": "Recordings to text",
-  "skp_t_words": "Word lists by profession",
-  "skp_t_agents": "Sky, voice commands, coding agents",
-  "skp_t_meet": "Meetings, with who said what",
+  "skp_t_words": "Professional vocabularies",
+  "skp_t_agents": "Sky and voice commands",
+  "skp_t_meet": "Meetings, private multi-speaker analysis",
   "skp_t_price": "Price",
   "skp_t_zero": "US$0",
   "skp_t_later": "Announced soon",
-  "skp_t_history": "History, kept on your computer"
+  "skp_t_history": "History, kept on your computer",
+  "skp_t_hook": "Coding agent connection",
+  "sky_prem": "Premium",
+  "sky_ov_t": "Overall",
+  "sky_ov_s": "The average of character accuracy and punctuation, out of 100"
 }

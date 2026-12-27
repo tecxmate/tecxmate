@@ -180,7 +180,7 @@
   "vt_price_cmp": "相比之下，雲端語音輸入的訂閱每月約 NT$480，而且要把你的聲音上傳。",
   "vt_faq_title": "常見問題",
   "vt_q1": "需要網路嗎？",
-  "vt_q1_a": "只有第一次下載語言檔時需要：中文約 2.5 GB（含英文），只要英文約 0.9 GB。之後完全離線也能用：飛機上、會議室裡，哪裡都行。",
+  "vt_q1_a": "只有第一次下載語言檔時需要：中文約 1.7 GB，英文約 0.9 GB。之後完全離線也能用：飛機上、會議室裡，哪裡都行。",
   "vt_q2": "可以在哪些 App 使用？",
   "vt_q2_a": "任何有輸入游標的 App：LINE、Word、郵件、備忘錄、Slack、瀏覽器。按下快捷鍵、開口說，文字就出現在你正在輸入的地方。",
   "vt_q9": "可以說哪些語言？",
@@ -731,10 +731,14 @@
   "skp_t_nolimit": "沒有限制",
   "skp_t_files": "錄音檔轉文字",
   "skp_t_words": "專業詞庫",
-  "skp_t_agents": "Sky、語音指令、coding agent",
-  "skp_t_meet": "會議錄音，標出是誰講的",
+  "skp_t_agents": "Sky、語音指令",
+  "skp_t_meet": "會議：在自己的電腦上分辨多位說話者",
   "skp_t_price": "價格",
   "skp_t_zero": "US$0",
   "skp_t_later": "即將公布",
-  "skp_t_history": "歷史紀錄（只存在你的電腦）"
+  "skp_t_history": "歷史紀錄（只存在你的電腦）",
+  "skp_t_hook": "連接 coding agent",
+  "sky_prem": "Premium",
+  "sky_ov_t": "總分",
+  "sky_ov_s": "字元正確率與標點分數的平均，滿分 100"
 }
