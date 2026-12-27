@@ -118,8 +118,8 @@
               "zh": "CPU / GPU"
             },
             "left": {
-              "en": "Apple silicon (M1 or later)",
-              "zh": "Apple 晶片（M1 或更新）"
+              "en": "Apple silicon (M1 or later). Intel Macs are not supported",
+              "zh": "Apple 晶片（M1 或更新），不支援 Intel Mac"
             },
             "right": {
               "en": "An NVIDIA or AMD graphics card (GPU), or a recent Intel Core Ultra (CPU)",

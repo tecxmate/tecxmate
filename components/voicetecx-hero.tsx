@@ -4,7 +4,7 @@ import { localPath } from "@/lib/local-path"
 import { Fragment, useEffect, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { pageButton } from "@/components/ui/page-button"
-import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_HREF, WINDOWS_PAUSED_LINE, MAC_ONLY_LINE, isLinuxDesktop, type Bi, type ProductSpec } from "@/lib/product-specs"
+import { VOICETECX_WIN_ZIP, WINDOWS_PAUSED, WINDOWS_PAUSED_LINE, MAC_ONLY_LINE, isLinuxDesktop, type Bi, type ProductSpec } from "@/lib/product-specs"
 
 /**
  * Helpers for the VoiceTecx page. The hero itself is the family's (components/product-story-page.tsx, Niko, 2026-12-23);
@@ -28,9 +28,8 @@ export function phrases(text: string) {
 }
 
 /**
- * VoiceTecx's calls to action in the opening: one Download button, then the other ways in as small text links. The
- * Premium waitlist is not here (Niko, 2026-12-27: "put the premium button somewhere else"): its box is in the price
- * section. `ctas` is spec.ctas.
+ * VoiceTecx's calls to action in the opening: Download and Enterprise, side by side (Niko, 2026-12-27: "equally
+ * important"). The Premium waitlist is not here ("put the premium button somewhere else"): its box is in the price section. `ctas` is spec.ctas.
  */
 export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-center" }: { ctas: ProductSpec["ctas"]; className?: string; rowClassName?: string }) {
   const { language } = useLanguage()
@@ -43,26 +42,20 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
     setOnLinux(isLinuxDesktop(navigator.userAgent))
   }, [])
   const download = onLinux || (WINDOWS_PAUSED && onWindows) ? undefined : ctas.find((c) => c.primary)
+  const enterprise = ctas.find((c) => c.href.endsWith("/enterprise"))
+  // Only the people it concerns read about it here; the others find it in the specifications.
+  const note = onLinux ? MAC_ONLY_LINE : WINDOWS_PAUSED && onWindows ? WINDOWS_PAUSED_LINE : null
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
-      {download && (
-        <div className={`flex ${rowClassName}`}>
-          <a href={onWindows ? VOICETECX_WIN_ZIP : localPath(download.href, language)} className={pageButton(true)}>{onWindows ? tx({ en: "Download for Windows", zh: "下載 Windows 版" }) : tx(download.label)}</a>
-        </div>
-      )}
-      {/* Intel Macs can't run it, so it is said before the download (Niko, 2026-12-27). */}
-      {download && !onWindows && <p className="text-sm text-muted-foreground">{tx({ en: "Needs an M1 or later and macOS 14 or later. Intel Macs are not supported.", zh: "需要 M1 或更新的晶片、macOS 14 以上。不支援 Intel Mac。" })}</p>}
-      <p className="text-sm text-muted-foreground">
-        {onLinux && <>{tx(MAC_ONLY_LINE)}<span aria-hidden="true"> · </span></>}
-        {ctas.filter((c) => !c.primary && !c.href.endsWith("#pricing")).map((c, i) => (
-          <Fragment key={c.href}>
-            {i > 0 && <span aria-hidden="true"> · </span>}
-            {c.href === WINDOWS_PAUSED_HREF ? tx(WINDOWS_PAUSED_LINE) : <a href={localPath(c.href, language)} className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]">
-              {tx(c.label)}
-            </a>}
-          </Fragment>
-        ))}
-      </p>
+      <div className={`flex flex-col gap-3 sm:flex-row ${rowClassName}`}>
+        {download && (
+          <a href={onWindows ? VOICETECX_WIN_ZIP : localPath(download.href, language)} className={pageButton(true)}>
+            {onWindows ? tx({ en: "Download for Windows", zh: "下載 Windows 版" }) : tx(download.label)}
+          </a>
+        )}
+        {enterprise && <a href={localPath(enterprise.href, language)} className={pageButton(false)}>{tx(enterprise.label)}</a>}
+      </div>
+      {note && <p className="text-sm text-muted-foreground">{tx(note)}</p>}
     </div>
   )
 }
