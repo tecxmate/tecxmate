@@ -194,13 +194,14 @@ export const Thanks = ({ children }: { children: ReactNode }) => <p className="m
 
 /**
  * The page's contents, beside the text and always in sight (Niko, 2026-12-28: "keep this menu bar on the left… 10 to
- * 15% of the left"). The section being read is marked. On a phone or a narrow window they are a row in the page, and
- * once that has passed, the same row under the top bar. That one is fixed to the window as the bar itself is: a sticky
- * row shivers against the bar on an iPhone (Niko, 2026-12-28).
+ * 15% of the left"). The section being read is marked. On a phone or a narrow window they are a row in the page. Once
+ * the list or the row in the page reaches the top bar, a second one takes its place, fixed to the window as the bar
+ * itself is: `position: sticky` shivers in Safari while scrolling, on an iPhone and on a Mac (Niko, 2026-12-28).
  */
 function Contents({ zh }: { zh: boolean }) {
   const [here, setHere] = useState("")
-  const [passed, setPassed] = useState(false)
+  /** The page's own list is in place; the fixed one stands in for it; or the text has ended and there is none. */
+  const [at, setAt] = useState<"page" | "fixed" | "end">("page")
   const nav = useRef<HTMLElement>(null)
   useEffect(() => {
     let raf = 0
@@ -210,8 +211,10 @@ function Contents({ zh }: { zh: boolean }) {
       const heads = SECTIONS.map((x) => document.getElementById(x.id)).filter((x) => x !== null)
       const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
       setHere(end ? "citation" : heads.findLast((x) => x.getBoundingClientRect().top <= line)?.id ?? "")
-      const all = nav.current?.parentElement?.getBoundingClientRect()
-      setPassed(!!all && all.top < 48 && all.bottom > 140)
+      const own = nav.current?.getBoundingClientRect(), all = nav.current?.parentElement?.getBoundingClientRect()
+      if (!own || !all) return
+      const beside = window.matchMedia("(min-width: 1024px)").matches, top = beside ? 96 : 48
+      setAt(own.top >= top ? "page" : all.bottom > (beside ? top + own.height : 140) ? "fixed" : "end")
     }
     const soon = () => { if (!raf) raf = requestAnimationFrame(look) }
     look()
@@ -222,13 +225,15 @@ function Contents({ zh }: { zh: boolean }) {
   const label = zh ? "目錄" : "Contents"
   return (
     <>
-      <nav ref={nav} aria-label={label} className="border-b border-border max-lg:-mx-4 lg:sticky lg:top-24 lg:self-start lg:border-0">
+      <nav ref={nav} aria-label={label} inert={at !== "page"} className={`border-b border-border max-lg:-mx-4 lg:self-start lg:border-0 ${at === "page" ? "" : "lg:invisible"}`}>
         <ContentsList zh={zh} here={here} />
       </nav>
+      {/* On a wide window it has no `left`, so it stands in the grid's first column, where the page's own list is. It takes
+          that one's place at once; only at the end of the text does it fade. */}
       <nav
         aria-label={label}
-        inert={!passed}
-        className={`fixed inset-x-0 top-12 z-40 border-b border-border bg-background transition-opacity duration-150 lg:hidden ${passed ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        inert={at !== "fixed"}
+        className={`fixed z-40 border-b border-border bg-background transition-opacity duration-150 max-lg:inset-x-0 max-lg:top-12 lg:top-24 lg:w-40 lg:border-0 lg:bg-transparent ${at === "fixed" ? "opacity-100 lg:transition-none" : `pointer-events-none opacity-0 ${at === "page" ? "lg:transition-none" : ""}`}`}
       >
         <ContentsList zh={zh} here={here} />
       </nav>
