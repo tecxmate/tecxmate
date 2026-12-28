@@ -160,13 +160,13 @@ export function CookieConsent() {
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row md:flex-col lg:flex-row shrink-0">
-                <Button variant="outline" className="h-11 rounded-full px-5" onClick={openSettings}>
+                <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={openSettings}>
                   {copy.customize}
                 </Button>
-                <Button variant="outline" className="h-11 rounded-full px-5" onClick={rejectAll}>
+                <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={rejectAll}>
                   {copy.rejectAll}
                 </Button>
-                <Button className="h-11 rounded-full px-5" onClick={acceptAll}>
+                <Button className="h-11 rounded-[11px] px-5 text-base" onClick={acceptAll}>
                   {copy.acceptAll}
                 </Button>
               </div>
@@ -205,13 +205,13 @@ export function CookieConsent() {
           </div>
 
           <DialogFooter className="gap-2 sm:gap-2">
-            <Button variant="outline" className="h-11 rounded-full px-5" onClick={rejectAll}>
+            <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={rejectAll}>
               {copy.rejectAll}
             </Button>
-            <Button variant="outline" className="h-11 rounded-full px-5" onClick={acceptAll}>
+            <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={acceptAll}>
               {copy.acceptAll}
             </Button>
-            <Button className="h-11 rounded-full px-5" onClick={() => save(draft)}>
+            <Button className="h-11 rounded-[11px] px-5 text-base" onClick={() => save(draft)}>
               {copy.save}
             </Button>
           </DialogFooter>

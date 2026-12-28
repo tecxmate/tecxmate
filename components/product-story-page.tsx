@@ -5,7 +5,7 @@ import dynamic from "next/dynamic"
 import type { ComponentType, ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
-import { ExternalIcon, pillButton } from "@/components/ui/pill-button"
+import { ExternalIcon, pageButton } from "@/components/ui/page-button"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import type { Bi, ProductSpec, SpecCompare, SpecGroup } from "@/lib/product-specs"
 
@@ -16,8 +16,8 @@ import type { Bi, ProductSpec, SpecCompare, SpecGroup } from "@/lib/product-spec
  * specifications as a plain list, always open; then a closing band with the buttons again.
  * Every word comes from lib/product-specs.ts, so this adds no new claims; each product's team edits its spec there.
  *
- * SkyTecx and VoiceTecx Enterprise join the family (Niko, 2026-12-23) with more to say than a spec sheet. They use the
- * same page and pass what is theirs: `hero.art` (their own picture in place of a home scene), `hero.ctas` (SkyTecx's
+ * VoiceTecx and VoiceTecx Enterprise join the family (Niko, 2026-12-23) with more to say than a spec sheet. They use the
+ * same page and pass what is theirs: `hero.art` (their own picture in place of a home scene), `hero.ctas` (VoiceTecx's
  * Download, which gives the Windows file on Windows), `chapters` (their own chapters, drawn with StoryChapter so the
  * heading scale and rhythm stay one), `afterSpecs` (pricing, questions) and `closing`. Without these props a page
  * renders exactly as before (BizMap, Voltecx, CoreTecx, TecxWork).
@@ -46,7 +46,7 @@ function Buttons({ spec, tx, dark }: { spec: ProductSpec; tx: (v: Bi) => string;
             key={c.href}
             href={localPath(c.href, language)}
             {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={pillButton(primary, dark)}
+            className={pageButton(primary, dark)}
           >
             {tx(c.label)}
             {ext && <ExternalIcon />}
@@ -71,6 +71,8 @@ function Wordmark({ spec, className }: { spec: ProductSpec; className: string })
 const fullName = (spec: ProductSpec) => (spec.suffix ? `${spec.name} ${spec.suffix}` : spec.name)
 
 export type StoryHero = {
+  /** The whole opening, drawn by the product itself (VoiceTecx). */
+  full?: ReactNode
   /** The product's own picture, in place of a home-page scene: beside the lock-up on wide screens, above it on phones. */
   art?: ReactNode
   /** The buttons, in place of the first two of spec.ctas. */
@@ -78,11 +80,12 @@ export type StoryHero = {
 }
 
 function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; custom?: StoryHero }) {
+  if (custom?.full) return <>{custom.full}</>
   if (custom?.art) return <ArtHero spec={spec} tx={tx} custom={custom} />
   const Scene = SCENES[spec.id]
   const line = spec.tagline ?? spec.sub
   return (
-    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-4rem)] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[820px]">
+    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] min-h-[calc(100svh-3rem)] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[820px]">
       {Scene && (
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           {/* phones: the scene fills the top and fades out before the text; wider screens: the whole frame */}
@@ -92,7 +95,7 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
         </div>
       )}
       <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="container relative px-4 md:px-8 max-w-7xl min-h-[calc(100svh-4rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
+      <div className="container relative px-4 md:px-6 max-w-7xl min-h-[calc(100svh-3rem)] md:min-h-0 md:h-full pt-8 pb-12 md:pt-10 md:pb-14 flex flex-col justify-end items-start text-left">
         <div className="hero-text relative isolate before:absolute before:-z-10 before:-inset-x-12 before:-inset-y-12 md:before:-inset-x-24 md:before:-inset-y-20 before:bg-[radial-gradient(closest-side,rgb(var(--hero-bg)/0.95)_0%,rgb(var(--hero-bg)/0.85)_60%,transparent_100%)] before:content-['']">
           <h1 className="text-5xl md:text-7xl">
             <ProductWordmark name={spec.name} className="block h-[0.78em] w-auto max-w-full" />
@@ -111,15 +114,15 @@ function Hero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; 
 
 
 /**
- * The same hero with a product's own picture (SkyTecx's listening screen, the Enterprise office diagram): the same
+ * The same hero with a product's own picture (VoiceTecx's listening screen, the Enterprise office diagram): the same
  * ground, height and lower-left lock-up as the scene heroes; the picture sits on the right from md up, and above the
  * lock-up on phones, where a scene would fill the top.
  */
 function ArtHero({ spec, tx, custom }: { spec: ProductSpec; tx: (v: Bi) => string; custom: StoryHero }) {
   const line = spec.tagline ?? spec.sub
   return (
-    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] md:min-h-[600px] md:h-[calc(100svh-4rem)] md:max-h-[820px]">
-      <div className="container relative px-4 md:px-8 max-w-7xl md:h-full pt-6 pb-12 md:pt-10 md:pb-14 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-12">
+    <section className="relative isolate overflow-hidden bg-[rgb(var(--hero-bg))] text-[rgb(var(--hero-fg))] md:min-h-[600px] md:h-[calc(100svh-3rem)] md:max-h-[820px]">
+      <div className="container relative px-4 md:px-6 max-w-7xl md:h-full pt-6 pb-12 md:pt-10 md:pb-14 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 md:gap-12">
         <div className="hero-scene-in min-w-0 self-center md:col-start-2 md:row-start-1 md:pl-4 lg:pl-10">{custom.art}</div>
         <div className="hero-text min-w-0 self-end md:col-start-1 md:row-start-1 text-left">
           <h1 className="text-5xl md:text-7xl">
@@ -141,7 +144,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
   // every grid fills the same max-w-6xl frame, so the chapters share one left edge
   const cols = n === 1 ? "md:grid-cols-1" : n === 2 || n === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
   return (
-    <section className={`py-20 md:py-28 ${dark ? "bg-[#16151c]" : tone === "muted" ? "bg-muted" : ""}`}>
+    <section className={`py-20 md:py-28 ${dark ? "bg-black" : tone === "muted" ? "bg-muted" : ""}`}>
       <div className="container px-4 md:px-6 max-w-6xl">
         <h2 className={`mx-auto max-w-3xl text-center text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance] mb-12 md:mb-16 ${dark ? "text-white" : "text-foreground"}`}>
           {tx(group.title)}
@@ -150,7 +153,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
           {group.rows.map(([k, v]) => (
             <article
               key={k.en}
-              className={`rounded-3xl p-6 md:p-8 ${dark ? "bg-[#2a2833] text-white" : tone === "muted" ? "bg-card border border-border" : "bg-muted"}`}
+              className={`p-6 md:p-8 ${dark ? "bg-[#1f1f1f] text-white" : "bg-panel"}`}
             >
               <p className={`text-sm font-medium ${dark ? "text-white/60" : "text-muted-foreground"}`}>{tx(k)}</p>
               <p className={`mt-2 text-lg md:text-xl font-semibold leading-snug [text-wrap:pretty] ${dark ? "text-white" : "text-foreground"}`}>{tx(v)}</p>
@@ -169,7 +172,7 @@ function Chapter({ group, tone, tx }: { group: SpecGroup; tone: "plain" | "muted
 /** The chapter heading of the family: one centred size for every chapter on every product page. */
 const H2 = "text-4xl md:text-6xl font-semibold tracking-tight [text-wrap:balance]"
 export type StoryTone = "plain" | "muted" | "dark"
-const TONE_BG: Record<StoryTone, string> = { plain: "", muted: "bg-muted", dark: "bg-[#16151c]" }
+const TONE_BG: Record<StoryTone, string> = { plain: "", muted: "bg-muted", dark: "bg-black" }
 
 /**
  * A product's own chapter, in the same frame as the spec chapters: the same padding, width, centred heading size and
@@ -193,7 +196,7 @@ export function StoryChapter({
   )
 }
 
-/** A side-by-side table under a spec list (SkyTecx: Mac and Windows). On phones each row shows both values under their names. */
+/** A side-by-side table under a spec list (VoiceTecx: Mac and Windows). On phones each row shows both values under their names. */
 function CompareTable({ compare, tx }: { compare: SpecCompare; tx: (v: Bi) => string }) {
   return (
     <div className="mt-8" role="table" aria-label={`${tx(compare.cols[0])} / ${tx(compare.cols[1])}`}>
@@ -220,7 +223,7 @@ function CompareTable({ compare, tx }: { compare: SpecCompare; tx: (v: Bi) => st
 
 /**
  * A reference list in the family's two-column frame: the title on the left, hairline rows on the right. Used for the
- * questions (SkyTecx, VoiceTecx Enterprise) and for a product's own list (Enterprise: staff per server).
+ * questions (VoiceTecx, VoiceTecx Enterprise) and for a product's own list (Enterprise: staff per server).
  */
 export function StoryList({
   id, title, lead, rows, note, children,
@@ -269,8 +272,18 @@ export function StoryFaq({ id, title, items, after }: { id?: string; title: Reac
 }
 
 // The general specifications: a plain list, always open (as on the VoiceTecx page).
-export function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: Bi) => string }) {
-  const list = (
+/** The rows of a spec sheet, then Mac and Windows side by side when the product has both. */
+export function SpecsTable({ group, tx }: { group: SpecGroup; tx: (v: Bi) => string }) {
+  return (
+    <div className="min-w-0">
+      <SpecsList group={group} tx={tx} />
+      {group.compare && <CompareTable compare={group.compare} tx={tx} />}
+    </div>
+  )
+}
+
+function SpecsList({ group, tx }: { group: SpecGroup; tx: (v: Bi) => string }) {
+  return (
     <dl className="grid grid-cols-1 sm:grid-cols-[2fr_3fr] sm:gap-x-6 border-b border-border">
       {group.rows.map(([k, v]) => (
         <div key={k.en} className="contents">
@@ -280,19 +293,14 @@ export function Specs({ group, title, tx }: { group: SpecGroup; title: string; t
       ))}
     </dl>
   )
+}
+
+function Specs({ group, title, tx }: { group: SpecGroup; title: string; tx: (v: Bi) => string }) {
   return (
     <section id="specs" className="py-20 md:py-24 scroll-mt-28">
       <div className="container px-4 md:px-6 max-w-6xl grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-6 md:gap-14">
         <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
-        {group.compare ? (
-          // SkyTecx: the list, then Mac and Windows side by side, in the same column
-          <div className="min-w-0">
-            {list}
-            <CompareTable compare={group.compare} tx={tx} />
-          </div>
-        ) : (
-          list
-        )}
+        <SpecsTable group={group} tx={tx} />
         {group.note && <p className="md:col-start-2 text-sm text-muted-foreground">{tx(group.note)}</p>}
       </div>
     </section>
@@ -300,9 +308,9 @@ export function Specs({ group, title, tx }: { group: SpecGroup; title: string; t
 }
 
 export type StoryClosing = {
-  /** A picture above the name (SkyTecx: its face). */
+  /** A picture above the name (VoiceTecx: its face). */
   art?: ReactNode
-  /** The band's heading for screen readers, when it is more than the name ("Start SkyTecx"). */
+  /** The band's heading for screen readers, when it is more than the name ("Start VoiceTecx"). */
   heading?: string
   /** The buttons, in place of the first two of spec.ctas. */
   ctas?: ReactNode
@@ -352,7 +360,7 @@ export function ProductStoryPage({
   /** After the specifications, before the closing band: pricing, questions. */
   afterSpecs?: ReactNode
   closing?: StoryClosing
-  /** Only the hero and the product's own chapters: the specifications live on their own page (SkyTecx). */
+  /** Only the hero and the product's own chapters: the specifications live on their own page (VoiceTecx). */
   brief?: boolean
 }) {
   const { language } = useLanguage()

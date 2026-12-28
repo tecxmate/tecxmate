@@ -1,0 +1,24 @@
+{
+  "slug": "voicetecx-taiwan-names",
+  "date": "2026-11-28",
+  "image": "/news/voicetecx-taiwan-names-light.jpg",
+  "imageDark": "/news/voicetecx-taiwan-names-dark.jpg",
+  "category": "Case Studies",
+  "author": {
+    "en": "Nikolas Doan",
+    "zh": "段皇方"
+  },
+  "order": 2,
+  "en": {
+    "title": "Correction of Taiwan place and office names",
+    "deck": "How VoiceTecx corrects names that sound alike, and how we checked that it leaves correct text alone.",
+    "body": "Many Taiwan names sound like other words. A speech model can hear every sound correctly and still write 林雅區 for 苓雅區. VoiceTecx checks its text against built-in lists of names before it reaches your document.\n\n## Name lists\n\n| Names | How many |\n|---|---|\n| Districts and townships | 368 |\n| Roads | 35,798 |\n| Rail and MRT stations | 367 |\n| Government offices | 117 |\n\n![Examples of corrected place names, offices, phone numbers and law articles](/research/voicetecx-taiwan-names-en.png \"Examples of corrections. Source: TECXMATE, November 2026.\")\n\n## Safety test\n\nA rule that corrects names can also spoil text that was already right. So in November 2026 we ran the rules over 172,221 passages that were already correct. They changed none of them.\n\n## Limitations\n\nIt checks only that correct text stays as it is. It does not measure how often a wrong name is fixed. A name that is not on the lists can be added to your own words in the app.\n\nSee how it works on the [VoiceTecx page](/products/voicetecx#taiwan)."
+  },
+  "zh": {
+    "title": "臺灣地名與機關名的修正",
+    "deck": "VoiceTecx 怎麼改正同音的名稱，又怎麼確認不會改錯原本正確的文字。",
+    "body": "臺灣很多名稱和別的詞同音。語音模型就算每個音都聽對，還是可能把「苓雅區」寫成「林雅區」。VoiceTecx 會先用內建的名稱清單檢查一遍，再把文字打進你的文件。\n\n## 名稱清單\n\n| 名稱 | 數量 |\n|---|---|\n| 鄉鎮市區 | 368 |\n| 路名 | 35,798 |\n| 鐵路與捷運車站 | 367 |\n| 政府機關 | 117 |\n\n![地名、機關名、電話號碼與法條的修正範例](/research/voicetecx-taiwan-names-zh.png \"修正範例。來源：TECXMATE，2026 年 11 月。\")\n\n## 安全性測試\n\n會改名稱的規則，也可能改壞原本正確的文字。所以我們在 2026 年 11 月，把這些規則套用在 172,221 段本來就正確的文字上，結果沒有改動任何一段。\n\n## 限制\n\n它只檢查正確的文字會不會被改掉，並不衡量錯的名稱有多少會被改對。清單上沒有的名稱，可以在 App 裡加進自己的常用詞。\n\n實際效果請看 [VoiceTecx 頁面](/products/voicetecx#taiwan)。",
+    "image": "/news/voicetecx-taiwan-names-zh-light.jpg",
+    "imageDark": "/news/voicetecx-taiwan-names-zh-dark.jpg"
+  }
+}

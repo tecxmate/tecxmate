@@ -9,6 +9,29 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
+    version: "1.0.11",
+    date: b("26 December 2026", "2026 年 12 月 26 日"),
+    notes: [
+      b("Downloading the language files is steadier: if one address is blocked, VoiceTecx tries another, and it continues when your network is back.", "下載語言檔更穩定：某個下載位址連不上時會改用另一個，網路恢復後會繼續下載。"),
+      b("Safer sending: a take that was too quiet, too short or failed can no longer make the next one press Return by itself.", "更安全的送出：前一段太小聲、太短或失敗時，下一段不會再自動按下 Return。"),
+      b("“Don't keep” now also removes your dictated texts from clipboard history.", "選擇「不保存」時，也會從剪貼簿紀錄中移除你說的文字。"),
+      b("If you delete the English model, it stays deleted until you download it again.", "刪除英文模型後不會自動重新下載，要用時再下載即可。"),
+      b("Text on Sky's colours is easier to read.", "Sky 各種顏色上的文字更清楚易讀。"),
+    ],
+  },
+  {
+    version: "1.0.10",
+    date: b("25 December 2026", "2026 年 12 月 25 日"),
+    notes: [
+      b("A new, shorter first run: Sky helps you set up, then teaches you to speak and type in one lesson.", "全新、更短的初次設定：Sky 帶你完成設定，再用一堂課教你用說的打字。"),
+      b("Sky has a new look, in five colours. Pick the one you like.", "Sky 有了新造型，還有五種顏色，選你喜歡的。"),
+      b("A smaller download for Chinese: 2.53 GB instead of 4.47 GB, English included.", "中文下載檔變小了：2.53 GB（原為 4.47 GB），含英文。"),
+      b("Room noise is no longer typed as words, and what you said is kept if the microphone disconnects.", "環境噪音不再被打成字；麥克風中斷時，會保留你已經說的內容。"),
+      b("Nothing is pasted into or kept from password fields.", "不會在密碼欄位貼上文字，也不會保留其中的內容。"),
+      b("Clipboard history is off on new installs until you turn it on.", "新安裝時，剪貼簿紀錄預設為關閉，由你決定是否開啟。"),
+    ],
+  },
+  {
     version: "1.0.9",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [
@@ -94,13 +117,13 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   },
 ]
 
-/** SkyTecx for Mac, version by version. */
+/** VoiceTecx for Mac, version by version. */
 export function SkyTecxWhatsNew() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
   return (
     <div className="container px-4 md:px-6 max-w-3xl pt-28 pb-20 md:pt-32 md:pb-24">
-      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "SkyTecx 新功能" : "What's new in SkyTecx"}</h1>
+      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">{l === "zh" ? "VoiceTecx 新功能" : "What's new in VoiceTecx"}</h1>
       <p className="mt-4 text-lg text-muted-foreground">
         {l === "zh" ? "Mac 版。要更新，請打開「設定 › 一般」，按「更新」。" : "For Mac. To update, open Settings › General and choose Updates."}
       </p>

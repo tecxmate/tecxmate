@@ -23,7 +23,7 @@ export function BlogTags({ tags }: BlogTagsProps) {
           <Link
             key={tag}
             href={`/blog?tag=${encodeURIComponent(tag)}`}
-            className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+            className="inline-flex items-center px-3 py-1.5 rounded-[8px] text-sm font-medium bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
           >
             {tag}
           </Link>

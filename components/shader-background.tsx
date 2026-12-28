@@ -30,7 +30,7 @@ export default function ShaderBackground({ children }: ShaderBackgroundProps) {
   return (
     <div
       id="hero"
-      className="min-h-screen relative overflow-hidden -mt-16 pt-16 transition-colors duration-300"
+      className="min-h-screen relative overflow-hidden -mt-12 pt-12 transition-colors duration-300"
       style={{
         background: isDark
           ? 'linear-gradient(135deg, #0a0a1a 0%, #1a1030 40%, #0d0820 100%)'

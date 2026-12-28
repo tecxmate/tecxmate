@@ -1,5 +1,6 @@
 "use client"
 
+import { pageButton } from "@/components/ui/page-button"
 import { useState, type FormEvent } from "react"
 import { Check, Download, Loader2, Mail, Tag } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
@@ -14,13 +15,13 @@ const MACS: { id: string; label: Key }[] = [
   { id: "no-mac", label: "vt_eb_mac_none" },
   { id: "not-sure", label: "vt_eb_mac_unsure" },
 ]
-const DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/SkyTecx.dmg"
+const DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/VoiceTecx.dmg"
 
 const field =
   "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 const chip = (on: boolean) =>
-  `rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+  `rounded-[8px] border px-3.5 py-1.5 text-sm transition-colors ${
     on ? "border-primary bg-primary text-white" : "border-border bg-card text-foreground hover:border-primary"
   }`
 
@@ -69,7 +70,7 @@ export function VoiceTecxEarlyBird() {
     <section className="pt-28 pb-20 md:pt-32 md:pb-24">
       <div className="container px-4 md:px-6 max-w-5xl grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-10 md:gap-14">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">SkyTecx</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">VoiceTecx</p>
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-4">{t("vt_eb_title")}</h1>
           <p className="text-lg text-muted-foreground mb-8">{t("vt_eb_lead")}</p>
           <ul className="space-y-5">
@@ -92,7 +93,7 @@ export function VoiceTecxEarlyBird() {
           </a>
         </div>
 
-        <div className="rounded-3xl bg-card border border-border shadow-sm p-6 md:p-8">
+        <div className="bg-panel p-6 md:p-8">
           {state === "done" ? (
             <div className="text-center py-8" role="status">
               <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
@@ -156,7 +157,7 @@ export function VoiceTecxEarlyBird() {
               <button
                 type="submit"
                 disabled={state === "sending"}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                className={`w-full ${pageButton(true)}`}
               >
                 {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {t(state === "sending" ? "vt_eb_sending" : "vt_eb_submit")}

@@ -34,6 +34,13 @@ function tabById(id: (typeof BLOG_CATEGORY_TABS)[number]["id"]): BlogCategoryTab
   return BLOG_CATEGORY_TABS.find((tab) => tab.id === id) ?? BLOG_CATEGORY_TABS[0]
 }
 
+/** The posts marked "Keep on the home page" and the newest of the rest, three in all, newest first. */
+function homeRow(list: BlogPost[]): BlogPost[] {
+  const kept = list.filter((post) => post.home).slice(0, POSTS_PER_ROW)
+  const chosen = new Set([...kept, ...list.filter((post) => !post.home)].slice(0, POSTS_PER_ROW))
+  return list.filter((post) => chosen.has(post))
+}
+
 /** One category as a single row of posts, headed by the category name. */
 function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; className: string }) {
   const [posts, setPosts] = useState<BlogPost[] | null>(null)
@@ -42,8 +49,8 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
   useEffect(() => {
     let mounted = true
     loadPosts(language).then((all) => {
-      // No tab: the newest of our own posts, guides only when there are too few (the home page's TecxBlogs row).
-      const list = tab ? postsForTab(all, tab) : ownNewsFirst([...all].sort((a, b) => String(b.date).localeCompare(String(a.date))))
+      // No tab: the newest of our own posts, guides only when there are too few (the home page's Blogs row).
+      const list = tab ? homeRow(postsForTab(all, tab)) : ownNewsFirst([...all].sort((a, b) => String(b.date).localeCompare(String(a.date))))
       if (mounted) setPosts(list.slice(0, POSTS_PER_ROW))
     })
     return () => {
@@ -79,7 +86,7 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
             ? // Reserve the row's height while loading so the sections below
               // it do not jump once the posts arrive.
               Array.from({ length: POSTS_PER_ROW }, (_, i) => (
-                <div key={i} className="h-[26rem] bg-card border border-border max-sm:border-0 animate-pulse" />
+                <div key={i} className="h-[26rem] bg-panel animate-pulse" />
               ))
             : posts.map((post) => <PostCard key={post.id} post={post} />)}
         </div>
@@ -88,7 +95,7 @@ function BlogCategoryRow({ tab, className }: { tab: BlogCategoryTab | null; clas
   )
 }
 
-/** Our Stories, right under the hero: Claude Startups, Harvard, where we started (Niko, 2026-12-23). */
+/** Our Stories, right under the hero: Harvard and Google Cloud Startups are kept, the newest story joins them (Niko, 2026-12-25). */
 export function OurStoriesSection() {
   return <BlogCategoryRow tab={tabById("our-stories")} className="bg-background py-20 md:py-24" />
 }

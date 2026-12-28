@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;font-family:-apple-system,"PingFang TC",Inter,"Noto Sans CJK TC","Noto Sans TC",sans-serif;color:#fff;
+ background:radial-gradient(ellipse 520px 330px at 600px 190px,rgba(124,58,237,.42),transparent 70%),
+ radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/16px 16px,#17151c;position:relative}
+.mac{position:absolute;left:340px;top:34px;width:520px;height:340px;border-radius:22px;background:#0d0d10;padding:6px;
+ box-shadow:0 0 0 2px #2a2830,0 30px 80px rgba(0,0,0,.5)}
+.scr{width:100%;height:100%;border-radius:16px;background:#f3f3f5;position:relative;overflow:hidden}
+.mb{height:20px;background:#fff;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-right:12px}
+.mb i{width:48px;height:3px;border-radius:2px;background:#d6d6da}
+.mbf{font:900 12px ui-monospace,Menlo,monospace;color:#1d1d1f;letter-spacing:-.5px}
+.pill{position:absolute;left:182px;top:30px;height:34px;padding:0 16px 0 14px;border-radius:17px;background:#232227;
+ display:flex;align-items:center;gap:12px;font-size:13px;color:#e8e8ea;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.face{font:900 20px ui-monospace,Menlo,monospace;color:#ff3b30;letter-spacing:-1px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff3b30}
+.win{position:absolute;left:41px;top:79px;width:426px;height:222px;border-radius:9px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bar{height:33px;border-bottom:1px solid #e8e8ea;display:flex;align-items:center;gap:6px;padding-left:14px;font-size:12px;color:#7a7a80}
+.bar b{width:8px;height:8px;border-radius:50%}
+.txt{padding:20px 18px;font-size:17px;color:#1d1d1f}
+.caret{display:inline-block;width:2px;height:20px;background:#7c3aed;vertical-align:-4px;margin-left:2px}
+.bubble{position:absolute;left:820px;top:150px;padding:14px 16px;border-radius:12px;background:#2a2930;font-size:18px;color:#f2f2f4;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.person{position:absolute;left:886px;top:258px}
+.brand{position:absolute;top:430px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px}
+.brand .ic{width:104px;height:56px;overflow:visible}
+.brand .word{height:60px;width:auto;overflow:visible}
+.tag{position:absolute;top:532px;left:0;right:0;text-align:center;font-size:28px;font-weight:500;color:#e4e3e8;letter-spacing:.2px}
+</style></head><body>
+<div class="mac"><div class="scr">
+ <div class="mb"><i></i><span class="mbf">•‿•</span></div>
+ <div class="pill"><span class="face">•‿•</span><span>聆聽中</span><span class="dot"></span></div>
+ <div class="win"><div class="bar"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b>&nbsp;備忘錄</div>
+  <div class="txt">明天跟 David 開 meeting，記得帶報告。<span class="caret"></span></div></div>
+</div></div>
+<div class="bubble">“明天跟 David 開 meeting 記得帶報告”</div>
+<svg class="person" width="164" height="152" viewBox="-40 0 164 152">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55535b"/><stop offset="1" stop-color="#55535b" stop-opacity="0"/></linearGradient></defs>
+ <circle cx="62" cy="33" r="32" fill="#55535b"/><path d="M0 152 Q0 82 62 82 Q124 82 124 152Z" fill="url(#g)"/>
+ <path d="M-22 0 Q-40 33 -22 66" stroke="#6d28d9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+ <path d="M-10 6 Q-24 33 -10 60" stroke="#7c3aed" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+ <path d="M8 18 Q0 33 8 48" stroke="#8b5cf6" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
+<!-- the picture for tecxmate.com/products/voicetecx links: open in Chrome at 1200×630 and screenshot. The icon is the •‿• pill
+     (components/skytecx-face.tsx), the name is the outlined wordmark (components/brand/product-wordmark.tsx). -->
+<div class="brand"><svg class="ic" viewBox="0 0 108 58"><rect width="108" height="58" rx="29" fill="#2a2145" stroke="#8b5cf6" stroke-width="2"/><g fill="#fff"><circle cx="32" cy="24" r="7.5"/><circle cx="76" cy="24" r="7.5"/></g><path d="M42 32.5 Q54 44 66 32.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<svg class="word" viewBox="-10 -730 5400 780"><path d="M243 0 21 -730H190L366 -114L328 -133H430L390 -114L553 -730H717L510 0Z M1027 19Q955 19 899.0 -3.5Q843 -26 804.5 -65.0Q766 -104 746.0 -154.5Q726 -205 726 -261V-284Q726 -341 746.5 -392.5Q767 -444 806.5 -483.0Q846 -522 902.0 -544.5Q958 -567 1027 -567Q1098 -567 1153.5 -544.5Q1209 -522 1248.0 -483.0Q1287 -444 1308.0 -392.5Q1329 -341 1329 -284V-261Q1329 -205 1309.0 -154.5Q1289 -104 1250.5 -65.0Q1212 -26 1156.0 -3.5Q1100 19 1027 19ZM1027 -116Q1074 -116 1105.0 -136.0Q1136 -156 1152.5 -192.0Q1169 -228 1169 -272Q1169 -319 1152.0 -354.5Q1135 -390 1103.5 -411.0Q1072 -432 1027 -432Q983 -432 951.0 -411.0Q919 -390 902.5 -354.5Q886 -319 886 -272Q886 -228 902.0 -192.0Q918 -156 950.0 -136.0Q982 -116 1027 -116Z M1457 0V-548H1617V0ZM1384 -430V-548H1617V-430ZM1519 -602Q1474 -602 1452.5 -625.5Q1431 -649 1431 -685Q1431 -722 1452.5 -745.5Q1474 -769 1519 -769Q1564 -769 1585.5 -745.5Q1607 -722 1607 -685Q1607 -649 1585.5 -625.5Q1564 -602 1519 -602Z M2001 19Q1930 19 1877.5 -4.5Q1825 -28 1790.0 -68.0Q1755 -108 1738.0 -158.5Q1721 -209 1721 -263V-282Q1721 -338 1739.0 -389.5Q1757 -441 1792.0 -481.0Q1827 -521 1879.5 -544.0Q1932 -567 2000 -567Q2074 -567 2131.0 -538.5Q2188 -510 2222.0 -459.0Q2256 -408 2260 -342H2103Q2099 -379 2073.5 -404.5Q2048 -430 2000 -430Q1960 -430 1933.5 -410.0Q1907 -390 1894.0 -355.0Q1881 -320 1881 -272Q1881 -228 1893.0 -192.5Q1905 -157 1931.5 -137.5Q1958 -118 2001 -118Q2033 -118 2055.5 -129.5Q2078 -141 2091.5 -161.5Q2105 -182 2108 -209H2264Q2261 -141 2226.0 -89.5Q2191 -38 2133.0 -9.5Q2075 19 2001 19Z M2607 19Q2537 19 2483.5 -5.0Q2430 -29 2394.5 -69.5Q2359 -110 2340.5 -160.5Q2322 -211 2322 -264V-284Q2322 -339 2340.5 -389.5Q2359 -440 2394.0 -480.0Q2429 -520 2481.5 -543.5Q2534 -567 2601 -567Q2689 -567 2749.5 -527.5Q2810 -488 2842.0 -424.5Q2874 -361 2874 -286V-232H2389V-323H2777L2725 -281Q2725 -330 2711.0 -365.0Q2697 -400 2669.5 -418.5Q2642 -437 2601 -437Q2559 -437 2530.0 -418.0Q2501 -399 2486.0 -362.5Q2471 -326 2471 -273Q2471 -224 2485.0 -187.5Q2499 -151 2529.0 -131.0Q2559 -111 2607 -111Q2651 -111 2679.0 -128.0Q2707 -145 2717 -170H2864Q2852 -115 2817.0 -72.0Q2782 -29 2729.0 -5.0Q2676 19 2607 19Z M3124 0V-607H3288V0ZM2919 -587V-730H3494V-587Z M3761 19Q3691 19 3637.5 -5.0Q3584 -29 3548.5 -69.5Q3513 -110 3494.5 -160.5Q3476 -211 3476 -264V-284Q3476 -339 3494.5 -389.5Q3513 -440 3548.0 -480.0Q3583 -520 3635.5 -543.5Q3688 -567 3755 -567Q3843 -567 3903.5 -527.5Q3964 -488 3996.0 -424.5Q4028 -361 4028 -286V-232H3543V-323H3931L3879 -281Q3879 -330 3865.0 -365.0Q3851 -400 3823.5 -418.5Q3796 -437 3755 -437Q3713 -437 3684.0 -418.0Q3655 -399 3640.0 -362.5Q3625 -326 3625 -273Q3625 -224 3639.0 -187.5Q3653 -151 3683.0 -131.0Q3713 -111 3761 -111Q3805 -111 3833.0 -128.0Q3861 -145 3871 -170H4018Q4006 -115 3971.0 -72.0Q3936 -29 3883.0 -5.0Q3830 19 3761 19Z M4370 19Q4299 19 4246.5 -4.5Q4194 -28 4159.0 -68.0Q4124 -108 4107.0 -158.5Q4090 -209 4090 -263V-282Q4090 -338 4108.0 -389.5Q4126 -441 4161.0 -481.0Q4196 -521 4248.5 -544.0Q4301 -567 4369 -567Q4443 -567 4500.0 -538.5Q4557 -510 4591.0 -459.0Q4625 -408 4629 -342H4472Q4468 -379 4442.5 -404.5Q4417 -430 4369 -430Q4329 -430 4302.5 -410.0Q4276 -390 4263.0 -355.0Q4250 -320 4250 -272Q4250 -228 4262.0 -192.5Q4274 -157 4300.5 -137.5Q4327 -118 4370 -118Q4402 -118 4424.5 -129.5Q4447 -141 4460.5 -161.5Q4474 -182 4477 -209H4633Q4630 -141 4595.0 -89.5Q4560 -38 4502.0 -9.5Q4444 19 4370 19Z" fill="#fff"/><path d="M4841.5,-565.0 L5018.1,-282.5 L4841.5,0.0 L4665.2,0.0 L4841.8,-282.5 L4665.2,-565.0Z M5194.6,-565.0 L5370.9,-565.0 L5194.4,-282.5 L5370.9,0.0 L5194.6,0.0 L5018.1,-282.5Z" fill="#8b5cf6"/></svg></div>
+<div class="tag">Audio Intelligence&nbsp;&nbsp;語音智慧</div>
+</body></html>

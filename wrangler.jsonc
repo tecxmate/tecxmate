@@ -14,6 +14,8 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "r2_buckets": [{ "binding": "SITE_BUCKET", "bucket_name": "tecxmate-site" }],
   "vars": { "STORAGE_BACKEND": "r2" },
+  // Variables set in the dashboard stay when a merge deploys. Without this a deploy deletes every one not listed here.
+  "keep_vars": true,
   // The bare domain is a plain route, so its DNS record stays as it is; next.config.mjs forwards it to www.
   "routes": [
     { "pattern": "www.tecxmate.com", "custom_domain": true },

@@ -32,7 +32,9 @@ type Chart = { title: Key; scale: Key; max: number; unit?: string; lower?: boole
 // punctuation from its "without the fitted fixes" table (the one to put next to Apple's), seconds on battery in Low
 // Power Mode (Apple's conditions). The original MediaTek and OpenAI rows and Apple's: the 2026-11-27 run on the same
 // recordings in the same conditions (eval/results-latency-apple.md, eval/results-apple-niko.md).
-const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[] = [
+const COMPARE: { label: Row["label"]; acc: number; punct: number; sec?: number }[] = [
+  // The one model VoiceTecx for Mac uses since 1.0.10; same recordings, December 2026 (voicetecx docs/beta/MODEL-RELEASE.md).
+  { label: "vt_m_zhtw", acc: 92.3, punct: 84 },
   { label: "vt_m_std", acc: 92.8, punct: 85, sec: 1.92 },
   { label: "vt_m_speed", acc: 92.5, punct: 85, sec: 1.40 },
   { label: "vt_c_light_test", acc: 92.8, punct: 86, sec: 1.16 },
@@ -47,11 +49,11 @@ const COMPARE: { label: Row["label"]; acc: number; punct: number; sec: number }[
 // model's own score, then tecxmate's add-on (the merge and B2) as the purple end: Standard and Speed first start from
 // Whisper's 74, Light from Breeze's 9, Fast from Whisper's 74 (eval/results-modes-niko.md, results-latency-apple.md).
 const ACC_BY: Partial<Record<Row["label"], Maker>> = {
-  vt_m_std: "mtk", vt_m_speed: "mtk", vt_c_light_test: "mtk", vt_c_breeze: "mtk", vt_c_fast_test: "oai", vt_c_whisper: "oai",
+  vt_m_zhtw: "mtk", vt_m_std: "mtk", vt_m_speed: "mtk", vt_c_light_test: "mtk", vt_c_breeze: "mtk", vt_c_fast_test: "oai", vt_c_whisper: "oai",
   vt_c_macos: "apple", vt_c_apple_sa: "apple",
 }
 const PUNCT_BASE: Partial<Record<Row["label"], [Maker, number]>> = {
-  vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
+  vt_m_zhtw: ["mtk", 9], vt_m_std: ["oai", 74], vt_m_speed: ["oai", 74], vt_c_light_test: ["mtk", 9], vt_c_fast_test: ["oai", 74],
 }
 const CHARTS: Chart[] = [
   // Punctuation first (Niko, 2026-12-08): it is where VoiceTecx leads.
@@ -155,7 +157,7 @@ function BarChart({ title, scale, max, unit = "", lower, rows, legend, tie = 0, 
   const best = lower ? Math.min(...values) : Math.max(...values)
   const pending = rows.length - values.length
   return (
-    <figure className="m-0 h-full rounded-3xl border border-border bg-card p-6 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+    <figure className="m-0 h-full bg-panel p-6 md:bg-transparent md:p-0">
       <figcaption className="mb-5">
         <span className="block text-lg font-semibold text-foreground">{t(title)}</span>
         <span className="block text-sm text-muted-foreground">{t(scale)}</span>
@@ -217,7 +219,7 @@ function BarChart({ title, scale, max, unit = "", lower, rows, legend, tie = 0, 
 /** Our Benchmarks, Apple-style: two headline numbers, the three charts as tiles, the details folded away. */
 export function VoiceTecxResults() {
   const { t } = useLanguage()
-  const std = COMPARE.find((c) => c.label === "vt_m_std")!
+  const std = COMPARE.find((c) => c.label === "vt_m_zhtw")!
   const apple = COMPARE.find((c) => c.label === "vt_c_macos")!
   const HEAD: [string, Key, number][] = [
     [String(std.punct), "vt_hl_punct", apple.punct], // punctuation first (Niko, 2026-12-08)
@@ -227,7 +229,7 @@ export function VoiceTecxResults() {
     <Chapter id="results" title="vt_num_title" muted>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-4">
         {HEAD.map(([n, label, vs]) => (
-          <div key={label} className="rounded-3xl bg-card border border-border p-8 text-center">
+          <div key={label} className="bg-panel p-8 text-center">
             <p className="text-6xl md:text-7xl font-semibold tracking-tight text-primary tabular-nums">{n}</p>
             <p className="mt-2 text-base font-semibold text-foreground">{t(label)}</p>
             <p className="mt-1 text-sm text-muted-foreground tabular-nums">{t("vt_hl_vs")}{vs}</p>
@@ -292,7 +294,7 @@ function Chapter({
   id, title, lead, dark, muted, children,
 }: { id?: string; title: Key; lead?: Key; dark?: boolean; muted?: boolean; children: ReactNode }) {
   const { t } = useLanguage()
-  // The family's chapter (components/product-story-page.tsx), so SkyTecx and the other product pages share one frame.
+  // The family's chapter (components/product-story-page.tsx), so VoiceTecx and the other product pages share one frame.
   return (
     <StoryChapter id={id} title={phrases(t(title))} lead={lead ? t(lead) : undefined} tone={dark ? "dark" : muted ? "muted" : "plain"}>
       {children}

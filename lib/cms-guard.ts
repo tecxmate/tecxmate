@@ -8,15 +8,19 @@ const BASE = `/repos/${CMS_REPO}`
 /** Folders the editor may write to. Everything else in the repository is code. */
 const WRITABLE = ["content/pages/", "content/products/", "content/news/", "content/learn/", "public/uploads/", "public/learn/samples/"]
 
-export const isWritablePath = (path: string) =>
-  WRITABLE.some((dir) => path.startsWith(dir)) && !path.split("/").includes("..") && !path.includes("\\")
+/** Files under public/ are served from our own address, so nothing there may be able to run a script (html, svg, xml). */
+const PUBLIC_TYPES = /\.(png|jpe?g|gif|webp|avif|pdf|mp4|webm|csv|xlsx|docx|pptx|txt)$/i
 
-type Verdict = { ok: true; checkMerge?: number } | { ok: false; reason: string }
+export const isWritablePath = (path: string) =>
+  WRITABLE.some((dir) => path.startsWith(dir)) && !path.split("/").includes("..") && !path.includes("\\") &&
+  (!path.startsWith("public/") || PUBLIC_TYPES.test(path))
+
+type Verdict = { ok: true; checkMerge?: number; checkCommit?: string } | { ok: false; reason: string }
 const no = (reason: string): Verdict => ({ ok: false, reason })
 const yes: Verdict = { ok: true }
 
 type Tree = { tree?: { path?: string; type?: string; mode?: string }[] }
-type Body = Tree & { ref?: string; force?: boolean; head?: string; base?: string }
+type Body = Tree & { ref?: string; sha?: string; force?: boolean; head?: string; base?: string }
 
 /** `path` is the decoded GitHub API path, e.g. /repos/tecxmate/tecxmate/git/trees. */
 export function checkCmsRequest(method: string, path: string, body: Body | null): Verdict {
@@ -38,10 +42,14 @@ export function checkCmsRequest(method: string, path: string, body: Body | null)
       : no("only content files can be changed here")
   }
   if (method === "POST" && rest === "/git/commits") return yes
-  if (method === "POST" && rest === "/git/refs") return (b.ref ?? "").startsWith("refs/heads/cms/") ? yes : no("branch")
+  // a branch may only point at a commit the caller has looked at
+  const commit = /^[0-9a-f]{40}$/.test(b.sha ?? "") ? b.sha : undefined
+  if (method === "POST" && rest === "/git/refs")
+    return (b.ref ?? "").startsWith("refs/heads/cms/") && commit ? { ok: true, checkCommit: commit } : no("branch")
 
   const ref = rest.match(/^\/git\/refs\/heads\/(.+)$/)?.[1]
-  if (ref && (method === "PATCH" || method === "DELETE")) return ref.startsWith("cms/") ? yes : no("branch")
+  if (ref && method === "DELETE") return ref.startsWith("cms/") ? yes : no("branch")
+  if (ref && method === "PATCH") return ref.startsWith("cms/") && commit ? { ok: true, checkCommit: commit } : no("branch")
 
   if (method === "POST" && rest === "/pulls") {
     const head = (b.head ?? "").replace(/^tecxmate:/, "")
@@ -52,6 +60,8 @@ export function checkCmsRequest(method: string, path: string, body: Body | null)
     (method === "PUT" && rest.match(/^\/pulls\/(\d+)\/merge$/)) ||
     (method === "PATCH" && rest.match(/^\/pulls\/(\d+)$/)) ||
     (["POST", "PUT", "DELETE"].includes(method) && rest.match(/^\/issues\/(\d+)\/labels(?:\/[^/]+)?$/))
+  // the editor closes and reopens drafts; it never moves one to another branch
+  if (method === "PATCH" && pr && Object.keys(b).some((k) => !["state", "title", "body"].includes(k))) return no("field")
   if (pr) return { ok: true, checkMerge: Number(pr[1]) }
   return no("not allowed in the editor")
 }

@@ -18,7 +18,7 @@ type Page = {
   title: Record<Lang, string>
   description: Record<Lang, string>
   image?: { url: string; width: number; height: number; alt: string }
-  /** SkyTecx's own row of links above the site footer */
+  /** VoiceTecx's own row of links above the site footer */
   skytecxLinks?: boolean
 }
 
@@ -41,17 +41,17 @@ const PAGES = {
   voltecx: product("voltecx", "/products/voltecx"),
   coretecx: product("coretecx", "/products/coretecx"),
   skytecx: {
-    path: "/products/skytecx",
+    path: "/products/voicetecx",
     // Niko, 2026-12-23. When the picture changes, give it a new file name: chat apps keep the old one by address.
-    title: { en: "SkyTecx – Private Assistant and Audio Intelligence", zh: "SkyTecx：私人助理・語音智慧" },
+    title: { en: "VoiceTecx – Private Assistant and Audio Intelligence", zh: "VoiceTecx：私人助理・語音智慧" },
     description: {
-      en: "SkyTecx: talk with your AI and type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your voice never leaves your computer.",
+      en: "VoiceTecx: type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your recordings are not uploaded.",
       zh: spec("voicetecx").metaDescriptionZh || spec("voicetecx").line.zh,
     },
     // The hero scene (MacBook screen, the person speaking, no shortcut keys, since people set their own), then the app
     // icon, wordmark and tagline in both languages. The main parts sit in the middle, so apps that crop it to a square
     // still show them. The address serves the file directly: some link-preview apps do not follow redirects.
-    image: { url: "https://www.tecxmate.com/products/skytecx-share-5.png", width: 1200, height: 630, alt: "SkyTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧" },
+    image: { url: "https://www.tecxmate.com/products/voicetecx-share-6.png", width: 1200, height: 630, alt: "VoiceTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧" },
     skytecxLinks: true,
   },
   enterprise: {
@@ -65,43 +65,37 @@ const PAGES = {
     skytecxLinks: true,
   },
   support: {
-    path: "/products/skytecx/support",
-    title: { en: "SkyTecx Support", zh: "SkyTecx 支援" },
+    path: "/products/voicetecx/support",
+    title: { en: "VoiceTecx Support", zh: "VoiceTecx 支援" },
     description: {
-      en: "Install SkyTecx on Mac or Windows, fix common problems, update or remove it, and ask about invoices and refunds.",
-      zh: "在 Mac 或 Windows 上安裝 SkyTecx、解決常見問題、更新或移除，以及發票與退款說明。",
+      en: "Install VoiceTecx on Mac or Windows, fix common problems, update or remove it, and ask about invoices and refunds.",
+      zh: "在 Mac 或 Windows 上安裝 VoiceTecx、解決常見問題、更新或移除，以及發票與退款說明。",
     },
     skytecxLinks: true,
   },
-  specs: {
-    path: "/products/skytecx/specs",
-    title: { en: "SkyTecx Specifications", zh: "SkyTecx 規格" },
-    description: { en: "What SkyTecx needs on Mac and Windows, and how it compares with other voice and AI tools.", zh: "SkyTecx 在 Mac 與 Windows 上的需求，以及和其他語音與 AI 工具的比較。" },
-    skytecxLinks: true,
-  },
   whatsNew: {
-    path: "/products/skytecx/whats-new",
-    title: { en: "What's New in SkyTecx", zh: "SkyTecx 新功能" },
-    description: { en: "New features and fixes in each version of SkyTecx for Mac.", zh: "SkyTecx Mac 版每個版本的新功能與修正。" },
+    path: "/products/voicetecx/whats-new",
+    title: { en: "What's New in VoiceTecx", zh: "VoiceTecx 新功能" },
+    description: { en: "New features and fixes in each version of VoiceTecx for Mac.", zh: "VoiceTecx Mac 版每個版本的新功能與修正。" },
     skytecxLinks: true,
   },
   // Live launch text (Niko, 2026-12-23: "just go live"); a lawyer's read is still recommended.
   privacy: {
-    path: "/products/skytecx/privacy",
-    title: { en: "SkyTecx Privacy Policy", zh: "SkyTecx 隱私權政策" },
-    description: { en: "What SkyTecx keeps on your computer, and when text leaves it.", zh: "SkyTecx 把哪些資料留在您的電腦上，以及文字何時會離開您的電腦。" },
+    path: "/products/voicetecx/privacy",
+    title: { en: "VoiceTecx Privacy Policy", zh: "VoiceTecx 隱私權政策" },
+    description: { en: "What VoiceTecx keeps on your computer, and when text leaves it.", zh: "VoiceTecx 把哪些資料留在您的電腦上，以及文字何時會離開您的電腦。" },
     skytecxLinks: true,
   },
   terms: {
-    path: "/products/skytecx/terms",
-    title: { en: "SkyTecx Licence Agreement", zh: "SkyTecx 授權條款" },
-    description: { en: "The licence agreement for SkyTecx: free use, plans and subscriptions, and refunds.", zh: "SkyTecx 的授權條款：免費使用、方案與訂閱，以及退款。" },
+    path: "/products/voicetecx/terms",
+    title: { en: "VoiceTecx Licence Agreement", zh: "VoiceTecx 授權條款" },
+    description: { en: "The licence agreement for VoiceTecx: free use, plans and subscriptions, and refunds.", zh: "VoiceTecx 的授權條款：免費使用、方案與訂閱，以及退款。" },
     skytecxLinks: true,
   },
   refund: {
-    path: "/products/skytecx/refund",
-    title: { en: "SkyTecx Refund Policy", zh: "SkyTecx 退款政策" },
-    description: { en: "How refunds work for SkyTecx, from the day Premium opens.", zh: "SkyTecx 的退款方式，自 Premium 開放之日起適用。" },
+    path: "/products/voicetecx/refund",
+    title: { en: "VoiceTecx Refund Policy", zh: "VoiceTecx 退款政策" },
+    description: { en: "How refunds work for VoiceTecx, from the day Premium opens.", zh: "VoiceTecx 的退款方式，自 Premium 開放之日起適用。" },
     skytecxLinks: true,
   },
 } satisfies Record<string, Page>
@@ -129,18 +123,18 @@ export function productMetadata(id: ProductPageId, lang: Lang): Metadata {
 // when buying opens on Paddle.
 const skytecxApp = (lang: Lang) => ({
   "@type": "SoftwareApplication",
-  name: "SkyTecx",
-  alternateName: ["Sky Tecx", "SkyTecx by TECXMATE", "VoiceTecx"], // the old name, so searches for it still find the app
+  name: "VoiceTecx",
+  alternateName: ["Voice Tecx", "VoiceTecx by TECXMATE", "SkyTecx"], // SkyTecx was its name in December 2026, so searches for it still find the app
   description: PAGES.skytecx.description[lang],
-  url: baseUrl + localPath("/products/skytecx", lang),
+  url: baseUrl + localPath("/products/voicetecx", lang),
   image: PAGES.skytecx.image.url,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "macOS 14 or later (Apple silicon); Windows 10 or 11, 64-bit (beta)",
   inLanguage: ["zh-TW", "en"],
-  downloadUrl: `${baseUrl}/products/skytecx/download`,
+  downloadUrl: `${baseUrl}/products/voicetecx/download`,
   offers: {
     "@type": "Offer", name: lang === "zh" ? "免費，每月 300 分鐘" : "Free, 300 minutes a month", price: "0", priceCurrency: "TWD",
-    url: baseUrl + localPath("/products/skytecx", lang),
+    url: baseUrl + localPath("/products/voicetecx", lang),
   },
   publisher: { "@type": "Organization", name: "TECXMATE", legalName: "TECXMATE COMPANY LIMITED", alternateName: "特科盟", url: baseUrl },
 })

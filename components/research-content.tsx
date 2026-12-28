@@ -1,79 +1,47 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
-import { PROJECTS, monthLabel, pick, publicStudies, type ResearchProject } from "@/lib/research"
+import { monthLabel, publicStudies } from "@/lib/research"
 
-/** The /research index: the TECXMATE technical-report series, one uniform card per public study. */
+/**
+ * The /research index: the models our products are built on, one large card each, with the picture of the model's
+ * announcement (Niko, 2026-12-28: research "has to be at much higher stake"; "so far there should be only one").
+ */
 export function ResearchContent() {
   const { t, language } = useLanguage()
   const lang = language === "zh" ? "zh" : "en"
-  const studies = publicStudies()
-  // Only projects that have a public study get a filter chip.
-  const projects = PROJECTS.filter((p) => studies.some((s) => s.project === p))
-  const [filter, setFilter] = useState<ResearchProject | "all">("all")
-  const shown = filter === "all" ? studies : studies.filter((s) => s.project === filter)
-  const chip = (active: boolean) =>
-    `h-11 whitespace-nowrap rounded-full px-5 text-[15px] font-medium border transition-colors ${
-      active ? "bg-primary text-white border-primary" : "bg-card text-foreground border-border-medium hover:border-primary"
-    }`
-
   return (
-    <section className="pt-24 pb-20 md:pt-28 md:pb-28">
+    <section className="pt-6 pb-20 md:pt-12 md:pb-28">
       <div className="container px-4 md:px-6 max-w-6xl">
         {/* The bar already says Research (Niko, 2026-12-23): the page title stays for screen readers and search only. */}
         <h1 className="sr-only">{t("rs_title")}</h1>
-
-        {projects.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto pb-2 mb-8" role="group" aria-label={t("rs_filter")}>
-            <button type="button" aria-pressed={filter === "all"} className={chip(filter === "all")} onClick={() => setFilter("all")}>
-              {t("rs_all")}
-            </button>
-            {projects.map((p) => (
-              <button key={p} type="button" aria-pressed={filter === p} className={chip(filter === p)} onClick={() => setFilter(p)}>
-                {p}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {shown.map((s) => {
-            const fig = s.keyFigures?.[0]
-            const hasPdf = Boolean(s.pdf?.en || s.pdf?.zh)
-            return (
-              <li key={s.id} className="flex">
-                <Link
-                  href={`/research/${s.id}`}
-                  className="group flex w-full flex-col bg-card border border-border p-6 transition-colors hover:border-primary focus-visible:border-primary"
-                >
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-primary-dark dark:text-primary-light whitespace-nowrap overflow-hidden text-ellipsis">
-                      {s.project} · {monthLabel(s.month, lang)}
-                    </p>
-                    {hasPdf && (
-                      <span className="shrink-0 border border-border-medium px-1.5 py-0.5 text-[11px] font-semibold tracking-wider text-muted-foreground">
-                        PDF
-                      </span>
-                    )}
+        <ul className="space-y-10 max-sm:-mx-4">
+          {publicStudies().map((s) => (
+            <li key={s.id}>
+              <Link
+                href={`/research/${s.id}`}
+                className="group block overflow-hidden bg-panel transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] active:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff]"
+              >
+                {s.cover && (
+                  <div className="relative aspect-video md:aspect-[21/9]">
+                    <Image src={s.cover} alt="" fill priority sizes="(max-width: 1152px) 100vw, 1104px" className="object-cover" />
                   </div>
-                  <h2 className="text-xl font-semibold leading-snug text-foreground mb-2 group-hover:text-primary-dark dark:group-hover:text-primary-light">
-                    {s.title[lang]}
-                  </h2>
-                  <p className="text-[15px] leading-relaxed text-muted-foreground line-clamp-2">{s.abstract[lang]}</p>
-                  {fig && (
-                    <div className="mt-auto pt-5">
-                      <div className="border-t border-border pt-4">
-                        <p className="text-2xl font-semibold tracking-tight text-foreground tabular-nums">{pick(fig.value, lang)}</p>
-                        <p className="mt-1 text-sm text-muted-foreground">{fig.label[lang]}</p>
-                      </div>
-                    </div>
-                  )}
-                </Link>
-              </li>
-            )
-          })}
+                )}
+                <div className="p-6 max-sm:px-4 md:p-10">
+                  <p className="text-sm text-muted-foreground">{monthLabel(s.month, lang, "long")}</p>
+                  <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline md:text-4xl [text-wrap:balance]">{s.title[lang].split(/(?<=[：:] ?)(?=\S)/).map((part) => <span key={part} className="inline-block whitespace-pre-wrap">{part}</span>)}</h2>
+                  <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">{s.abstract[lang]}</p>
+                  <span className="mt-6 inline-flex items-center gap-1 font-medium text-primary">
+                    {t("news_read_more")}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

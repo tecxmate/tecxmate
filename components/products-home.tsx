@@ -27,6 +27,15 @@ type ProductCardData = {
 
 const PRODUCTS: ProductCardData[] = [
   {
+    id: "voicetecx",
+    name: "VoiceTecx",
+    sub: "ph_voicetecx_sub",
+    status: "ph_status_preview",
+    line: "ph_voicetecx_line",
+    points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
+    link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
+  },
+  {
     id: "tecxmap",
     name: "BizMap",
     sub: "ph_tecxmap_sub",
@@ -43,15 +52,6 @@ const PRODUCTS: ProductCardData[] = [
     line: "ph_voltecx_line",
     points: ["ph_voltecx_p1", "ph_voltecx_p2"],
     link: { label: "ph_read_more", href: "/products/voltecx", internal: true },
-  },
-  {
-    id: "voicetecx",
-    name: "SkyTecx",
-    sub: "ph_voicetecx_sub",
-    status: "ph_status_preview",
-    line: "ph_voicetecx_line",
-    points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
-    link: { label: "ph_voicetecx_link", href: "/products/skytecx", internal: true },
   },
   {
     id: "coretecx",
@@ -89,7 +89,7 @@ export function ProductsHero() {
 function ProductCard({ product }: { product: ProductCardData }) {
   const { t, language } = useLanguage()
   return (
-    <article id={`product-${product.id}`} className="bg-card border border-border shadow-sm overflow-hidden h-full flex flex-col scroll-mt-20">
+    <article id={`product-${product.id}`} className="bg-panel overflow-hidden h-full flex flex-col scroll-mt-20">
       <div className="aspect-video w-full flex items-center justify-center bg-primary/5 relative">
         <ProductWordmark name={product.name} className="h-9 md:h-11 w-auto max-w-[70%] text-foreground/70" />
         <span className="absolute top-4 left-4 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full border border-primary/30 bg-background/80 text-primary">

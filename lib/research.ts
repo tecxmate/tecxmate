@@ -1,6 +1,6 @@
 /**
- * The TECXMATE research series on /research: every public study from each TECXMATE project, each with its own page
- * at /research/<id> (Niko, 2026-12-22: one layout for every study, read like a technical-report series).
+ * TECXMATE Research, on /research: only foundational work, the models our products are built on (Niko, 2026-12-28).
+ * Studies made with a product are Case Studies in Blogs (content/news). Titles are nouns, never questions.
  *
  * Facts only. Every number, abstract and caption here comes from the study itself; never invent an abstract, a
  * figure or an author. Where a study has no written abstract yet, the abstract is its finding. VoiceTecx facts come
@@ -30,6 +30,8 @@ export type Study = {
   authors?: string[]
   /** The one-line finding, kept for reference and for cards that have no abstract. */
   finding: Bi
+  /** The picture on its card. */
+  cover?: string
   abstract: Bi
   method?: Bi
   /** At most 3. */
@@ -49,44 +51,21 @@ export type Study = {
 
 export const STUDIES: Study[] = [
   {
-    id: "cafe-zhongxiao",
-    project: "BizMap",
-    title: { zh: "忠孝東路二段咖啡店位置研究", en: "Café positions on Zhongxiao East Road, Section 2" },
-    topic: { zh: "商業", en: "Business" },
-    month: "2026-11",
-    finding: {
-      zh: "辦公客人多，但咖啡店也特別密集",
-      en: "Many office customers nearby, but a crowded corner for cafés",
-    },
-    // No written abstract yet: the abstract is the finding.
+    // Its page is a story of its own (app/research/voicetecx-zh-tw), not the common layout; this entry is its card.
+    id: "voicetecx-zh-tw",
+    project: "VoiceTecx",
+    title: { zh: "VoiceTecx-zh-TW：臺灣華語語音轉文字模型", en: "VoiceTecx-zh-TW: speech-to-text model for Taiwan Mandarin" },
+    topic: { zh: "語音辨識", en: "Speech recognition" },
+    month: "2026-12",
+    authors: ["Hoang-Phuong Doan"],
+    finding: { zh: "一套模型就能寫出文字和標點", en: "One model writes the words and the punctuation" },
     abstract: {
-      zh: "辦公客人多，但咖啡店也特別密集。",
-      en: "Many office customers nearby, but a crowded corner for cafés.",
+      zh: "聯發科 Breeze-ASR-25 很會聽臺灣華語，但幾乎不寫標點。我們只訓練它負責寫字的那一半，現在一套模型就能寫出文字和標點。",
+      en: "MediaTek's Breeze-ASR-25 hears Taiwan Mandarin well but writes almost no punctuation. We trained only the half that writes, and one model now does both.",
     },
-    interactiveUrl: "https://map.tecxmate.com/research/cafe-zhongxiao",
-    relatedProduct: { name: "BizMap", url: "/products/bizmap" },
-    public: true,
-  },
-  {
-    id: "pharmacy-access",
-    project: "BizMap",
-    title: { zh: "臺灣藥局可近性偏低鄉鎮研究", en: "Townships with low pharmacy access in Taiwan" },
-    topic: { zh: "健康", en: "Health" },
-    month: "2026-11",
-    finding: {
-      zh: "47 個鄉鎮沒有健保藥局，約 28 萬人住在那裡",
-      en: "47 townships have no NHI pharmacy; about 284,000 people live there",
-    },
-    abstract: {
-      zh: "本研究找出臺灣藥局可近性偏低的鄉鎮。47 個鄉鎮沒有健保藥局，約 28 萬人住在那裡。",
-      en: "This study identifies the townships in Taiwan with low pharmacy access. 47 townships have no NHI pharmacy; about 284,000 people live there.",
-    },
-    keyFigures: [
-      { value: "47", label: { zh: "個鄉鎮沒有健保藥局", en: "townships with no NHI pharmacy" } },
-      { value: { en: "≈284,000", zh: "約 28 萬" }, label: { zh: "人住在這些鄉鎮", en: "people living in those townships" } },
-    ],
-    interactiveUrl: "https://health.tecxmate.com/",
-    relatedProduct: { name: "BizMap", url: "/products/bizmap" },
+    cover: "/news/introducing-voicetecx-light.jpg",
+    keyFigures: [{ value: "1 → 84", label: { zh: "標點分數，滿分 100（公開測試集 FLEURS）", en: "punctuation score, out of 100 (FLEURS, a public test)" } }],
+    relatedProduct: { name: "VoiceTecx", url: "/products/voicetecx" },
     public: true,
   },
   {
@@ -107,81 +86,6 @@ export const STUDIES: Study[] = [
     relatedProduct: { name: "Voltecx", url: "/products/voltecx" },
     // Hidden (Niko, 2026-11-28) until the product's own site is public.
     public: false,
-  },
-  {
-    id: "voicetecx-benchmark",
-    project: "VoiceTecx",
-    title: { zh: "同一批錄音，五套離線語音辨識", en: "Five offline speech tools, same recordings" },
-    topic: { zh: "語音辨識", en: "Speech recognition" },
-    month: "2026-11",
-    finding: {
-      zh: "我們的測試，一位說話者：臺灣華語錯字比 Mac 內建聽寫少約 44%，標點也更好（85 比 34）。Apple 比較快",
-      en: "Our test, one speaker: about 44% fewer mistakes in Taiwan Mandarin than Mac dictation, and better punctuation (85 vs 34). Apple is faster",
-    },
-    // BENCHMARK-REPORT.md §5 claims 1 and 6 (Ads OK, On the website); system names and scores as on /research/voicetecx.
-    abstract: {
-      zh: "我們以同一批錄音比較五套在 Mac 上離線執行的語音辨識系統：VoiceTecx、MediaTek Breeze-ASR-25（原版）、OpenAI Whisper turbo（原版）、Apple macOS 聽寫與 Apple SpeechAnalyzer（macOS 26）。在一位說話者朗讀的 25 句臺灣華語上，VoiceTecx 的錯字比 macOS 聽寫少約 44%，標點分數為 85 比 34；與 Apple SpeechAnalyzer 相比，每 100 字錯字為 7.2 比 15.5。Apple 的兩套系統邊說邊寫，因此說完後出字較快。以上結果僅來自一位說話者與我們的測試。",
-      en: "We compared five speech recognition systems that run offline on a Mac, on the same recordings: VoiceTecx, MediaTek Breeze-ASR-25 (original), OpenAI Whisper turbo (original), Apple macOS Dictation and Apple SpeechAnalyzer (macOS 26). On 25 Taiwan Mandarin sentences read by one speaker, VoiceTecx made about 44% fewer character errors than macOS Dictation and scored 85 against 34 for punctuation. Against Apple SpeechAnalyzer, it made 7.2 against 15.5 character errors per 100 characters. Both Apple systems transcribe while the speaker is talking, so they finish sooner after speech ends. These results come from one speaker on our tests.",
-    },
-    // As published on /research/voicetecx (vt_num_lead, vt_num_note), and BENCHMARK-REPORT.md §2.3.
-    method: {
-      zh: "一位說話者朗讀同一批 25 句臺灣華語，每套系統都辨識同一批錄音，並以同一套規則計分。字元正確率 = 100 減去每 100 字的錯字數；標點分數為標點位置的 F1。測試於 2026 年 11 月在 MacBook Pro M5（16 GB 統一記憶體）上進行，使用電池並開啟低耗電模式。",
-      en: "One speaker read the same 25 Taiwan Mandarin sentences, and every system transcribed the same recordings, scored with the same rules. Character accuracy is 100 minus the character errors per 100 characters; the punctuation score is the F1 of the punctuation marks. The tests ran in November 2026 on a MacBook Pro M5 with 16 GB of unified memory, on battery in Low Power Mode.",
-    },
-    keyFigures: [
-      { value: "≈44%", label: { zh: "錯字比 macOS 聽寫少（臺灣華語）", en: "fewer character errors than macOS Dictation (Taiwan Mandarin)" } },
-      { value: "85 vs 34", label: { zh: "標點分數，VoiceTecx 比 macOS 聽寫", en: "punctuation score, VoiceTecx vs macOS Dictation" } },
-      { value: "5", label: { zh: "套離線系統，同一批錄音", en: "offline systems on the same recordings" } },
-    ],
-    figure: {
-      image: { en: "/research/voicetecx-benchmark-en.png", zh: "/research/voicetecx-benchmark-zh.png" },
-      width: 1200,
-      height: 630,
-      caption: {
-        zh: "各系統的字元正確率、標點分數與說完後的出字時間（節錄）。",
-        en: "Character accuracy, punctuation score and time to text after speech ends, per system (excerpt).",
-      },
-      source: {
-        zh: "來源：TECXMATE 測試，一位說話者，25 句，MacBook Pro M5 16 GB，2026 年 11 月。",
-        en: "Source: TECXMATE tests, one speaker, 25 sentences, MacBook Pro M5 16 GB, November 2026.",
-      },
-    },
-    resultsUrl: "/research/voicetecx",
-    relatedProduct: { name: "SkyTecx", url: "/products/skytecx" },
-    public: true,
-  },
-  {
-    id: "voicetecx-taiwan-names",
-    project: "VoiceTecx",
-    title: { zh: "自動改對臺灣地名和機關名", en: "Fixing Taiwan place and office names" },
-    topic: { zh: "語音辨識", en: "Speech recognition" },
-    month: "2026-11",
-    finding: {
-      zh: "368 個鄉鎮市區、35,798 條路名、367 個車站、117 個政府機關。在 172,221 段本來就正確的文字上測試，名稱修正沒有改動任何一段",
-      en: "368 districts, 35,798 roads, 367 stations, 117 government offices. In our test on 172,221 passages that were already correct, the name corrections changed none",
-    },
-    // The finding, plus BENCHMARK-REPORT.md §5 claim 8 (Ads OK for the safety; the fix rates are research only).
-    abstract: {
-      zh: "VoiceTecx 以內建的臺灣名稱清單修正辨識結果：368 個鄉鎮市區、35,798 條路名、367 個鐵路與捷運車站、117 個政府機關。我們在測試中把這些修正規則套用在 172,221 段本來就正確的文字上，沒有改動任何一段。這項測試只檢查規則是否會誤改正確的文字，並不衡量它修正錯誤名稱的比率。",
-      en: "VoiceTecx corrects its transcripts against built-in lists of Taiwan names: 368 districts, 35,798 roads, 367 rail and MRT stations and 117 government offices. In our test, we ran these correction rules over 172,221 passages that were already correct, and they changed none of them. This test checks only that the rules leave correct text alone; it does not measure how often they fix a wrong name.",
-    },
-    keyFigures: [
-      { value: "172,221", label: { zh: "段正確文字受測，無一被改動（我們的測試）", en: "correct passages tested, none changed (our test)" } },
-      { value: "35,798", label: { zh: "條路名", en: "roads" } },
-      { value: "368", label: { zh: "個鄉鎮市區", en: "districts" } },
-    ],
-    figure: {
-      image: { en: "/research/voicetecx-taiwan-names-en.png", zh: "/research/voicetecx-taiwan-names-zh.png" },
-      width: 1200,
-      height: 468,
-      caption: {
-        zh: "修正範例：地名、機關名、電話號碼與法條。",
-        en: "Examples of corrections: place names, government offices, phone numbers and law articles.",
-      },
-      source: { zh: "來源：TECXMATE 測試，2026 年 11 月。", en: "Source: TECXMATE tests, November 2026." },
-    },
-    relatedProduct: { name: "SkyTecx", url: "/products/skytecx#taiwan" },
-    public: true,
   },
 ]
 

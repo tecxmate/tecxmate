@@ -140,7 +140,7 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
 
               {/* Category, author, date and read time on one row below the title (Niko, 2026-12-23 and 24) */}
               <div data-post-meta className="mt-5 flex h-7 flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground max-sm:gap-x-2 max-sm:text-[13px]">
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 font-medium text-primary max-sm:px-2">
+                <span className="inline-block rounded-[7px] bg-primary/10 px-3 py-1 font-medium text-primary max-sm:px-2">
                   {categoryLabel(post.category, t)}
                 </span>
                 {post.author && <span className="font-medium text-foreground/80">{post.author}</span>}
@@ -202,7 +202,7 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
                   <div className="flex items-center gap-3">
                     <button
                       onClick={shareToFacebook}
-                      className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                      className="p-2 rounded-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                       aria-label="Share on Facebook"
                       title="Share on Facebook"
                     >
@@ -210,7 +210,7 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
                     </button>
                     <button
                       onClick={shareToTwitter}
-                      className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                      className="p-2 rounded-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                       aria-label="Share on X"
                       title="Share on X"
                     >
@@ -220,7 +220,7 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
                     </button>
                     <button
                       onClick={shareToLinkedIn}
-                      className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                      className="p-2 rounded-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                       aria-label="Share on LinkedIn"
                       title="Share on LinkedIn"
                     >
@@ -228,7 +228,7 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
                     </button>
                     <button
                       onClick={copyToClipboard}
-                      className={`p-2 rounded-full transition-all duration-300 ${
+                      className={`p-2 rounded-[10px] transition-all duration-300 ${
                         linkCopied 
                           ? 'bg-green-100 hover:bg-green-100' 
                           : 'hover:bg-muted'
