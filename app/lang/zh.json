@@ -719,7 +719,7 @@
   "sky_rs_l": "每套系統都用同樣 25 段台灣國語錄音測試。",
   "sky_rs_n": "我們自己的測試，2026 年 11 月與 12 月：一位說話者、25 句。VoiceTecx Mac 版使用 VoiceTecx-zh-TW 模型，以聯發科 Breeze-ASR-25 為基礎，設定與新使用者相同，沒有加入自己的常用詞。",
   "sky_rs_cta": "查看所有測試與測試方式",
-  "sky_rs_paper": "閱讀研究：VoiceTecx-zh-TW",
+  "sky_rs_paper": "研究：VoiceTecx-zh-TW",
   "vt_m_zhtw": "VoiceTecx-zh-TW（App 目前使用）",
   "sky_s1_t": "用講的打字",
   "sky_s1_d": "Email、訊息、文件都可以。講完，文字就打好了。",
