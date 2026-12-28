@@ -86,7 +86,12 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
         full: (
           <SkyHero
             line={(spec.tagline ?? spec.sub)[l]}
-            ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
+            ctas={
+              <div>
+                <SkyTecxCtas ctas={spec.ctas} className="items-center" />
+                <a href="/research/voicetecx-zh-tw" className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-primary hover:underline">{t("sky_rs_paper")}</a>
+              </div>
+            }
             any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
             scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
           />
