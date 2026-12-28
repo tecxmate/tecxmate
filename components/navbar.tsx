@@ -53,6 +53,7 @@ export function Navbar() {
   // Research says Research the same way (Niko, 2026-12-23).
   const onResearch = pathname?.startsWith("/research") ?? false
   const onLearn = englishPath(pathname ?? "").startsWith("/learn")
+  const onServices = englishPath(pathname ?? "") === "/services"
   // the section whose name stands in the bar
   const section = onNews ? { href: "/blog", label: "nav_news" as const } : onResearch ? { href: "/research", label: "nav_research" as const } : onLearn ? { href: "/learn", label: "nav_learn" as const } : null
   const { language, setLanguage, t } = useLanguage()
@@ -196,6 +197,13 @@ export function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+          {/* what we do for companies, beside what we make (Niko, 2026-12-28) */}
+          <Link
+            href="/services"
+            {...navLink(onServices)}
+          >
+            {t("nav_services")}
+          </Link>
           {sections.team && (
             <Link
               href="/#team"
@@ -310,6 +318,13 @@ export function Navbar() {
                 </div>
               </div>
             )}
+            <Link
+              href="/services"
+              className={`py-3 text-base font-medium transition-colors ${onServices ? "text-primary" : "hover:text-primary"}`}
+              onClick={closeMenu}
+            >
+              {t("nav_services")}
+            </Link>
             {sections.team && (
               <Link
                 href="/#team"

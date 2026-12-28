@@ -87,12 +87,23 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
 
 ## Client work
 
-We still build for clients, in three areas: iOS and Android apps with a web
-admin panel; AI integration (agents, chatbots on LINE, WhatsApp and Telegram,
-real-time voice) into existing systems; and visibility in AI search (pages
-rewritten so ChatGPT and Gemini name the client in answers). Clients own the
-product and source code. Engagements are fixed scope, a monthly retainer, or
-hourly support.
+We also work for companies. The page is
+[tecxmate.com/services](https://www.tecxmate.com/services), with four services:
+
+1. **Forward deployed engineers (前線部署工程師)** — our engineers work with the
+   client's team, choose one process to start with, build the tool there, then
+   train the staff and hand it over.
+2. **AI integration (企業 AI 導入)** — AI agents, chatbots on LINE, WhatsApp and
+   Telegram, answers from the company's own documents, and real-time voice, put
+   into the systems the company already uses. It can run on the company's own servers.
+3. **System integration (系統整合)** — connecting ERP, CRM, accounting, websites
+   and spreadsheets through APIs, so data is typed once.
+4. **Custom projects (客製化系統開發)** — iOS and Android apps with a web admin
+   panel, data analysis and dashboards, and visibility in AI search (pages
+   rewritten so ChatGPT and Gemini name the client in answers).
+
+Clients own the product and source code. Engagements are fixed scope, a monthly
+retainer, or hourly support. Do not name clients or other integrators.
 
 ## Pricing
 
