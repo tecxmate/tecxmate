@@ -4,8 +4,9 @@ Photos from Pexels, used under the Pexels licence (free to use, commercial use a
 
 | Image | Pexels page |
 | --- | --- |
-| meeting | https://www.pexels.com/photo/8101929/ |
+| team-meeting | https://www.pexels.com/photo/8101931/ |
+| on-premises-ai | https://www.pexels.com/photo/4508751/ |
 | forward-deployed | https://www.pexels.com/photo/8101917/ |
-| ai-integration | https://www.pexels.com/photo/4350074/ |
+| ai-workflow | https://www.pexels.com/photo/4350074/ |
 | system-integration | https://www.pexels.com/photo/4484154/ |
 | custom-projects | https://www.pexels.com/photo/8101913/ |

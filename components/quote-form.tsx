@@ -58,18 +58,18 @@ const COPY: Record<Locale, Copy> = {
 
 const SERVICES: Record<Locale, [string, string][]> = {
   en: [
-    ["forward-deployed", "Forward deployed engineers"], ["ai-integration", "AI integration"],
-    ["system-integration", "System integration"], ["custom-projects", "Custom projects"],
-    ["ai-agents", "AI agents, chatbots and knowledge"], ["apps", "iOS & Android apps"],
+    ["system-integration", "System integration"], ["on-premises-ai", "On-premises AI"],
+    ["forward-deployed", "Forward deployed engineers"], ["custom-projects", "Custom software development"],
+    ["ai-workflow", "AI workflow setup and training"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"],
     ["voicetecx", "VoiceTecx (voice and AI for Mac and Windows)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["robotecx", "RoboTecx (robotics lessons and simulation)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
     ["not-sure", "Not sure yet — help me work it out"],
   ],
   zh: [
-    ["forward-deployed", "前線部署工程師"], ["ai-integration", "企業 AI 導入"],
-    ["system-integration", "系統整合"], ["custom-projects", "客製化系統開發"],
-    ["ai-agents", "AI 代理、聊天機器人與知識庫"], ["apps", "iOS 與 Android 應用程式"],
+    ["system-integration", "系統整合"], ["on-premises-ai", "地端 AI 導入"],
+    ["forward-deployed", "前線部署工程師"], ["custom-projects", "客製化系統開發"],
+    ["ai-workflow", "AI 工作流程設定與教育訓練"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"],
     ["voicetecx", "VoiceTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["robotecx", "RoboTecx（機器人課程與模擬）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],

@@ -41,6 +41,9 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **Length:** about 350 to 550 English words. Short paragraphs, two to four sentences each.
 - **Chinese is written natively**, in Traditional characters and Taiwan usage (臺灣, 程式, 資料, 專案), with
   full-width punctuation and 「」 for quotes. Same facts and structure as the English, not a word-for-word translation.
+- **One language at a time** (Niko, 2026-12-29). An English post has no Chinese characters anywhere: headline, deck, body,
+  tables, captions or images. Write the English word (quotation, item number, business tax, uniform invoice). The Chinese
+  version keeps the Chinese term, and uses English only for product names and common abbreviations (AI, Excel, ERP, PDF).
 - Technical posts (how a system works, benchmarks) follow Niko's academic order instead, as the style guide
   describes.
 

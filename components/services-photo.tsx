@@ -48,8 +48,8 @@ const LIST = {
   en: ["Staff interviewed", "First process chosen", "Built and tried together", "Handed to your team"],
 }
 const WORDS = {
-  zh: { ask: "請問今天營業到幾點？", answer: "今天營業到晚上九點，需要幫您訂位嗎？", scan: "掃描入庫", drums: "24 桶", erp: "ERP 庫存", report: "庫存報表", done: "已更新", app: "現場檢查", photo: "照片 3 張", sent: "已送出給主管" },
-  en: { ask: "How late are you open today?", answer: "Until nine tonight. Shall I book a table for you?", scan: "Goods scanned in", drums: "24 drums", erp: "ERP stock", report: "Stock report", done: "Updated", app: "Site check", photo: "3 photos", sent: "Sent to the manager" },
+  zh: { ask: "A 供應商的付款條件是什麼？", answer: "月結 60 天。", source: "供應商合約.pdf", form: "表單回覆", rows: "已寫入試算表", weekly: "每週報表", drive: "已存到雲端硬碟", scan: "掃描入庫", drums: "24 桶", erp: "ERP 庫存", report: "庫存報表", done: "已更新", app: "現場檢查", photo: "照片 3 張", sent: "已送出給主管" },
+  en: { ask: "What are supplier A's payment terms?", answer: "60 days after month end.", source: "Supplier contract.pdf", form: "Form entry", rows: "In Sheets", weekly: "Weekly report", drive: "In Drive", scan: "Goods scanned in", drums: "24 drums", erp: "ERP stock", report: "Stock report", done: "Updated", app: "Site check", photo: "3 photos", sent: "Sent to the manager" },
 }
 
 /** What the card on each photo shows. An example of the tool, not a customer's screen. */
@@ -57,11 +57,18 @@ export function ServiceCard({ id, lang }: { id: Service["id"]; lang: Lang }) {
   const w = WORDS[lang]
   if (id === "forward-deployed")
     return <div className="space-y-2.5">{LIST[lang].map((x, i) => <Line key={x} n={i} className="flex items-center gap-2.5 font-medium"><Tick />{x}</Line>)}</div>
-  if (id === "ai-integration")
+  if (id === "on-premises-ai")
     return (
       <div className="space-y-2.5">
         <Line n={0} className="mr-8 rounded-lg bg-[#ebebee] px-3 py-2">{w.ask}</Line>
-        <Line n={1.6} className="ml-8 rounded-lg bg-[#8c52ff] px-3 py-2 text-white">{w.answer}</Line>
+        <Line n={1.6} className="ml-8 rounded-lg bg-[#8c52ff] px-3 py-2 text-white">{w.answer}<span className="mt-1 block text-[13px] text-white/85">{w.source}</span></Line>
+      </div>
+    )
+  if (id === "ai-workflow")
+    return (
+      <div className="space-y-2.5">
+        <Line n={0} className="flex items-center justify-between gap-3"><span className="text-[#5f5e6b]">{w.form}</span><span className="flex items-center gap-2 font-semibold">{w.rows}<Tick /></span></Line>
+        <Line n={1} className="flex items-center justify-between gap-3"><span className="text-[#5f5e6b]">{w.weekly}</span><span className="flex items-center gap-2 font-semibold">{w.drive}<Tick /></span></Line>
       </div>
     )
   if (id === "system-integration")

@@ -57,5 +57,22 @@ for (const l of lessons) {
 if (waiting.length) console.log(`in the Learn menu, not written yet: ${waiting.join(", ")}`)
 if (problems.length) { console.error(`Learn:\n  ${problems.join("\n  ")}`); process.exitCode = 1 }
 
+// News: an English post has no Chinese characters (Niko, 2026-12-28). Everything outside the "zh" object is English,
+// and every sample file a post offers must exist.
+const han = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g
+const english = (value, path, out) => {
+  if (typeof value === "string") { for (const m of value.match(han) ?? []) out.push(`${path}: ${m}`) }
+  else if (value && typeof value === "object")
+    for (const [k, v] of Object.entries(value)) if (k !== "zh") english(v, `${path}.${k}`, out)
+}
+const news = []
+for (const n of (await readdir(`${root}content/news`)).filter((n) => n.endsWith(".json"))) {
+  const post = await read(`content/news/${n}`)
+  english(post, n.replace(/\.json$/, ""), news)
+  for (const file of new Set(JSON.stringify(post).match(/\/learn\/samples\/[\w.%-]+/g) ?? []))
+    if (!samples.has(file.split("/").pop())) news.push(`${n}: offers ${file}, which is not in public/learn/samples`)
+}
+if (news.length) { console.error(`News, Chinese in an English field or a missing sample:\n  ${news.slice(0, 40).join("\n  ")}`); process.exitCode = 1 }
+
 if (missing.size) { console.error(`No field in public/cms/config.js for:\n  ${[...missing].join("\n  ")}`); process.exit(1) }
 console.log(`every key in ${files} content files has a field`)
