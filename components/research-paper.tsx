@@ -61,12 +61,14 @@ export function PaperPage({ paper, lead, graphicalAbstract, sections, product }:
           {/* A title and one sentence, not five sizes of text (Niko, 2026-12-28). */}
           <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl [text-wrap:balance]">
             <span className="flex items-center justify-center gap-[0.35em] whitespace-nowrap max-sm:text-[2rem]">
-              {/* The model's own mark, as in the announcement (Niko, 2026-12-28). It is white, so it stands on the brand purple. */}
+              {/* The model's own mark, on its own: no app-icon tile behind it (Niko, 2026-12-28). The file is white, so it is
+                  used as a mask and takes the brand purple. The file has empty edges, hence the negative margins. */}
               {paper.mark && (
-                <span className="inline-flex h-[1.35em] w-[1.35em] shrink-0 items-center justify-center rounded-[0.3em] bg-[#7c3aed]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={paper.mark} alt="" width={64} height={64} className="h-[1.1em] w-[1.1em]" />
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="-mx-[0.24em] inline-block h-[1.5em] w-[1.5em] shrink-0 bg-[#7c3aed] dark:bg-[#a67cff]"
+                  style={{ mask: `url(${paper.mark}) center / contain no-repeat`, WebkitMask: `url(${paper.mark}) center / contain no-repeat` }}
+                />
               )}
               {paper.name}
             </span>
