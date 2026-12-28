@@ -14,7 +14,7 @@ export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
  * asks for pricing, terms, refund and privacy pages linked from the product, and a support email and phone number).
  */
 export function VoiceTecxFooterLinks() {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
     ["/products/voicetecx/support", "vtf_support"],
     ["/products/voicetecx#specs", "vtf_specs"],
@@ -49,8 +49,6 @@ export function VoiceTecxFooterLinks() {
             </a>
           ))}
         </div>
-        {/* Until the renamed build is out (planned 12 January 2027). */}
-        <p className="text-muted-foreground">{language === "zh" ? "下次更新之前，App 仍顯示舊名 SkyTecx。" : "The app shows its earlier name, SkyTecx, until the next update."}</p>
       </div>
     </nav>
   )
