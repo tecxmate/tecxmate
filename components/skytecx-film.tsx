@@ -7,10 +7,13 @@ import { END, SKIES, STILL_AT, makeFlat, makePhoto, pickSky, type SkyColour, typ
 import { SkyStage, type SkyScene } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
+/** Stops the scene that is playing now. Only one plays at a time, so a phone never draws two (Niko, 2026-12-28). */
+let stopPlaying: (() => void) | null = null
+
 /**
  * The app in action, in a photo of someone using it (Niko, 2026-12-26: "make each pic animate skytecx in action", "i
- * prefer apple white", "no cat ear anymore, just face and custom colours"). It plays only while it is on screen and has
- * a pause button; with reduced motion it stands still at the moment the words are written.
+ * prefer apple white", "no cat ear anymore, just face and custom colours"). It plays when it reaches the middle of
+ * the screen, until it is out of sight or the next one starts, and has a pause button; with reduced motion it stands still at the moment the words are written.
  */
 function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: string }) {
   const { language } = useLanguage()
@@ -36,13 +39,17 @@ function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: st
     }
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { film.load(); near.disconnect() } }, { rootMargin: "600px" })
     near.observe(el)
-    const io = new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(raf)
-      last = 0
-      if (e.isIntersecting && !calm) raf = requestAnimationFrame(tick)
-    }, { threshold: 0.5 })
-    io.observe(el)
-    return () => { cancelAnimationFrame(raf); near.disconnect(); io.disconnect(); film.dispose() }
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; last = 0; if (stopPlaying === stop) stopPlaying = null }
+    const middle = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || calm || raf) return
+      stopPlaying?.()
+      stopPlaying = stop
+      raf = requestAnimationFrame(tick)
+    }, { rootMargin: "-40% 0px -40% 0px" })
+    middle.observe(el)
+    const sight = new IntersectionObserver(([e]) => { if (!e.isIntersecting) stop() })
+    sight.observe(el)
+    return () => { stop(); near.disconnect(); middle.disconnect(); sight.disconnect(); film.dispose() }
   }, [scene, zh])
 
   return (
