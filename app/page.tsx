@@ -1,3 +1,4 @@
+import { WORLD_LANGS } from "@/lib/world-langs"
 import { siteUrl } from "@/lib/site-url"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -134,17 +135,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: generateCountryKeywords(seo.keywords),
     alternates: {
       canonical: baseUrl,
-      languages: {
-        'en': baseUrl,
-        'en-TW': baseUrl,
-        'en-VN': baseUrl,
-        'en-CN': baseUrl,
-        // Note: Language routes don't exist yet - pointing to English for now
-        'zh': baseUrl, // Will be `${baseUrl}/zh` when route exists
-        'zh-TW': baseUrl,
-        'zh-CN': baseUrl,
-        'x-default': baseUrl,
-      },
+      languages: { en: baseUrl, "x-default": baseUrl, ...Object.fromEntries(WORLD_LANGS.map((l) => [l, `${siteUrl()}/${l}`])) },
     },
     openGraph: {
       title: HOME_TITLE,

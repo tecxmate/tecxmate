@@ -1,0 +1,256 @@
+/**
+ * One page about TECXMATE in each of these languages (Niko, 2026-12-28): only what matters to a reader there, so no
+ * VoiceTecx, whose voice models are made for Taiwan Mandarin and English. English and Chinese keep the whole site.
+ *
+ * Low upkeep on purpose (Niko, 2026-12-28): one page a language, all in this file, core services and products only.
+ * Change it when a fact here changes (a product's status, the services, the company); other site changes leave it alone.
+ *
+ * Manner: Japanese in polite business style (です・ます with いたします, 貴社, 弊社), modest, no slogans. German with Sie,
+ * French with vous, Italian with the company as voi, Swedish plain with ni, Arabic formal
+ * and right to left. Every fact is one the English site states.
+ * The words were written with AI: a native reader should check each page before it is published.
+ */
+import type { WorldLang } from "@/lib/world-langs"
+
+export const WORLD_LOCALE: Record<WorldLang, string> = { ja: "ja_JP", de: "de_DE", fr: "fr_FR", it: "it_IT", sv: "sv_SE", ar: "ar_AE" }
+
+export type WorldPage = {
+  title: string
+  description: string
+  menu: { services: string; products: string; company: string }
+  h1: string
+  lead: string
+  call: string
+  mail: string
+  servicesTitle: string
+  services: { name: string; text: string }[]
+  productsTitle: string
+  productsLead: string
+  voltecx: { line: string; text: string; status: string }
+  coretecx: { line: string; text: string; status: string }
+  bizmap: { line: string; text: string; status: string }
+  more: string
+  processTitle: string
+  process: { name: string; text: string }[]
+  companyTitle: string
+  company: [string, string][]
+  contactTitle: string
+  contactText: string
+  photo: string
+  otherLanguages: string
+}
+
+const LEGAL = "TECXMATE COMPANY LIMITED"
+
+export const WORLD: Record<WorldLang, WorldPage> = {
+  ja: {
+    title: "AI導入支援・システム開発",
+    description: "TECXMATEは、企業さまのAI導入、システム連携、業務システムの開発をお手伝いしております。パワーエレクトロニクス向けシミュレーター「Voltecx」なども開発しております。",
+    menu: { services: "サービス", products: "製品", company: "会社概要" },
+    h1: "AI導入支援とシステム開発",
+    lead: "TECXMATEは、AIを活用した製品を開発するとともに、企業さまのAI導入やシステム連携をお手伝いしております。日々の業務でお困りのことがございましたら、どうぞお聞かせください。",
+    call: "無料相談を予約する",
+    mail: "メールで問い合わせる",
+    servicesTitle: "サービス",
+    services: [
+      { name: "導入支援エンジニア（FDE）", text: "弊社のエンジニアが貴社のご担当者さまと一緒に現在の業務を確認し、実際の業務の中でお使いいただける形に仕上げます。運用のご説明と引き継ぎまで対応いたします。" },
+      { name: "AI導入", text: "現在お使いのシステムにAIを組み込みます。お問い合わせへの自動応答、社内文書の検索、定型業務の補助などに対応しております。" },
+      { name: "システム連携", text: "ERP、CRM、会計システム、ウェブサイトなどをAPIでつなぎ、同じデータを何度も入力する手間を減らします。" },
+      { name: "受託開発", text: "iOS・Androidアプリ、管理画面、データ分析用の画面など、ご要望に合わせて設計・開発いたします。成果物とソースコードの権利は貴社に帰属します。" },
+    ],
+    productsTitle: "製品",
+    productsLead: "自社で開発している製品をご紹介いたします。",
+    voltecx: { line: "パワーエレクトロニクスと基板のシミュレーター", text: "電源回路を設計される技術者の方に向けた回路シミュレーターです。デスクトップとブラウザの両方で動作し、AIによる設計補助を備えております。画面の表示は英語と中国語です。", status: "開発中" },
+    coretecx: { line: "自社サーバーで動く企業向けAI", text: "社内のサーバー上で、インターネットに接続せずに動作するAI基盤です。データを社外に出すことなくお使いいただけます。", status: "試験導入にご協力いただける企業さまを募集しております" },
+    bizmap: { line: "台湾企業マップ", text: "台湾で登記されている約170万件の事業者を収録した地図です。台湾への進出や、お取引先の調査にお役立ていただけます。画面の表示は中国語と英語です。", status: "無料で公開中" },
+    more: "詳細を見る（英語）",
+    processTitle: "ご相談から運用まで",
+    process: [
+      { name: "ご相談", text: "まずは30分ほどお話を伺います。費用はかかりません。" },
+      { name: "お見積もり", text: "開発する内容、費用、納期を書面でご提示いたします。" },
+      { name: "開発・試用", text: "早い段階でお試しいただき、ご意見をもとに調整いたします。" },
+      { name: "運用開始", text: "使い方をご説明し、引き継ぎを行います。その後の保守も承ります。" },
+    ],
+    companyTitle: "会社概要",
+    company: [["会社名", LEGAL], ["本社所在地", "ベトナム・ホーチミン市"], ["事業地域", "台湾、アメリカ、ベトナム"], ["事業内容", "AI製品の開発、AI導入支援、システム連携、受託開発"], ["台湾代表", "Nikolas Doan（段皇方）"]],
+    contactTitle: "お問い合わせ",
+    contactText: "日本語でお問い合わせいただけます。ご返信は英語、または翻訳を用いた日本語となりますことを、あらかじめご了承ください。",
+    photo: "会議室で握手を交わす同僚たち",
+    otherLanguages: "言語",
+  },
+  de: {
+    title: "KI-Integration und Softwareentwicklung",
+    description: "TECXMATE unterstützt Unternehmen bei KI-Integration, Systemintegration und individueller Software und entwickelt eigene Produkte, darunter Voltecx, einen Simulator für Leistungselektronik.",
+    menu: { services: "Leistungen", products: "Produkte", company: "Unternehmen" },
+    h1: "KI-Integration und Softwareentwicklung",
+    lead: "TECXMATE entwickelt eigene KI-Produkte und hilft Unternehmen, KI in ihre bestehenden Systeme einzubinden. Am Anfang steht eine Aufgabe, die Ihre Mitarbeitenden jeden Tag erledigen.",
+    call: "Kostenloses Erstgespräch vereinbaren",
+    mail: "E-Mail schreiben",
+    servicesTitle: "Leistungen",
+    services: [
+      { name: "Forward Deployed Engineers", text: "Unsere Ingenieure arbeiten mit Ihrem Team zusammen, lernen die heutigen Abläufe kennen und entwickeln das Werkzeug dort, wo es genutzt wird. Einweisung und Übergabe gehören dazu." },
+      { name: "KI-Integration", text: "Wir binden KI in die Systeme ein, die Sie bereits nutzen: Chatbots für Kundenanfragen, Suche in internen Dokumenten und Unterstützung bei wiederkehrenden Aufgaben." },
+      { name: "Systemintegration", text: "Wir verbinden ERP, CRM, Buchhaltung und Website über Schnittstellen, damit Daten nur einmal erfasst werden müssen." },
+      { name: "Individuelle Software", text: "Apps für iOS und Android, Verwaltungsoberflächen und Datenauswertungen nach Ihren Anforderungen. Produkt und Quellcode gehören Ihnen." },
+    ],
+    productsTitle: "Produkte",
+    productsLead: "Eine Auswahl aus unserer eigenen Entwicklung.",
+    voltecx: { line: "Simulator für Leistungselektronik und Leiterplatten", text: "Ein Schaltungssimulator für Ingenieurinnen und Ingenieure, die Stromrichter entwickeln. Er läuft auf dem Desktop und im Browser und enthält eine KI-Hilfe für den Entwurf. Die Oberfläche ist auf Englisch und Chinesisch verfügbar.", status: "In Entwicklung" },
+    coretecx: { line: "KI für Unternehmen auf eigenen Servern", text: "Eine KI-Infrastruktur, die ohne Internetverbindung auf Ihren eigenen Servern läuft. Ihre Daten bleiben im Unternehmen.", status: "Wir suchen erste Pilotunternehmen" },
+    bizmap: { line: "Unternehmenskarte für Taiwan", text: "Eine Karte mit rund 1,7 Millionen in Taiwan registrierten Betrieben. Sie hilft beim Markteintritt und bei der Suche nach Geschäftspartnern. Die Oberfläche ist auf Chinesisch und Englisch verfügbar.", status: "Kostenlos verfügbar" },
+    more: "Mehr erfahren (Englisch)",
+    processTitle: "Zusammenarbeit",
+    process: [
+      { name: "Erstgespräch", text: "30 Minuten, kostenlos. Sie beschreiben die Aufgabe, wir sagen Ihnen, ob wir helfen können." },
+      { name: "Angebot", text: "Sie erhalten Umfang, Kosten und Termin schriftlich." },
+      { name: "Entwicklung und Test", text: "Ihr Team testet früh, und wir passen die Lösung nach den Rückmeldungen an." },
+      { name: "Einführung und Betreuung", text: "Wir weisen Ihr Team ein, übergeben die Lösung und betreuen sie auf Wunsch weiter." },
+    ],
+    companyTitle: "Unternehmen",
+    company: [["Firma", LEGAL], ["Hauptsitz", "Ho-Chi-Minh-Stadt, Vietnam"], ["Tätig in", "Taiwan, USA und Vietnam"], ["Tätigkeit", "KI-Produkte, KI-Integration, Systemintegration, individuelle Software"], ["Vertretung in Taiwan", "Nikolas Doan"]],
+    contactTitle: "Kontakt",
+    contactText: "Sie können uns gern auf Deutsch schreiben. Wir antworten auf Englisch oder mit einer Übersetzung ins Deutsche.",
+    photo: "Kolleginnen und Kollegen reichen sich am Besprechungstisch die Hand",
+    otherLanguages: "Sprachen",
+  },
+  fr: {
+    title: "Intégration de l’IA et développement logiciel",
+    description: "TECXMATE accompagne les entreprises dans l’intégration de l’IA, l’intégration de systèmes et le développement sur mesure, et conçoit ses propres produits, dont Voltecx, un simulateur d’électronique de puissance.",
+    menu: { services: "Services", products: "Produits", company: "Entreprise" },
+    h1: "Intégration de l’IA et développement logiciel",
+    lead: "TECXMATE conçoit ses propres produits d’IA et aide les entreprises à intégrer l’IA à leurs systèmes existants. Nous commençons par une tâche que vos équipes accomplissent chaque jour.",
+    call: "Réserver un premier entretien gratuit",
+    mail: "Nous écrire",
+    servicesTitle: "Services",
+    services: [
+      { name: "Ingénieurs intégrés à votre équipe", text: "Nos ingénieurs travaillent avec votre équipe, étudient les méthodes actuelles et développent l’outil là où il sera utilisé. La formation et le transfert sont compris." },
+      { name: "Intégration de l’IA", text: "Nous ajoutons l’IA aux systèmes que vous utilisez déjà : réponses aux demandes des clients, recherche dans les documents internes, aide aux tâches répétitives." },
+      { name: "Intégration de systèmes", text: "Nous relions ERP, CRM, comptabilité et site web par des API, afin que chaque donnée ne soit saisie qu’une seule fois." },
+      { name: "Développement sur mesure", text: "Applications iOS et Android, interfaces d’administration et tableaux de bord selon vos besoins. Le produit et le code source vous appartiennent." },
+    ],
+    productsTitle: "Produits",
+    productsLead: "Une sélection de ce que nous développons.",
+    voltecx: { line: "Simulateur d’électronique de puissance et de circuits imprimés", text: "Un simulateur de circuits destiné aux ingénieurs qui conçoivent des convertisseurs. Il fonctionne sur ordinateur et dans le navigateur, avec une aide à la conception par IA. L’interface est en anglais et en chinois.", status: "En développement" },
+    coretecx: { line: "L’IA d’entreprise sur vos propres serveurs", text: "Une infrastructure d’IA qui fonctionne sans connexion à Internet, sur vos propres serveurs. Vos données restent dans l’entreprise.", status: "Nous recherchons de premières entreprises pilotes" },
+    bizmap: { line: "Carte des entreprises de Taïwan", text: "Une carte d’environ 1,7 million d’établissements enregistrés à Taïwan, utile pour étudier le marché ou rechercher des partenaires. L’interface est en chinois et en anglais.", status: "Accès gratuit" },
+    more: "En savoir plus (en anglais)",
+    processTitle: "Déroulement d’un projet",
+    process: [
+      { name: "Premier entretien", text: "30 minutes, sans frais. Vous décrivez la tâche et nous vous disons si nous pouvons vous aider." },
+      { name: "Devis", text: "Vous recevez par écrit le périmètre, le coût et le calendrier." },
+      { name: "Développement et essais", text: "Votre équipe essaie l’outil très tôt et nous l’ajustons d’après ses remarques." },
+      { name: "Mise en service et suivi", text: "Nous formons votre équipe, vous remettons la solution et en assurons le suivi si vous le souhaitez." },
+    ],
+    companyTitle: "Entreprise",
+    company: [["Raison sociale", LEGAL], ["Siège", "Hô Chi Minh-Ville, Vietnam"], ["Pays d’activité", "Taïwan, États-Unis et Vietnam"], ["Activité", "Produits d’IA, intégration de l’IA, intégration de systèmes, développement sur mesure"], ["Représentant à Taïwan", "Nikolas Doan"]],
+    contactTitle: "Contact",
+    contactText: "Vous pouvez nous écrire en français. Nous vous répondrons en anglais ou à l’aide d’une traduction en français.",
+    photo: "Des collègues se serrent la main autour d’une table de réunion",
+    otherLanguages: "Langues",
+  },
+  it: {
+    title: "Integrazione dell’IA e sviluppo software",
+    description: "TECXMATE affianca le aziende nell’integrazione dell’IA, nell’integrazione dei sistemi e nello sviluppo su misura, e realizza prodotti propri, tra cui Voltecx, un simulatore per l’elettronica di potenza.",
+    menu: { services: "Servizi", products: "Prodotti", company: "Azienda" },
+    h1: "Integrazione dell’IA e sviluppo software",
+    lead: "TECXMATE sviluppa prodotti di IA propri e aiuta le aziende a integrare l’IA nei sistemi che già utilizzano. Si parte da un’attività che i vostri collaboratori svolgono ogni giorno.",
+    call: "Prenotate un primo colloquio gratuito",
+    mail: "Scriveteci",
+    servicesTitle: "Servizi",
+    services: [
+      { name: "Ingegneri al fianco del vostro team", text: "I nostri ingegneri lavorano con il vostro team, studiano i processi attuali e sviluppano lo strumento dove verrà utilizzato. Formazione e consegna sono comprese." },
+      { name: "Integrazione dell’IA", text: "Inseriamo l’IA nei sistemi che già usate: risposte alle richieste dei clienti, ricerca nei documenti interni, supporto alle attività ripetitive." },
+      { name: "Integrazione dei sistemi", text: "Colleghiamo ERP, CRM, contabilità e sito web tramite API, così ogni dato si inserisce una sola volta." },
+      { name: "Sviluppo su misura", text: "App per iOS e Android, pannelli di gestione e analisi dei dati secondo le vostre esigenze. Il prodotto e il codice sorgente sono vostri." },
+    ],
+    productsTitle: "Prodotti",
+    productsLead: "Una selezione dei prodotti che sviluppiamo.",
+    voltecx: { line: "Simulatore per elettronica di potenza e circuiti stampati", text: "Un simulatore di circuiti per i progettisti di convertitori di potenza. Funziona su desktop e nel browser e comprende un aiuto alla progettazione basato sull’IA. L’interfaccia è in inglese e cinese.", status: "In sviluppo" },
+    coretecx: { line: "L’IA aziendale sui vostri server", text: "Un’infrastruttura di IA che funziona senza connessione a Internet, sui vostri server. I dati restano in azienda.", status: "Cerchiamo le prime aziende pilota" },
+    bizmap: { line: "Mappa delle imprese di Taiwan", text: "Una mappa di circa 1,7 milioni di attività registrate a Taiwan, utile per studiare il mercato o cercare partner. L’interfaccia è in cinese e inglese.", status: "Disponibile gratuitamente" },
+    more: "Per saperne di più (in inglese)",
+    processTitle: "Come lavoriamo",
+    process: [
+      { name: "Primo colloquio", text: "30 minuti, gratuito. Ci descrivete l’attività e vi diciamo se possiamo aiutarvi." },
+      { name: "Preventivo", text: "Ricevete per iscritto contenuti, costi e tempi." },
+      { name: "Sviluppo e prove", text: "Il vostro team prova presto lo strumento e noi lo adattiamo in base ai commenti." },
+      { name: "Avvio e assistenza", text: "Formiamo il vostro team, consegniamo la soluzione e, se lo desiderate, continuiamo a seguirla." },
+    ],
+    companyTitle: "Azienda",
+    company: [["Ragione sociale", LEGAL], ["Sede", "Ho Chi Minh, Vietnam"], ["Paesi in cui operiamo", "Taiwan, Stati Uniti e Vietnam"], ["Attività", "Prodotti di IA, integrazione dell’IA, integrazione dei sistemi, sviluppo su misura"], ["Rappresentante a Taiwan", "Nikolas Doan"]],
+    contactTitle: "Contatti",
+    contactText: "Potete scriverci in italiano. Vi risponderemo in inglese o con una traduzione in italiano.",
+    photo: "Colleghi si stringono la mano al tavolo di una riunione",
+    otherLanguages: "Lingue",
+  },
+  sv: {
+    title: "AI-integration och mjukvaruutveckling",
+    description: "TECXMATE hjälper företag med AI-integration, systemintegration och skräddarsydd mjukvara, och utvecklar egna produkter, bland annat Voltecx, en simulator för kraftelektronik.",
+    menu: { services: "Tjänster", products: "Produkter", company: "Om företaget" },
+    h1: "AI-integration och mjukvaruutveckling",
+    lead: "TECXMATE utvecklar egna AI-produkter och hjälper företag att koppla in AI i de system de redan har. Vi börjar med en uppgift som era medarbetare gör varje dag.",
+    call: "Boka ett kostnadsfritt första samtal",
+    mail: "Skicka e-post",
+    servicesTitle: "Tjänster",
+    services: [
+      { name: "Ingenjörer som arbetar med ert team", text: "Våra ingenjörer arbetar tillsammans med ert team, lär sig hur arbetet görs i dag och bygger verktyget där det ska användas. Utbildning och överlämning ingår." },
+      { name: "AI-integration", text: "Vi kopplar in AI i system ni redan använder: svar på kundfrågor, sökning i interna dokument och hjälp med återkommande uppgifter." },
+      { name: "Systemintegration", text: "Vi kopplar ihop affärssystem, CRM, bokföring och webbplats via API:er, så att uppgifter bara behöver matas in en gång." },
+      { name: "Skräddarsydd mjukvara", text: "Appar för iOS och Android, administrationsgränssnitt och dataanalys efter era behov. Produkten och källkoden tillhör er." },
+    ],
+    productsTitle: "Produkter",
+    productsLead: "Ett urval av det vi utvecklar.",
+    voltecx: { line: "Simulator för kraftelektronik och kretskort", text: "En kretssimulator för ingenjörer som konstruerar kraftomvandlare. Den fungerar på datorn och i webbläsaren och har inbyggd AI-hjälp för konstruktionen. Gränssnittet finns på engelska och kinesiska.", status: "Under utveckling" },
+    coretecx: { line: "AI för företag på egna servrar", text: "En AI-infrastruktur som körs på era egna servrar utan internetanslutning. Era data stannar inom företaget.", status: "Vi söker de första pilotföretagen" },
+    bizmap: { line: "Företagskarta över Taiwan", text: "En karta över cirka 1,7 miljoner registrerade verksamheter i Taiwan, till hjälp när ni undersöker marknaden eller söker samarbetspartner. Gränssnittet finns på kinesiska och engelska.", status: "Gratis att använda" },
+    more: "Läs mer (på engelska)",
+    processTitle: "Så arbetar vi",
+    process: [
+      { name: "Första samtalet", text: "30 minuter, kostnadsfritt. Ni beskriver uppgiften och vi säger om vi kan hjälpa till." },
+      { name: "Offert", text: "Ni får omfattning, kostnad och tidplan skriftligt." },
+      { name: "Utveckling och test", text: "Ert team provar tidigt och vi justerar efter synpunkterna." },
+      { name: "Driftsättning och stöd", text: "Vi utbildar ert team, lämnar över lösningen och fortsätter gärna med underhållet." },
+    ],
+    companyTitle: "Om företaget",
+    company: [["Företagsnamn", LEGAL], ["Huvudkontor", "Ho Chi Minh-staden, Vietnam"], ["Verksamma i", "Taiwan, USA och Vietnam"], ["Verksamhet", "AI-produkter, AI-integration, systemintegration, skräddarsydd mjukvara"], ["Representant i Taiwan", "Nikolas Doan"]],
+    contactTitle: "Kontakt",
+    contactText: "Ni får gärna skriva på svenska. Vi svarar på engelska eller med en översättning till svenska.",
+    photo: "Kollegor skakar hand vid ett mötesbord",
+    otherLanguages: "Språk",
+  },
+  ar: {
+    title: "دمج الذكاء الاصطناعي وتطوير الأنظمة",
+    description: "تساعد TECXMATE الشركات على دمج الذكاء الاصطناعي وربط الأنظمة وتطوير البرمجيات حسب الطلب، وتطوّر منتجاتها الخاصة، ومنها Voltecx لمحاكاة إلكترونيات القدرة.",
+    menu: { services: "الخدمات", products: "المنتجات", company: "عن الشركة" },
+    h1: "دمج الذكاء الاصطناعي وتطوير الأنظمة",
+    lead: "تطوّر TECXMATE منتجاتها الخاصة في الذكاء الاصطناعي، وتساعد الشركات على إضافته إلى الأنظمة التي تستخدمها حاليًا. نبدأ بمهمة واحدة ينجزها موظفوكم كل يوم.",
+    call: "احجزوا استشارة أولى مجانية",
+    mail: "راسلونا بالبريد الإلكتروني",
+    servicesTitle: "الخدمات",
+    services: [
+      { name: "مهندسون يعملون مع فريقكم", text: "يعمل مهندسونا مع فريقكم، ويتعرّفون على طريقة العمل الحالية، ثم يطوّرون الأداة في المكان الذي ستُستخدم فيه. ويشمل ذلك التدريب والتسليم." },
+      { name: "دمج الذكاء الاصطناعي", text: "نضيف الذكاء الاصطناعي إلى الأنظمة التي تستخدمونها: الرد على استفسارات العملاء، والبحث في مستندات الشركة، والمساعدة في المهام المتكررة." },
+      { name: "ربط الأنظمة", text: "نربط أنظمة تخطيط الموارد (ERP) وإدارة العملاء (CRM) والمحاسبة والموقع الإلكتروني عبر واجهات برمجية (API)، لتُدخَل البيانات مرة واحدة فقط." },
+      { name: "التطوير حسب الطلب", text: "تطبيقات iOS وAndroid ولوحات إدارة وتحليل بيانات وفق احتياجاتكم. المنتج وشيفرته المصدرية ملك لكم." },
+    ],
+    productsTitle: "المنتجات",
+    productsLead: "مجموعة مختارة من المنتجات التي نطوّرها.",
+    voltecx: { line: "محاكاة إلكترونيات القدرة ولوحات الدارات المطبوعة", text: "برنامج لمحاكاة الدارات موجّه إلى المهندسين الذين يصممون محوّلات القدرة. يعمل على الحاسوب وفي المتصفح، ويتضمن مساعدة في التصميم بالذكاء الاصطناعي. الواجهة متاحة بالإنجليزية والصينية.", status: "قيد التطوير" },
+    coretecx: { line: "ذكاء اصطناعي للشركات على خوادمها الخاصة", text: "بنية ذكاء اصطناعي تعمل على خوادمكم دون اتصال بالإنترنت، فتبقى بياناتكم داخل الشركة.", status: "نبحث عن أولى الشركات الراغبة في التجربة" },
+    bizmap: { line: "خريطة الشركات في تايوان", text: "خريطة تضم نحو 1.7 مليون منشأة مسجلة في تايوان، تفيد في دراسة السوق والبحث عن شركاء. الواجهة متاحة بالصينية والإنجليزية.", status: "متاحة مجانًا" },
+    more: "لمعرفة المزيد (بالإنجليزية)",
+    processTitle: "طريقة العمل",
+    process: [
+      { name: "الاستشارة الأولى", text: "30 دقيقة مجانًا. تشرحون المهمة، ونوضح لكم إن كان بإمكاننا المساعدة." },
+      { name: "عرض السعر", text: "تستلمون نطاق العمل والتكلفة والموعد كتابةً." },
+      { name: "التطوير والتجربة", text: "يجرّب فريقكم الأداة مبكرًا، ونعدّلها وفق ملاحظاته." },
+      { name: "التشغيل والدعم", text: "ندرّب فريقكم ونسلّم الحل، ونواصل صيانته إن رغبتم." },
+    ],
+    companyTitle: "عن الشركة",
+    company: [["اسم الشركة", LEGAL], ["المقر الرئيسي", "مدينة هو تشي منه، فيتنام"], ["نعمل في", "تايوان والولايات المتحدة وفيتنام"], ["النشاط", "منتجات الذكاء الاصطناعي، ودمج الذكاء الاصطناعي، وربط الأنظمة، والتطوير حسب الطلب"], ["الممثل في تايوان", "Nikolas Doan"]],
+    contactTitle: "تواصلوا معنا",
+    contactText: "يسعدنا أن تكتبوا إلينا بالعربية. سنرد بالإنجليزية أو بترجمة إلى العربية.",
+    photo: "زملاء يتصافحون حول طاولة اجتماع",
+    otherLanguages: "اللغات",
+  },
+}
