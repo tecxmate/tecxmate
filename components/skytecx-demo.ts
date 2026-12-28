@@ -248,7 +248,8 @@ const photo = (crop: [number, number, number], q: [number, number][], w: { c: [n
   }
 }
 const PHOTOS: Record<Exclude<SkySceneKey, "mail">, Photo> = {
-  meet: photo([130, 300, 1390], [[904, 418], [1291, 465.7], [1259.3, 755], [878, 673.3]], { c: [648, 640], ang: -4, span: 24, r0: 34, r1: 190 }, 0.94),
+  // the monitor's black border was made slimmer in the photo itself: its opening is these corners (Niko, 2026-12-28)
+  meet: photo([130, 300, 1390], [[893.1, 398.7], [1310, 446.5], [1273.2, 777.8], [864.3, 686.9]], { c: [648, 640], ang: -4, span: 24, r0: 34, r1: 190 }, 0.94),
   // the app's window stands beside the man, straight, so nothing of the photo is hidden or bent, and where he looks:
   // at the height of his eyes, next to the plane's window (Niko, 2026-12-27); the words are under it
   offline: { ...photo([-444, 30, 1280], [], { c: [868, 308], ang: 180, span: 22, r0: 44, r1: 270 }), screen: [[-0.011, 0.014], [0.536, 0.014], [0.536, 0.622], [-0.011, 0.622]], over: true },
