@@ -595,6 +595,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
+/* The cards on the photos of /services: they come in when the photo is seen (components/services-photo.tsx). */
+.svc-card { transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.svc-line { transition: opacity 0.35s ease-out, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-state="wait"] :is(.svc-card, .svc-line) { opacity: 0; transform: translateY(10px); transition: none; }
+
 /* The top bar's menus (components/navbar.tsx). One soft curve; closing is quicker than opening. */
 .nav-open { overflow: hidden; }
 .nav-menu {

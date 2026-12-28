@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
 import { StoryChapter, StoryList } from "@/components/product-story-page"
+import { ServiceCard, ServicePhoto } from "@/components/services-photo"
 import { ServicesScene } from "@/components/services-scene"
 import { StructuredData } from "@/components/structured-data"
 import { ExternalIcon, pageButton } from "@/components/ui/page-button"
@@ -71,31 +72,37 @@ export function ServicesPage({ lang }: { lang: Lang }) {
               </p>
               <div className="mt-8">{actions}</div>
             </div>
-            <ServicesScene />
+            <div className="max-md:-mx-4"><ServicePhoto file="meeting" first alt={zh ? "會議桌旁的同事握手" : "Colleagues shake hands across a meeting table"} /></div>
           </div>
         </section>
 
         <StoryChapter id="services" tone="muted" title={zh ? "四項服務" : "Four services"}>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-            {SERVICES.map((s) => (
-              <article key={s.id} id={s.id} className="flex scroll-mt-20 flex-col bg-panel p-6 md:p-10">
-                <h3 className="text-2xl font-semibold text-foreground md:text-3xl">{tx(s.name)}</h3>
-                <p className="mt-3 text-base leading-relaxed text-foreground md:text-lg">{tx(s.line)}</p>
-                <ul className="mt-6 space-y-2.5">
-                  {s.points.map((p) => (
-                    <li key={p.en} className="flex gap-3 text-base text-foreground">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
-                      {tx(p)}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 text-base text-muted-foreground">{tx(s.good)}</p>
-                <a href={localPath(`/quote?service=${s.id}`, lang)} className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-6 text-base font-semibold text-primary hover:underline" aria-label={zh ? `詢問${s.name.zh}` : `Ask about ${s.name.en}`}>
-                  {zh ? "詢問這項服務" : "Ask about this"}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+          <div className="space-y-14 md:space-y-24">
+            {SERVICES.map((s, i) => (
+              <article key={s.id} id={s.id} className="grid scroll-mt-20 grid-cols-1 items-center gap-7 md:grid-cols-2 md:gap-14">
+                <div className={`max-md:-mx-4 ${i % 2 ? "md:order-2" : ""}`}>
+                  <ServicePhoto file={s.id} alt={tx(s.photo)} right={s.id === "custom-projects"}><ServiceCard id={s.id} lang={lang} /></ServicePhoto>
+                </div>
+                <div>
+                  <h3 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{tx(s.name)}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-foreground [text-wrap:pretty]">{tx(s.line)}</p>
+                  <ul className="mt-5 space-y-2.5">
+                    {s.points.map((p) => (
+                      <li key={p.en} className="flex gap-3 text-base text-foreground">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
+                        {tx(p)}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 text-base text-muted-foreground">{tx(s.good)}</p>
+                  <a href={localPath(`/quote?service=${s.id}`, lang)} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary hover:underline" aria-label={zh ? `詢問${s.name.zh}` : `Ask about ${s.name.en}`}>
+                    {zh ? "詢問這項服務" : "Ask about this"}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
               </article>
             ))}
           </div>
+          <p className="mt-12 text-center text-sm text-muted-foreground">{zh ? "照片與畫面為示意。" : "The photos and screens are illustrations."}</p>
         </StoryChapter>
 
         <StoryChapter
@@ -103,6 +110,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
           title={zh ? "數位轉型的起點" : "Where digital transformation begins"}
           lead={zh ? "以下是常見的工作，以及我們可以做成什麼樣子。" : "Common tasks, and what they can become."}
         >
+          <div className="mx-auto mb-12 max-w-2xl md:mb-16"><ServicesScene /></div>
           <ul className="mx-auto max-w-5xl border-b border-border">
             {STARTS.map((s) => (
               <li key={s.now.en} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-border py-5 md:grid-cols-[1fr_auto_1fr] md:items-center">

@@ -6,7 +6,7 @@ import type { Bi } from "@/lib/product-specs"
  * say something true. No client names, cases, numbers, partners or other integrators. ASSISTANT.md, "Client work", tells
  * the chat assistant the same things: change both together.
  */
-export type Service = { id: "forward-deployed" | "ai-integration" | "system-integration" | "custom-projects"; name: Bi; line: Bi; points: Bi[]; good: Bi }
+export type Service = { id: "forward-deployed" | "ai-integration" | "system-integration" | "custom-projects"; name: Bi; line: Bi; points: Bi[]; good: Bi; /** what the photo shows */ photo: Bi }
 
 export const SERVICES: Service[] = [
   {
@@ -23,6 +23,7 @@ export const SERVICES: Service[] = [
       { en: "Training and handover to your staff", zh: "教育訓練，並交接給您的同仁" },
     ],
     good: { en: "For a company that wants to use AI and has no engineers of its own.", zh: "適合想導入 AI、但沒有自己工程師的公司。" },
+    photo: { en: "An engineer with a laptop talks with a colleague", zh: "工程師拿著筆電和同事討論" },
   },
   {
     id: "ai-integration",
@@ -38,6 +39,7 @@ export const SERVICES: Service[] = [
       { en: "Real-time voice", zh: "即時語音應用" },
     ],
     good: { en: "For repeated questions, paperwork and searching through files.", zh: "適合重複的詢問、文書作業和翻找文件的工作。" },
+    photo: { en: "A café team looks at a laptop together", zh: "咖啡店團隊一起看著筆電" },
   },
   {
     id: "system-integration",
@@ -53,6 +55,7 @@ export const SERVICES: Service[] = [
       { en: "Reports that update by themselves", zh: "自動更新的報表" },
     ],
     good: { en: "For staff who copy the same data from one system to another.", zh: "適合同仁還在不同系統之間重複輸入資料的公司。" },
+    photo: { en: "A warehouse worker scans drums with a tablet in hand", zh: "倉庫人員拿著平板掃描貨品" },
   },
   {
     id: "custom-projects",
@@ -68,6 +71,7 @@ export const SERVICES: Service[] = [
       { en: "Pages rewritten for AI search", zh: "AI 搜尋能見度（GEO）" },
     ],
     good: { en: "For a new product, or a process that is special to your company.", zh: "適合新產品，或貴公司特有的作業流程。" },
+    photo: { en: "Two colleagues look at a phone and smile", zh: "兩位同事笑著看手機" },
   },
 ]
 
