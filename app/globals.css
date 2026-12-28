@@ -595,6 +595,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
+/* The cards on the photos of /services: they come in when the photo is seen (components/services-photo.tsx). */
+.svc-card { transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.svc-line { transition: opacity 0.35s ease-out, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-state="wait"] :is(.svc-card, .svc-line) { opacity: 0; transform: translateY(10px); transition: none; }
+
 /* The top bar's menus (components/navbar.tsx). One soft curve; closing is quicker than opening. */
 .nav-open { overflow: hidden; }
 .nav-menu {
@@ -918,3 +923,11 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 html[data-sky-flat] .sky-intro { position: relative; padding-top: 2.5rem; }
 html[data-sky-flat] .sky-below { display: flex; }
 html[data-sky-flat] .sky-list { display: block; }
+
+/* a tapped link, and the line under the top bar while its page loads (components/link-loading.tsx) */
+a[data-loading] { opacity: 0.55; transition: opacity 0.1s; }
+.link-loading { animation: link-loading-show 0.1s 0.1s both; }
+.link-loading-line { transform-origin: left; animation: link-loading-run 10s 0.1s cubic-bezier(0.05, 0.8, 0.2, 1) both; }
+@keyframes link-loading-show { from { opacity: 0; } }
+@keyframes link-loading-run { from { transform: scaleX(0.08); } to { transform: scaleX(0.95); } }
+@media (prefers-reduced-motion: reduce) { .link-loading-line { animation: none; } }

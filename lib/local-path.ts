@@ -1,10 +1,10 @@
 /**
- * News, Learn and the product pages have an address per language, so search engines find both: English at /blog, /learn
+ * News, Services, Learn and the product pages have an address per language, so search engines find both: English at /blog, /learn
  * and /products, Chinese under /zh. Every other page has one address and follows the visitor's language choice.
  * Files that live under the same folders (/learn/samples, /products/*.png, /products/voicetecx/download) have one address,
  * so product pages are listed by name.
  */
-const PAGES = "blog|learn(?!\\/samples\\/)|products\\/(?:bizmap|voltecx|coretecx|voicetecx(?:\\/(?:enterprise|support|whats-new|privacy|terms|refund))?(?=\\/?(?:[?#]|$)))"
+const PAGES = "blog|services|learn(?!\\/samples\\/)|products\\/(?:bizmap|voltecx|coretecx|voicetecx(?:\\/(?:enterprise|support|whats-new|privacy|terms|refund))?(?=\\/?(?:[?#]|$)))"
 const LOCALIZED = new RegExp(`^\\/(?:zh\\/)?(?:${PAGES})(?=[/?#]|$)`)
 
 export const isLocalizedPath = (path: string) => LOCALIZED.test(path)

@@ -83,6 +83,11 @@ export function Footer() {
             {/* two columns on phones, so six links take three short rows (Niko, 2026-12-24) */}
             <ul className="max-md:grid max-md:grid-cols-2 max-md:gap-x-4 md:space-y-2 text-sm text-gray-300">
               <li>
+                <Link href="/services" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
+                  {t("nav_services")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/research" className="max-md:inline-flex max-md:min-h-9 max-md:items-center hover:text-white transition-colors duration-200">
                   {t("nav_research")}
                 </Link>

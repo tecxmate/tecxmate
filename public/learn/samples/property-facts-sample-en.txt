@@ -1,0 +1,22 @@
+Sample data, not a real property
+The address, areas, dates and amounts are all made up, for practice only.
+
+[Part 1: Building title transcript summary (building description section)]
+House number: 7F, No. 100, Sample Rd., Sample District, Sample City
+Main use: Residential
+Main building material: Reinforced concrete
+Number of floors: 12
+Floor: 7th floor
+Completion date: 2011-05-20 (ROC year 100)
+Main building area: 72.35 square metres
+Accessory building: Balcony 8.12 square metres
+Common area (owner's share): 23.48 square metres
+Total area (main building + accessory building + common area): 103.95 square metres
+Parking: 1 ramp-access flat parking space on basement level 2, No. B2-15 (included in the common area, with a separate parking space use agreement)
+
+[Part 2: Information from the owner (not verified)]
+Ownership certificate says 35 ping; 3 bedrooms, 2 living/dining rooms, 2 bathrooms.
+Living room windows face south.
+Management fee NT$2,800 a month, including the parking space cleaning fee.
+About a 5-minute walk to Sample Station.
+The owner would like an asking price of NT$16.8 million (NT$16,800,000), parking space included.

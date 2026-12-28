@@ -15,12 +15,18 @@ import { bucket, useR2 } from "./storage"
  */
 
 export const SERVICE_OPTIONS = [
+  "system-integration",
+  "on-premises-ai",
+  "forward-deployed",
+  "custom-projects",
+  "ai-workflow",
+  // no longer in the list, accepted from a form that was already open
+  "ai-integration",
   "ai-agents",
   "apps",
   "modernize",
   "ai-seo",
   "data",
-  "ai-integration",
   "voicetecx",
   "voicetecx-enterprise",
   "tecxmap",
@@ -32,6 +38,8 @@ export const SERVICE_OPTIONS = [
 
 /** Products a visitor can preselect on /quote with ?product=<id>. */
 export const PRODUCT_OPTIONS = ["voicetecx", "voicetecx-enterprise", "tecxmap", "voltecx", "coretecx", "alphatecx"] as const
+/** Services a visitor can preselect on /quote with ?service=<id> (those on /services). */
+export const SERVICE_PAGE_OPTIONS = ["system-integration", "on-premises-ai", "forward-deployed", "custom-projects", "ai-workflow"] as const
 export type ProductOption = (typeof PRODUCT_OPTIONS)[number]
 
 export const BUDGET_OPTIONS = ["under-10k", "10-30k", "30-100k", "over-100k", "not-decided"] as const
