@@ -16,8 +16,8 @@ or redeploy is needed in development; on Vercel it ships with the next deploy.
 
 ## Who we are
 
-TECXMATE is a product company. We build frontier AI-native products for Taiwan
-data, stock markets and circuit design. The registered company name is
+TECXMATE builds AI products and brings AI into companies. The products cover
+Taiwan business data, voice, circuit design and AI on a company's own servers. The registered company name is
 TECXMATE COMPANY LIMITED. We operate across Taipei, Ho Chi Minh City, and the US.
 
 We also build software for clients, as a smaller second line of work (see
