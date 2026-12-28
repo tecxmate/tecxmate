@@ -27,6 +27,15 @@ type ProductCardData = {
 
 const PRODUCTS: ProductCardData[] = [
   {
+    id: "voicetecx",
+    name: "VoiceTecx",
+    sub: "ph_voicetecx_sub",
+    status: "ph_status_preview",
+    line: "ph_voicetecx_line",
+    points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
+    link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
+  },
+  {
     id: "tecxmap",
     name: "BizMap",
     sub: "ph_tecxmap_sub",
@@ -43,15 +52,6 @@ const PRODUCTS: ProductCardData[] = [
     line: "ph_voltecx_line",
     points: ["ph_voltecx_p1", "ph_voltecx_p2"],
     link: { label: "ph_read_more", href: "/products/voltecx", internal: true },
-  },
-  {
-    id: "voicetecx",
-    name: "VoiceTecx",
-    sub: "ph_voicetecx_sub",
-    status: "ph_status_preview",
-    line: "ph_voicetecx_line",
-    points: ["ph_voicetecx_p1", "ph_voicetecx_p2"],
-    link: { label: "ph_voicetecx_link", href: "/products/voicetecx", internal: true },
   },
   {
     id: "coretecx",

@@ -119,7 +119,7 @@ export function toSpec(f: SpecFile): ProductSpec {
 }
 
 export const PRODUCT_SPECS: ProductSpec[] = (
-  [tecxmap, coretecx, alphatecx, voltecx, voicetecx, voicetecxEnterprise, tecxwork] as SpecFile[]
+  [voicetecx, voicetecxEnterprise, tecxmap, voltecx, coretecx, alphatecx, tecxwork] as SpecFile[]
 ).map(toSpec)
 
 export function productSpec(id: string): ProductSpec | undefined {

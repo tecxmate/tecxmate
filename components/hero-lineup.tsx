@@ -18,11 +18,8 @@ const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
 const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
-// The hero's order: VoiceTecx, then Voltecx (Niko, 2026-12-28), then BizMap, CoreTecx and the rest. The Products menu keeps its own order.
-const HERO_ORDER = ["voicetecx", "voltecx", "tecxmap", "coretecx", "alphatecx", "tecxwork"]
-const HERO_PRODUCTS = HERO_ORDER.map((id) => NAV_PRODUCTS.find((p) => p.id === id)).filter(
-  (p): p is (typeof NAV_PRODUCTS)[number] => !!p,
-)
+// The hero's order is the Products menu's order (lib/products-nav.ts; Niko, 2026-12-28).
+const HERO_PRODUCTS = NAV_PRODUCTS
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
 // the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). Voltecx builds and optimizes its
 // circuit until about 5 s (components/hero-bg/voltecx.tsx), so it stays longer too (Niko, 2026-11-30).
