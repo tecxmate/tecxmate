@@ -11,7 +11,7 @@ import { SHARE_IMAGE, siteUrl } from "@/lib/site-url"
 import { WORLD, WORLD_LOCALE } from "@/lib/world"
 import { WORLD_LANGS, WORLD_NAMES, type WorldLang } from "@/lib/world-langs"
 
-/** The one page in Japanese, German, French, Italian, Swedish and Arabic. The words are in lib/world.ts. */
+/** The one page in Japanese, German, French, Italian, Spanish, Swedish and Arabic. The words are in lib/world.ts. */
 const baseUrl = siteUrl()
 const CALL = "https://cal.com/nikolasdoan/30min"
 const MAIL = "official@tecxmate.com"

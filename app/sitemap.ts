@@ -41,8 +41,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: p === "voicetecx" ? 0.9 : 0.8,
     })),
+<<<<<<< HEAD
     // one page each in other languages (lib/world.ts)
     ...WORLD_LANGS.map((l) => ({ url: `${rootUrl}/${l}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
+=======
+>>>>>>> origin/main
     { url: `${rootUrl}/services`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     {
       url: `${rootUrl}/research/voicetecx`,

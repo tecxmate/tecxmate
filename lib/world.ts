@@ -6,13 +6,13 @@
  * Change it when a fact here changes (a product's status, the services, the company); other site changes leave it alone.
  *
  * Manner: Japanese in polite business style (です・ます with いたします, 貴社, 弊社), modest, no slogans. German with Sie,
- * French with vous, Italian with the company as voi, Swedish plain with ni, Arabic formal
+ * French with vous, Italian with the company as voi, Spanish with usted, Swedish plain with ni, Arabic formal
  * and right to left. Every fact is one the English site states.
  * The words were written with AI: a native reader should check each page before it is published.
  */
 import type { WorldLang } from "@/lib/world-langs"
 
-export const WORLD_LOCALE: Record<WorldLang, string> = { ja: "ja_JP", de: "de_DE", fr: "fr_FR", it: "it_IT", sv: "sv_SE", ar: "ar_AE" }
+export const WORLD_LOCALE: Record<WorldLang, string> = { ja: "ja_JP", de: "de_DE", fr: "fr_FR", it: "it_IT", sv: "sv_SE", ar: "ar_AE", es: "es_ES" }
 
 export type WorldPage = {
   title: string
@@ -252,5 +252,40 @@ export const WORLD: Record<WorldLang, WorldPage> = {
     contactText: "يسعدنا أن تكتبوا إلينا بالعربية. سنرد بالإنجليزية أو بترجمة إلى العربية.",
     photo: "زملاء يتصافحون حول طاولة اجتماع",
     otherLanguages: "اللغات",
+  },
+  es: {
+    title: "Integración de IA y desarrollo de software",
+    description: "TECXMATE ayuda a las empresas a integrar la IA, conectar sus sistemas y desarrollar software a medida, y crea productos propios, entre ellos Voltecx, un simulador de electrónica de potencia.",
+    menu: { services: "Servicios", products: "Productos", company: "Empresa" },
+    h1: "Integración de IA y desarrollo de software",
+    lead: "TECXMATE desarrolla sus propios productos de IA y ayuda a las empresas a incorporar la IA a los sistemas que ya utilizan. Empezamos por una tarea que su equipo realiza todos los días.",
+    call: "Reservar una primera consulta gratuita",
+    mail: "Escribirnos",
+    servicesTitle: "Servicios",
+    services: [
+      { name: "Ingenieros integrados en su equipo", text: "Nuestros ingenieros trabajan con su equipo, conocen la forma actual de trabajar y desarrollan la herramienta allí donde se va a utilizar. La formación y la entrega están incluidas." },
+      { name: "Integración de IA", text: "Incorporamos la IA a los sistemas que ya utiliza: respuestas a consultas de clientes, búsqueda en documentos internos y apoyo en tareas repetitivas." },
+      { name: "Integración de sistemas", text: "Conectamos ERP, CRM, contabilidad y sitio web mediante API, para que los datos se introduzcan una sola vez." },
+      { name: "Desarrollo a medida", text: "Aplicaciones para iOS y Android, paneles de administración y análisis de datos según sus necesidades. El producto y el código fuente son suyos." },
+    ],
+    productsTitle: "Productos",
+    productsLead: "Una selección de lo que desarrollamos.",
+    voltecx: { line: "Simulador de electrónica de potencia y circuitos impresos", text: "Un simulador de circuitos para ingenieros que diseñan convertidores de potencia. Funciona en el ordenador y en el navegador, e incluye ayuda de IA para el diseño. La interfaz está disponible en inglés y chino.", status: "En desarrollo" },
+    coretecx: { line: "IA para empresas en sus propios servidores", text: "Una infraestructura de IA que funciona sin conexión a Internet en sus propios servidores. Sus datos permanecen en la empresa.", status: "Buscamos las primeras empresas piloto" },
+    bizmap: { line: "Mapa de empresas de Taiwán", text: "Un mapa con cerca de 1,7 millones de negocios registrados en Taiwán, útil para estudiar el mercado o buscar socios. La interfaz está disponible en chino e inglés.", status: "Acceso gratuito" },
+    more: "Más información (en inglés)",
+    processTitle: "Cómo trabajamos",
+    process: [
+      { name: "Primera consulta", text: "30 minutos, sin coste. Usted describe la tarea y le decimos si podemos ayudarle." },
+      { name: "Presupuesto", text: "Recibe por escrito el alcance, el coste y el plazo." },
+      { name: "Desarrollo y pruebas", text: "Su equipo prueba la herramienta pronto y la ajustamos según sus comentarios." },
+      { name: "Puesta en marcha y soporte", text: "Formamos a su equipo, entregamos la solución y, si lo desea, seguimos ocupándonos del mantenimiento." },
+    ],
+    companyTitle: "Empresa",
+    company: [["Razón social", LEGAL], ["Sede", "Ciudad Ho Chi Minh, Vietnam"], ["Operamos en", "Taiwán, Estados Unidos y Vietnam"], ["Actividad", "Productos de IA, integración de IA, integración de sistemas y desarrollo a medida"], ["Representante en Taiwán", "Nikolas Doan"]],
+    contactTitle: "Contacto",
+    contactText: "Puede escribirnos en español. Le responderemos en inglés o con una traducción al español.",
+    photo: "Compañeros de trabajo se dan la mano en una mesa de reuniones",
+    otherLanguages: "Idiomas",
   },
 }
