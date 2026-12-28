@@ -146,8 +146,8 @@
               "zh": "下載大小"
             },
             "left": {
-              "en": "About 2.5 GB for Chinese (English included; you can start after 1.7 GB); about 0.9 GB for English only",
-              "zh": "中文約 2.5 GB（含英文，下載 1.7 GB 後就能開始用）；只要英文約 0.9 GB"
+              "en": "About 2.5 GB for Chinese and English; about 0.9 GB for English only",
+              "zh": "中文加英文約 2.5 GB；只要英文約 0.9 GB"
             },
             "right": {
               "en": "About 2.5 GB, the first time",

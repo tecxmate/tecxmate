@@ -139,7 +139,10 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
               ))}
             </div>
             <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-muted-foreground">{t("sky_rs_n")}</p>
-            <p className="mt-4 text-center"><a href={localPath("/research/voicetecx", language)} className="font-semibold text-primary hover:underline">{t("sky_rs_cta")}</a></p>
+            <p className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-3 text-center">
+              <a href="/research/voicetecx-zh-tw" className="font-semibold text-primary hover:underline">{t("sky_rs_paper")}</a>
+              <a href={localPath("/research/voicetecx", language)} className="font-semibold text-primary hover:underline">{t("sky_rs_cta")}</a>
+            </p>
           </StoryChapter>
 
           <StoryChapter id="privacy" tone="muted" title={phrases(t("vt_fn_priv_t"))} lead={t("sky_pv_l")}>

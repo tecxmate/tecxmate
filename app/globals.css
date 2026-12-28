@@ -874,6 +874,8 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 @keyframes sky-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
 .sky-bar { animation: sky-bar 2.6s ease-in-out infinite; }
 .sky-blink { animation: sky-blink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+/* Out of sight, Sky stands still: moving there took a third of a phone's time while the scenes below played (Niko, 2026-12-28). */
+.sky-stage[data-away] :is(.sky-bar, .sky-blink) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .sky-bar, .sky-blink { animation: none; } }
 .dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
 .dark .light-island .dark\:bg-\[\#303030\]:hover { background-color: #1d1d1f; color: #fff; }
