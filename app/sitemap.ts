@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: p === "voicetecx" ? 0.9 : 0.8,
     })),
+    { url: `${rootUrl}/services`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     {
       url: `${rootUrl}/research/voicetecx`,
       lastModified: new Date(),

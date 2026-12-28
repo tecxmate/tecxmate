@@ -595,6 +595,11 @@ html[data-idle] :is(.hero-feature, .hero-scene-in, .hero-scene-out, .hbg-xin-l, 
   40%, 70% { background-color: hsl(var(--primary) / 0.15); }
 }
 
+/* The cards on the photos of /services: they come in when the photo is seen (components/services-photo.tsx). */
+.svc-card { transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.svc-line { transition: opacity 0.35s ease-out, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-state="wait"] :is(.svc-card, .svc-line) { opacity: 0; transform: translateY(10px); transition: none; }
+
 /* The top bar's menus (components/navbar.tsx). One soft curve; closing is quicker than opening. */
 .nav-open { overflow: hidden; }
 .nav-menu {
@@ -861,43 +866,26 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 }
 @keyframes hbg-rise { from { opacity: 0; transform: translateY(24px) scaleY(0.6); } to { opacity: 1; transform: none; } }
 
-/* A part that stays white in both themes (the VoiceTecx opening): the light theme's own colours, repeated. */
-.light-island {
-  color-scheme: light;
-  --background: 0 0% 100%;
-  --foreground: 0 0% 11%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 11%;
-  --panel: 240 11% 96.5%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 11%;
-  --text-primary: 0 0% 11%;
-  --text-secondary: 0 0% 43%;
-  --text-tertiary: 0 0% 53%;
-  --secondary: 240 11% 96.5%;
-  --secondary-foreground: 0 0% 11%;
-  --muted: 240 11% 96.5%;
-  --muted-foreground: 0 0% 43%;
-  --accent: 240 11% 96.5%;
-  --accent-foreground: 0 0% 11%;
-  --border: 0 0% 90%;
-  --border-medium: 0 0% 82%;
-  --border-dark: 0 0% 53%;
-  --input: 0 0% 82%;
-  --ring: 271 76% 53%;
-  --divider: 0 0% 96%;
-}
-
 /* Sky's pill on the VoiceTecx page: the sound bars and the blink. */
 @keyframes sky-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
 @keyframes sky-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+/* The app in the scenes follows the page's theme, as an app on a Mac does (Niko, 2026-12-28). The scenes stand in shadow roots;
+   only these variables reach them (components/skytecx-demo.ts). */
+:root {
+  --sky-wall: radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff;
+  --sky-menu: rgba(255,255,255,.42); --sky-win: #fff; --sky-text: #1d1d1f; --sky-soft: #6e6e73; --sky-line: #ececf0;
+  --sky-new: #6d28d9; --sky-chip: #efe8ff; --sky-chip-text: #5b21b6; --sky-ok: #e3f4ea; --sky-ok-text: #17613a; --sky-who: 100%;
+}
+.dark {
+  --sky-wall: radial-gradient(900px 700px at 12% 8%,#43327a,transparent 70%),radial-gradient(900px 700px at 92% 18%,#22406f,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#5b3527,transparent 70%),radial-gradient(900px 700px at 8% 100%,#4d2a4a,transparent 70%),#201a33;
+  --sky-menu: rgba(0,0,0,.3); --sky-win: #1f1f23; --sky-text: #f5f5f7; --sky-soft: #a1a1a6; --sky-line: #34343a;
+  --sky-new: #c4a6ff; --sky-chip: #3b2a66; --sky-chip-text: #d9c8ff; --sky-ok: #17402a; --sky-ok-text: #b5ecc9; --sky-who: 65%;
+}
 .sky-bar { animation: sky-bar 2.6s ease-in-out infinite; }
 .sky-blink { animation: sky-blink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
 /* Out of sight, Sky stands still: moving there took a third of a phone's time while the scenes below played (Niko, 2026-12-28). */
 .sky-stage[data-away] :is(.sky-bar, .sky-blink) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .sky-bar, .sky-blink { animation: none; } }
-.dark .light-island .dark\:bg-\[\#303030\] { background-color: #ebebee; }
-.dark .light-island .dark\:bg-\[\#303030\]:hover { background-color: #1d1d1f; color: #fff; }
 
 /* The VoiceTecx opening. On a computer it is a long road that the page scrolls along; on phones and tablets, and with
    reduced motion, it is one ordinary screen and the scenes are a list under it. */
@@ -915,17 +903,17 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 .sky-large { display: flex; flex-direction: column; align-items: center; gap: 30px; transform: scale(2.9); }
 .sky-onscreen { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .sky-below { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 0.5rem 1rem 0; }
-.sky-cue { position: absolute; left: 50%; bottom: 10px; z-index: 20; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; transform: translateX(-50%); font-size: 15px; font-weight: 500; color: #6e6e73; opacity: 0; white-space: nowrap; }
-.sky-cue:hover { color: #1d1d1f; }
+.sky-cue { position: absolute; left: 50%; bottom: 10px; z-index: 20; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; transform: translateX(-50%); font-size: 15px; font-weight: 500; color: var(--sky-soft); opacity: 0; white-space: nowrap; }
+.sky-cue:hover { color: var(--sky-text); }
 .sky-nod { animation: sky-nod 1.8s ease-in-out infinite; }
 @keyframes sky-nod { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
 .sky-lap { transition: opacity 0.5s; }
 .sky-side { position: absolute; inset: var(--t) 0 0 var(--l); visibility: hidden; }
 .sky-back { position: absolute; inset: 0; opacity: 0; }
-.sky-back, .sky-picker { background: radial-gradient(900px 700px at 12% 8%,#d9ccff,transparent 70%),radial-gradient(900px 700px at 92% 18%,#bcd6ff,transparent 70%),radial-gradient(1000px 760px at 78% 104%,#ffd2b8,transparent 70%),radial-gradient(900px 700px at 8% 100%,#f3c6e8,transparent 70%),#e9e2ff; }
+.sky-back, .sky-picker { background: var(--sky-wall); }
 .sky-frame { position: absolute; z-index: 5; inset: var(--t) 0 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 0.45s, visibility 0s 0.45s; }
 .sky-frame[data-on] { visibility: visible; opacity: 1; transition: opacity 0.45s; }
-.sky-words { position: absolute; z-index: 6; color: #1d1d1f; left: 4%; top: 50%; width: 24%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.sky-words { position: absolute; z-index: 6; color: var(--sky-text); left: 4%; top: 50%; width: 24%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 .sky-stage:not([data-step="-1"]) .sky-words { opacity: 1; visibility: visible; transition: opacity 0.5s 0.35s; }
 .sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
 /* on the plane the words stand under the app's window, which is where the man looks */
@@ -934,7 +922,7 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 .sky-word[data-on] { opacity: 1; visibility: visible; transition: opacity 0.4s 0.2s; }
 @media (max-width: 1023px) {
   .sky-stage { --l: 0%; --t: 32%; }
-  .sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: #1d1d1f; text-shadow: none; }
+  .sky-stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .sky-words { color: var(--sky-text); text-shadow: none; }
   .sky-words { left: 8%; width: 84%; top: 16%; text-align: center; }
 }
 .sky-intro { position: absolute; inset: 0; z-index: 10; padding: clamp(1rem, 4svh, 3.5rem) 1rem 0; text-align: center; pointer-events: none; }

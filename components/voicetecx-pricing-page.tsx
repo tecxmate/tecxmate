@@ -58,10 +58,10 @@ function NotifyBox() {
       ) : (
         <form onSubmit={onSubmit} className="mt-6">
           <label className="block text-sm font-semibold" htmlFor="notify-email">{t("vt_eb_email")}</label>
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row lg:flex-col">
             <input
               id="notify-email" name="email" type="email" required autoComplete="email" placeholder={t("skp_notify_ph")}
-              className="h-12 w-full min-w-0 rounded-[12px] border border-[#b4b4b9] bg-card px-4 text-base text-foreground outline-none placeholder:text-muted-foreground focus:border-2 focus:border-[#8c52ff] focus:px-[15px] dark:border-[#58585d] sm:flex-1"
+              className="h-12 w-full min-w-0 rounded-[12px] border border-[#b4b4b9] bg-card px-4 text-base text-foreground outline-none placeholder:text-muted-foreground focus:border-2 focus:border-[#8c52ff] focus:px-[15px] dark:border-[#58585d] sm:flex-1 lg:flex-none"
             />
             <button
               type="submit" disabled={state === "sending"}
@@ -144,11 +144,14 @@ export function SkyTecxPricing() {
   return (
     // The family's chapter (Niko, 2026-12-23), centred, with the same heading size as the other chapters.
     <StoryChapter id="pricing" tone="muted" title={t("skp_title")} lead={t("skp_lead")}>
-      <div className="mx-auto max-w-xl">
+      {/* On a computer the table and the email box stand side by side (Niko, 2026-12-28: "to save vertical space"). */}
+      <div className="mx-auto max-w-xl lg:grid lg:max-w-none lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-6">
         <PlanTable />
-        <div className="mt-6"><NotifyBox /></div>
-        {/* No amount until Niko announces it (2026-12-27). When there is one, show the yearly and monthly price together (公平交易法). */}
-        <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}<br />{t("skp_keep")}</p>
+        <div className="max-lg:mt-6">
+          <NotifyBox />
+          {/* No amount until Niko announces it (2026-12-27). When there is one, show the yearly and monthly price together (公平交易法). */}
+          <p className="mt-6 text-center text-sm text-muted-foreground [text-wrap:balance]">{t("skp_price_line")}<br />{t("skp_keep")}</p>
+        </div>
       </div>
     </StoryChapter>
   )

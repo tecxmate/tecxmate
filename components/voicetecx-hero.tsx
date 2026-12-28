@@ -28,11 +28,11 @@ export function phrases(text: string) {
 }
 
 /**
- * VoiceTecx's calls to action in the opening: Download and Enterprise, side by side (Niko, 2026-12-27: "equally
+ * VoiceTecx's calls to action in the opening: Download, Enterprise and the research, side by side (Niko, 2026-12-27: "equally
  * important"). The Premium waitlist is not here ("put the premium button somewhere else"): its box is in the price section. `ctas` is spec.ctas.
  */
 export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-center" }: { ctas: ProductSpec["ctas"]; className?: string; rowClassName?: string }) {
-  const { language } = useLanguage()
+  const { t, language } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
   // Download gives the file for this computer, as the top bar's button does.
   const [onWindows, setOnWindows] = useState(false)
@@ -54,9 +54,8 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
           </a>
         )}
         {enterprise && <a href={localPath(enterprise.href, language)} className={pageButton(false)}>{tx(enterprise.label)}</a>}
+        <a href="/research/voicetecx-zh-tw" className={pageButton(false)}>{t("sky_rs_paper")}</a>
       </div>
-      {/* Until the renamed build is out (planned 12 January 2027). */}
-      {download && !onWindows && <p className="text-sm text-muted-foreground">{tx({ en: "The app shows its earlier name, SkyTecx, until the next update.", zh: "下次更新之前，App 仍顯示舊名 SkyTecx。" })}</p>}
       {note && <p className="text-sm text-muted-foreground">{tx(note)}</p>}
     </div>
   )

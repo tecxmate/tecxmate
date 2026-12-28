@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { QuoteForm } from "@/components/quote-form"
 import { QuoteIntro, QuoteDirect } from "@/components/quote-intro"
-import { PRODUCT_OPTIONS } from "@/lib/quote"
+import { PRODUCT_OPTIONS, SERVICE_PAGE_OPTIONS } from "@/lib/quote"
 import { isShownProduct } from "@/lib/features"
 
 export const metadata: Metadata = {
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 export default async function QuotePage({
   searchParams,
 }: {
-  searchParams: Promise<{ chat?: string; product?: string }>
+  searchParams: Promise<{ chat?: string; product?: string; service?: string }>
 }) {
-  const { chat, product } = await searchParams
+  const { chat, product, service } = await searchParams
   // ?product=alphatecx preselects that product in the form; anything else is ignored.
   // links made before eTecx was renamed Voltecx (2026-12-01) still preselect it
   const wanted = product === "etecx" ? "voltecx" : product
-  const preselected = PRODUCT_OPTIONS.find((id) => id === wanted && isShownProduct(id))
+  const preselected = PRODUCT_OPTIONS.find((id) => id === wanted && isShownProduct(id)) ?? SERVICE_PAGE_OPTIONS.find((id) => id === service)
 
   return (
     <main className="min-h-screen bg-background">

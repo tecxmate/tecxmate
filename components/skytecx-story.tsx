@@ -8,7 +8,6 @@ import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
 import { SkyHero } from "@/components/skytecx-film"
 import type { SkySceneKey } from "@/components/skytecx-demo"
-import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
 
@@ -31,11 +30,12 @@ const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
   { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
 ]
 
-// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then VoiceTecx.
-const FIXES: { heard: [string, string, string]; wrote: [string, string, string] }[] = [
-  { heard: ["高雄市", "林", "雅區"], wrote: ["高雄市", "苓", "雅區"] },
-  { heard: ["", "建", "保署寄來一封信"], wrote: ["", "健", "保署寄來一封信"] },
-  { heard: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], wrote: ["電話是 ", "0912-345-678", ""] },
+// Real corrections by the app (eval in tecxmate/voicetecx): the easy mistake, crossed out, and what VoiceTecx writes. The
+// mistake is needed to see what was corrected; whose it is, is not said (Niko, 2026-12-28).
+const WRITES: { what: { en: string; zh: string }; wrong: [string, string, string]; right: [string, string, string] }[] = [
+  { what: { en: "Place names", zh: "地名" }, wrong: ["高雄市", "林", "雅區"], right: ["高雄市", "苓", "雅區"] },
+  { what: { en: "Words that sound alike", zh: "同音字" }, wrong: ["", "建", "保署寄來一封信"], right: ["", "健", "保署寄來一封信"] },
+  { what: { en: "Phone numbers", zh: "電話號碼" }, wrong: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], right: ["電話是 ", "0912-345-678", ""] },
 ]
 
 // The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
@@ -86,12 +86,7 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
         full: (
           <SkyHero
             line={(spec.tagline ?? spec.sub)[l]}
-            ctas={
-              <div>
-                <SkyTecxCtas ctas={spec.ctas} className="items-center" />
-                <a href="/research/voicetecx-zh-tw" className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-primary hover:underline">{t("sky_rs_paper")}</a>
-              </div>
-            }
+            ctas={<SkyTecxCtas ctas={spec.ctas} className="items-center" />}
             any={{ title: t("vt_fn_any_t"), lead: t("sky_any_l") }}
             scenes={SCENES.map((s) => ({ key: s.key, title: t(s.title), text: t(s.text) }))}
           />
@@ -100,16 +95,29 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
       chapters={
         <>
           <StoryChapter id="taiwan" tone="muted" title={phrases(t("vt_fn_twmix_t"))} lead={t("sky_tw_l")}>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-              {FIXES.map((f) => (
-                <div key={f.wrote.join("")} className={`${CARD} p-6 md:p-8`}>
-                  <p className="text-sm text-muted-foreground">{t("vt_s_heard")}</p>
-                  <p className="mt-1 text-lg text-muted-foreground">{f.heard[0]}<span className="line-through">{f.heard[1]}</span>{f.heard[2]}</p>
-                  <p className="mt-5 text-sm text-muted-foreground">{t("vt_s_wrote")}</p>
-                  <p className="mt-1 text-xl font-semibold text-foreground">{f.wrote[0]}<span className="whitespace-nowrap text-primary">{f.wrote[1]}</span>{f.wrote[2]}</p>
-                </div>
-              ))}
-            </div>
+            {/* One table, so each column is named once (Niko, 2026-12-28). On phones the kind stands above the mistake. */}
+            <table className="mx-auto w-full max-w-4xl table-fixed border border-[#b4b4b9] bg-card text-left dark:border-[#58585d]">
+              <colgroup><col className="w-[26%] max-sm:hidden" /><col /><col /></colgroup>
+              <thead>
+                <tr className="text-sm font-semibold">
+                  <th scope="col" className="px-6 py-3 max-sm:hidden"><span className="sr-only">{l === "zh" ? "種類" : "Kind"}</span></th>
+                  <th scope="col" className="px-4 py-3 text-muted-foreground sm:px-6">{l === "zh" ? "常見錯誤" : "Common mistake"}</th>
+                  <th scope="col" className="px-4 py-3 text-[#6b3fcc] dark:text-[#c7a8ff] sm:px-6">VoiceTecx</th>
+                </tr>
+              </thead>
+              <tbody>
+                {WRITES.map((w) => (
+                  <tr key={w.what.en} className="border-t border-border align-bottom sm:align-middle">
+                    <th scope="row" className="px-6 py-5 text-base font-normal text-muted-foreground max-sm:hidden">{w.what[l]}</th>
+                    <td className="px-4 py-4 text-base text-muted-foreground sm:px-6 sm:py-5 sm:text-lg">
+                      <span className="mb-1 block text-sm sm:hidden">{w.what[l]}</span>
+                      {w.wrong[0]}<del className="whitespace-nowrap decoration-[#d70015] decoration-2 dark:decoration-[#ff6961]">{w.wrong[1]}</del>{w.wrong[2]}
+                    </td>
+                    <td className="px-4 py-4 text-base font-semibold text-foreground sm:px-6 sm:py-5 sm:text-xl">{w.right[0]}<span className="whitespace-nowrap text-primary">{w.right[1]}</span>{w.right[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </StoryChapter>
 
           <StoryChapter id="results" title={phrases(t("sky_rs_t"))} lead={t("sky_rs_l")}>
@@ -157,7 +165,6 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             </div>
           </StoryChapter>
 
-          <SkyTecxCompare />
 
           <StoryChapter id="specs" title={l === "zh" ? "規格" : "Specifications"}>
             <div className={`${CARD} mx-auto max-w-4xl p-6 md:p-12`}>
