@@ -11,7 +11,7 @@ import { SHARE_IMAGE, siteUrl } from "@/lib/site-url"
 import { WORLD, WORLD_LOCALE } from "@/lib/world"
 import { WORLD_LANGS, WORLD_NAMES, type WorldLang } from "@/lib/world-langs"
 
-/** The one page in Japanese, German, French, Italian, Spanish, Swedish and Arabic. The words are in lib/world.ts. */
+/** The one page in Japanese, Korean, German, French, Italian, Spanish, Swedish and Arabic. The words are in lib/world.ts. */
 const baseUrl = siteUrl()
 const CALL = "https://cal.com/nikolasdoan/30min"
 const MAIL = "official@tecxmate.com"
@@ -53,7 +53,7 @@ export function WorldPage({ lang }: { lang: WorldLang }) {
     { name: "BizMap", href: "/products/bizmap", words: w.bizmap },
   ]
   return (
-    <div lang={lang} dir={lang === "ar" ? "rtl" : undefined} className={`min-h-screen bg-background [line-break:strict] [overflow-wrap:break-word] ${lang === "ar" ? "[&_*]:!tracking-normal" : ""}`}>
+    <div lang={lang} dir={lang === "ar" ? "rtl" : undefined} className={`min-h-screen bg-background [line-break:strict] [overflow-wrap:break-word] ${lang === "ko" ? "[word-break:keep-all]" : ""} ${lang === "ar" ? "[&_*]:!tracking-normal" : ""}`}>
       <header className="fixed inset-x-0 top-0 z-50 bg-background/95 md:bg-background/80 md:backdrop-blur-xl">
         <div className="container flex h-12 max-w-7xl items-center justify-between px-4 md:px-6">
           <a href={`/${lang}`} aria-label="TECXMATE" className="flex h-12 items-center text-2xl text-primary dark:text-white"><Wordmark className="block h-[0.78em] w-auto" /></a>

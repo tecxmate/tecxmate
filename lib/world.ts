@@ -5,14 +5,15 @@
  * Low upkeep on purpose (Niko, 2026-12-28): one page a language, all in this file, core services and products only.
  * Change it when a fact here changes (a product's status, the services, the company); other site changes leave it alone.
  *
- * Manner: Japanese in polite business style (です・ます with いたします, 貴社, 弊社), modest, no slogans. German with Sie,
+ * Manner: Japanese in polite business style (です・ます with いたします, 貴社, 弊社), modest, no slogans. Korean formal (합니다체, 귀사,
+ * 당사). German with Sie,
  * French with vous, Italian with the company as voi, Spanish with usted, Swedish plain with ni, Arabic formal
  * and right to left. Every fact is one the English site states.
  * The words were written with AI: a native reader should check each page before it is published.
  */
 import type { WorldLang } from "@/lib/world-langs"
 
-export const WORLD_LOCALE: Record<WorldLang, string> = { ja: "ja_JP", de: "de_DE", fr: "fr_FR", it: "it_IT", sv: "sv_SE", ar: "ar_AE", es: "es_ES" }
+export const WORLD_LOCALE: Record<WorldLang, string> = { ja: "ja_JP", de: "de_DE", fr: "fr_FR", it: "it_IT", sv: "sv_SE", ar: "ar_AE", es: "es_ES", ko: "ko_KR" }
 
 export type WorldPage = {
   title: string
@@ -287,5 +288,40 @@ export const WORLD: Record<WorldLang, WorldPage> = {
     contactText: "Puede escribirnos en español. Le responderemos en inglés o con una traducción al español.",
     photo: "Compañeros de trabajo se dan la mano en una mesa de reuniones",
     otherLanguages: "Idiomas",
+  },
+  ko: {
+    title: "AI 도입 지원 및 시스템 개발",
+    description: "TECXMATE는 기업의 AI 도입, 시스템 연동, 맞춤형 소프트웨어 개발을 지원하며, 전력전자 시뮬레이터 Voltecx 등 자체 제품을 개발하고 있습니다.",
+    menu: { services: "서비스", products: "제품", company: "회사 소개" },
+    h1: "AI 도입 지원 및 시스템 개발",
+    lead: "TECXMATE는 자체 AI 제품을 개발하는 한편, 기업이 현재 사용 중인 시스템에 AI를 도입할 수 있도록 돕고 있습니다. 매일 반복되는 업무 한 가지부터 함께 시작합니다.",
+    call: "무료 상담 예약",
+    mail: "이메일 문의",
+    servicesTitle: "서비스",
+    services: [
+      { name: "전담 엔지니어 협업(FDE)", text: "당사 엔지니어가 귀사 담당자와 함께 현재 업무 방식을 파악하고, 실제 업무에 바로 쓸 수 있는 도구를 개발합니다. 사용 교육과 인수인계까지 지원해 드립니다." },
+      { name: "AI 도입", text: "이미 사용 중인 시스템에 AI를 연결합니다. 고객 문의 자동 응답, 사내 문서 검색, 반복 업무 지원 등을 제공합니다." },
+      { name: "시스템 연동", text: "ERP, CRM, 회계 시스템, 웹사이트를 API로 연결하여 같은 데이터를 여러 번 입력하는 일을 줄여 드립니다." },
+      { name: "맞춤형 개발", text: "iOS 및 Android 앱, 관리자 페이지, 데이터 분석 화면을 요구 사항에 맞게 설계하고 개발합니다. 결과물과 소스 코드의 권리는 귀사에 있습니다." },
+    ],
+    productsTitle: "제품",
+    productsLead: "당사가 개발하고 있는 제품을 소개합니다.",
+    voltecx: { line: "전력전자 및 PCB 시뮬레이터", text: "전력 변환기를 설계하는 엔지니어를 위한 회로 시뮬레이터입니다. 데스크톱과 웹 브라우저에서 사용할 수 있으며, AI 설계 보조 기능을 갖추고 있습니다. 화면은 영어와 중국어로 제공됩니다.", status: "개발 중" },
+    coretecx: { line: "자체 서버에서 운영하는 기업용 AI", text: "인터넷 연결 없이 귀사의 서버에서 작동하는 AI 인프라입니다. 데이터가 회사 밖으로 나가지 않습니다.", status: "시범 도입 기업을 모집하고 있습니다" },
+    bizmap: { line: "대만 기업 지도", text: "대만에 등록된 약 170만 개 사업체를 담은 지도입니다. 대만 시장 조사나 거래처 발굴에 활용하실 수 있습니다. 화면은 중국어와 영어로 제공됩니다.", status: "무료로 이용 가능" },
+    more: "자세히 보기(영어)",
+    processTitle: "진행 절차",
+    process: [
+      { name: "첫 상담", text: "30분간 무료로 진행합니다. 업무 내용을 말씀해 주시면 도움을 드릴 수 있는지 안내해 드립니다." },
+      { name: "견적", text: "작업 범위, 비용, 일정을 서면으로 제시해 드립니다." },
+      { name: "개발 및 시범 사용", text: "초기 단계부터 직접 사용해 보시고, 의견을 반영하여 조정합니다." },
+      { name: "운영 및 유지보수", text: "사용 방법을 교육하고 인수인계를 진행합니다. 이후 유지보수도 지원해 드립니다." },
+    ],
+    companyTitle: "회사 소개",
+    company: [["회사명", LEGAL], ["본사", "베트남 호찌민시"], ["사업 지역", "대만, 미국, 베트남"], ["사업 내용", "AI 제품 개발, AI 도입 지원, 시스템 연동, 맞춤형 개발"], ["대만 대표", "Nikolas Doan"]],
+    contactTitle: "문의",
+    contactText: "한국어로 문의하실 수 있습니다. 답변은 영어 또는 번역을 거친 한국어로 드리는 점 양해 부탁드립니다.",
+    photo: "회의 테이블에서 악수를 나누는 동료들",
+    otherLanguages: "언어",
   },
 }
