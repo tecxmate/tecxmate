@@ -34,8 +34,9 @@ export function BackToTop() {
   return (
     <Button
       onClick={scrollToTop}
-      // always mounted, so it can fade; frosted, so the main button stays the only solid purple on the screen
-      className={`fixed bottom-8 right-8 z-50 h-12 w-12 rounded-lg bg-white/80 p-0 text-[#1d1d1f] shadow-lg backdrop-blur-xl hover:bg-foreground hover:text-background dark:bg-[#1f1f1f]/85 dark:text-white dark:hover:bg-white dark:hover:text-[#1d1d1f] transition-[opacity,background-color] duration-300 ${
+      // Always mounted, so it can fade. One look on every background, light, dark or a photo (Niko, 2026-12-28): a mid grey
+      // that is darker than white and lighter than black, with a thin light edge. Not purple: that is the main button's.
+      className={`fixed bottom-8 right-8 z-50 h-12 w-12 rounded-lg bg-[#48484d]/85 p-0 text-white shadow-lg ring-1 ring-inset ring-white/25 backdrop-blur-xl hover:bg-[#6a6a70] hover:text-white transition-[opacity,background-color] duration-300 ${
         isVisible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       tabIndex={isVisible ? 0 : -1}
