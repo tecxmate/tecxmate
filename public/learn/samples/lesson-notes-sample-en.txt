@@ -1,0 +1,22 @@
+Sample data, not real textbook content
+These are made-up lesson preparation notes for trying out a lesson plan and a quiz.
+
+Unit: The water cycle (junior-high science, 1 period, 45 minutes)
+
+Key notes
+1. The water cycle: water on Earth keeps moving between the oceans, the atmosphere, the land and living things, and the total amount stays roughly the same.
+2. The main energy that drives the water cycle comes from the sun.
+3. Evaporation: the sun heats oceans, lakes and rivers, and liquid water turns into water vapour that enters the atmosphere.
+4. Transpiration: plants release water taken up by their roots into the air as water vapour, through the stomata on their leaves.
+5. Condensation: water vapour rises and cools, condensing into tiny water droplets or ice crystals that gather into clouds.
+6. Precipitation: the droplets or ice crystals in clouds grow larger and heavier, and fall to the ground as rain, snow or hail.
+7. Surface runoff: water that reaches the ground flows over the surface into rivers and finally back to the sea.
+8. Infiltration: part of the water soaks into soil and rock layers and becomes groundwater.
+
+Common misconceptions
+- Clouds are made of water vapour. (Wrong: water vapour is invisible. Clouds are tiny water droplets or ice crystals.)
+- Only ocean water evaporates. (Wrong: water in lakes, rivers and soil also evaporates.)
+
+Classroom activity ideas
+- Pour hot water into a clear cup, cover the cup with a plate, put ice cubes on the plate, and watch water drops form under the plate.
+- Ask students to draw a water cycle diagram and label four processes: evaporation, condensation, precipitation and runoff.
