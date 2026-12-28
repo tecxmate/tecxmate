@@ -60,12 +60,12 @@ export function BlogSidebar({ posts, active, search, currentPostSlug }: {
         }}
       >
         <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input
             type="search"
             aria-label={t("news_search")}
             placeholder={t("news_search_ph")}
-            className="w-full bg-background pl-9"
+            className="pl-[43px]"
             value={query}
             onChange={(e) => (search?.onChange ?? setTyped)(e.target.value)}
           />
@@ -81,7 +81,7 @@ export function BlogSidebar({ posts, active, search, currentPostSlug }: {
                 <Link
                   href={row.href}
                   aria-current={on ? "page" : undefined}
-                  className={`-ml-px flex min-h-9 items-center border-l-2 pl-4 text-[15px] transition-colors ${on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+                  className={`-ml-px flex min-h-9 items-center border-l-2 pl-4 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c52ff] ${on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
                 >
                   {row.label}
                 </Link>
@@ -97,7 +97,7 @@ export function BlogSidebar({ posts, active, search, currentPostSlug }: {
           <ul className="space-y-4">
             {recent.map((post) => (
               <li key={post.id}>
-                <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60 md:max-lg:flex-col md:max-lg:gap-2">
+                <Link href={`/blog/${post.slug}`} className="group flex gap-3 active:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] md:max-lg:flex-col md:max-lg:gap-2">
                   <div className="relative aspect-video w-20 shrink-0 self-start overflow-hidden md:max-lg:w-full">
                     <ThemedImage srcDark={post.coverImageDark}
                       src={post.coverImage || "/placeholder.svg?height=50&width=50"}
@@ -110,8 +110,8 @@ export function BlogSidebar({ posts, active, search, currentPostSlug }: {
                     />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="line-clamp-2 text-sm font-medium leading-snug underline-offset-2 group-hover:underline">{post.title}</h4>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{formatPostDate(post.date, language)}</p>
+                    <h4 className="line-clamp-3 text-sm font-medium leading-5 underline-offset-2 group-hover:underline">{post.title}</h4>
+                    <p className="mt-0.5 text-xs leading-[1.4] text-muted-foreground">{formatPostDate(post.date, language)}</p>
                   </div>
                 </Link>
               </li>

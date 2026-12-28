@@ -104,7 +104,7 @@ export function BlogListingView({
   }
 
   return (
-    <section className="pt-6 pb-12 md:pt-10 md:pb-16 overflow-x-clip w-full">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 max-lg:overflow-x-clip w-full">
       {/* The phone margin sits inside the section, which clips, so the cards can reach the screen edge. */}
       <div className="w-full max-sm:px-4">
         <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[15rem_minmax(0,1fr)]">

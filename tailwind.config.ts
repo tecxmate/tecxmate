@@ -31,6 +31,7 @@ const config = {
         "border-medium": "hsl(var(--border-medium))",
         "border-dark": "hsl(var(--border-dark))",
         input: "hsl(var(--input))",
+        control: "hsl(var(--control))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         panel: "hsl(var(--panel))",
