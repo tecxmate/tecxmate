@@ -27,7 +27,7 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>TECXMATE Blog</title>
-    <description>News from TECXMATE: frontier AI products.</description>
+    <description>News from TECXMATE, which builds AI products and brings AI into companies.</description>
     <link>${baseUrl}/blog</link>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-US</language>
