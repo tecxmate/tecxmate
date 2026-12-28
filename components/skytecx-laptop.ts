@@ -74,6 +74,9 @@ function studio(renderer: WebGLRenderer) {
   return env
 }
 
+/** The site's dark background (--background in app/globals.css). */
+const NIGHT = "#141414"
+
 export type Laptop = {
   resize(width: number, height: number, ratio: number): void
   /** p: 0 nearly shut, 0.52 open, 1 the screen fills the window. `room`: the share of the height that is taken by the words
@@ -81,6 +84,8 @@ export type Laptop = {
   draw(p: number, room: number, foot?: number, /** false: only the corners, when nothing of the laptop is in sight. */ shown?: boolean): [number, number][]
   /** How far the screen has woken: 0 to 1. */
   awake(p: number): number
+  /** The page's dark theme: a dark ground under the same silver laptop. */
+  night(on: boolean): void
   dispose(): void
 }
 
@@ -196,20 +201,23 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
   spill.position.set(0, 0, 0.475)
   base.add(spill)
 
-  // the shadow on the white ground: a tight one under the edges and a wide soft one
-  const shade = keep(drawn(1024, 1024, (c) => {
-    c.fillStyle = "#fff"; c.fillRect(0, 0, 1024, 1024)
+  // the shadow on the ground, which has the page's colour: a tight one under the edges and a wide soft one
+  const ground = (colour: string, ink: string, deep: number) => keep(drawn(1024, 1024, (c) => {
+    c.fillStyle = colour; c.fillRect(0, 0, 1024, 1024)
     const u = 1024 / 44 // the plane is 44 wide
     const block = (w: number, h: number, dy: number, blur: number, a: number) => {
       // the shadow of a shape that is itself off the canvas: Safari has no blur filter for canvas
-      c.save(); c.shadowColor = `rgba(28,28,40,${a})`; c.shadowBlur = blur * u * 2; c.shadowOffsetX = 3000; c.fillStyle = "#000"
+      c.save(); c.shadowColor = `rgba(${ink},${Math.min(1, a * deep)})`; c.shadowBlur = blur * u * 2; c.shadowOffsetX = 3000; c.fillStyle = "#000"
       c.beginPath(); c.roundRect(512 - 3000 - (w * u) / 2, 512 - (h * u) / 2 + dy * u, w * u, h * u, 0.6 * u); c.fill(); c.restore()
     }
     block(W + 0.6, D + 0.6, 0.4, 2, 0.17)
     block(W + 0.1, D + 0.1, 0.12, 0.7, 0.3)
     block(W - 0.1, D - 0.1, 0.05, 0.16, 0.5)
   }))
-  const floor = add(new PlaneGeometry(44, 44), keep(new MeshBasicMaterial({ map: shade })), base, 0, 0, 0)
+  const day = ground("#fff", "28,28,40", 1)
+  let dusk: Texture | null = null
+  const floorSkin = keep(new MeshBasicMaterial({ map: day }))
+  const floor = add(new PlaneGeometry(44, 44), floorSkin, base, 0, 0, 0)
   floor.renderOrder = -1
 
   // where the camera stands: above the shut lid, in front of the open one, then straight before the screen
@@ -248,6 +256,10 @@ export function makeLaptop(canvas: HTMLCanvasElement, small: boolean): Laptop {
 
   return {
     awake,
+    night(on) {
+      renderer.setClearColor(on ? NIGHT : "#ffffff", 1)
+      floorSkin.map = on ? (dusk ??= ground(NIGHT, "0,0,0", 2)) : day
+    },
     resize(w, h, ratio) {
       width = w; height = h
       renderer.setPixelRatio(ratio)
