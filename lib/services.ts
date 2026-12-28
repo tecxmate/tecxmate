@@ -94,6 +94,8 @@ export const STEPS: { name: Bi; text: Bi }[] = [
 export const TERMS: [Bi, Bi][] = [
   [{ en: "Cost", zh: "費用" }, { en: "It depends on the scope, and you see the quote before any work begins. The first consultation is free.", zh: "依工作範圍報價，開始之前您會先看到報價。第一次諮詢免費。" }],
   [{ en: "Contract", zh: "合作方式" }, { en: "Fixed scope, a monthly retainer or hourly support.", zh: "固定範圍專案、每月顧問，或按小時計費的支援。" }],
+  // the only company that can sign today; change this when the Taiwan company exists
+  [{ en: "Contracting company", zh: "簽約公司" }, { en: "TECXMATE COMPANY LIMITED, registered in Vietnam.", zh: "TECXMATE COMPANY LIMITED（越南登記）。" }],
   [{ en: "Ownership", zh: "所有權" }, { en: "The product and its source code belong to you.", zh: "成品和原始碼都屬於您。" }],
   [{ en: "Company data", zh: "公司資料" }, { en: "The AI can run on your own servers, so company data stays inside the company.", zh: "AI 可以在您自己的伺服器上執行，公司資料留在公司內部。" }],
   [{ en: "Your present systems", zh: "現有系統" }, { en: "We work with what you have. Tell us its name, and we check how it can be connected.", zh: "我們配合您現有的系統。請告訴我們系統名稱，我們會先確認串接方式。" }],
