@@ -8,6 +8,7 @@ import type { BlogPost } from "@/lib/blog"
 import React from "react"
 import { formatPostDate } from "@/components/post-card"
 import { RelatedPosts } from "@/components/related-posts"
+import { SideColumn } from "@/components/side-column"
 import { BlogSidebar } from "@/components/blog-sidebar"
 import { BlogTags } from "@/components/blog-tags"
 import { BlogCitations } from "@/components/blog-citations"
@@ -119,9 +120,9 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
     <article className="overflow-x-hidden w-full">
       <div className="container px-4 py-8 md:px-6 md:py-12 w-full max-w-7xl">
         {/* grid-cols-1: a track that cannot grow past the screen, or a long line eats the right margin on phones */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          {/* Main Content - Left side */}
-          <div className="md:col-span-3">
+        <div className={`grid grid-cols-1 gap-10 ${preview ? "" : "md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14"}`}>
+          {/* the article, right of the side column */}
+          <div className={preview ? "" : "md:col-start-2 md:row-start-1"}>
             {/* one reading column, so lines stay short and header, cover and text share their edges */}
             <div className="mx-auto w-full max-w-[680px]">
             {/* Breadcrumb */}
@@ -260,9 +261,9 @@ export function BlogPostContent({ slug, posts, preview }: BlogPostContentProps) 
             </div>
           </div>
 
-          {/* Sidebar - Right side; on phones it would sit between the article and the related posts */}
-          <div className="hidden md:block md:col-span-1">
-            {!preview && <BlogSidebar currentPostSlug={post.slug} />}
+          {/* Side column, on the left as on the blog list; on phones it would sit between the article and the related posts */}
+          <div className="hidden md:col-start-1 md:row-start-1 md:block">
+            {!preview && <SideColumn from={768}><BlogSidebar currentPostSlug={post.slug} /></SideColumn>}
           </div>
         </div>
       </div>
