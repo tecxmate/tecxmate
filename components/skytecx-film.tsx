@@ -7,13 +7,63 @@ import { END, SKIES, STILL_AT, makeFlat, makePhoto, pickSky, type SkyColour, typ
 import { SkyStage, type SkyScene } from "@/components/skytecx-stage"
 import { ProductWordmark } from "@/components/brand/product-wordmark"
 
-/** Stops the scene that is playing now. Only one plays at a time, so a phone never draws two (Niko, 2026-12-28). */
-let stopPlaying: (() => void) | null = null
+/**
+ * Which scene of the list plays (Niko, 2026-12-28: "when I look at the video, the first thing I see is the pill pop down
+ * and start working"): the one nearest the middle of the screen, always from its beginning, and only one, so a phone
+ * never draws two. It waits until the page moves slowly, or the pill would drop while the scene is still flying past.
+ */
+type ListScene = { el: HTMLElement; start: () => void; stop: () => void }
+const films = new Set<ListScene>()
+let playing: ListScene | null = null
+let settle = 0, lastY = 0, lastTime = 0
+const TOP = 48 // the site's bar
+function choose() {
+  const middle = (TOP + window.innerHeight) / 2
+  let best: ListScene | null = null, least = Infinity
+  for (const f of films) {
+    const r = f.el.getBoundingClientRect()
+    const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, TOP)
+    if (seen < Math.min(r.height, window.innerHeight - TOP) * 0.6) continue
+    // the one that plays keeps playing unless another is clearly nearer
+    const away = Math.abs((r.top + r.bottom) / 2 - middle) - (f === playing ? 30 : 0)
+    if (away < least) { least = away; best = f }
+  }
+  if (!best || best === playing) return
+  playing?.stop()
+  playing = best
+  best.start()
+}
+function onScroll() {
+  const now = performance.now(), speed = Math.abs(window.scrollY - lastY) / Math.max(1, now - lastTime)
+  lastY = window.scrollY
+  lastTime = now
+  window.clearTimeout(settle)
+  if (speed < 0.3) choose()
+  else settle = window.setTimeout(choose, 120)
+}
+function addFilm(f: ListScene) {
+  if (!films.size) {
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+  }
+  films.add(f)
+  // the first look, once the page has its place
+  window.clearTimeout(settle)
+  settle = window.setTimeout(choose, 120)
+  return () => {
+    films.delete(f)
+    if (playing === f) playing = null
+    if (films.size) return
+    window.clearTimeout(settle)
+    window.removeEventListener("scroll", onScroll)
+    window.removeEventListener("resize", onScroll)
+  }
+}
 
 /**
  * The app in action, in a photo of someone using it (Niko, 2026-12-26: "make each pic animate skytecx in action", "i
- * prefer apple white", "no cat ear anymore, just face and custom colours"). It plays when it reaches the middle of
- * the screen, until it is out of sight or the next one starts, and has a pause button; with reduced motion it stands still at the moment the words are written.
+ * prefer apple white", "no cat ear anymore, just face and custom colours"). It plays while it is the one looked at
+ * (`choose`) and has a pause button; with reduced motion it stands still at the moment the words are written.
  */
 function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: string }) {
   const { language } = useLanguage()
@@ -30,7 +80,8 @@ function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: st
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     setStill(calm)
     const film = scene === "mail" ? makeFlat(el, zh) : makePhoto(el, scene, zh, true)
-    let raf = 0, last = 0, t = STILL_AT
+    // before it plays it stands at its first moment, without the pill
+    let raf = 0, last = 0, t = calm ? STILL_AT : 0
     film.draw(t)
     const tick = (time: number) => {
       if (last && !pausedRef.current) { t = (t + Math.min(0.1, (time - last) / 1000)) % END; film.draw(t) }
@@ -39,17 +90,21 @@ function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: st
     }
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { film.load(); near.disconnect() } }, { rootMargin: "600px" })
     near.observe(el)
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; last = 0; if (stopPlaying === stop) stopPlaying = null }
-    const middle = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting || calm || raf) return
-      stopPlaying?.()
-      stopPlaying = stop
-      raf = requestAnimationFrame(tick)
-    }, { rootMargin: "-40% 0px -40% 0px" })
-    middle.observe(el)
-    const sight = new IntersectionObserver(([e]) => { if (!e.isIntersecting) stop() })
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; last = 0 }
+    const me: ListScene = {
+      el,
+      start() { stop(); if (!pausedRef.current) t = 0; raf = requestAnimationFrame(tick) },
+      stop,
+    }
+    const remove = calm ? () => {} : addFilm(me)
+    const sight = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting || calm) return
+      stop()
+      if (playing === me) playing = null
+      if (!pausedRef.current) film.draw((t = 0))
+    })
     sight.observe(el)
-    return () => { stop(); near.disconnect(); middle.disconnect(); sight.disconnect(); film.dispose() }
+    return () => { stop(); remove(); near.disconnect(); sight.disconnect(); film.dispose() }
   }, [scene, zh])
 
   return (
