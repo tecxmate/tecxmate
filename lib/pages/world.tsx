@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Check } from "lucide-react"
 import { Wordmark } from "@/components/brand/logo"
 import { ProductWordmark, type ProductName } from "@/components/brand/product-wordmark"
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button"
 import { ServicePhoto } from "@/components/services-photo"
 import { ServicesScene } from "@/components/services-scene"
 import { StoryChapter, StoryList } from "@/components/product-story-page"
@@ -9,6 +10,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { ExternalIcon, pageButton } from "@/components/ui/page-button"
 import { SHARE_IMAGE, siteUrl } from "@/lib/site-url"
 import { WORLD, WORLD_LOCALE } from "@/lib/world"
+import { WORLD_CONSENT } from "@/lib/world-consent"
 import { WORLD_LANGS, WORLD_NAMES, type WorldLang } from "@/lib/world-langs"
 
 /** The one page in Japanese, Korean, German, French, Italian, Spanish, Swedish and Arabic. The words are in lib/world.ts. */
@@ -139,8 +141,9 @@ export function WorldPage({ lang }: { lang: WorldLang }) {
           </nav>
           <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-300">
             <span>© {new Date().getFullYear()} TECXMATE COMPANY LIMITED</span>
-            <a href="/privacy-policy" hrefLang="en" className="hover:underline">Privacy Policy</a>
-            <a href="/terms-of-service" hrefLang="en" className="hover:underline">Terms of Service</a>
+            <a href="/privacy-policy" hrefLang="en" className="hover:underline">{WORLD_CONSENT[lang].privacy}</a>
+            <a href="/terms-of-service" hrefLang="en" className="hover:underline">{WORLD_CONSENT[lang].terms}</a>
+            <CookieSettingsButton label={WORLD_CONSENT[lang].settingsTitle} className="hover:underline" />
           </p>
         </div>
       </footer>

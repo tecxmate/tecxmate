@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import {
@@ -15,8 +16,10 @@ import {
 import { useLanguage } from "@/components/language-provider"
 import { useConsent } from "@/components/consent/consent-provider"
 import type { ConsentPreferences } from "@/lib/consent"
+import { WORLD_CONSENT } from "@/lib/world-consent"
+import { WORLD_LANGS } from "@/lib/world-langs"
 
-type Copy = {
+export type ConsentCopy = {
   bannerTitle: string
   bannerBody: string
   privacy: string
@@ -36,8 +39,9 @@ type Copy = {
 }
 
 // Consent copy is kept here (not in the shared i18n dictionaries) so the whole
-// consent feature stays self-contained. Falls back to English for other locales.
-const COPY: Record<"en" | "zh", Copy> = {
+// consent feature stays self-contained. The one-page versions in other languages
+// have theirs in lib/world-consent.ts, chosen by the address.
+const COPY: Record<"en" | "zh", ConsentCopy> = {
   en: {
     bannerTitle: "We value your privacy",
     bannerBody:
@@ -106,7 +110,7 @@ function CategoryRow({
           {alwaysOnLabel}
         </span>
       ) : (
-        <Switch checked={checked} onCheckedChange={onCheckedChange} className="shrink-0 mt-0.5" />
+        <Switch aria-label={title} checked={checked} onCheckedChange={onCheckedChange} className="shrink-0 mt-0.5" />
       )}
     </div>
   )
@@ -117,7 +121,11 @@ export function CookieConsent() {
   const { isReady, hasChosen, showSettings, openSettings, closeSettings, consent, save, acceptAll, rejectAll } =
     useConsent()
 
-  const copy = language === "zh" ? COPY.zh : COPY.en
+  const pathname = usePathname()
+  const world = WORLD_LANGS.find((l) => pathname === `/${l}`)
+  const copy = world ? WORLD_CONSENT[world] : language === "zh" ? COPY.zh : COPY.en
+  // the box sits outside the page's own wrapper, so it says its language and direction itself
+  const lang = world ? { lang: world, dir: world === "ar" ? "rtl" : "ltr" } : {}
 
   // Draft toggles for the settings dialog, seeded from the current choice.
   const [draft, setDraft] = useState<ConsentPreferences>({
@@ -143,6 +151,7 @@ export function CookieConsent() {
     <>
       {showBanner && (
         <div
+          {...lang}
           role="dialog"
           aria-modal="false"
           aria-label={copy.bannerTitle}
@@ -176,8 +185,8 @@ export function CookieConsent() {
       )}
 
       <Dialog open={showSettings} onOpenChange={(open) => (open ? openSettings() : closeSettings())}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-lg rounded-lg p-6 sm:max-w-lg">
-          <DialogHeader>
+        <DialogContent {...lang} className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-lg p-6 sm:max-w-lg">
+          <DialogHeader className="sm:text-start">
             <DialogTitle>{copy.settingsTitle}</DialogTitle>
             <DialogDescription>{copy.settingsBody}</DialogDescription>
           </DialogHeader>
@@ -204,7 +213,7 @@ export function CookieConsent() {
             />
           </div>
 
-          <DialogFooter className="gap-2 sm:gap-2">
+          <DialogFooter className={`gap-2 sm:gap-2 ${world ? "sm:flex-wrap sm:space-x-0" : ""}`}>
             <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={rejectAll}>
               {copy.rejectAll}
             </Button>
