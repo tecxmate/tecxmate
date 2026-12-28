@@ -79,7 +79,7 @@ export function WorldPage({ lang }: { lang: WorldLang }) {
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground [text-wrap:pretty] md:text-xl md:leading-relaxed">{w.lead}</p>
               <div className="mt-8">{actions}</div>
             </div>
-            <div className="max-md:-mx-4"><ServicePhoto file="meeting" first alt={w.photo} /></div>
+            <div className="max-md:-mx-4"><ServicePhoto file="team-meeting" first alt={w.photo} /></div>
           </div>
         </section>
 
