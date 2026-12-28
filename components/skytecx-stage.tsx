@@ -208,6 +208,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
 
     const io = new IntersectionObserver(([e]) => {
       inView = e.isIntersecting
+      st.toggleAttribute("data-away", !inView) // Sky on the laptop stops moving too (app/globals.css)
       last = 0
       if (inView) wakeUp()
       // out of sight the lid shuts again, ready to open when the person comes back

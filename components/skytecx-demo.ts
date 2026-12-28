@@ -35,7 +35,7 @@ const CSS = `
 .bar{height:56px;display:flex;align-items:center;padding:0 22px;gap:10px;border-bottom:1px solid #ececf0;font-size:20px;font-weight:600}
 .dot{width:15px;height:15px;border-radius:50%}.bar .ttl{margin-left:16px}
 .pill{position:absolute;left:var(--cx,50%);top:var(--pt,58px);height:84px;border-radius:42px;background:var(--sky-pill,var(--b));color:var(--sky-face,var(--i));display:flex;align-items:center;gap:20px;padding:0 34px 0 26px;box-shadow:0 18px 44px rgba(60,40,130,.32),inset 0 0 0 1px rgba(59,42,115,.1);transform-origin:50% 0;white-space:nowrap}
-.pill svg{height:37px;width:auto}.wave{display:flex;gap:6px;align-items:center;height:62px}.wave i{display:block;width:6px;border-radius:3px;background:currentColor}
+.pill svg{height:37px;width:auto}.pill .wave{display:block;width:234px;height:62px;flex:none}.dim{position:absolute;inset:0;background:#000}
 .lab{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:11px;min-width:104px}.rec{width:14px;height:14px;border-radius:50%;background:#ff3b30}
 .caret{display:inline-block;width:3px;height:1.15em;background:#7c3aed;margin-left:3px;vertical-align:-.2em;border-radius:2px}
 .new{color:#6d28d9}
@@ -76,6 +76,8 @@ const dots = '<i class="dot" style="background:#ff5f57"></i><i class="dot" style
 const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const e = (t: number, a: number, b: number) => { const x = cl((t - a) / (b - a)); return x * x * (3 - 2 * x) }
 const spring = (t: number, a: number) => { const x = Math.max(0, t - a); return t < a ? 0 : 1 - Math.exp(-9 * x) * Math.cos(11 * x) }
+/** The red dot's light, in steps of a tenth, so a still screen is not written again in every frame. */
+const blinkOf = (t: number) => (0.65 + 0.35 * Math.cos(t * 4)).toFixed(1)
 const caret = (t: number) => `<i class="caret" style="opacity:${t % 1 < 0.55 ? 1 : 0}"></i>`
 const typed = (t: number, say: string) => say.slice(0, Math.round(say.length * cl((t - 4.0) / 0.75)))
 
@@ -86,7 +88,7 @@ mail(t, T, say) { const p=e(t,5.7,5.85)-e(t,5.85,6),f=e(t,6,6.6),k=spring(t,6.5)
 ${t>6.5?`<div class="toast" style="transform:scale(${.6+.4*k});opacity:${cl(k*2)}"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="43" fill="#8c52ff"/><path d="M27 47l13 13 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="${60*(1-e(t,6.65,7.05))}"/></svg>${T(['已傳送','Sent'])}</div>`:''}`},
 meet(t, T) { const who=[['#7c4dff',T(['說話者 1','Speaker 1'])],['#0a84c6',T(['說話者 2','Speaker 2'])],['#d9730d',T(['說話者 3','Speaker 3'])]],
 L: [number, number, Two, string][]=[[.9,0,['下週一可以交嗎？','Can we ship on Monday?'],'0:38'],[2.3,1,['可以，我先準備報價。','Yes. I will get the quote ready.'],'0:41'],[3.8,2,['客戶那邊我來聯絡。','Then I will call the client.'],'0:46'],[5.3,0,['好，那就這樣。','OK, let us do that.'],'0:50']];
-return `<div class="win meet" style="left:40px;top:166px;width:1360px;height:712px"><div class="bar">${dots}<span class="ttl">${T(['線上會議','Online meeting'])}</span><span class="soon">${T(['即將推出','Coming soon'])}</span><span class="tag"><i class="rec" style="opacity:${(.65+.35*Math.cos(t*4)).toFixed(2)}"></i>${t>7?T(['已儲存','Saved on this computer']):T(['錄音中','Recording'])}</span></div><div class="call">${who.map(([c,n],i)=>{const on=L.some(([at,w])=>w===i&&t>=at&&t<at+1.2);return `<div class="tile" style="background:color-mix(in srgb,${c} 22%,#1b1a24);${on?`box-shadow:0 0 0 6px ${c}`:''}"><div class="av" style="background:${c}">${i+1}</div><span>${n}</span></div>`}).join('')}</div><div class="lines">${L.map(([at,w,say,time])=>{if(t<at)return '';const k=spring(t,at);return `<div class="ln" style="transform:translateY(${((1-k)*30).toFixed(1)}px);opacity:${cl(k*2).toFixed(2)}"><div class="av" style="background:${who[w][0]}">${w+1}</div><div><div class="who" style="color:${who[w][0]}">${who[w][1]}<span>${time}</span></div>${T(say).slice(0,Math.ceil(T(say).length*cl((t-at)/.7)))}</div></div>`}).join('')}</div></div>`},
+return `<div class="win meet" style="left:40px;top:166px;width:1360px;height:712px"><div class="bar">${dots}<span class="ttl">${T(['線上會議','Online meeting'])}</span><span class="soon">${T(['即將推出','Coming soon'])}</span><span class="tag"><i class="rec" style="opacity:${blinkOf(t)}"></i>${t>7?T(['已儲存','Saved on this computer']):T(['錄音中','Recording'])}</span></div><div class="call">${who.map(([c,n],i)=>{const on=L.some(([at,w])=>w===i&&t>=at&&t<at+1.2);return `<div class="tile" style="background:color-mix(in srgb,${c} 22%,#1b1a24);${on?`box-shadow:0 0 0 6px ${c}`:''}"><div class="av" style="background:${c}">${i+1}</div><span>${n}</span></div>`}).join('')}</div><div class="lines">${L.map(([at,w,say,time])=>{if(t<at)return '';const k=spring(t,at);return `<div class="ln" style="transform:translateY(${((1-k)*30).toFixed(1)}px);opacity:${cl(k*2).toFixed(2)}"><div class="av" style="background:${who[w][0]}">${w+1}</div><div><div class="who" style="color:${who[w][0]}">${who[w][1]}<span>${time}</span></div>${T(say).slice(0,Math.ceil(T(say).length*cl((t-at)/.7)))}</div></div>`}).join('')}</div></div>`},
 offline(t, T, say) { const d=t>=5.9,k=spring(t,5.9);return `<div class="win" style="left:200px;top:166px;width:1040px;height:660px"><div class="bar">${dots}<span class="ttl">${T(['拜訪筆記','Visit notes'])}</span></div><div class="mb" style="font-size:44px;line-height:1.55;padding:40px 52px"><span class="new">${typed(t, say)}</span>${d?'':caret(t)}</div>
 ${d?`<div class="ok" style="transform:translateX(-50%) scale(${(.8+.2*k).toFixed(3)});opacity:${cl(k*2).toFixed(2)}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${T(['目前沒有網路，一樣可以用','No internet, still working'])}</div>`:''}</div>`},
 dev(t, T, say) { const s=t>=5.9,d2=t>=6.7,skin=(c: SkyColour)=>`--c:${SKIES[c][0]};--f:${SKIES[c][1]};`,[two,three]=others();return `<div class="win dev" style="${skin(mine)}left:50px;top:166px;width:830px;height:704px"><div class="bar">${dots}<span class="ttl">shop-web</span></div><div class="tb"><div class="scroll"><span class="a">●</span> Found it: the discount is rounded before tax.
@@ -105,7 +107,8 @@ ${d2?'<span class="g">✓ Done. Deploy it?</span>':`<span class="y">${'◐◓◑
 /**
  * The wave is the app's own (tecxmate/voicetecx DictationPill.swift; Niko, 2026-12-27: "a bit too rushed compared to the
  * gentle and calm on the actual app"): a timeline, newest on the right, older sound moving left and fading. While it
- * writes, the same wave is dim and fills in from the left.
+ * writes, the same wave is dim and fills in from the left. It is one drawing: as twenty boxes that changed height, it made
+ * the browser lay out the screen again in every frame, which phones could not keep up with (Niko, 2026-12-28).
  */
 const BARS = 20, STEP = 0.16
 const loud = (t: number, until = 3.45) => {
@@ -114,13 +117,33 @@ const loud = (t: number, until = 3.45) => {
   const word = 0.5 + 0.5 * Math.sin(t * 4.4 + 0.9 * Math.sin(t * 1.3))
   return cl((t - 0.6) / 0.4) * cl((until - t) / 0.3) * phrase * (0.18 + 0.82 * word)
 }
+/** Twenty bars: height and light. Drawn straight onto the pill (see `drawWave`), not written with it. */
 const wave = (t: number, listening: boolean, until?: number) =>
   Array.from({ length: BARS }, (_, i) => {
     const age = (BARS - 1 - i) / BARS
     const l = listening ? loud(t - (BARS - 1 - i) * STEP, until) : loud(0.7 + (2.7 * i) / (BARS - 1))
-    const o = listening ? 1 - age * 0.6 : 0.3 + 0.7 * cl(((t - 3.4) / 1.2) * BARS - i)
-    return `<i style="height:${(6 + l * 50).toFixed(1)}px;opacity:${o.toFixed(2)}"></i>`
-  }).join("")
+    return [6 + l * 50, listening ? 1 - age * 0.6 : 0.3 + 0.7 * cl(((t - 3.4) / 1.2) * BARS - i)]
+  })
+const WAVE = `<svg class="wave" viewBox="0 0 234 62" fill="currentColor"></svg>`
+/** The wave and the rings move slowly: 30 pictures a second look the same as 60, and cost a phone half the work. */
+const slow = (t: number) => Math.floor(t * 30) / 30
+const set = (n: Element, k: string, v: string) => { if (n.getAttribute(k) !== v) n.setAttribute(k, v) }
+function drawWave(svg: Element, t: number, scene: SkySceneKey) {
+  while (svg.childElementCount < BARS) {
+    const bar = svg.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "rect")
+    bar.setAttribute("x", String(svg.childElementCount * 12))
+    bar.setAttribute("width", "6")
+    bar.setAttribute("rx", "3")
+    svg.append(bar)
+  }
+  const bars = scene === "meet" ? wave(t, true, 7) : wave(t, t < 3.4)
+  bars.forEach(([h, o], i) => {
+    const bar = svg.children[i]
+    set(bar, "y", (31 - h / 2).toFixed(1))
+    set(bar, "height", h.toFixed(1))
+    set(bar, "fill-opacity", o.toFixed(2))
+  })
+}
 
 const pill = (t: number, scene: SkySceneKey, T: Say) => {
   if (scene === "dev" && t > 6.7) {
@@ -131,13 +154,13 @@ const pill = (t: number, scene: SkySceneKey, T: Say) => {
   if (scene === "meet") {
     const k = spring(t, 0.3) * (1 - e(t, 7, 7.3))
     if (k <= 0) return ""
-    return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("", Math.abs(t - 2.1) < 0.09 || Math.abs(t - 5) < 0.09 ? 0.12 : 1)}<span class="wave">${wave(t, true, 7)}</span><span class="lab">0:${38 + Math.floor(t * 1.7)}</span></div>`
+    return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - k)).toFixed(1)}px);opacity:${cl(k * 2).toFixed(2)}">${face("", Math.abs(t - 2.1) < 0.09 || Math.abs(t - 5) < 0.09 ? 0.12 : 1)}${WAVE}<span class="lab">0:${38 + Math.floor(t * 1.7)}</span></div>`
   }
   if (t <= 0.3 || t >= 5.35) return ""
   const inn = spring(t, 0.3), out = e(t, 5.0, 5.35), listening = t < 3.4, writing = t >= 3.4 && t < 4.75
   const blink = Math.abs(t - 1.55) < 0.09 || Math.abs(t - 2.9) < 0.09 ? 0.12 : 1
-  const label = listening ? `<i class="rec" style="opacity:${(0.65 + 0.35 * Math.cos(t * 4)).toFixed(2)}"></i>0:0${Math.max(0, Math.floor(t - 0.55))}` : T(["轉成文字⋯", "Writing…"])
-  return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - inn) - 150 * out).toFixed(1)}px) scale(${(0.8 + 0.2 * inn).toFixed(3)});opacity:${(cl(inn * 2) * (1 - out)).toFixed(2)}">${face(listening ? "" : writing ? "write" : "happy", blink)}<span class="wave">${wave(t, listening)}</span><span class="lab">${label}</span></div>`
+  const label = listening ? `<i class="rec" style="opacity:${blinkOf(t)}"></i>0:0${Math.max(0, Math.floor(t - 0.55))}` : T(["轉成文字⋯", "Writing…"])
+  return `<div class="pill" style="transform:translateX(-50%) translateY(${(-140 * (1 - inn) - 150 * out).toFixed(1)}px) scale(${(0.8 + 0.2 * inn).toFixed(3)});opacity:${(cl(inn * 2) * (1 - out)).toFixed(2)}">${face(listening ? "" : writing ? "write" : "happy", blink)}${WAVE}<span class="lab">${label}</span></div>`
 }
 
 /**
@@ -155,7 +178,7 @@ function become(to: Node, from: Node) {
       if (a instanceof Element && b instanceof Element) {
         for (const x of Array.from(a.attributes)) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name)
         for (const x of Array.from(b.attributes)) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value)
-        become(a, b)
+        if (!a.classList.contains("wave")) become(a, b) // the wave draws itself
       } else if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue
       a = a.nextSibling
     }
@@ -176,17 +199,23 @@ export function makeScreen(host: HTMLElement, scene: SkySceneKey, zh: boolean) {
   root.innerHTML = `<style>${CSS}</style><div class="bg"></div><div class="menubar"><b>${T(D[scene].app)}</b><span>${T(["檔案", "File"])}</span><span>${T(["編輯", "Edit"])}</span><span>${T(["顯示方式", "View"])}</span><div class="r">${scene === "offline" ? NO_NET : ""}<span>${T(["週六 上午 9:41", "Sat 9:41 AM"])}</span></div></div><div class="app"></div><div class="top"></div>`
   const app = root.querySelector<HTMLElement>(".app")!, top = root.querySelector<HTMLElement>(".top")!
   const say = T(D[scene].say)
-  let a = "", b = ""
+  let a = "", b = "", words = -1, shift = 0, waved = -1
   return (t: number) => {
     // only what changed is written, so a demo that stands still costs nothing
     const x = V[scene](t, T, say), y = pill(t, scene, T)
     if (x !== a) {
       write(app, (a = x))
       const list = app.querySelector<HTMLElement>(".scroll")
-      const over = list ? list.scrollHeight - list.parentElement!.clientHeight : 0
-      if (list) list.style.transform = `translateY(${-Math.max(0, over)}px)`
+      // the height is only asked for when the words changed: asking makes the browser lay everything out
+      if (list && list.textContent!.length !== words) {
+        words = list.textContent!.length
+        shift = Math.max(0, list.scrollHeight - list.parentElement!.clientHeight)
+      }
+      if (list) list.style.transform = `translateY(${-shift}px)`
     }
     if (y !== b) write(top, (b = y))
+    const bars = y && slow(t) !== waved ? top.querySelector(".wave") : null
+    if (bars) drawWave(bars, (waved = slow(t)), scene)
     // the last moments fade into the first ones
     app.style.opacity = String(1 - e(t, END - 0.35, END - 0.05))
   }
@@ -233,7 +262,6 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
   const { screen, light, waves, over } = PHOTOS[scene]
   const plate = document.createElement("div"), sheet = document.createElement("div"), host = document.createElement("div"), img = document.createElement("img")
   plate.style.cssText = "position:absolute;overflow:hidden"
-  if (light) host.style.filter = `brightness(${light})`
   img.alt = ""
   img.decoding = "async"
   img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;max-width:none"
@@ -253,6 +281,16 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
   plate.append(...(over ? [img, svg, sheet] : [sheet, img, svg]))
   box.replaceChildren(plate)
   const paint = makeScreen(host, scene, zh)
+  // a screen in a room is a little darker than the page
+  if (light && !close) host.style.filter = `brightness(${light})`
+  if (light && close) {
+    // on phones a black sheet gives the same colours as a brightness filter,
+    // which had to work through the whole screen again in every frame
+    const dim = document.createElement("div")
+    dim.className = "dim"
+    dim.style.opacity = (1 - light).toFixed(2)
+    host.shadowRoot!.append(dim)
+  }
   const layout = () => {
     const w = box.clientWidth, h = box.clientHeight
     if (!w || !h) return
@@ -280,6 +318,7 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
   const ro = new ResizeObserver(layout)
   ro.observe(box)
   layout()
+  let ringed = -1
   return {
     /** Fetch the photo; until then there is only the live screen's place. */
     load() {
@@ -291,10 +330,11 @@ export function makePhoto(box: HTMLElement, scene: Exclude<SkySceneKey, "mail">,
       paint(t)
       const on = cl((t - 0.6) / 0.4) * cl((3.7 - t) / 0.5)
       svg.style.opacity = String(on)
-      if (on <= 0) return
+      if (on <= 0 || slow(t) === ringed) return
+      ringed = slow(t)
       const { x, y, angle, span, from, to } = waves, gap = (to - from) / 4
       rings.forEach((p, n) => {
-        const r = from + ((t * gap * 0.7 + n * gap) % (5 * gap)), u = (r - from) / (to - from)
+        const r = from + ((ringed * gap * 0.7 + n * gap) % (5 * gap)), u = (r - from) / (to - from)
         const at = (a: number) => `${(x + r * Math.cos((a * Math.PI) / 180)).toFixed(1)} ${(y + r * Math.sin((a * Math.PI) / 180)).toFixed(1)}`
         p.setAttribute("d", `M${at(angle - span)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${at(angle + span)}`)
         p.setAttribute("opacity", String(u > 1 ? 0 : 0.92 * Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.12)) ** 0.8 * (1 - u * 0.35)))
