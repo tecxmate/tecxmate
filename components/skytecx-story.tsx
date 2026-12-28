@@ -8,7 +8,6 @@ import { ProductStoryPage, SpecsTable, StoryChapter } from "@/components/product
 import { phrases, SkyTecxCtas } from "@/components/voicetecx-hero"
 import { SkyHero } from "@/components/skytecx-film"
 import type { SkySceneKey } from "@/components/skytecx-demo"
-import { SkyTecxCompare } from "@/components/skytecx-compare"
 import { SkyTecxPricing } from "@/components/voicetecx-pricing-page"
 import type { ProductSpec } from "@/lib/product-specs"
 
@@ -31,11 +30,12 @@ const SCENES: { key: SkySceneKey; title: Key; text: Key }[] = [
   { key: "dev", title: "vt_ev_3_t", text: "vt_ev_3_d" },
 ]
 
-// Real corrections by the app (eval in tecxmate/voicetecx): what other voice typing writes, then VoiceTecx.
-const FIXES: { heard: [string, string, string]; wrote: [string, string, string] }[] = [
-  { heard: ["高雄市", "林", "雅區"], wrote: ["高雄市", "苓", "雅區"] },
-  { heard: ["", "建", "保署寄來一封信"], wrote: ["", "健", "保署寄來一封信"] },
-  { heard: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], wrote: ["電話是 ", "0912-345-678", ""] },
+// Real sentences from the app (eval in tecxmate/voicetecx), with the part that is easy to get wrong marked. Only what
+// VoiceTecx writes: other voice typing is not mentioned here (Niko, 2026-12-28).
+const WRITES: { what: { en: string; zh: string }; text: [string, string, string] }[] = [
+  { what: { en: "Place names", zh: "地名" }, text: ["高雄市", "苓", "雅區"] },
+  { what: { en: "Words that sound alike", zh: "同音字" }, text: ["", "健", "保署寄來一封信"] },
+  { what: { en: "Phone numbers", zh: "電話號碼" }, text: ["電話是 ", "0912-345-678", ""] },
 ]
 
 // NOT FINAL, for release day: VoiceTecx's scores (91.9, 81.7) and its wait (0.5 s + 0.1 s for the closing sound) are a
@@ -99,12 +99,10 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
         <>
           <StoryChapter id="taiwan" tone="muted" title={phrases(t("vt_fn_twmix_t"))} lead={t("sky_tw_l")}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-              {FIXES.map((f) => (
-                <div key={f.wrote.join("")} className={`${CARD} p-6 md:p-8`}>
-                  <p className="text-sm text-muted-foreground">{t("vt_s_heard")}</p>
-                  <p className="mt-1 text-lg text-muted-foreground">{f.heard[0]}<span className="line-through">{f.heard[1]}</span>{f.heard[2]}</p>
-                  <p className="mt-5 text-sm text-muted-foreground">{t("vt_s_wrote")}</p>
-                  <p className="mt-1 text-xl font-semibold text-foreground">{f.wrote[0]}<span className="whitespace-nowrap text-primary">{f.wrote[1]}</span>{f.wrote[2]}</p>
+              {WRITES.map((w) => (
+                <div key={w.what.en} className={`${CARD} p-6 md:p-8`}>
+                  <p className="text-sm text-muted-foreground">{w.what[l]}</p>
+                  <p className="mt-2 text-2xl font-semibold text-foreground">{w.text[0]}<span className="whitespace-nowrap text-primary">{w.text[1]}</span>{w.text[2]}</p>
                 </div>
               ))}
             </div>
@@ -155,7 +153,6 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
             </div>
           </StoryChapter>
 
-          <SkyTecxCompare />
 
           <StoryChapter id="specs" title={l === "zh" ? "規格" : "Specifications"}>
             <div className={`${CARD} mx-auto max-w-4xl p-6 md:p-12`}>
