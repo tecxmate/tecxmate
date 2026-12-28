@@ -80,6 +80,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
     // 2 / PULL seconds.
     const PULL = 26
     let laptop: import("@/components/skytecx-laptop").Laptop | null = null
+    const night = () => document.documentElement.classList.contains("dark")
     let onward = () => {}
     let unlockPage = () => {}
     let gone = false, raf = 0, now = NaN, speed = 0, last = 0, clock = 0, inView = true, drawn = ""
@@ -200,9 +201,13 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
     import("@/components/skytecx-laptop").then(({ makeLaptop }) => {
       if (gone) return
       laptop = makeLaptop(cv, small)
+      laptop.night(night())
       setState(still ? "still" : "live")
       wakeUp()
     }).catch(() => { if (!gone) setState("flat") })
+    // the ground under the laptop is part of the 3D picture, so it is told when the theme changes
+    const theme = new MutationObserver(() => { laptop?.night(night()); drawn = ""; wakeUp() })
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     const lost = (e: Event) => { e.preventDefault(); laptop = null; setState("flat") }
     cv.addEventListener("webglcontextlost", lost)
 
@@ -373,6 +378,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       cancelAnimationFrame(raf)
       cv.removeEventListener("webglcontextlost", lost)
       io.disconnect()
+      theme.disconnect()
       window.removeEventListener("wheel", wheel)
       unlockPage()
       window.removeEventListener("scroll", wakeUp)
@@ -396,7 +402,7 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
       className={flat ? "relative" : "sky-road relative"}
       style={{ "--sky-road": `${((LAPTOP + REST + SCENE * scenes.length + 1) * 100).toFixed(0)}vh` } as React.CSSProperties}
     >
-      <div ref={stage} className={`sky-stage overflow-hidden bg-white ${flat ? "relative" : "sticky top-12 h-[calc(100svh-3rem)]"}`}>
+      <div ref={stage} className={`sky-stage overflow-hidden bg-background ${flat ? "relative" : "sticky top-12 h-[calc(100svh-3rem)]"}`}>
         <div className="sky-intro">{children}</div>
         {!flat && (
           <div key={l} className={`sky-lap absolute inset-0 overflow-hidden ${state === "wait" ? "opacity-0" : "opacity-100"}`}>
@@ -410,8 +416,12 @@ export function SkyStage({ children, picker: colours, scenes }: { children: Reac
           </div>
         )}
         {flat && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/products/skytecx/laptop-${l}.webp`} alt="" width={1600} height={900} className="mx-auto mt-6 block h-auto w-full max-w-5xl" />
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/products/skytecx/laptop-${l}.webp`} alt="" width={1600} height={900} loading="lazy" className="mx-auto mt-6 block h-auto w-full max-w-5xl dark:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/products/skytecx/laptop-${l}-dark.webp`} alt="" width={1600} height={900} loading="lazy" className="mx-auto mt-6 hidden h-auto w-full max-w-5xl dark:block" />
+          </>
         )}
         {!flat && scenes.slice(1).map((s, i) => (
           <div key={`${s.key}${l}`} ref={(n) => { frames.current[i] = n }} className="sky-frame" aria-hidden="true" />

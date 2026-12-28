@@ -109,7 +109,7 @@ function SkyFilm({ scene, className = "" }: { scene: SkySceneKey; className?: st
 
   return (
     <div className={`relative ${className}`}>
-      <div ref={box} className="absolute inset-0 overflow-hidden bg-[#e9e2ff]" aria-hidden="true" />
+      <div ref={box} className="absolute inset-0 overflow-hidden bg-[#e9e2ff] dark:bg-[#201a33]" aria-hidden="true" />
       {!still && (
         <button
           type="button"
@@ -165,18 +165,18 @@ function SkySwatches({ c, pick }: { c: Colour; pick: (c: Colour) => void }) {
             onClick={() => pick(x)}
             aria-pressed={x.id === c.id}
             aria-label={x[l]}
-            className={`h-11 w-11 rounded-full border-[3px] border-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] ${x.id === c.id ? "ring-2 ring-[#1d1d1f]" : "ring-1 ring-black/10 hover:ring-black/40"}`}
+            className={`h-11 w-11 rounded-full border-[3px] border-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c52ff] ${x.id === c.id ? "ring-2 ring-foreground" : "ring-1 ring-black/10 hover:ring-black/40 dark:hover:ring-white/60"}`}
             style={{ backgroundColor: x.pill }}
           />
         ))}
       </div>
-      <p className="text-base font-medium text-[#1d1d1f]">{l === "zh" ? "這是 Sky，幫它選一個顏色" : "This is Sky. Pick a colour."}</p>
+      <p className="text-base font-medium text-foreground">{l === "zh" ? "這是 Sky，幫它選一個顏色" : "This is Sky. Pick a colour."}</p>
     </>
   )
 }
 
 /**
- * The white opening: the name, one big line, the button, and a laptop that opens and shows Sky. Then the scenes of use. The
+ * The opening, in the page's theme: the name, one big line, the button, and a laptop that opens and shows Sky. Then the scenes of use. The
  * list of scenes here is for phones and for reduced motion; on a computer they are part of the stage. On phones the
  * colours stand under the laptop, because on its screen they are too small for a finger.
  */
@@ -196,7 +196,7 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
     document.documentElement.style.removeProperty("--sky-face")
   }, [])
   return (
-    <section id="overview" className="light-island bg-white text-[#1d1d1f]">
+    <section id="overview" className="bg-background text-foreground">
       <SkyStage
         scenes={scenes}
         picker={<div className="sky-large"><SkyPill c={c} /><div className="sky-onscreen"><SkySwatches c={c} pick={pick} /></div></div>}
@@ -213,13 +213,13 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
       <div className="sky-below"><SkySwatches c={c} pick={pick} /></div>
       <div className="sky-list pb-16 pt-14">
         <h2 className="px-4 text-center text-4xl font-semibold tracking-tight md:text-6xl">{any.title}</h2>
-        <p className="mt-3 px-4 text-center text-lg text-[#6e6e73]">{any.lead}</p>
+        <p className="mt-3 px-4 text-center text-lg text-muted-foreground">{any.lead}</p>
         {scenes.map((s, i) => (
           <figure key={s.key} className="mx-auto mt-10 max-w-3xl">
             <SkyFilm scene={s.key} className="aspect-[3/2] w-full" />
             <figcaption className="px-6 pt-4 text-center">
               <span className="block text-2xl font-semibold">{s.title}</span>
-              <span className="mt-1 block text-base text-[#6e6e73] [text-wrap:balance]">{s.text}</span>
+              <span className="mt-1 block text-base text-muted-foreground [text-wrap:balance]">{s.text}</span>
             </figcaption>
           </figure>
         ))}
