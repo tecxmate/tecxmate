@@ -106,6 +106,8 @@
   "ph_tecxmap_p2": "For sales teams: lead lists, territories and visit routes, starting with a free pilot",
   "ph_tecxmap_p3": "AI connector (MCP): Claude answers with source and date",
   "ph_tecxmap_link": "Open the map",
+  "ph_robotecx_sub": "Learn robots in your browser",
+  "nav_short_robotecx": "Learn robots",
   "ph_coretecx_sub": "Enterprise AI, on your own servers",
   "ph_coretecx_line": "Your company's own AI, running offline on your own servers: the DataTecx data layer, VoiceTecx Enterprise voice input and a small open AI model. No cloud.",
   "ph_coretecx_p1": "Every answer with its source and date, from the DataTecx data layer",

@@ -17,13 +17,13 @@ import { NAV_PRODUCTS } from "@/lib/products-nav"
 const STEP_MS = 4500
 // How far each wordmark's first letter sits inside its drawing, as a share of the wordmark's height (measured at
 // 40 and 56px; it scales with the height), so the line under it can start where the letters do.
-const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04 }
+const WORDMARK_INSET: Record<string, number> = { BizMap: 0.118, TecxMap: 0.04, TecxWork: 0.04, VoiceTecx: 0.04, CoreTecx: 0.068, DataTecx: 0.118, AlphaTecx: 0.03, Voltecx: 0.04, RoboTecx: 0.106 }
 // The hero's order is the Products menu's order (lib/products-nav.ts; Niko, 2026-12-28).
 const HERO_PRODUCTS = NAV_PRODUCTS
 // VoiceTecx tells a story that finishes at about 4 s (components/hero-bg/voicetecx.tsx), so its slide stays longer and
 // the corrected sentence can be read before the carousel moves on (Niko, 2026-11-29). Voltecx builds and optimizes its
 // circuit until about 5 s (components/hero-bg/voltecx.tsx), so it stays longer too (Niko, 2026-11-30).
-const SLIDE_MS: Record<string, number> = { voicetecx: 8000, voltecx: 8000 }
+const SLIDE_MS: Record<string, number> = { voicetecx: 8000, voltecx: 8000, robotecx: 9000 }
 
 // Each background is its own small file. All of them are fetched once the page is idle (below), not the first time a
 // product is featured: a page left open across a deploy otherwise asked for an old build's file, which the new deploy
@@ -35,6 +35,7 @@ const LOADERS = [
   () => import("@/components/hero-bg/coretecx"),
   () => import("@/components/hero-bg/alphatecx"),
   () => import("@/components/hero-bg/voltecx"),
+  () => import("@/components/hero-bg/robotecx"),
 ]
 // A background that still fails to load or render leaves its slide without a picture, never the page without a hero.
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -57,6 +58,7 @@ const BACKGROUNDS: Record<string, ComponentType> = {
   voltecx: dynamic(() => import("@/components/hero-bg/voltecx"), { ssr: false }),
   voicetecx: dynamic(() => import("@/components/hero-bg/voicetecx"), { ssr: false }),
   tecxwork: dynamic(() => import("@/components/hero-bg/tecxwork"), { ssr: false }),
+  robotecx: dynamic(() => import("@/components/hero-bg/robotecx"), { ssr: false }),
 }
 
 function usePrefersReducedMotion() {

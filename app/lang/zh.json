@@ -106,6 +106,8 @@
   "ph_tecxmap_p2": "為業務團隊產出名單、轄區與拜訪路線，從免費試行開始",
   "ph_tecxmap_p3": "AI 連接器（MCP）：Claude 回答附來源與日期",
   "ph_tecxmap_link": "開啟地圖",
+  "ph_robotecx_sub": "在瀏覽器裡學機器人",
+  "nav_short_robotecx": "學機器人",
   "ph_coretecx_sub": "企業地端 AI 基礎設施",
   "ph_coretecx_line": "企業自己的 AI，在自己的伺服器上離線運作：DataTecx 資料層、VoiceTecx Enterprise 語音輸入與小型開放 AI 模型，不上雲。",
   "ph_coretecx_p1": "每個回答都附來源與日期，來自 DataTecx 資料層",

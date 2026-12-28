@@ -24,11 +24,11 @@ import type { ReactNode } from "react"
 /** Delay for a part that fades in (`hbg-fade-in`), in seconds from the start of the slide. */
 export const fade = (s: number) => ({ animationDelay: `${s}s` })
 
-/** A part that fades in at `at` seconds. */
+/** A part that fades in at `at` seconds. Enlarged parts keep the outline weight of the rest of the scene. */
 export function Part({ at, x = 0, y = 0, scale = 1, children }: { at: number; x?: number; y?: number; scale?: number; children: ReactNode }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <g className="hbg-fade-in" style={fade(at)}>{children}</g>
+      <g className={scale > 1 ? "hbg-fade-in hbg-kit-k" : "hbg-fade-in"} style={{ ...fade(at), ["--k" as string]: scale }}>{children}</g>
     </g>
   )
 }
@@ -84,6 +84,55 @@ export function Check({ at, x = 0, y = 0, scale = 1 }: { at: number; x?: number;
         <circle r={14} />
         <path d="M-6,0.5 L-1.8,4.8 L6.4,-4.6" />
       </g>
+    </g>
+  )
+}
+
+// ---- 3D: one isometric projection for every solid (Niko, 2026-12-28: products about real things are drawn in 3D) ----
+
+/**
+ * A point in space on the picture: `a` runs up to the right (away from the viewer), `b` down to the right, `z` up.
+ * The viewer sees the top of a box, its front (the low `a` side, on the left) and its side (the high `b` side, right).
+ */
+export const iso = (a: number, b: number, z: number): [number, number] => [(a + b) * 0.866, (b - a) * 0.5 - z]
+export const pts = (...p: [number, number, number][]) => p.map((q) => iso(...q).map((v) => v.toFixed(1)).join(",")).join(" ")
+/** Transforms for drawing flat things on an upright wall: along `a` or along `b`, with y down as usual. */
+export const onA = (a: number, b: number, z: number) => { const [x, y] = iso(a, b, z); return `matrix(0.866 -0.5 0 1 ${x.toFixed(1)} ${y.toFixed(1)})` }
+export const onB = (a: number, b: number, z: number) => { const [x, y] = iso(a, b, z); return `matrix(0.866 0.5 0 1 ${x.toFixed(1)} ${y.toFixed(1)})` }
+
+/** A solid box from its low corner (a, b, z), `da` × `db` × `h`. `accent` makes it purple. */
+export function Solid({ a, b, z, da, db, h, accent }: { a: number; b: number; z: number; da: number; db: number; h: number; accent?: boolean }) {
+  const [A, B, Z] = [a + da, b + db, z + h]
+  const f = accent ? "hbg-p" : "hbg-f"
+  return (
+    <>
+      <polygon points={pts([a, b, Z], [A, b, Z], [A, B, Z], [a, B, Z])} className={`${f}1`} />
+      <polygon points={pts([a, b, z], [a, B, z], [a, B, Z], [a, b, Z])} className={`${f}2`} />
+      <polygon points={pts([a, B, z], [A, B, z], [A, B, Z], [a, B, Z])} className={`${f}3`} />
+    </>
+  )
+}
+
+/** How much wider a round thing looks than its radius in this projection (1.2247), and how flat its end looks (0.7071). */
+export const ISO_R = Math.sqrt(1.5)
+const AXIS = { a: { deg: -30, near: -1 }, b: { deg: 30, near: 1 }, z: { deg: -90, near: 1 } } as const
+
+/** A cylinder along an axis, `from` to `to` measured on it, with the end that faces the viewer. */
+export function Cylinder({ axis, r, from, to, accent }: { axis: "a" | "b" | "z"; r: number; from: number; to: number; accent?: boolean }) {
+  const { deg, near } = AXIS[axis]
+  const R = r * ISO_R
+  const m = r * Math.SQRT1_2
+  const end = near > 0 ? to : from
+  return (
+    <g transform={`rotate(${deg})`}>
+      <path d={`M${from},${-R} H${to} A${m},${R} 0 0 1 ${to},${R} H${from} A${m},${R} 0 0 1 ${from},${-R} Z`} className={axis === "z" ? "hbg-f2" : "hbg-f3"} />
+      <ellipse cx={end} cy={0} rx={m} ry={R} className="hbg-f1" />
+      {accent && (
+        <>
+          <ellipse cx={end} cy={0} rx={m * 0.68} ry={R * 0.68} className="hbg-shape hbg-accent-stroke" />
+          <ellipse cx={end} cy={0} rx={m * 0.2} ry={R * 0.2} className="hbg-led-still" />
+        </>
+      )}
     </g>
   )
 }

@@ -708,6 +708,25 @@ section.bg-muted, nav.bg-muted { --panel: var(--background); }
 .hbg-kit-check { transform-box: fill-box; transform-origin: center; }
 .hbg-kit-check circle { fill: #8c52ff; }
 .hbg-kit-check path { stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* the faces of a solid: top, front, side. Opaque, so parts in front hide the ones behind */
+.hbg-svg { --face1: 2%; --face2: 7%; --face3: 13%; }
+.dark .hbg-svg { --face1: 22%; --face2: 14%; --face3: 8%; }
+.hbg-f1, .hbg-f2, .hbg-f3 { fill: rgb(var(--hero-bg)); stroke: rgb(var(--hero-fg) / 0.4); stroke: color-mix(in srgb, rgb(var(--hero-fg)) 42%, rgb(var(--hero-bg))); stroke-width: 3; stroke-linejoin: round; }
+.hbg-f1 { fill: color-mix(in srgb, rgb(var(--hero-fg)) var(--face1), rgb(var(--hero-bg))); }
+.hbg-f2 { fill: color-mix(in srgb, rgb(var(--hero-fg)) var(--face2), rgb(var(--hero-bg))); }
+.hbg-f3 { fill: color-mix(in srgb, rgb(var(--hero-fg)) var(--face3), rgb(var(--hero-bg))); }
+.hbg-fs { stroke: color-mix(in srgb, rgb(var(--hero-fg)) var(--face3), rgb(var(--hero-bg))); }
+.hbg-p1, .hbg-p2, .hbg-p3 { stroke: #5b2bc4; stroke-width: 2; stroke-linejoin: round; }
+.hbg-p1 { fill: #b08cff; } .hbg-p2 { fill: #8c52ff; } .hbg-p3 { fill: #6f38e0; }
+.hbg-kit-tube { stroke: rgb(var(--hero-fg) / 0.4); stroke: color-mix(in srgb, rgb(var(--hero-fg)) 42%, rgb(var(--hero-bg))); }
+.hbg-kit-tube-in { stroke: rgb(var(--hero-bg)); stroke: color-mix(in srgb, rgb(var(--hero-fg)) var(--face1), rgb(var(--hero-bg))); }
+.hbg-kit-floor { stroke: rgb(var(--hero-fg) / 0.13); stroke-width: 2; fill: none; }
+.hbg-kit-thin2 { stroke-width: 2.5; stroke-dasharray: 5 6; }
+.hbg-kit-k :is(.hbg-f1, .hbg-f2, .hbg-f3) { stroke-width: calc(3px / var(--k)); }
+.hbg-kit-send { stroke: #fff; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hbg-kit-path { stroke-dasharray: 10 10; }
+.hbg-kit-k .hbg-shape { stroke-width: calc(3.5px / var(--k)); }
+.hbg-kit-k .hbg-line-strong { stroke-width: calc(4px / var(--k)); }
 .hbg-tw-dot { fill: rgb(var(--hero-fg) / 0.22); }
 .hbg-tw-col { fill: rgb(var(--hero-fg) / 0.04); stroke: rgb(var(--hero-fg) / 0.1); stroke-width: 2; }
 .hbg-tw-cross { opacity: 0; }

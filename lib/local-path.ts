@@ -4,7 +4,7 @@
  * Files that live under the same folders (/learn/samples, /products/*.png, /products/voicetecx/download) have one address,
  * so product pages are listed by name.
  */
-const PAGES = "blog|learn(?!\\/samples\\/)|products\\/(?:bizmap|voltecx|coretecx|voicetecx(?:\\/(?:enterprise|support|whats-new|privacy|terms|refund))?(?=\\/?(?:[?#]|$)))"
+const PAGES = "blog|learn(?!\\/samples\\/)|products\\/(?:bizmap|voltecx|coretecx|robotecx|voicetecx(?:\\/(?:enterprise|support|whats-new|privacy|terms|refund))?(?=\\/?(?:[?#]|$)))"
 const LOCALIZED = new RegExp(`^\\/(?:zh\\/)?(?:${PAGES})(?=[/?#]|$)`)
 
 export const isLocalizedPath = (path: string) => LOCALIZED.test(path)
