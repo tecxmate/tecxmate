@@ -18,6 +18,7 @@
   "image": "/news/ai-students-without-cheating-light.jpg",
   "imageDark": "/news/ai-students-without-cheating-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-24",
   "slug": "ai-students-without-cheating",
   "author": {

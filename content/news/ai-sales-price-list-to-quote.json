@@ -18,6 +18,7 @@
   "image": "/news/ai-sales-price-list-to-quote-light.jpg",
   "imageDark": "/news/ai-sales-price-list-to-quote-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-24",
   "slug": "ai-sales-price-list-to-quote",
   "author": {

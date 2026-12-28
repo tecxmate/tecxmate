@@ -4,6 +4,7 @@
   "image": "/news/sales-list-from-business-register-light.jpg",
   "imageDark": "/news/sales-list-from-business-register-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "author": {
     "en": "Nikolas Doan",
     "zh": "段皇方"

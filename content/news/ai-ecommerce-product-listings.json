@@ -18,6 +18,7 @@
   "image": "/news/ai-ecommerce-product-listings-light.jpg",
   "imageDark": "/news/ai-ecommerce-product-listings-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-28",
   "slug": "ai-ecommerce-product-listings",
   "author": {
