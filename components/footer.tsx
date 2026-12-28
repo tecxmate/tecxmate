@@ -154,7 +154,7 @@ export function Footer() {
               </div>
               {/* Taiwan representative, below the Vietnamese company's details (Niko, 2026-11-30) */}
               <div className="space-y-2">
-                <p className="text-gray-300 text-xs sm:text-sm">{t("footer_tw_rep")}{sep}Nikolas Doan 段皇方</p>
+                <p className="text-gray-300 text-xs sm:text-sm">{t("footer_tw_rep")}{sep}{language === "zh" ? "Nikolas Doan 段皇方" : "Nikolas Doan"}</p>
                 {/* No phone number in the footer (Niko, 2026-12-23); email is the contact. */}
                 <p className="text-gray-300 text-xs sm:text-sm">
                   {t("footer_mail")}{sep}
