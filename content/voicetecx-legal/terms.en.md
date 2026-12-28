@@ -1,11 +1,11 @@
-# SkyTecx Licence Agreement
+# VoiceTecx Licence Agreement
 
-SkyTecx was formerly named VoiceTecx. VoiceTecx is now the name of its speech models.
+VoiceTecx was also distributed as SkyTecx from December 2026, and the current version still shows that name.
 
-Effective 23 December 2026 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using SkyTecx you agree to these terms.
+Effective 23 December 2026 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
 
 ## 1. Free use
-SkyTecx is free to use with no limit for the first 7 days, then for 300 minutes of speech a month (voice typing and
+VoiceTecx is free to use with no limit for the first 7 days, then for 300 minutes of speech a month (voice typing and
 files counted together). Older versions may allow less; update the app to get this amount. Nothing is for sale yet. We
 will tell you at least 30 days before Premium opens, and a free plan stays after that; if we change how much is free, we
 will update this page first. The Windows version is a beta, for you to try.
@@ -14,11 +14,11 @@ will update this page first. The Windows version is a beta, for you to try.
 Paid plans are not open yet. This section applies from the day Premium opens. We will show the final plans and prices
 before you buy.
 
-- **Personal:** one person may use SkyTecx on up to 2 Macs they own or personally use. Paid monthly or yearly.
-- **Team:** one seat per person who uses SkyTecx, on Macs owned or controlled by the organisation that bought it,
+- **Personal:** one person may use VoiceTecx on up to 2 Macs they own or personally use. Paid monthly or yearly.
+- **Team:** one seat per person who uses VoiceTecx, on Macs owned or controlled by the organisation that bought it,
   from 5 seats, billed yearly. Seats may be reassigned when a person leaves.
 - Paid plans are **subscriptions**. They renew automatically at the end of each month or year until you cancel. You
-  can cancel at any time; your plan keeps working until the end of the period you have paid for, and then SkyTecx
+  can cancel at any time; your plan keeps working until the end of the period you have paid for, and then VoiceTecx
   returns to free use. Updates are included while your subscription is active.
 - **Founder price:** the first 200 people on the Premium waitlist who subscribe, within the period we announce when
   Premium opens, pay the lower price shown at that time. It is one per person, does not combine with other discounts,
@@ -33,7 +33,7 @@ Reverse engineer, decompile or modify the app, except where the law allows it; r
 sell or redistribute the app or its language files apart from the official download.
 
 ## 4. Third-party components
-SkyTecx includes open-source software and models under their own licences (listed in the app under About), among
+VoiceTecx includes open-source software and models under their own licences (listed in the app under About), among
 them MediaTek Research's Breeze-ASR-25 (Apache 2.0), OpenAI's Whisper (MIT), whisper.cpp (MIT) and Sparkle (MIT).
 Those licences apply to those components.
 
@@ -45,7 +45,7 @@ the consent of the people in a meeting.
 
 ## 6. Accuracy and AI features
 Speech recognition and AI rewriting can make mistakes. Check the text before you rely on it, especially names,
-numbers, and legal, medical or financial content. SkyTecx is a writing tool and does not give professional advice.
+numbers, and legal, medical or financial content. VoiceTecx is a writing tool and does not give professional advice.
 An AI agent you connect is another company's product, under that company's terms. You are responsible for what you ask
 it to do.
 
@@ -53,8 +53,8 @@ it to do.
 The app may offer updates; you choose whether to install them. We support the current version.
 
 ## 8. Warranty and liability
-SkyTecx is provided "as is". To the extent the law allows, we give no warranty that it is free of errors or fit
-for a particular purpose, and our total liability is limited to the amount you paid for SkyTecx in the 12 months before the claim. Nothing here
+VoiceTecx is provided "as is". To the extent the law allows, we give no warranty that it is free of errors or fit
+for a particular purpose, and our total liability is limited to the amount you paid for VoiceTecx in the 12 months before the claim. Nothing here
 limits rights you have as a consumer under Taiwan's Consumer Protection Act or other law that cannot be waived.
 
 ## 9. Buying, prices and refunds
@@ -68,7 +68,7 @@ This section applies from the day Premium opens.
 - Refunds: see the Refund Policy (14 days, no questions asked).
 
 ## 10. Ending this agreement
-You may stop using SkyTecx at any time (Mac: Settings › General › Advanced › Delete All Data…, then move the app to the
+You may stop using VoiceTecx at any time (Mac: Settings › General › Advanced › Delete All Data…, then move the app to the
 Trash). If
 you break these terms, your licence may end, and you must stop using the app.
 

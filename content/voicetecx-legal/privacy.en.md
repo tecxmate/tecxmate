@@ -1,14 +1,14 @@
-# SkyTecx Privacy Policy
+# VoiceTecx Privacy Policy
 
 Effective 25 December 2026 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
 
-SkyTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. SkyTecx was formerly named VoiceTecx; VoiceTecx is now the name of its speech models.
+VoiceTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. VoiceTecx was also distributed as SkyTecx from December 2026, and the current version still shows that name.
 
-Sections 1 to 3 describe SkyTecx for Mac. SkyTecx for Windows is a beta: it also turns speech into text on the PC itself, and downloads its speech models from the internet the first time.
+Sections 1 to 3 describe VoiceTecx for Mac. VoiceTecx for Windows is a beta: it also turns speech into text on the PC itself, and downloads its speech models from the internet the first time.
 
 ## 1. What stays on your computer
 
-- **Voice typing and file transcription** are done by models running on your computer. The audio goes only to SkyTecx's own engine on the same computer, and is **not sent to us or anyone else**. The audio of your voice typing is held in memory and is not saved.
+- **Voice typing and file transcription** are done by models running on your computer. The audio goes only to VoiceTecx's own engine on the same computer, and is **not sent to us or anyone else**. The audio of your voice typing is held in memory and is not saved.
 - **History** (the text you dictated, the app it went into and the time) is stored only on your Mac, for as long as you choose in Settings: 30 days unless you change it, or not at all. You can delete it at any time.
 - **Clipboard history** is off on new installs until you turn it on. When on, it keeps your last 150 copied items on your Mac. Items that password managers mark as concealed are never kept.
 - **Meeting recordings:** the audio is saved on your Mac until you delete it. Transcripts of files are saved only where you choose to save them.
@@ -22,8 +22,8 @@ Sections 1 to 3 describe SkyTecx for Mac. SkyTecx for Windows is a beta: it also
 
 Only when you choose one of these:
 
-- **Typing into an app.** SkyTecx types the text into the app you are using. What that app does with it, for example a chat or a web page, is up to that app.
-- **Talking to an AI agent** (Claude Code, OpenAI Codex, Google Antigravity or another you connect). **The text of what you said** goes to that agent's own program on your computer, which sends it to its company under that company's terms. SkyTecx itself sends nothing to those companies, and your audio is never sent.
+- **Typing into an app.** VoiceTecx types the text into the app you are using. What that app does with it, for example a chat or a web page, is up to that app.
+- **Talking to an AI agent** (Claude Code, OpenAI Codex, Google Antigravity or another you connect). **The text of what you said** goes to that agent's own program on your computer, which sends it to its company under that company's terms. VoiceTecx itself sends nothing to those companies, and your audio is never sent.
 - **Letting agents use the Mac** (experimental, off unless you turn it on). An agent that asks receives the front window's app name and title, and its buttons and fields with their text. Password fields are hidden and no screenshot is taken. Sending, deleting and paying ask you first.
 
 ## 3. When the app connects to the internet
@@ -38,7 +38,7 @@ As with any download, the server receives your IP address and the app's name and
 
 ## 4. The Premium waitlist
 
-If you join the waitlist on our website, we keep your **email address**, the language you used and the date you joined, and any details you gave us if you signed up on an earlier version of the form. We use them only to tell you when Premium opens and to send you SkyTecx news. They are kept with the companies that host our website and send its email. To leave the list, write to official@tecxmate.com and we will delete your address.
+If you join the waitlist on our website, we keep your **email address**, the language you used and the date you joined, and any details you gave us if you signed up on an earlier version of the form. We use them only to tell you when Premium opens and to send you VoiceTecx news. They are kept with the companies that host our website and send its email. To leave the list, write to official@tecxmate.com and we will delete your address.
 
 Our website's own cookies and forms are covered by the [TECXMATE Privacy Policy](/privacy-policy).
 
@@ -55,7 +55,7 @@ Our website's own cookies and forms are covered by the [TECXMATE Privacy Policy]
 
 ## 6. Deleting your data
 
-In SkyTecx for Mac, open Settings › General › Advanced › **Delete All Data…**. It deletes the language files, History, clipboard history, logs, recordings, voice print, settings and any Premium key. A count of free use and a download code stay in your Mac's Keychain. If you connected an AI agent, choose Disconnect in Settings first, to remove what SkyTecx added to that agent's settings. For anything held by us, write to official@tecxmate.com.
+In VoiceTecx for Mac, open Settings › General › Advanced › **Delete All Data…**. It deletes the language files, History, clipboard history, logs, recordings, voice print, settings and any Premium key. A count of free use and a download code stay in your Mac's Keychain. If you connected an AI agent, choose Disconnect in Settings first, to remove what VoiceTecx added to that agent's settings. For anything held by us, write to official@tecxmate.com.
 
 ## 7. Your rights
 
