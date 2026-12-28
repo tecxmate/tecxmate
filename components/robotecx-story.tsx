@@ -16,7 +16,7 @@ import type { Bi, ProductSpec } from "@/lib/product-specs"
  */
 const DIR = "/products/robotecx/"
 
-/** Only one film plays at a time, so a phone never runs two. */
+/** On a phone only one film plays at a time; on wider screens the two in a row play together. */
 let stopPlaying: (() => void) | null = null
 
 /**
@@ -35,6 +35,7 @@ function Film({ id, label, zh }: { id: string; label: string; zh: boolean }) {
     if (!v) return
     let url = ""
     let gone = false
+    let wanted = false
     let loading: Promise<void> | null = null
     held.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const load = () =>
@@ -46,17 +47,17 @@ function Film({ id, label, zh }: { id: string; label: string; zh: boolean }) {
           v.src = url
         })
         .catch(() => { loading = null }))
-    const stop = () => { v.pause(); if (stopPlaying === stop) stopPlaying = null }
-    let wanted = false
+    const stop = () => { wanted = false; v.pause(); if (stopPlaying === stop) stopPlaying = null }
+    const phone = window.matchMedia("(max-width: 767px)")
     start.current = async () => {
       wanted = true
-      if (stopPlaying !== stop) stopPlaying?.()
+      if (phone.matches && stopPlaying !== stop) stopPlaying?.()
       stopPlaying = stop
       await load()
-      if (wanted && !gone && stopPlaying === stop) v.play().catch(() => {})
+      if (wanted && !gone && (!phone.matches || stopPlaying === stop)) v.play().catch(() => {})
     }
     const middle = new IntersectionObserver(([e]) => { if (e.isIntersecting && !held.current) start.current() }, { rootMargin: "-40% 0px -40% 0px" })
-    const sight = new IntersectionObserver(([e]) => { if (!e.isIntersecting) { wanted = false; stop() } })
+    const sight = new IntersectionObserver(([e]) => { if (!e.isIntersecting) stop() })
     middle.observe(v)
     sight.observe(v)
     return () => { gone = true; middle.disconnect(); sight.disconnect(); stop(); if (url) URL.revokeObjectURL(url) }
