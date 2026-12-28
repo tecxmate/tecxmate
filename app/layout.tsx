@@ -11,6 +11,7 @@ import { Trackers } from "@/components/consent/trackers"
 import { ConsentProvider } from "@/components/consent/consent-provider"
 import { CookieConsent } from "@/components/consent/cookie-consent"
 import { Analytics } from '@vercel/analytics/react'
+import { LinkLoading } from "@/components/link-loading"
 import { LanguageProvider } from "@/components/language-provider"
 import { generateCountryKeywords } from "@/lib/keywords"
 import { readContent } from "@/lib/site-content"
@@ -149,6 +150,7 @@ export default function RootLayout({
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <LanguageProvider>
               {children}
+              <LinkLoading />
               <BackToTop />
               <CookieConsent />
             </LanguageProvider>

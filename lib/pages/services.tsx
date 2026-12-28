@@ -10,17 +10,17 @@ import { ExternalIcon, pageButton } from "@/components/ui/page-button"
 import { languageLinks, localPath } from "@/lib/local-path"
 import { newsPosts } from "@/lib/news"
 import type { Bi } from "@/lib/product-specs"
-import { GUIDES, SERVICES, STARTS, STEPS, TERMS } from "@/lib/services"
+import { EXAMPLES, GUIDES, SERVICES, STEPS, TERMS } from "@/lib/services"
 import { SHARE_IMAGE, siteUrl } from "@/lib/site-url"
 
 /** /services and /zh/services (Niko, 2026-12-28). The words are in lib/services.ts. */
 type Lang = "en" | "zh"
 const baseUrl = siteUrl()
 const CALL = "https://cal.com/nikolasdoan/30min"
-const TITLE: Record<Lang, string> = { en: "AI Integration and System Integration in Taiwan", zh: "企業 AI 導入、系統整合與數位轉型服務" }
+const TITLE: Record<Lang, string> = { en: "System Integration and Enterprise AI in Taiwan", zh: "系統整合、企業 AI 導入與數位轉型服務" }
 const DESCRIPTION: Record<Lang, string> = {
-  en: "Forward deployed engineers, AI integration, system integration and custom software for companies in Taiwan. The first consultation is free.",
-  zh: "TECXMATE 提供企業 AI 導入、系統整合、ERP 與 API 串接、客製化系統開發，並派前線部署工程師和您的團隊一起完成數位轉型。第一次諮詢免費。",
+  en: "System integration, on-premises AI, forward deployed engineers and custom software for companies in Taiwan. The first consultation is free.",
+  zh: "TECXMATE 提供系統整合、ERP 與 API 串接、地端 AI 導入、前線部署工程師與客製化系統開發，協助企業進行數位轉型。第一次諮詢免費。",
 }
 
 export function servicesMetadata(lang: Lang): Metadata {
@@ -64,19 +64,19 @@ export function ServicesPage({ lang }: { lang: Lang }) {
         <section>
           <div className="container grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12 md:px-6 md:py-20">
             <div>
-              <h1 className="text-4xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-6xl">{zh ? "企業 AI 導入與系統整合" : "AI and system integration for your company"}</h1>
+              <h1 className="text-4xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-6xl">{zh ? "系統整合與企業 AI 導入" : "System integration and enterprise AI"}</h1>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground [text-wrap:pretty] md:text-xl">
                 {zh
-                  ? "數位轉型可以從一件每天都在做的工作開始。我們的工程師和您的團隊一起，把 AI 接上您現有的系統，做成同仁每天用得到的工具。"
-                  : "Digital transformation can begin with one task your staff do every day. Our engineers work with your team, connect AI to the systems you already have, and make a tool people use."}
+                  ? "TECXMATE 協助企業進行數位轉型，服務包括系統串接、在公司伺服器上導入 AI，以及客製化軟體開發。從流程盤點到教育訓練與維護，都由我們的工程師與貴公司團隊共同完成。"
+                  : "TECXMATE connects company systems, installs AI on company servers and develops custom software. Our engineers work with the client's team from the first review of a process to staff training and maintenance."}
               </p>
               <div className="mt-8">{actions}</div>
             </div>
-            <div className="max-md:-mx-4"><ServicePhoto file="meeting" first alt={zh ? "會議桌旁的同事握手" : "Colleagues shake hands across a meeting table"} /></div>
+            <div className="max-md:-mx-4"><ServicePhoto file="team-meeting" first alt={zh ? "團隊圍著會議桌討論" : "A team in discussion around a meeting table"} /></div>
           </div>
         </section>
 
-        <StoryChapter id="services" tone="muted" title={zh ? "四項服務" : "Four services"}>
+        <StoryChapter id="services" tone="muted" title={zh ? "服務項目" : "Services"}>
           <div className="space-y-14 md:space-y-24">
             {SERVICES.map((s, i) => (
               <article key={s.id} id={s.id} className="grid scroll-mt-20 grid-cols-1 items-center gap-7 md:grid-cols-2 md:gap-14">
@@ -106,20 +106,19 @@ export function ServicesPage({ lang }: { lang: Lang }) {
         </StoryChapter>
 
         <StoryChapter
-          id="starting-points"
-          title={zh ? "數位轉型的起點" : "Where digital transformation begins"}
-          lead={zh ? "以下是常見的工作，以及我們可以做成什麼樣子。" : "Common tasks, and what they can become."}
+          id="examples"
+          title={zh ? "導入範例" : "Examples of the work"}
+          lead={zh ? "以下列出常見的工作，以及我們會為這項工作建置的系統。" : "Each row names a common task and the system we would build for it."}
         >
           <div className="mx-auto mb-12 max-w-2xl md:mb-16"><ServicesScene /></div>
-          <ul className="mx-auto max-w-5xl border-b border-border">
-            {STARTS.map((s) => (
-              <li key={s.now.en} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-border py-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
-                <span className="text-base text-muted-foreground md:text-lg">{tx(s.now)}</span>
-                <ArrowRight className="hidden h-5 w-5 text-primary md:block" aria-hidden="true" />
-                <span className="text-base font-semibold text-foreground md:text-lg">{tx(s.next)}</span>
-              </li>
+          <dl className="mx-auto max-w-5xl border-b border-border">
+            {EXAMPLES.map((e) => (
+              <div key={e.task.en} className="grid grid-cols-1 gap-x-8 gap-y-1.5 border-t border-border py-5 md:grid-cols-[1fr_2fr]">
+                <dt className="text-base font-semibold text-foreground md:text-lg">{tx(e.task)}</dt>
+                <dd className="text-base text-muted-foreground md:text-lg">{tx(e.system)}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </StoryChapter>
 
         <StoryChapter id="process" tone="muted" title={zh ? "合作流程" : "How we work"}>
@@ -137,7 +136,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
         <StoryList id="terms" title={zh ? "費用與合作條件" : "Cost and terms"} rows={TERMS.map(([k, v]) => [tx(k), tx(v)])} />
 
         {guides.length > 0 && (
-          <StoryChapter id="guides" tone="muted" title={zh ? "AI 應用實例文章" : "Guides to AI at work"} lead={zh ? "不需要工程師，也能先試試看的做法。" : "Things to try today, without an engineer."}>
+          <StoryChapter id="guides" tone="muted" title={zh ? "AI 應用文章" : "Guides to AI at work"} lead={zh ? "每篇文章說明一項工作，以及使用 Claude 完成的步驟。" : "Each guide covers one task and the steps to complete it with Claude."}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((p) => (
                 <a key={p.slug} href={localPath(`/blog/${p.slug}`, lang)} className="group flex min-h-28 flex-col justify-between gap-4 bg-panel p-6">
@@ -151,8 +150,8 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
         <section className="py-20 md:py-28">
           <div className="container flex max-w-3xl flex-col items-center px-4 text-center md:px-6">
-            <h2 className="text-4xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-6xl">{zh ? "第一次諮詢免費" : "A free first consultation"}</h2>
-            <p className="mb-8 mt-5 text-lg text-muted-foreground md:text-xl">{zh ? "告訴我們一件最花時間的工作，30 分鐘內一起看看怎麼開始。" : "Tell us about the task that takes the most time, and in 30 minutes we look at how to begin."}</p>
+            <h2 className="text-4xl font-semibold tracking-tight text-foreground [text-wrap:balance] md:text-6xl">{zh ? "第一次諮詢免費" : "Free first consultation"}</h2>
+            <p className="mb-8 mt-5 text-lg text-muted-foreground md:text-xl">{zh ? "諮詢約 30 分鐘。請準備一項希望改善的流程，我們會一起討論可行的做法。" : "The call takes 30 minutes. Please bring one process you would like to improve, and we will discuss the options."}</p>
             {actions}
           </div>
         </section>

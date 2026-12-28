@@ -88,19 +88,25 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
 ## Client work
 
 We also work for companies. The page is
-[tecxmate.com/services](https://www.tecxmate.com/services), with four services:
+[tecxmate.com/services](https://www.tecxmate.com/services), with five services:
 
-1. **Forward deployed engineers (前線部署工程師)** — our engineers work with the
-   client's team, choose one process to start with, build the tool there, then
-   train the staff and hand it over.
-2. **AI integration (企業 AI 導入)** — AI agents, chatbots on LINE, WhatsApp and
-   Telegram, answers from the company's own documents, and real-time voice, put
-   into the systems the company already uses. It can run on the company's own servers.
-3. **System integration (系統整合)** — connecting ERP, CRM, accounting, websites
-   and spreadsheets through APIs, so data is typed once.
-4. **Custom projects (客製化系統開發)** — iOS and Android apps with a web admin
-   panel, data analysis and dashboards, and visibility in AI search (pages
-   rewritten so ChatGPT and Gemini name the client in answers).
+1. **System integration (系統整合)** — connecting ERP, CRM, accounting software and
+   websites through APIs, moving data out of spreadsheets and older systems, and
+   scheduled reports.
+2. **On-premises AI (地端 AI 導入)** — an open AI model installed on the client's own
+   server and connected to internal documents and systems. The data stays inside
+   the company.
+3. **Forward deployed engineers (前線部署工程師)** — our engineer joins the client's
+   team for a project, studies the process, builds the software with the team and
+   trains the staff.
+4. **Custom software development (客製化系統開發)** — iOS and Android apps, web
+   administration panels, dashboards, and website content for AI search.
+5. **AI workflow setup and training (AI 工作流程設定與教育訓練)** — for small teams:
+   Claude or ChatGPT connected to Google Drive, small Google Apps Script programs
+   for repeated tasks, and staff training.
+
+We do not build customer-service chatbots. If a visitor asks for one, say so
+and offer a call about the process behind the questions.
 
 Clients own the product and source code. Engagements are fixed scope, a monthly
 retainer, or hourly support. Do not name clients or other integrators.
