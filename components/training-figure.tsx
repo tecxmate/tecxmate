@@ -153,17 +153,16 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
     root.current!.querySelector(`[data-step="${k + 1}"]`)!.scrollIntoView({ block: "nearest" })
     again((s) => s.map((x, i) => (i === k ? "wait" : x === "play" ? "done" : x)), (s) => s.map((x, i) => (i === k ? "play" : x)))
   }
-  const finished = states.every((x) => x === "done")
 
   const names = [b("Sound", "聲音"), b("Encoder", "編碼器"), b("Parameters", "參數"), b("Training", "訓練"), b("Result", "結果"), b("Size", "規模")]
-  const button = "inline-flex h-11 items-center gap-2 bg-[#ebebee] px-4 dark:bg-[#303030] text-sm font-semibold text-foreground hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-50"
+  const button = "inline-flex h-11 items-center gap-2 rounded-[11px] bg-[#ebebee] px-4 dark:bg-[#303030] text-sm font-semibold text-foreground hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-50"
   const score = b("Development set, 300 windows", "開發集，300 個視窗")
   const models: [string, string] = ["Breeze-ASR-25", "VoiceTecx-zh-TW"]
 
   return (
     <ChartFigure
       title={b("Training of VoiceTecx-zh-TW in six steps", "VoiceTecx-zh-TW 的訓練，六個步驟")}
-      sub={b("Of 1.55 B parameters, 34.1 M were trained (2.2%), and the model learned to write punctuation.", "15.5 億個參數中只訓練 3,410 萬個（2.2%），模型就學會寫標點。")}
+      sub={b("34.1 M parameters were added and trained; the 1.55 B of Breeze-ASR-25 stayed frozen. Punctuation F1 rose from 11.5 to 91.3, and the character error rate rose from 3.12% to 3.61%.", "加入並訓練 3,410 萬個參數，Breeze-ASR-25 原有的 15.5 億個參數維持凍結。標點 F1 由 11.5 升到 91.3，字元錯誤率也由 3.12% 升到 3.61%。")}
       note={
         <>
           {b(
@@ -186,7 +185,7 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
       {/* The place of the buttons is kept until the page knows whether the figure may move. */}
       {moves !== false && (
         <div className={`mb-7 flex flex-wrap gap-2 print:hidden [@media(scripting:none)]:hidden ${moves ? "" : "invisible"}`}>
-          <button type="button" className={button} disabled={finished} onClick={() => setPaused(!paused)}>
+          <button type="button" className={button} disabled={!states.includes("play")} onClick={() => setPaused(!paused)}>
             {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}{paused ? b("Play", "播放") : b("Pause", "暫停")}
           </button>
           <button type="button" className={button} onClick={() => again(() => Array(STEPS).fill("wait"), next)}>
@@ -194,7 +193,7 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
           </button>
           <div className="flex gap-1 max-sm:w-full" role="group" aria-label={b("Play one step", "播放單一步驟")}>
             {names.map((name, k) => (
-              <button key={k} type="button" title={name} aria-label={b(`Play step ${k + 1}: ${name}`, `播放步驟 ${k + 1}：${name}`)} aria-current={states[k] === "play" ? "step" : undefined} onClick={() => choose(k)} className="h-11 min-w-10 bg-[#ebebee] px-3 dark:bg-[#303030] text-sm font-semibold tabular-nums text-foreground hover:bg-foreground hover:text-background aria-[current]:bg-foreground aria-[current]:text-background max-sm:flex-1">
+              <button key={k} type="button" title={name} aria-label={b(`Play step ${k + 1}: ${name}`, `播放步驟 ${k + 1}：${name}`)} aria-current={states[k] === "play" ? "step" : undefined} onClick={() => choose(k)} className="h-11 min-w-10 rounded-[11px] bg-[#ebebee] px-3 dark:bg-[#303030] text-sm font-semibold tabular-nums text-foreground hover:bg-foreground hover:text-background aria-[current]:bg-foreground aria-[current]:text-background max-sm:flex-1">
                 {k + 1}
               </button>
             ))}
@@ -203,12 +202,14 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
       )}
 
       <div ref={root} data-paused={paused ? "" : undefined} onAnimationEnd={ended} className="grid gap-x-10 gap-y-9 md:grid-cols-2">
-        <Panel n={1} state={states[0]} title={b("Sound to spectrogram", "從聲音到頻譜圖")} sub={b("30 s of audio, 480,000 samples, becomes 80 frequency bands × 3,000 frames.", "30 秒的聲音共 480,000 個取樣點，轉成 80 個頻帶 × 3,000 個音框。")}>
-          <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="block h-14 w-full" role="img" aria-label={b("Waveform of the recording", "錄音的波形")}>
+        <Panel n={1} state={states[0]} title={b("Sound to spectrogram", "從聲音到頻譜圖")} sub={b("A recording, padded with silence to 30 s (480,000 samples), becomes 80 frequency bands × 3,000 frames.", "錄音以靜音補到 30 秒（480,000 個取樣點），再轉成 80 個頻帶 × 3,000 個音框。")}>
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="block h-14 w-full" role="img" aria-label={b("Loudness of a 26-second Mandarin recording over time, with silence up to 30 seconds", "一段 26 秒華語錄音隨時間變化的音量，之後以靜音補到 30 秒")}>
             <path className="tf-right" d={WAVE.map((v, i) => `M${i + 0.5} ${(30 - v * 0.29 - 0.4).toFixed(1)}V${(30 + v * 0.29 + 0.4).toFixed(1)}`).join("")} fill="none" style={{ stroke: "var(--chart-rest-dot)" }} strokeWidth="0.7" />
           </svg>
+          <p className="mt-2 text-[12px] text-muted-foreground">{b("8,000 Hz at the top", "上端 8,000 Hz")}</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/research/training-spectrogram.png" width={300} height={80} loading="lazy" decoding="async" data-last="" className="tf-right tf-late mt-2 block h-40 w-full [image-rendering:pixelated]" alt={b("Spectrogram of a 26-second Mandarin recording, then silence up to 30 seconds", "一段 26 秒華語錄音的頻譜圖，之後以靜音補到 30 秒")} />
+          <img src="/images/research/training-spectrogram.png" width={300} height={80} loading="lazy" decoding="async" data-last="" className="tf-right tf-late block h-40 w-full [image-rendering:pixelated]" alt={b("Spectrogram of a 26-second Mandarin recording, then silence up to 30 seconds", "一段 26 秒華語錄音的頻譜圖，之後以靜音補到 30 秒")} />
+          <p className="text-[12px] text-muted-foreground">{b("0 Hz at the bottom", "下端 0 Hz")}</p>
           <div className="mt-2 flex items-center justify-between text-[12px] tabular-nums text-muted-foreground">
             <span>0</span>
             <span className="flex items-center gap-2">−80 dB<span className="h-2.5 w-20 border border-border" style={{ background: `linear-gradient(to right, transparent, ${PURPLE})` }} aria-hidden="true" />0 dB</span>
@@ -218,7 +219,7 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
 
         <Panel n={2} state={states[1]} title={b("Encoder, frozen", "編碼器，凍結")} sub={b("Its output for one window: 1,500 time steps × 1,280 values. Training does not change it.", "一個視窗的輸出為 1,500 個時間點 × 1,280 個數值，訓練不會改變編碼器。")}>
           {/* 25 × 20 squares of 60 × 64: the true proportion of 1,500 × 1,280. */}
-          <svg viewBox="0 0 250 213" className="mx-auto block h-[232px] max-w-full" role="img" aria-label={b("A grid of grey squares, 1,500 wide and 1,280 high in proportion", "灰色方格，寬高依 1,500 與 1,280 的比例")}>
+          <svg viewBox="0 0 250 213" className="mx-auto block h-[232px] max-w-full" role="img" aria-label={b("The frozen encoder's output, 1,500 time steps wide and 1,280 values high", "凍結的編碼器輸出：寬 1,500 個時間點，高 1,280 個數值")}>
             <defs><pattern id="tf-enc" width="10" height="10.65" patternUnits="userSpaceOnUse"><rect width="8.6" height="9.2" style={{ fill: REST }} /></pattern></defs>
             <rect className="tf-right" data-last="" width="250" height="213" fill="url(#tf-enc)" />
           </svg>
@@ -226,8 +227,8 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
         </Panel>
 
         <Panel n={3} wide state={states[2]} title={b("Trained parameters", "訓練的參數")} sub={b("One square is 1 million parameters.", "一格代表 100 萬個參數。")}>
-          <Wall cols={72} className="hidden sm:block" label={b("1,550 grey squares and 34 purple squares", "1,550 個灰色方格與 34 個紫色方格")} />
-          <Wall cols={44} className="sm:hidden" label={b("1,550 grey squares and 34 purple squares", "1,550 個灰色方格與 34 個紫色方格")} />
+          <Wall cols={72} className="hidden sm:block" label={b("34.1 million trained parameters beside 1,550 million frozen ones", "3,410 萬個訓練的參數，與 15.5 億個凍結的參數並列")} />
+          <Wall cols={44} className="sm:hidden" label={b("34.1 million trained parameters beside 1,550 million frozen ones", "3,410 萬個訓練的參數，與 15.5 億個凍結的參數並列")} />
           <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-1.5 text-[13px] text-foreground">
             <li className="flex items-center gap-2"><span className="h-3 w-3 shrink-0" style={{ background: REST }} aria-hidden="true" />{b("Breeze-ASR-25: 1.55 B, frozen", "Breeze-ASR-25：15.5 億，凍結")}</li>
             <li className="flex items-center gap-2"><span className="h-3 w-3 shrink-0" style={{ background: PURPLE }} aria-hidden="true" /><b className="font-semibold">{b("LoRA in the decoder: 34.1 M, trained (2.2%)", "解碼器中的 LoRA：3,410 萬，訓練（2.2%）")}</b></li>
