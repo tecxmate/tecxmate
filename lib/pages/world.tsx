@@ -143,6 +143,8 @@ export function WorldPage({ lang }: { lang: WorldLang }) {
             <span>© {new Date().getFullYear()} TECXMATE COMPANY LIMITED</span>
             <a href="/privacy-policy" hrefLang="en" className="hover:underline">{WORLD_CONSENT[lang].privacy}</a>
             <a href="/terms-of-service" hrefLang="en" className="hover:underline">{WORLD_CONSENT[lang].terms}</a>
+            {/* German law asks for this link under this name */}
+            {lang === "de" && <a href="#company" className="hover:underline">Impressum</a>}
             <CookieSettingsButton label={WORLD_CONSENT[lang].settingsTitle} className="hover:underline" />
           </p>
         </div>
