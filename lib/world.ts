@@ -155,7 +155,7 @@ export const WORLD: Record<WorldLang, WorldPage> = {
     menu: { services: "Servizi", products: "Prodotti", company: "Azienda" },
     h1: "Integrazione dell’IA e sviluppo software",
     lead: "TECXMATE sviluppa prodotti di IA propri e assiste le aziende nell’integrazione dei sistemi e nell’installazione dell’IA sui loro server.",
-    call: "Prenotate un primo colloquio gratuito",
+    call: "Primo colloquio gratuito",
     mail: "Scriveteci",
     servicesTitle: "Servizi",
     services: [
@@ -260,7 +260,7 @@ export const WORLD: Record<WorldLang, WorldPage> = {
     menu: { services: "Servicios", products: "Productos", company: "Empresa" },
     h1: "Integración de IA y desarrollo de software",
     lead: "TECXMATE desarrolla sus propios productos de IA y ayuda a las empresas a integrar sus sistemas y a instalar la IA en sus propios servidores.",
-    call: "Reservar una primera consulta gratuita",
+    call: "Primera consulta gratuita",
     mail: "Escribirnos",
     servicesTitle: "Servicios",
     services: [
