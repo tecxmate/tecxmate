@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: { absolute: "About TECXMATE | AI products and services" },
-  description: "TECXMATE builds AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
+  description: "TECXMATE builds frontier AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx. Headquartered in Ho Chi Minh City, Vietnam; operating in Taiwan, the US and Vietnam.",
   keywords: [
     "About TECXMATE",
     "AI products",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "About TECXMATE | AI products and services",
-    description: "TECXMATE builds AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx.",
+    description: "TECXMATE builds frontier AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx.",
     url: `${baseUrl}/about`,
     siteName: "TECXMATE",
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About TECXMATE | AI products and services",
-    description: "TECXMATE builds AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx.",
+    description: "TECXMATE builds frontier AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx.",
     images: [`${baseUrl}/graphics/tecxmate-share.png`],
   },
 }
@@ -72,7 +72,7 @@ export default async function AboutPage() {
         "addressLocality": company.address.locality,
         "addressCountry": company.address.countryCode
       },
-      "description": "TECXMATE builds AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx.",
+      "description": "TECXMATE builds frontier AI products and brings AI into companies. Its products are VoiceTecx, BizMap, Voltecx and CoreTecx.",
       "url": baseUrl,
     }
   }

@@ -11,6 +11,9 @@ import { useId } from "react"
  *
  * The path is sampled into points once, and the motion is a CSS animation through them (translate and rotate), so the
  * hero's pause button, the off-screen and idle pauses and reduced motion all apply as to every other loop.
+ *
+ * The position is a percentage of the picture's viewBox (`box`, its width and height), never px: Safari multiplies px
+ * in a CSS transform by the page zoom inside an SVG, and the pill left its line at any zoom but 100% (Niko, 2026-12-30).
  */
 
 type Pt = [number, number]
@@ -65,7 +68,7 @@ function sample(d: string, n = 48): Pt[] {
   return pts
 }
 
-export function Flow({ d, delay = 0, duration = 3.2, samples }: { d: string; delay?: number; duration?: number; samples?: number }) {
+export function Flow({ d, box: [w, h], delay = 0, duration = 3.2, samples }: { d: string; /** the svg's viewBox width and height */ box: readonly [number, number]; delay?: number; duration?: number; samples?: number }) {
   const name = `hbg-fl-${useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const pts = sample(d, samples)
   // a pill about as long as the old dash, pointing along the line
@@ -74,7 +77,7 @@ export function Flow({ d, delay = 0, duration = 3.2, samples }: { d: string; del
       const [nx, ny] = pts[Math.min(k + 1, pts.length - 1)]
       const [px, py] = pts[Math.max(k - 1, 0)]
       const deg = (Math.atan2(ny - py, nx - px) * 180) / Math.PI
-      return `${((k / (pts.length - 1)) * 100).toFixed(2)}%{transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${deg.toFixed(1)}deg)}`
+      return `${((k / (pts.length - 1)) * 100).toFixed(2)}%{transform:translate(${((x / w) * 100).toFixed(3)}%,${((y / h) * 100).toFixed(3)}%) rotate(${deg.toFixed(1)}deg)}`
     })
     .join("")
   return (
