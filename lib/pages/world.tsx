@@ -9,6 +9,7 @@ import { StoryChapter, StoryList } from "@/components/product-story-page"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { ExternalIcon, pageButton } from "@/components/ui/page-button"
 import { SHARE_IMAGE, siteUrl } from "@/lib/site-url"
+import { LanguageMenu } from "@/components/language-menu"
 import { WORLD, WORLD_LOCALE } from "@/lib/world"
 import { WORLD_CONSENT } from "@/lib/world-consent"
 import { WORLD_LANGS, WORLD_NAMES, type WorldLang } from "@/lib/world-langs"
@@ -65,7 +66,7 @@ export function WorldPage({ lang }: { lang: WorldLang }) {
             <a href="#company" className="underline-offset-8 hover:underline">{w.menu.company}</a>
           </nav>
           <div className="-mr-3 flex items-center md:-mr-2.5">
-            <a href="#languages" className="flex h-11 items-center px-3 text-base">{WORLD_NAMES[lang]}</a>
+            <LanguageMenu lang={lang} label={w.otherLanguages} />
             <ThemeToggle />
           </div>
         </div>
