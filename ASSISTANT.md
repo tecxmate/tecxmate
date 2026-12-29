@@ -76,7 +76,8 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    reads their replies aloud and takes spoken answers). Its speech models carry
    the same name (for example VoiceTecx-zh-TW), and VoiceTecx Enterprise uses
    them on an office server. **Sky** is the character that lives in the app: the
-   face in the Mac's notch and on the floating pill ("Hey Sky", "Talk to Sky").
+   face on the floating pill and in the menu bar ("Hey Sky", "Talk to Sky"). Using the
+   Mac's notch instead of the pill is an option; it shows the wave and the time, without the face.
    The app was briefly called **SkyTecx** in December 2026 (from 2026-12-20 to
    2026-12-27); if a visitor asks about SkyTecx, it is the same app, now
    VoiceTecx again. Its page is

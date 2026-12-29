@@ -72,7 +72,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("VoiceTecx doesn't hear me", "VoiceTecx 聽不到我說話"),
-        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check which microphone it uses: click the VoiceTecx face in the menu bar and choose Quick Settings › Mic.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再確認它用的是哪個麥克風：按選單列上的 VoiceTecx 圖示，選「快速設定 › 麥克風」。"),
+        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check which microphone it uses: click Sky's pill in the menu bar and choose Quick Settings › Mic.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再確認它用的是哪個麥克風：按選單列上的 Sky 膠囊圖示，選「快速設定 › 麥克風」。"),
       },
       {
         q: b("Using AirPods", "使用 AirPods"),
