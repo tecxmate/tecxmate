@@ -79,8 +79,8 @@ function Loss({ loss, zh }: { loss: [number, number][]; zh: boolean }) {
         <text x={px(1)} y={H - 6} textAnchor="middle" className={text}>{EPOCH}</text>
         <text x={px(2)} y={H - 6} textAnchor="end" className={text}>{zh ? "1,134 步" : "1,134 steps"}</text>
         <line x1={px(1)} x2={px(1)} y1={T} y2={H - B} className="stroke-muted-foreground" strokeDasharray="4 4" />
-        <text x={px(1) + 8} y={py(0.6) + 18} className="fill-foreground text-[13px] font-semibold">{zh ? "epoch 1：採用" : "Epoch 1: kept"}</text>
-        <text x={px(1) + 8} y={py(0.6) + 35} className={text}>{zh ? "之後的不採用" : "After it: not used"}</text>
+        <text x={px(1) + 8} y={py(0.6) + 18} className="fill-foreground text-[13px] font-semibold">{zh ? "採用的 epoch 1" : "The epoch kept"}</text>
+        <text x={px(1) + 8} y={py(0.6) + 35} className={text}>{zh ? "第二個 epoch 未採用" : "Epoch 2 was not used"}</text>
         <g className="tf-right tf-slow" data-last="">
           <polyline points={line(loss.slice(cut - 1))} fill="none" style={{ stroke: "var(--chart-rest-dot)" }} strokeWidth="2" strokeLinejoin="round" />
           <polyline points={line(loss.slice(0, cut))} fill="none" style={{ stroke: PURPLE }} strokeWidth="2" strokeLinejoin="round" />
@@ -202,7 +202,7 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
       )}
 
       <div ref={root} data-paused={paused ? "" : undefined} onAnimationEnd={ended} className="grid gap-x-10 gap-y-9 md:grid-cols-2">
-        <Panel n={1} state={states[0]} title={b("Sound to spectrogram", "從聲音到頻譜圖")} sub={b("A recording, padded with silence to 30 s (480,000 samples), becomes 80 frequency bands × 3,000 frames.", "錄音以靜音補到 30 秒（480,000 個取樣點），再轉成 80 個頻帶 × 3,000 個音框。")}>
+        <Panel n={1} state={states[0]} title={b("Conversion of sound to a spectrogram", "聲音轉換為頻譜圖")} sub={b("A recording, padded with silence to 30 s (480,000 samples), becomes 80 frequency bands × 3,000 frames.", "錄音以靜音補到 30 秒（480,000 個取樣點），再轉成 80 個頻帶 × 3,000 個音框。")}>
           <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="block h-14 w-full" role="img" aria-label={b("Loudness of a 26-second Mandarin recording over time, with silence up to 30 seconds", "一段 26 秒華語錄音隨時間變化的音量，之後以靜音補到 30 秒")}>
             <path className="tf-right" d={WAVE.map((v, i) => `M${i + 0.5} ${(30 - v * 0.29 - 0.4).toFixed(1)}V${(30 + v * 0.29 + 0.4).toFixed(1)}`).join("")} fill="none" style={{ stroke: "var(--chart-rest-dot)" }} strokeWidth="0.7" />
           </svg>
@@ -217,36 +217,36 @@ export function TrainingFigure({ zh, loss }: { zh: boolean; /** Run 4: [epoch, l
           </div>
         </Panel>
 
-        <Panel n={2} state={states[1]} title={b("Encoder, frozen", "編碼器，凍結")} sub={b("Its output for one window: 1,500 time steps × 1,280 values. Training does not change it.", "一個視窗的輸出為 1,500 個時間點 × 1,280 個數值，訓練不會改變編碼器。")}>
+        <Panel n={2} state={states[1]} title={b("Output of the frozen encoder", "凍結編碼器的輸出")} sub={b("For one window, the encoder gives 1,500 time steps × 1,280 values. Training does not change the encoder.", "編碼器對一個視窗輸出 1,500 個時間點 × 1,280 個數值。訓練不會改變編碼器。")}>
           {/* 25 × 20 squares of 60 × 64: the true proportion of 1,500 × 1,280. */}
           <svg viewBox="0 0 250 213" className="mx-auto block h-[232px] max-w-full" role="img" aria-label={b("The frozen encoder's output, 1,500 time steps wide and 1,280 values high", "凍結的編碼器輸出：寬 1,500 個時間點，高 1,280 個數值")}>
             <defs><pattern id="tf-enc" width="10" height="10.65" patternUnits="userSpaceOnUse"><rect width="8.6" height="9.2" style={{ fill: REST }} /></pattern></defs>
             <rect className="tf-right" data-last="" width="250" height="213" fill="url(#tf-enc)" />
           </svg>
-          <p className="mt-2 text-center text-[12px] text-muted-foreground">{b("Schematic: one square stands for 60 time steps × 64 values.", "示意圖：一格代表 60 個時間點 × 64 個數值。")}</p>
+          <p className="mt-2 text-center text-[12px] text-muted-foreground">{b("In this schematic, one square stands for 60 time steps × 64 values.", "此為示意圖，一格代表 60 個時間點 × 64 個數值。")}</p>
         </Panel>
 
         <Panel n={3} wide state={states[2]} title={b("Trained parameters", "訓練的參數")} sub={b("One square is 1 million parameters.", "一格代表 100 萬個參數。")}>
           <Wall cols={72} className="hidden sm:block" label={b("34.1 million trained parameters beside 1,550 million frozen ones", "3,410 萬個訓練的參數，與 15.5 億個凍結的參數並列")} />
           <Wall cols={44} className="sm:hidden" label={b("34.1 million trained parameters beside 1,550 million frozen ones", "3,410 萬個訓練的參數，與 15.5 億個凍結的參數並列")} />
           <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-1.5 text-[13px] text-foreground">
-            <li className="flex items-center gap-2"><span className="h-3 w-3 shrink-0" style={{ background: REST }} aria-hidden="true" />{b("Breeze-ASR-25: 1.55 B, frozen", "Breeze-ASR-25：15.5 億，凍結")}</li>
-            <li className="flex items-center gap-2"><span className="h-3 w-3 shrink-0" style={{ background: PURPLE }} aria-hidden="true" /><b className="font-semibold">{b("LoRA in the decoder: 34.1 M, trained (2.2%)", "解碼器中的 LoRA：3,410 萬，訓練（2.2%）")}</b></li>
+            <li className="flex items-center gap-2"><span className="h-3 w-3 shrink-0" style={{ background: REST }} aria-hidden="true" />{b("Frozen parameters of Breeze-ASR-25, 1.55 B", "Breeze-ASR-25 的凍結參數，15.5 億個")}</li>
+            <li className="flex items-center gap-2"><span className="h-3 w-3 shrink-0" style={{ background: PURPLE }} aria-hidden="true" /><b className="font-semibold">{b("Trained LoRA parameters in the decoder, 34.1 M (2.2%)", "解碼器中訓練的 LoRA 參數，3,410 萬個（2.2%）")}</b></li>
           </ul>
         </Panel>
 
-        <Panel n={4} state={states[3]} title={b("Training loss, run 4", "訓練損失，第 4 次訓練")} sub={b("Lower means fewer wrong guesses of the next token. The model after 567 steps was kept.", "數值越低，代表猜錯下一個 token 的情形越少。採用第 567 步之後的模型。")}>
+        <Panel n={4} state={states[3]} title={b("Training loss of run 4", "訓練損失的變化")} sub={b("Lower means fewer wrong guesses of the next token. The model after 567 steps was kept.", "圖為第 4 次訓練。數值越低，代表猜錯下一個 token 的情形越少。採用第 567 步之後的模型。")}>
           <Loss loss={loss} zh={zh} />
         </Panel>
 
-        <Panel n={5} state={states[4]} title={b("Development scores, before and after", "開發集分數，訓練前後")} sub={score}>
+        <Panel n={5} state={states[4]} title={b("Development scores before and after training", "訓練前後的開發集分數")} sub={score}>
           <div className="space-y-6">
-            <Score title={b("Punctuation F1", "標點 F1")} better={b("higher is better", "越高越好")} max={100} digits={1} before={11.5} after={91.3} change={b("79.8 points higher: better", "上升 79.8 分：變好")} names={models} />
-            <Score title={b("Character error rate, %", "字元錯誤率，%")} better={b("lower is better", "越低越好")} max={4} digits={2} before={3.12} after={3.61} change={b("0.49 points higher: worse", "上升 0.49 個百分點：變差")} names={models} last />
+            <Score title={b("Punctuation F1", "標點 F1")} better={b("higher is better", "越高越好")} max={100} digits={1} before={11.5} after={91.3} change={b("79.8 points higher, which is better", "上升 79.8 分，表現變好")} names={models} />
+            <Score title={b("Character error rate, %", "字元錯誤率，%")} better={b("lower is better", "越低越好")} max={4} digits={2} before={3.12} after={3.61} change={b("0.49 points higher, which is worse", "上升 0.49 個百分點，表現變差")} names={models} last />
           </div>
         </Panel>
 
-        <Panel n={6} wide state={states[5]} title={b("Size of the training", "訓練規模")} sub={b("For the released model, run 4.", "發布的模型，第 4 次訓練。")}>
+        <Panel n={6} wide state={states[5]} title={b("Size of the training run", "訓練的規模")} sub={b("The released model comes from run 4.", "發布的模型來自第 4 次訓練。")}>
           <dl className="tf-right grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4" data-last="">
             {[
               [b("43.9 hours", "43.9 小時"), b("of public and synthetic speech", "公開錄音與合成語音")],
