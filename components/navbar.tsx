@@ -8,6 +8,7 @@ import { Globe, ChevronDown, ArrowUpRight, Download } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
+import { MoreLanguages } from "@/components/language-menu"
 import { useLanguage, type Language } from "@/components/language-provider"
 import { BAR_CELL, ThemeToggle } from "@/components/theme-toggle"
 import type { SectionVisibility } from "@/lib/site-content"
@@ -270,6 +271,7 @@ export function Navbar() {
                   show the Chinese or English in this cramped top bar"). The width is fixed, so nothing beside it moves. */}
               <span className="hidden min-w-16 text-left md:inline">{mounted && language === "zh" ? "繁體中文" : "English"}</span>
             </button>
+            {pathname === "/" && <MoreLanguages label={mounted && language === "zh" ? "其他語言" : "Other languages"} className={`${BAR_CELL} -ml-2 px-1.5`} />}
             <ThemeToggle />
           </div>
           <button type="button" className={`${BAR_CELL} lg:hidden`} onClick={toggleMenu} aria-expanded={isMenuOpen} aria-controls="phone-menu">
