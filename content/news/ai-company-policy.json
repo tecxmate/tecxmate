@@ -18,6 +18,7 @@
   "image": "/news/ai-company-policy-light.jpg",
   "imageDark": "/news/ai-company-policy-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-24",
   "slug": "ai-company-policy",
   "author": {

@@ -18,6 +18,7 @@
   "image": "/news/ai-admin-meeting-minutes-light.jpg",
   "imageDark": "/news/ai-admin-meeting-minutes-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-24",
   "slug": "ai-admin-meeting-minutes",
   "author": {

@@ -18,6 +18,7 @@
   "image": "/news/ai-admin-receipts-to-expenses-light.jpg",
   "imageDark": "/news/ai-admin-receipts-to-expenses-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-28",
   "slug": "ai-admin-receipts-to-expenses",
   "author": {
