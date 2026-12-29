@@ -73,9 +73,9 @@ export function WorldPage({ lang }: { lang: WorldLang }) {
 
       <main className="pt-12">
         <section>
-          <div className="container grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12 md:px-6 md:py-20">
+          <div className="container grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 md:px-6 md:py-20 lg:grid-cols-2 lg:gap-12">
             <div>
-              <h1 className={`${H1} ${lang === "ja" ? "[word-break:auto-phrase]" : "hyphens-auto md:hyphens-none"} lg:text-6xl md:text-5xl`}>{w.h1}</h1>
+              <h1 className={`${H1} ${lang === "ja" ? "[word-break:auto-phrase]" : ""} max-[389px]:text-[2rem] md:text-5xl ${lang === "de" ? "lg:text-[2.7rem]" : "lg:text-5xl"} xl:text-6xl`}>{w.h1}</h1>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground [text-wrap:pretty] md:text-xl md:leading-relaxed">{w.lead}</p>
               <div className="mt-8">{actions}</div>
             </div>

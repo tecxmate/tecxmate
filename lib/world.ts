@@ -85,7 +85,7 @@ export const WORLD: Record<WorldLang, WorldPage> = {
     menu: { services: "Leistungen", products: "Produkte", company: "Unternehmen" },
     h1: "KI-Integration und Softwareentwicklung",
     lead: "TECXMATE entwickelt eigene KI-Produkte und unterstützt Unternehmen bei der Systemintegration und beim Einsatz von KI auf eigenen Servern.",
-    call: "Kostenloses Erstgespräch vereinbaren",
+    call: "Kostenloses Erstgespräch",
     mail: "E-Mail schreiben",
     servicesTitle: "Leistungen",
     services: [
