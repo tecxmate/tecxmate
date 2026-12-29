@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { A, Facts, List, P, PaperPage, Sub, Table, Thanks, X } from "@/components/research-paper"
 import { BarPanels, ChartFigure, LineChart, LineLegend, ScatterChart, SERIES, type Dot, type Line } from "@/components/research-charts"
+import { TrainingFigure } from "@/components/training-figure"
 import { VOICETECX_ZH_TW as PAPER } from "@/lib/papers/voicetecx-zh-tw"
 import { doiUrl } from "@/lib/research-paper"
 
@@ -353,6 +354,7 @@ export function ZhTwPaper() {
             "Punctuation is a decision about which tokens to write, and the encoder already represents the audio well. So only the decoder is changed. LoRA adapters are added to the query, key, value and output projections of its self-attention and cross-attention, and to both feed-forward layers. All other weights stay frozen, which also limits how far the model can drift from the words it already knows.",
             "標點取決於要寫出哪些 token，而編碼器（encoder）原本就能充分表示聲音，因此只調整解碼器。LoRA 層加在自注意力與交叉注意力的 query、key、value、output 投影，以及兩個前饋層；其餘權重全部凍結，也藉此限制模型偏離原本已學會的文字。",
           )}</P>
+        <TrainingFigure zh={zh} loss={LOSS[3]} />
         <Table
           head={[b("Setting", "設定"), b("Value", "數值")]}
           text
@@ -363,7 +365,7 @@ export function ZhTwPaper() {
             { cells: [b("Optimizer", "最佳化"), b("AdamW, learning rate 3 × 10⁻⁵ (10⁻⁴ in run 1), warm-up, cosine decay", "AdamW，學習率 3 × 10⁻⁵（第 1 次為 10⁻⁴），warm-up 加 cosine decay")] },
             { cells: [b("Batch", "批次"), b("32 windows, accumulated from 4 batches of 8", "32 個視窗，由 4 批、每批 8 個累積")] },
             { cells: [b("Early stopping", "提前停止"), b("Development CER rises by more than 0.5 points (0.2 in runs 1 and 2)", "開發集 CER 上升超過 0.5 個百分點（第 1、2 次為 0.2）")] },
-            { cells: [b("Hardware", "硬體"), b("1 × NVIDIA RTX 3090, 24 GB; 13.2 hours, about NT$170", "1 張 NVIDIA RTX 3090（24 GB），13.2 小時，約新台幣 170 元")] },
+            { cells: [b("Hardware", "硬體"), b("1 × NVIDIA RTX 3090, 24 GB; about 1.4 hours for run 4. The whole project rented it for 13.2 hours, about NT$170", "1 張 NVIDIA RTX 3090（24 GB），第 4 次訓練約 1.4 小時；整個計畫共租用 13.2 小時，約新台幣 170 元")] },
           ]}
           note={b("After training, the adapters are merged into the base weights, and the model is converted to ggml for whisper.cpp. The app loads the 8-bit file (q8_0).", "訓練後將 LoRA 層併入基礎權重，再轉成 whisper.cpp 使用的 ggml 格式。App 載入的是 8 位元版本（q8_0）。")}
         />
