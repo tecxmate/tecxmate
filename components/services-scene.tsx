@@ -30,8 +30,8 @@ export function ServicesScene() {
   return (
     <svg className="block h-auto w-full" viewBox="0 0 760 560" aria-hidden="true">
       <path d={`M135,${y[0]} H215 V${y[2]} H135 M135,${y[1]} H302 M458,${y[1]} H545 M545,${y[0]} H565 M545,${y[2]} H606 M545,${y[0]} V${y[2]} M545,${y[1]} H565`} className="hbg-line" />
-      {y.map((v, i) => <Flow key={v} d={`M135,${v} L215,${v} L215,${core.y} L302,${core.y}`} delay={1.2 + i * 0.6} duration={1.8} />)}
-      {y.map((v, i) => <Flow key={`o${v}`} d={`M458,${core.y} L545,${core.y} L545,${v} L${i === 2 ? 606 : 565},${v}`} delay={2.2 + i * 0.6} duration={1.8} />)}
+      {y.map((v, i) => <Flow box={[760, 560]} key={v} d={`M135,${v} L215,${v} L215,${core.y} L302,${core.y}`} delay={1.2 + i * 0.6} duration={1.8} />)}
+      {y.map((v, i) => <Flow box={[760, 560]} key={`o${v}`} d={`M458,${core.y} L545,${core.y} L545,${v} L${i === 2 ? 606 : 565},${v}`} delay={2.2 + i * 0.6} duration={1.8} />)}
       {[<Database key="d" />, <Sheet key="s" />, <Chat key="c" />].map((icon, i) => <Part key={i} at={0.1 + i * 0.12} x={80} y={y[i]}><Card>{icon}</Card></Part>)}
       <Part at={0.6} x={core.x} y={core.y}><Core /></Part>
       <Part at={0.9} x={640} y={y[0]}><Screen><Answer /></Screen></Part>

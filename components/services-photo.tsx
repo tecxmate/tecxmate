@@ -48,8 +48,8 @@ const LIST = {
   en: ["Staff interviewed", "First process chosen", "Built and tried together", "Handed to your team"],
 }
 const WORDS = {
-  zh: { ask: "A 供應商的付款條件是什麼？", answer: "月結 60 天。", source: "供應商合約.pdf", form: "表單回覆", rows: "已寫入試算表", weekly: "每週報表", drive: "已存到雲端硬碟", scan: "掃描入庫", drums: "24 桶", erp: "ERP 庫存", report: "庫存報表", done: "已更新", app: "現場檢查", photo: "照片 3 張", sent: "已送出給主管" },
-  en: { ask: "What are supplier A's payment terms?", answer: "60 days after month end.", source: "Supplier contract.pdf", form: "Form entry", rows: "In Sheets", weekly: "Weekly report", drive: "In Drive", scan: "Goods scanned in", drums: "24 drums", erp: "ERP stock", report: "Stock report", done: "Updated", app: "Site check", photo: "3 photos", sent: "Sent to the manager" },
+  zh: { ask: "A 供應商的付款條件是什麼？", answer: "月結 60 天。", source: "供應商合約.pdf", form: "表單回覆", rows: "已寫入試算表", weekly: "每週報表", drive: "已存到雲端硬碟", made: "成品入庫", boxes: "24 箱", erp: "ERP 庫存", report: "庫存報表", done: "已更新", app: "現場檢查", photo: "照片 3 張", sent: "已送出給主管" },
+  en: { ask: "What are supplier A's payment terms?", answer: "60 days after month end.", source: "Supplier contract.pdf", form: "Form entry", rows: "In Sheets", weekly: "Weekly report", drive: "In Drive", made: "Finished goods", boxes: "24 boxes", erp: "ERP stock", report: "Stock report", done: "Updated", app: "Site check", photo: "3 photos", sent: "Sent to the manager" },
 }
 
 /** What the card on each photo shows. An example of the tool, not a customer's screen. */
@@ -74,7 +74,7 @@ export function ServiceCard({ id, lang }: { id: Service["id"]; lang: Lang }) {
   if (id === "system-integration")
     return (
       <div className="space-y-2.5">
-        <Line n={0} className="flex justify-between gap-3"><span className="text-[#5f5e6b]">{w.scan}</span><span className="font-semibold">{w.drums}</span></Line>
+        <Line n={0} className="flex justify-between gap-3"><span className="text-[#5f5e6b]">{w.made}</span><span className="font-semibold">{w.boxes}</span></Line>
         <Line n={1} className="flex items-center justify-between gap-3"><span className="text-[#5f5e6b]">{w.erp}</span><span className="flex items-center gap-2 font-semibold">{w.done}<Tick /></span></Line>
         <Line n={2} className="flex items-center justify-between gap-3"><span className="text-[#5f5e6b]">{w.report}</span><span className="flex items-center gap-2 font-semibold">{w.done}<Tick /></span></Line>
       </div>

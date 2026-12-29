@@ -18,6 +18,7 @@
   "image": "/news/ai-bookkeeping-bank-reconciliation-light.jpg",
   "imageDark": "/news/ai-bookkeeping-bank-reconciliation-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-28",
   "slug": "ai-bookkeeping-bank-reconciliation",
   "author": {

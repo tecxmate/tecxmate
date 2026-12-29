@@ -18,6 +18,7 @@
   "image": "/news/ai-factory-8d-report-light.jpg",
   "imageDark": "/news/ai-factory-8d-report-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "date": "2026-12-24",
   "slug": "ai-factory-8d-report",
   "author": {

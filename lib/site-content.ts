@@ -398,16 +398,16 @@ export const defaultContent: SiteContent = {
     },
   },
   about: {
-    subtitle: M("TECXMATE builds AI products and brings AI into companies.", "", "TECXMATE 開發 AI 產品，也協助企業導入 AI。"),
+    subtitle: M("TECXMATE builds frontier AI products and brings AI into companies.", "", "TECXMATE 打造前沿 AI 產品，也協助企業導入 AI。"),
     sections: [
       {
         id: "who-we-are",
         heading: M("Who We Are", "", "關於我們"),
         paragraphs: [
           M(
-            "TECXMATE COMPANY LIMITED builds AI products and brings AI into companies. We are a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, and we operate in Taiwan, the US and Vietnam.",
+            "TECXMATE COMPANY LIMITED builds frontier AI products and brings AI into companies. We are a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, and we operate in Taiwan, the US and Vietnam.",
             "",
-            "TECXMATE COMPANY LIMITED 開發 AI 產品，也協助企業導入 AI。我們是總部位於越南胡志明市的有限責任公司，在臺灣、美國與越南營運。",
+            "TECXMATE COMPANY LIMITED 打造前沿 AI 產品，也協助企業導入 AI。我們是總部位於越南胡志明市的有限責任公司，在臺灣、美國與越南營運。",
           ),
           M(
             "Our products run in the browser, on the Mac and on our customers' own servers.",
@@ -581,10 +581,10 @@ function mergeHomepage(stored?: Partial<HomepageBlocks>): HomepageBlocks {
 
 /** The company line changed in code (Niko, 2026-12-29); the About text saved in Admin still carries the old one. */
 const OLD_LINES: [string, string][] = [
-  ["We build frontier AI products.", "TECXMATE builds AI products and brings AI into companies."],
-  ["TECXMATE COMPANY LIMITED builds frontier AI products.", "TECXMATE COMPANY LIMITED builds AI products and brings AI into companies."],
-  ["TECXMATE COMPANY LIMITED 打造前沿 AI 產品。", "TECXMATE COMPANY LIMITED 開發 AI 產品，也協助企業導入 AI。"],
-  ["我們打造前沿 AI 產品。", "TECXMATE 開發 AI 產品，也協助企業導入 AI。"],
+  ["We build frontier AI products.", "TECXMATE builds frontier AI products and brings AI into companies."],
+  ["TECXMATE COMPANY LIMITED builds frontier AI products.", "TECXMATE COMPANY LIMITED builds frontier AI products and brings AI into companies."],
+  ["TECXMATE COMPANY LIMITED 打造前沿 AI 產品。", "TECXMATE COMPANY LIMITED 打造前沿 AI 產品，也協助企業導入 AI。"],
+  ["我們打造前沿 AI 產品。", "TECXMATE 打造前沿 AI 產品，也協助企業導入 AI。"],
 ]
 function withCurrentLine<T>(value: T): T {
   if (typeof value === "string") return OLD_LINES.reduce((s, [a, b]) => s.replace(a, b), value as string) as T

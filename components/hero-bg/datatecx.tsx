@@ -49,7 +49,7 @@ function Office({ l, fit, className }: { l: Layout; fit: string; className: stri
         <line key={`c${y}`} x1={first} y1={y} x2={sx} y2={y} className="hbg-line" />
       ))}
       {l.rows.map((y, i) => (
-        <Flow key={`f${y}`} d={`M${first},${y} L${sx},${y}`} delay={i * 0.6} />
+        <Flow box={[l.w, l.h]} key={`f${y}`} d={`M${first},${y} L${sx},${y}`} delay={i * 0.6} />
       ))}
       {l.rows.map((y) =>
         l.cols.map((x) => (

@@ -933,3 +933,17 @@ a[data-loading] { opacity: 0.55; transition: opacity 0.1s; }
 @keyframes link-loading-show { from { opacity: 0; } }
 @keyframes link-loading-run { from { transform: scaleX(0.08); } to { transform: scaleX(0.95); } }
 @media (prefers-reduced-motion: reduce) { .link-loading-line { animation: none; } }
+
+/* The training figure on a research page (components/training-figure.tsx). Without a data-state other than "done", with less
+   motion and in print, everything stands finished: only "wait" hides a drawing and only "play" moves it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tf-panel[data-state="wait"] :is(.tf-right, .tf-down, .tf-squares) { clip-path: inset(0 0 0 0); opacity: 0; }
+  .tf-panel[data-state="play"] .tf-right { animation: tf-right 1.6s linear both; }
+  .tf-panel[data-state="play"] .tf-right.tf-slow { animation-duration: 3.4s; }
+  .tf-panel[data-state="play"] .tf-right.tf-late { animation-delay: .8s; animation-duration: 2.2s; }
+  .tf-panel[data-state="play"] .tf-down { animation: tf-down 1.6s linear both; }
+  .tf-panel[data-state="play"] .tf-squares { animation: tf-right 1.6s steps(34) 1.7s both; }
+  [data-paused] .tf-panel * { animation-play-state: paused !important; }
+}
+@keyframes tf-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tf-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }

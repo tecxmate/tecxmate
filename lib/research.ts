@@ -60,8 +60,8 @@ export const STUDIES: Study[] = [
     authors: ["Hoang-Phuong Doan"],
     finding: { zh: "一套模型就能寫出文字和標點", en: "One model writes the words and the punctuation" },
     abstract: {
-      zh: "聯發科 Breeze-ASR-25 很會聽臺灣華語，但幾乎不寫標點。我們只訓練它負責寫字的那一半，現在一套模型就能寫出文字和標點。",
-      en: "MediaTek's Breeze-ASR-25 hears Taiwan Mandarin well but writes almost no punctuation. We trained only the half that writes, and one model now does both.",
+      zh: "VoiceTecx-zh-TW 以聯發創新基地（MediaTek Research）的 Breeze-ASR-25 為基礎，這是一套辨識臺灣華語表現優異的開放模型。我們訓練其中負責寫字的部分，讓它也能寫標點，現在一套模型就能寫出文字和標點。",
+      en: "VoiceTecx-zh-TW builds on MediaTek Research's Breeze-ASR-25, a strong open model for Taiwan Mandarin. We trained the part that writes the text to add punctuation, so one model now does both.",
     },
     cover: "/news/introducing-voicetecx-light.jpg",
     keyFigures: [{ value: "1 → 84", label: { zh: "標點分數，滿分 100（公開測試集 FLEURS）", en: "punctuation score, out of 100 (FLEURS, a public test)" } }],

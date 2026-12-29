@@ -4,6 +4,7 @@
   "image": "/news/buck-converter-output-capacitor-light.jpg",
   "imageDark": "/news/buck-converter-output-capacitor-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "author": {
     "en": "Nikolas Doan",
     "zh": "段皇方"
