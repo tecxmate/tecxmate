@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { usePathname, useRouter } from 'next/navigation'
 import en from '@/app/lang/en.json'
 import zh from '@/app/lang/zh.json'
+import { WORLD_LANGS } from '@/lib/world-langs'
 import { isLocalizedPath, localPath, pathLanguage } from '@/lib/local-path'
 
 const dictionaries = {
@@ -60,8 +61,10 @@ export function LanguageProvider({ children, fixed }: { children: ReactNode; fix
   }, [inAddress])
 
   useEffect(() => {
-    if (!fixed) document.documentElement.lang = language === 'zh' ? 'zh-Hant-TW' : 'en'
-  }, [fixed, language])
+    // the one-page versions in other languages (lib/world-langs.ts) say their own
+    const world = WORLD_LANGS.find((l) => pathname === `/${l}`)
+    if (!fixed) document.documentElement.lang = world ?? (language === 'zh' ? 'zh-Hant-TW' : 'en')
+  }, [fixed, language, pathname])
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang)
