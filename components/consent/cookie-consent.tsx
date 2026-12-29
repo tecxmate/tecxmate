@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
+import { pageButton } from "@/components/ui/page-button"
 import { Switch } from "@/components/ui/switch"
 import {
   Dialog,
@@ -102,11 +102,11 @@ function CategoryRow({
   return (
     <div className="flex items-start justify-between gap-4 py-4 border-b border-border last:border-0">
       <div className="space-y-1">
-        <p className="font-medium text-foreground text-sm">{title}</p>
-        <p className="text-muted-foreground text-xs leading-relaxed">{body}</p>
+        <p className="text-base font-semibold text-foreground">{title}</p>
+        <p className="text-sm text-muted-foreground">{body}</p>
       </div>
       {disabled ? (
-        <span className="shrink-0 text-xs font-medium text-primary whitespace-nowrap pt-0.5">
+        <span className="shrink-0 text-sm text-muted-foreground whitespace-nowrap pt-0.5">
           {alwaysOnLabel}
         </span>
       ) : (
@@ -157,7 +157,7 @@ export function CookieConsent() {
           aria-label={copy.bannerTitle}
           className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-4"
         >
-          <div className="mx-auto max-w-4xl rounded-xl border border-border bg-background shadow-lg p-5 sm:p-6">
+          <div className="mx-auto max-w-5xl rounded-2xl bg-card/[.92] p-6 shadow-[0_12px_40px_rgb(0_0_0/0.18)] backdrop-blur-[24px] [@media(prefers-reduced-transparency:reduce)]:bg-card dark:ring-1 dark:ring-white/10">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-1.5 md:max-w-xl">
                 <p className="font-semibold text-foreground">{copy.bannerTitle}</p>
@@ -168,16 +168,16 @@ export function CookieConsent() {
                   </Link>
                 </p>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row md:flex-col lg:flex-row shrink-0">
-                <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={openSettings}>
+              <div className="flex flex-col gap-2 sm:flex-row shrink-0 md:flex-col lg:flex-row">
+                <button type="button" className={pageButton(false)} onClick={openSettings}>
                   {copy.customize}
-                </Button>
-                <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={rejectAll}>
+                </button>
+                <button type="button" className={pageButton(false)} onClick={rejectAll}>
                   {copy.rejectAll}
-                </Button>
-                <Button className="h-11 rounded-[11px] px-5 text-base" onClick={acceptAll}>
+                </button>
+                <button type="button" className={pageButton(true)} onClick={acceptAll}>
                   {copy.acceptAll}
-                </Button>
+                </button>
               </div>
             </div>
           </div>
@@ -185,7 +185,7 @@ export function CookieConsent() {
       )}
 
       <Dialog open={showSettings} onOpenChange={(open) => (open ? openSettings() : closeSettings())}>
-        <DialogContent {...lang} className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-lg p-6 sm:max-w-lg">
+        <DialogContent {...lang} className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-0 bg-card p-6 dark:ring-1 dark:ring-white/10 sm:max-w-xl sm:rounded-2xl">
           <DialogHeader className="sm:text-start">
             <DialogTitle>{copy.settingsTitle}</DialogTitle>
             <DialogDescription>{copy.settingsBody}</DialogDescription>
@@ -213,16 +213,16 @@ export function CookieConsent() {
             />
           </div>
 
-          <DialogFooter className={`gap-2 sm:gap-2 ${world ? "sm:flex-wrap sm:space-x-0" : ""}`}>
-            <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={rejectAll}>
+          <DialogFooter className="gap-2 sm:flex-wrap sm:gap-2 sm:space-x-0">
+            <button type="button" className={pageButton(false)} onClick={rejectAll}>
               {copy.rejectAll}
-            </Button>
-            <Button variant="outline" className="h-11 rounded-[11px] px-5 text-base" onClick={acceptAll}>
+            </button>
+            <button type="button" className={pageButton(false)} onClick={acceptAll}>
               {copy.acceptAll}
-            </Button>
-            <Button className="h-11 rounded-[11px] px-5 text-base" onClick={() => save(draft)}>
+            </button>
+            <button type="button" className={pageButton(true)} onClick={() => save(draft)}>
               {copy.save}
-            </Button>
+            </button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
