@@ -125,7 +125,7 @@ const pulse = (via: string) =>
   `M160,220 L520,220 ${turn(520)} ${turn(560)} ${turn(600)} ${turn(640)} L700,220 ${via} L900,220 L900,260 L885,270 L915,285 L885,300 L915,315 L885,330 L900,340 L900,420`
 
 // The circuit in its own units (x 130..915)
-function Circuit() {
+function Circuit({ box }: { box: readonly [number, number] }) {
   return (
     <>
       {/* beat 1: the parts, in three groups: source, ground and switch; rectifier, coil and R1; output */}
@@ -201,10 +201,10 @@ function Circuit() {
         <circle cx={470} cy={220} r={6} className="hbg-led" />
       </g>
       <g className="et-gone" style={at({ d: T.sim, out: T.opt })}>
-        <Flow d={pulse(R1)} duration={2.6} samples={96} />
+        <Flow box={box} d={pulse(R1)} duration={2.6} samples={96} />
       </g>
       <g className="et-in" style={at({ d: T.opt })}>
-        <Flow d={pulse("L760,220")} duration={2.6} samples={96} />
+        <Flow box={box} d={pulse("L760,220")} duration={2.6} samples={96} />
       </g>
     </>
   )
@@ -238,7 +238,7 @@ export default function ETecxBg() {
         </defs>
         <g className="hbg-schematic">
           <Status x={142} y={129} tx={168} ty={140} lang={lang} />
-          <Circuit />
+          <Circuit box={[840, 940]} />
           <Meters x={130} y={482} width={340} gapX={445} gapY={0} lang={lang} />
         </g>
         <g clipPath="url(#hbg-et-p)">
@@ -247,7 +247,7 @@ export default function ETecxBg() {
       </svg>
       <svg className="hbg-svg hidden md:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g className="hbg-schematic" transform="translate(700 100) scale(1.05) translate(-130 -170)">
-          <Circuit />
+          <Circuit box={[1600, 880]} />
         </g>
         <g className="hbg-schematic" transform="translate(150 170)">
           <Status x={16} y={-12} tx={46} ty={0} lang={lang} />

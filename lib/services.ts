@@ -24,7 +24,7 @@ export const SERVICES: Service[] = [
       { en: "Scheduled reports from the connected data", zh: "依串接資料定期產生的報表" },
     ],
     good: { en: "This service suits companies whose staff enter the same data in more than one system.", zh: "適合需要在多個系統重複輸入相同資料的公司。" },
-    photo: { en: "A warehouse worker scans drums with a tablet in hand", zh: "倉庫人員拿著平板掃描貨品" },
+    photo: { en: "A factory worker operates a production machine", zh: "工廠人員操作生產設備" },
   },
   {
     id: "on-premises-ai",
@@ -88,7 +88,7 @@ export const SERVICES: Service[] = [
       { en: "Staff training and a written guide", zh: "教育訓練與操作手冊" },
     ],
     good: { en: "This service suits small teams that already work in Google Workspace.", zh: "適合已經使用 Google Workspace 的小型團隊。" },
-    photo: { en: "A small team looks at a laptop together", zh: "小型團隊一起看著筆電" },
+    photo: { en: "A team of four works around a laptop", zh: "四人團隊圍著筆電工作" },
   },
 ]
 
