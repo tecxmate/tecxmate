@@ -8,8 +8,8 @@
     /* Apple-inspired color palette */
     /* Primary colors - Purple */
     --primary: 260 100% 66% !important; /* #8c52ff, the brand purple (same as theme-color) */
-    --primary-light: 271 85% 65%; /* #a978ff */
-    --primary-dark: 271 70% 40%; /* #6b3fcc */
+    --primary-light: 262 100% 73.5%; /* #a978ff */
+    --primary-dark: 259 58% 52.4%; /* #6b3fcc */
     --primary-foreground: 0 0% 100%;
     
     /* Success colors - Apple Green */
@@ -30,7 +30,7 @@
     --warning-foreground: 0 0% 100%;
     
     /* Info colors - Same as primary */
-    --info: 271 76% 53%;
+    --info: 260 100% 66%;
     --info-foreground: 0 0% 100%;
     
     /* Background colors */
@@ -62,7 +62,8 @@
     --border-medium: 0 0% 82%; /* #d2d2d7 */
     --border-dark: 0 0% 53%; /* #86868b */
     --input: 0 0% 82%;
-    --ring: 271 76% 53%; /* Purple */
+    --control: 240 3% 71.5%; /* #b4b4b9, the line round a place to type or choose */
+    --ring: 260 100% 66%; /* the brand purple, as every control */
     --divider: 0 0% 96%; /* #f5f5f7 */
     
     /* Border radius */
@@ -94,7 +95,8 @@
     
     --border: 0 0% 25%;
     --input: 0 0% 25%;
-    --ring: 271 76% 53%;
+    --control: 240 3% 35.5%; /* #58585d */
+    --ring: 260 100% 66%;
     --divider: 0 0% 20%;
     
     --text-primary: 0 0% 98%;

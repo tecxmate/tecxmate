@@ -67,6 +67,9 @@ function visibleTeamMembers(teamMembers: TeamMember[]) {
     .map((member) => (ROLE_OVERRIDES[member.id] ? { ...member, role: ROLE_OVERRIDES[member.id] } : member))
 }
 
+/** Names are stored as "Nikolas Doan 段皇方". English pages show the first part only (Niko, 2026-12-29). */
+const shownName = (name: string, language: string) => (language === "zh" ? name : name.replace(/\s*[\u3400-\u9fff]+\s*$/, ""))
+
 function teamPhotoClassName(memberId: string) {
   const baseClassName = "w-full h-full object-cover object-center"
 
@@ -107,14 +110,14 @@ export function TeamSection() {
                   <div className="w-full aspect-[3/4] overflow-hidden bg-[#f5f5f7]">
                     <Image
                       src={member.photo}
-                      alt={member.name}
+                      alt={shownName(member.name, language)}
                       width={600}
                       height={800}
                       className={teamPhotoClassName(member.id)}
                     />
                   </div>
                   <div className="p-3 md:p-4 text-center">
-                    <h3 className="text-sm md:text-base font-semibold text-foreground mb-1">{member.name}</h3>
+                    <h3 className="text-sm md:text-base font-semibold text-foreground mb-1">{shownName(member.name, language)}</h3>
                     <p className="text-xs md:text-sm text-primary font-medium mb-2">{member.role[language] || member.role.en}</p>
                     <div className="flex items-center justify-center gap-2">
                       {member.linkedin && (
