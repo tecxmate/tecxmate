@@ -26,7 +26,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
           b("Open the file you downloaded, drag the app to Applications, and open it.", "打開下載的檔案，把 App 拖到「應用程式」，再打開它。"),
           b("Choose your language. The language files download once, while you set up: 2.53 GB for Chinese (English included), or 0.87 GB for English only.", "選擇語言。語言檔會在設定時下載，只需一次：中文 2.53 GB（含英文），只要英文 0.87 GB。"),
           b("Allow the two permissions it asks for: Microphone and Accessibility.", "允許 App 要求的兩個權限：「麥克風」與「輔助使用」。"),
-          b("Try the short lesson with Sky: hold the shortcut, speak, and let go. It works the same in any app.", "跟著 Sky 練習一次：按住快捷鍵、說話、放開。在任何 App 都一樣。"),
+          b("Try the short lesson: hold the shortcut, speak, and let go. It works the same in any app.", "跟著 App 練習一次：按住快捷鍵、說話、放開。在任何 App 都一樣。"),
         ],
       },
       WINDOWS_PAUSED
@@ -72,7 +72,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("VoiceTecx doesn't hear me", "VoiceTecx 聽不到我說話"),
-        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check which microphone it uses: click Sky's pill in the menu bar and choose Quick Settings › Mic.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再確認它用的是哪個麥克風：按選單列上的 Sky 膠囊圖示，選「快速設定 › 麥克風」。"),
+        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check which microphone it uses: click the little face in the menu bar and choose Quick Settings › Mic.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再確認它用的是哪個麥克風：按選單列上的小幫手圖示，選「快速設定 › 麥克風」。"),
       },
       {
         q: b("Using AirPods", "使用 AirPods"),

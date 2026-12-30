@@ -9,13 +9,13 @@ const b = (en: string, zh: string): Bi => ({ en, zh })
 // only what people notice. Add an entry when a new Mac version is published.
 const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
   {
-    // Draft: the PM completes it with the release candidate on 8 January 2027; the date is the release day.
+    // Draft: the PM completes it with the release candidate (target 15 January 2027); the release day has no fixed date, so it is written [release day].
     version: "1.0.12",
-    date: b("12 January 2027", "2027 年 1 月 12 日"),
+    date: b("[release day]", "［發布日］"),
     notes: [
       b("The app is called VoiceTecx again.", "App 名稱改回 VoiceTecx。"),
       b("Voice typing has no limit.", "語音輸入不限使用。"),
-      b("Sky now sits in the menu bar in the colour you picked, and turns orange while recording.", "Sky 現在以你選的顏色住在選單列，錄音時會變成橘色。"),
+      b("The little face now sits in the menu bar in the colour you picked, and turns orange while recording.", "小幫手現在以你選的顏色住在選單列，錄音時會變成橘色。"),
       b("The coding agent connection and the professional word lists will be part of Premium. If you already use them, you keep them until Premium opens; new users don't see them.", "連接 coding agent 與專業詞庫之後屬於 Premium。已經在用的人，在 Premium 開放前可以繼續用；新使用者不會看到。"),
     ],
   },
@@ -27,15 +27,15 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
       b("Safer sending: a take that was too quiet, too short or failed can no longer make the next one press Return by itself.", "更安全的送出：前一段太小聲、太短或失敗時，下一段不會再自動按下 Return。"),
       b("“Don't keep” now also removes your dictated texts from clipboard history.", "選擇「不保存」時，也會從剪貼簿紀錄中移除你說的文字。"),
       b("If you delete the English model, it stays deleted until you download it again.", "刪除英文模型後不會自動重新下載，要用時再下載即可。"),
-      b("Text on Sky's colours is easier to read.", "Sky 各種顏色上的文字更清楚易讀。"),
+      b("Text on the little face's colours is easier to read.", "小幫手各種顏色上的文字更清楚易讀。"),
     ],
   },
   {
     version: "1.0.10",
     date: b("25 December 2026", "2026 年 12 月 25 日"),
     notes: [
-      b("A new, shorter first run: Sky helps you set up, then teaches you to speak and type in one lesson.", "全新、更短的初次設定：Sky 帶你完成設定，再用一堂課教你用說的打字。"),
-      b("Sky has a new look, in five colours. Pick the one you like.", "Sky 有了新造型，還有五種顏色，選你喜歡的。"),
+      b("A new, shorter first run: the app helps you set up, then teaches you to speak and type in one lesson.", "全新、更短的初次設定：App 帶你完成設定，再用一堂課教你用說的打字。"),
+      b("The little face has a new look, in five colours. Pick the one you like.", "小幫手有了新造型，還有五種顏色，選你喜歡的。"),
       b("A smaller download for Chinese: 2.53 GB instead of 4.47 GB, English included.", "中文下載檔變小了：2.53 GB（原為 4.47 GB），含英文。"),
       b("Room noise is no longer typed as words, and what you said is kept if the microphone disconnects.", "環境噪音不再被打成字；麥克風中斷時，會保留你已經說的內容。"),
       b("Nothing is pasted into or kept from password fields.", "不會在密碼欄位貼上文字，也不會保留其中的內容。"),
@@ -84,7 +84,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     version: "1.0.4",
     date: b("23 December 2026", "2026 年 12 月 23 日"),
     notes: [
-      b("Fixed: models downloading again, losing the microphone, and Hey Sky's camera.", "修正：重複下載模型、麥克風中斷，以及 Hey Sky 的攝影機。"),
+      b("Fixed: models downloading again, losing the microphone, and the camera of the hands-free start.", "修正：重複下載模型、麥克風中斷，以及免動手啟動時的攝影機。"),
       b("Feedback you send no longer includes your microphone's name.", "傳送意見回饋時，不再包含你的麥克風名稱。"),
     ],
   },
@@ -122,7 +122,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     notes: [
       b("VoiceTecx is now SkyTecx.", "VoiceTecx 改名為 SkyTecx。"),
       b("Talk with Claude Code, OpenAI Codex and Google Antigravity, and hear their replies.", "可以跟 Claude Code、OpenAI Codex、Google Antigravity 說話，並聽它們回覆。"),
-      b("Start by saying “Hey Sky” (needs macOS 26, off until you turn it on).", "說「Hey Sky」就能開始（需要 macOS 26，預設關閉）。"),
+      b("Start by voice, hands-free (needs macOS 26, off until you turn it on).", "用說的就能開始，不必動手（需要 macOS 26，預設關閉）。"),
       b("15 more languages to try, as a preview.", "新增 15 種語言試用。"),
     ],
   },

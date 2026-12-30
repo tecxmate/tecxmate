@@ -75,8 +75,9 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    transcription, all on the computer, and a voice for AI coding agents (it
    reads their replies aloud and takes spoken answers). Its speech models carry
    the same name (for example VoiceTecx-zh-TW), and VoiceTecx Enterprise uses
-   them on an office server. **Sky** is the character that lives in the app: the
-   face on the floating pill and in the menu bar ("Hey Sky", "Talk to Sky"). Using the
+   them on an office server. The app has a little
+   face, without a name, on the floating pill and in the menu bar (小幫手 in Chinese).
+   Hands-free use starts with the word "Computer" (「電腦」). Using the
    Mac's notch instead of the pill is an option; it shows the wave and the time, without the face.
    The app was briefly called **SkyTecx** in December 2026 (from 2026-12-20 to
    2026-12-27); if a visitor asks about SkyTecx, it is the same app, now

@@ -157,7 +157,7 @@ function SkySwatches({ c, pick }: { c: Colour; pick: (c: Colour) => void }) {
   const l = language === "zh" ? "zh" : "en"
   return (
     <>
-      <div role="group" aria-label={l === "zh" ? "Sky 的顏色" : "Sky's colour"} className="flex items-center gap-3">
+      <div role="group" aria-label={l === "zh" ? "小幫手的顏色" : "Colour of the little face"} className="flex items-center gap-3">
         {COLOURS.map((x) => (
           <button
             key={x.id}
@@ -170,7 +170,7 @@ function SkySwatches({ c, pick }: { c: Colour; pick: (c: Colour) => void }) {
           />
         ))}
       </div>
-      <p className="text-base font-medium text-foreground">{l === "zh" ? "這是 Sky，幫它選一個顏色" : "This is Sky. Pick a colour."}</p>
+      <p className="text-base font-medium text-foreground">{l === "zh" ? "幫小幫手選一個顏色" : "Pick a colour for the little face."}</p>
     </>
   )
 }
