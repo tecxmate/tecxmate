@@ -265,9 +265,8 @@ function SkyVideo() {
         </button>
       )}
       </div>
-      {/* The film shows the professional word lists (Niko, 2026-12-27: "no need to cut"), which new users don't have yet. The Chinese film
-          also corrects a number while speaking: the app does that with 整理口語, which is off at first. */}
-      <p className="px-4 py-2 text-center text-sm text-white/70">{l === "zh" ? "專業詞庫屬於 Premium，之後推出。要自動整理改口，請在「設定 › 語音輸入 › 進階」打開「整理口語」。" : "Professional vocabularies are part of Premium, coming later."}</p>
+      {/* The film shows the professional word lists (Niko, 2026-12-27: "no need to cut"), which new users don't have yet. */}
+      <p className="px-4 py-2 text-center text-sm text-white/70">{l === "zh" ? "專業詞庫屬於 Premium，之後推出。" : "Professional vocabularies are part of Premium, coming later."}</p>
     </div>
   )
 }
