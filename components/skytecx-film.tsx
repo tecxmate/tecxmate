@@ -231,45 +231,48 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
 
 /**
  * The film, the last thing people see before the facts (Niko, 2026-12-27: "the best asset that we have… leave it at the
- * bottom last scene"). Until it is approved, only previews show it: fill in FILM then.
+ * bottom last scene"; 2026-12-31: "put it on the website, English and Chinese version in 2k, 60 fps").
  */
-type Film = { src: string; captions: string; poster: string; /** Off where the film has its words in the picture. */ captionsOn: boolean }
-const FILM: Record<"zh" | "en", Film> | null = null
-/** The film before Niko has approved it: put beside a preview by hand, never in the repository or on the live site. */
-const DRAFT = "/products/film-preview"
-const FILM_DRAFT: Record<"zh" | "en", Film> = {
-  zh: { src: `${DRAFT}/sky-film.mp4`, captions: `${DRAFT}/sky-film.zh-TW.vtt`, poster: `${DRAFT}/poster.jpg`, captionsOn: false },
-  en: { src: `${DRAFT}/sky-film-en.mp4`, captions: `${DRAFT}/sky-film-en.vtt`, poster: `${DRAFT}/poster.jpg`, captionsOn: true },
-}
+type Film = { src: string; /** 1080p, for phones. */ small: string; captions: string; poster: string; seconds: number; /** Off where the film has its words in the picture. */ captionsOn: boolean }
+/** Served by worker.mjs: the files are in the R2 bucket, films/. A film that changes gets a new name. */
+const DAY = "2026-12-31"
+const film = (l: "zh" | "en", seconds: number): Film => ({
+  src: `/films/voicetecx-film-${DAY}-${l}-1440.mp4`,
+  small: `/films/voicetecx-film-${DAY}-${l}-1080.mp4`,
+  captions: `/products/voicetecx-film/${DAY}-${l}.vtt`,
+  poster: `/products/voicetecx-film/poster-${DAY}.jpg`,
+  seconds,
+  captionsOn: l === "en",
+})
+const FILM = { zh: film("zh", 84.5), en: film("en", 86.9) }
 
 function SkyVideo() {
   const { language } = useLanguage()
   const l = language === "zh" ? "zh" : "en"
-  const [preview, setPreview] = useState(false)
   const [started, setStarted] = useState(false)
+  const [phone, setPhone] = useState(false)
   const video = useRef<HTMLVideoElement>(null)
-  useEffect(() => setPreview(/workers\.dev$|^localhost$/.test(window.location.hostname)), [])
-  const film = (FILM as Record<"zh" | "en", Film> | null)?.[l] ?? (preview ? FILM_DRAFT[l] : null)
-  if (!film) return null
+  useEffect(() => setPhone(Math.min(window.screen.width, window.screen.height) < 600), [])
+  const film = FILM[l]
+  const src = phone ? film.small : film.src
+  const whole = Math.round(film.seconds), min = Math.floor(whole / 60), sec = whole % 60
   const name = l === "zh" ? "VoiceTecx 介紹影片" : "Meet VoiceTecx"
   return (
     // `data-sky-film`: the wheel stops here too (skytecx-stage.tsx)
     <div id="film" data-sky-film className="flex flex-col bg-[#141417] landscape:md:h-[calc(100svh-3rem)]">
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
-      <video ref={video} key={film.src} controls={started} playsInline preload="none" poster={film.poster} onPlay={() => setStarted(true)} aria-label={name} className="aspect-video max-h-full w-full object-contain">
-        <source src={film.src} type="video/mp4" />
+      <video ref={video} key={src} controls={started} playsInline preload="none" poster={film.poster} onPlay={() => setStarted(true)} aria-label={name} className="aspect-video max-h-full w-full object-contain">
+        <source src={src} type="video/mp4" />
         <track kind="captions" src={film.captions} srcLang={l === "zh" ? "zh-Hant" : "en"} label={l === "zh" ? "繁體中文" : "English"} default={film.captionsOn} />
       </video>
       {!started && (
         <button type="button" onClick={() => video.current?.play()} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 px-4 text-center text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white md:gap-5">
           <span className="text-3xl font-semibold tracking-tight md:text-6xl">{name}</span>
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1d1d1f] transition-transform group-hover:scale-105 md:h-24 md:w-24"><Play className="ml-1 h-7 w-7 md:h-10 md:w-10" fill="currentColor" aria-hidden="true" /></span>
-          <span className="text-base md:text-xl">{l === "zh" ? "看影片，1 分 28 秒" : "Watch the film, 1 min 28 s"}</span>
+          <span className="text-base md:text-xl">{l === "zh" ? `看影片，${min} 分 ${sec} 秒` : `Watch the film, ${min} min ${sec} s`}</span>
         </button>
       )}
       </div>
-      {/* The film shows the professional word lists (Niko, 2026-12-27: "no need to cut"), which new users don't have yet. */}
-      <p className="px-4 py-2 text-center text-sm text-white/70">{l === "zh" ? "專業詞庫屬於 Premium，之後推出。" : "Professional vocabularies are part of Premium, coming later."}</p>
     </div>
   )
 }
