@@ -61,7 +61,7 @@ sources; drop the passive voice and the dense citation style, since this is a bl
 
 - Only verified facts. No amounts, dates or customer names we cannot show.
 - The legal name is TECXMATE COMPANY LIMITED; "TECXMATE" in running text. No ® or ™.
-- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; the app was briefly named SkyTecx, 2026-12-20 to 2026-12-27; the little face in the app has no name since 2026-12-30: never write Sky; in Chinese 小幫手), CoreTecx. TecxWork is off the site (Niko, 2026-12-23): do not name it. AlphaTecx is hidden from the site (Niko,
+- Product names: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; formerly TecxMap, renamed 2026-12-15), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; the app was briefly named SkyTecx, 2026-12-20 to 2026-12-27; the face in the app has no name since 2026-12-30: write VoiceTecx, never Sky, "the little face" or 小幫手), CoreTecx. TecxWork is off the site (Niko, 2026-12-23): do not name it. AlphaTecx is hidden from the site (Niko,
   2026-12-05): leave it out of new posts and the boilerplate.
 - Never say we work with 數位發展部. BizMap: name sources, never methods.
 - No slogans and no AI-sounding filler (Niko, 2026-12-22). In Chinese, never 打造、賦能、助力、一站式、全方位、無縫、引領未來 or 開啟…新時代; use plain verbs such as 開發、做、建置. In English, never "unlock", "empower", "seamless", "game-changer" or "the future of". No em dashes, no hashtags in posts, no lists of three adjectives for rhythm.
