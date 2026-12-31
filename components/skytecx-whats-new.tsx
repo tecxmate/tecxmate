@@ -15,7 +15,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     notes: [
       b("The app is called VoiceTecx again.", "App 名稱改回 VoiceTecx。"),
       b("Voice typing has no limit.", "語音輸入不限使用。"),
-      b("The little face now sits in the menu bar in the colour you picked, and turns orange while recording.", "小幫手現在以你選的顏色住在選單列，錄音時會變成橘色。"),
+      b("VoiceTecx now sits in the menu bar in the colour you picked, and turns orange while recording.", "VoiceTecx 現在以你選的顏色住在選單列，錄音時會變成橘色。"),
       b("The coding agent connection and the professional word lists will be part of Premium. If you already use them, you keep them until Premium opens; new users don't see them.", "連接 coding agent 與專業詞庫之後屬於 Premium。已經在用的人，在 Premium 開放前可以繼續用；新使用者不會看到。"),
     ],
   },
