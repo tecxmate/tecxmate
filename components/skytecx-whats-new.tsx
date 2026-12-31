@@ -16,7 +16,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
       b("Safer sending: a take that was too quiet, too short or failed can no longer make the next one press Return by itself.", "更安全的送出：前一段太小聲、太短或失敗時，下一段不會再自動按下 Return。"),
       b("“Don't keep” now also removes your dictated texts from clipboard history.", "選擇「不保存」時，也會從剪貼簿紀錄中移除你說的文字。"),
       b("If you delete the English model, it stays deleted until you download it again.", "刪除英文模型後不會自動重新下載，要用時再下載即可。"),
-      b("Text on the little face's colours is easier to read.", "小幫手各種顏色上的文字更清楚易讀。"),
+      b("Text on VoiceTecx's colours is easier to read.", "VoiceTecx 各種顏色上的文字更清楚易讀。"),
     ],
   },
   {
@@ -24,7 +24,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     date: b("25 December 2026", "2026 年 12 月 25 日"),
     notes: [
       b("A new, shorter first run: the app helps you set up, then teaches you to speak and type in one lesson.", "全新、更短的初次設定：App 帶你完成設定，再用一堂課教你用說的打字。"),
-      b("The little face has a new look, in five colours. Pick the one you like.", "小幫手有了新造型，還有五種顏色，選你喜歡的。"),
+      b("VoiceTecx has a new look, in five colours. Pick the one you like.", "VoiceTecx 有了新造型，還有五種顏色，選你喜歡的。"),
       b("A smaller download for Chinese: 2.53 GB instead of 4.47 GB, English included.", "中文下載檔變小了：2.53 GB（原為 4.47 GB），含英文。"),
       b("Room noise is no longer typed as words, and what you said is kept if the microphone disconnects.", "環境噪音不再被打成字；麥克風中斷時，會保留你已經說的內容。"),
       b("Nothing is pasted into or kept from password fields.", "不會在密碼欄位貼上文字，也不會保留其中的內容。"),
