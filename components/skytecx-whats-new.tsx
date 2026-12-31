@@ -16,6 +16,7 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
       b("The app is called VoiceTecx again.", "App 名稱改回 VoiceTecx。"),
       b("Voice typing has no limit.", "語音輸入不限使用。"),
       b("VoiceTecx now sits in the menu bar in the colour you picked, and turns orange while recording.", "VoiceTecx 現在以你選的顏色住在選單列，錄音時會變成橘色。"),
+      b("Hands-free now starts with “Computer” or 「電腦」, in both languages (needs macOS 26, off until you turn it on). “Hey Sky” no longer works.", "不動手啟動改說「電腦」或「Computer」，兩種語言都可以（需要 macOS 26，預設關閉）。「Hey Sky」不再適用。"),
       b("The coding agent connection and the professional word lists will be part of Premium. If you already use them, you keep them until Premium opens; new users don't see them.", "連接 coding agent 與專業詞庫之後屬於 Premium。已經在用的人，在 Premium 開放前可以繼續用；新使用者不會看到。"),
     ],
   },
