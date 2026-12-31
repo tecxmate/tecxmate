@@ -231,11 +231,20 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
 
 /**
  * The film, the last thing people see before the facts (Niko, 2026-12-27: "the best asset that we have… leave it at the
- * bottom last scene"). Until it is approved, only previews show it: fill in FILM then.
+ * bottom last scene"; 2026-12-31: "put it on the website, English and Chinese version in 2k, 60 fps").
  */
 type Film = { src: string; /** 1080p, for phones. */ small: string; captions: string; poster: string; seconds: number; /** Off where the film has its words in the picture. */ captionsOn: boolean }
 /** Served by app/films/[name]: the files are in the R2 bucket, films/. A film that changes gets a new name. */
-const FILM: Record<"zh" | "en", Film> | null = null
+const DAY = "2026-12-31"
+const film = (l: "zh" | "en", seconds: number): Film => ({
+  src: `/films/voicetecx-film-${DAY}-${l}-1440.mp4`,
+  small: `/films/voicetecx-film-${DAY}-${l}-1080.mp4`,
+  captions: `/products/voicetecx-film/${DAY}-${l}.vtt`,
+  poster: `/products/voicetecx-film/poster-${DAY}.jpg`,
+  seconds,
+  captionsOn: l === "en",
+})
+const FILM = { zh: film("zh", 84.5), en: film("en", 86.9) }
 
 function SkyVideo() {
   const { language } = useLanguage()
@@ -244,10 +253,9 @@ function SkyVideo() {
   const [phone, setPhone] = useState(false)
   const video = useRef<HTMLVideoElement>(null)
   useEffect(() => setPhone(Math.min(window.screen.width, window.screen.height) < 600), [])
-  const film = (FILM as Record<"zh" | "en", Film> | null)?.[l]
-  if (!film) return null
+  const film = FILM[l]
   const src = phone ? film.small : film.src
-  const min = Math.floor(film.seconds / 60), sec = Math.round(film.seconds % 60)
+  const whole = Math.round(film.seconds), min = Math.floor(whole / 60), sec = whole % 60
   const name = l === "zh" ? "VoiceTecx 介紹影片" : "Meet VoiceTecx"
   return (
     // `data-sky-film`: the wheel stops here too (skytecx-stage.tsx)
