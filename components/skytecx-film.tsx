@@ -234,7 +234,7 @@ export function SkyHero({ line, ctas, any, scenes }: { line: string; ctas: React
  * bottom last scene"; 2026-12-31: "put it on the website, English and Chinese version in 2k, 60 fps").
  */
 type Film = { src: string; /** 1080p, for phones. */ small: string; captions: string; poster: string; seconds: number; /** Off where the film has its words in the picture. */ captionsOn: boolean }
-/** Served by app/films/[name]: the files are in the R2 bucket, films/. A film that changes gets a new name. */
+/** Served by worker.mjs: the files are in the R2 bucket, films/. A film that changes gets a new name. */
 const DAY = "2026-12-31"
 const film = (l: "zh" | "en", seconds: number): Film => ({
   src: `/films/voicetecx-film-${DAY}-${l}-1440.mp4`,

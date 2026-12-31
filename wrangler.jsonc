@@ -5,7 +5,7 @@
   // The NEXT_PUBLIC_* values are build variables in the Builds settings; secrets are runtime (wrangler secret).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tecxmate-site",
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // No esbuild keepNames: it wraps functions in __name(), which breaks inline scripts made from a function's text
