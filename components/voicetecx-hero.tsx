@@ -28,11 +28,11 @@ export function phrases(text: string) {
 }
 
 /**
- * VoiceTecx's calls to action in the opening: Download, Enterprise and the research, side by side (Niko, 2026-12-27: "equally
- * important"). The Premium waitlist is not here ("put the premium button somewhere else"): its box is in the price section. `ctas` is spec.ctas.
+ * VoiceTecx's calls to action in the opening: Download and Enterprise, side by side (Niko, 2026-12-27: "equally
+ * important"). The research is linked under the test results (Niko, 2026-12-31: "remove the research button"). The Premium waitlist is not here ("put the premium button somewhere else"): its box is in the price section. `ctas` is spec.ctas.
  */
 export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-center" }: { ctas: ProductSpec["ctas"]; className?: string; rowClassName?: string }) {
-  const { t, language } = useLanguage()
+  const { language } = useLanguage()
   const tx = (v: Bi) => v[language === "zh" ? "zh" : "en"]
   // Download gives the file for this computer, as the top bar's button does.
   const [onWindows, setOnWindows] = useState(false)
@@ -54,7 +54,6 @@ export function SkyTecxCtas({ ctas, className = "", rowClassName = "justify-cent
           </a>
         )}
         {enterprise && <a href={localPath(enterprise.href, language)} className={pageButton(false)}>{tx(enterprise.label)}</a>}
-        <a href="/research/voicetecx-zh-tw" className={pageButton(false)}>{t("sky_rs_paper")}</a>
       </div>
       {note && <p className="text-sm text-muted-foreground">{tx(note)}</p>}
     </div>
