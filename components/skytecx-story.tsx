@@ -38,9 +38,9 @@ const WRITES: { what: { en: string; zh: string }; wrong: [string, string, string
   { what: { en: "Phone numbers", zh: "電話號碼" }, wrong: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], right: ["電話是 ", "0912-345-678", ""] },
 ]
 
-// NOT FINAL, for release day: VoiceTecx's scores (91.9, 81.7) and its wait (0.5 s + 0.1 s for the closing sound) are a
-// new user's on the launch build, without own words or professional lists (PM, 2026-12-28). The PM sends the final ones
-// from the release candidate after 8 January 2027, and Niko sees them before they go live.
+// VoiceTecx's scores (91.9, 81.7) are a new user's: version 1.0.12, VoiceTecx-zh-TW Light, no own words and no professional
+// lists (the M5, 2026-12-28, the same again on 2026-12-31). Its wait is still the one of an earlier version, 1.9 s on battery
+// in Low Power Mode: the new one, 0.49 s, was measured on power and can't stand in its place until it is measured the same way.
 // The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
 // behind components/voicetecx-content.tsx COMPARE. Sorted by score, whoever is first. Full scale from 0 to 100.
@@ -67,7 +67,7 @@ const RESULTS: { title: Key; scale: Key; max: number; digits: number; rows: Bar[
   {
     title: "vt_c3_title", scale: "vt_c3_scale", max: 160, digits: 0, source: "vt_c3_src",
     rows: [
-      { name: "vt_w_vtx", value: 151, ours: true, shown: "≈151" },
+      { name: "vt_w_vtx", value: 148, ours: true, shown: "≈148" },
       { name: "vt_w_fast", value: 120 },
       { name: "vt_w_avg", value: 52 },
     ],

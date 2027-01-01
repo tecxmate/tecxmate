@@ -13,11 +13,13 @@ const RELEASES: { version: string; date: Bi; notes: Bi[] }[] = [
     version: "1.0.12",
     date: b("[release day]", "［發布日］"),
     notes: [
-      b("The app is called VoiceTecx again.", "App 名稱改回 VoiceTecx。"),
-      b("Voice typing has no limit.", "語音輸入不限使用。"),
+      b("The app is called VoiceTecx again (it was SkyTecx). It is the same app, with nothing to install again. Your words, history and settings stay.", "App 名稱改回 VoiceTecx（原本是 SkyTecx）。是同一個 App，不用重新安裝，你的常用詞、紀錄和設定都還在。"),
+      b("Voice typing has no monthly limit any more (it was 300 minutes).", "語音輸入不再有每月上限（原本是 300 分鐘）。"),
       b("VoiceTecx now sits in the menu bar in the colour you picked, and turns orange while recording.", "VoiceTecx 現在以你選的顏色住在選單列，錄音時會變成橘色。"),
-      b("Hands-free now starts with “Computer” or 「電腦」, in both languages (needs macOS 26, off until you turn it on). “Hey Sky” no longer works.", "不動手啟動改說「電腦」或「Computer」，兩種語言都可以（需要 macOS 26，預設關閉）。「Hey Sky」不再適用。"),
+      b("If you use the notch, messages are now a band along the menu bar and no longer cover browser tabs.", "如果你用瀏海，通知改成選單列上的一條橫列，不再擋住瀏覽器分頁。"),
+      b("“Hey Sky” no longer works. To start hands-free, say “Computer” or 「電腦」, in either language (needs macOS 26, off until you turn it on).", "「Hey Sky」不再適用。免手動開始改說「電腦」或「Computer」，中英文都能用（需要 macOS 26，預設關閉）。"),
       b("The coding agent connection and the professional word lists will be part of Premium. If you already use them, you keep them until Premium opens; new users don't see them.", "連接 coding agent 與專業詞庫之後屬於 Premium。已經在用的人，在 Premium 開放前可以繼續用；新使用者不會看到。"),
+      b("More reliable: what you said is still written if the microphone hangs, and short voice typing on web pages is not taken for a meeting.", "更可靠：麥克風卡住時，已說的話仍會寫出來；在網頁上短短的語音輸入不會被當成會議。"),
     ],
   },
   {
