@@ -2,12 +2,12 @@
   "id": "coretecx",
   "name": "CoreTecx",
   "sub": {
-    "en": "Enterprise AI, on your own servers",
-    "zh": "企業地端 AI 基礎設施"
+    "en": "Your company's own AI system",
+    "zh": "企業專屬的 AI 系統"
   },
   "line": {
-    "en": "Your company's own AI, running offline on your own servers. Data and voice stay in the building; nothing goes to the cloud.",
-    "zh": "企業自己的 AI，在自己的伺服器上離線運作。資料與語音都留在公司內，不上雲。"
+    "en": "We help your company build its own AI system: an AI assistant, permissions that decide who may see what, and files and knowledge in order, so that AI can use them. It can use a cloud model, or run offline on your own computer or server.",
+    "zh": "我們協助企業建立專屬的 AI 系統：AI 助理、決定誰能查看哪些資料的權限，以及整理好、可供 AI 使用的檔案與知識。可搭配雲端模型，也可在自己的電腦或伺服器上離線運作。"
   },
   "summary": {
     "en": "Seeking first pilots with companies and agencies.",
@@ -64,8 +64,8 @@
             "zh": "產品類型"
           },
           "value": {
-            "en": "Enterprise AI infrastructure",
-            "zh": "企業 AI 基礎設施"
+            "en": "AI system for companies",
+            "zh": "企業 AI 系統"
           }
         },
         {
@@ -74,8 +74,8 @@
             "zh": "運作環境"
           },
           "value": {
-            "en": "Your own servers, offline; no cloud",
-            "zh": "自有伺服器，離線運作，不上雲"
+            "en": "Your own computer or server, offline, or with a cloud model",
+            "zh": "自己的電腦或伺服器（離線），或搭配雲端模型"
           }
         },
         {
@@ -84,8 +84,8 @@
             "zh": "內含"
           },
           "value": {
-            "en": "DataTecx data layer · VoiceTecx Enterprise voice input · a small open AI model",
-            "zh": "DataTecx 資料層・VoiceTecx Enterprise 語音輸入・小型開放 AI 模型"
+            "en": "DataTecx data layer · VoiceTecx Enterprise voice input · an AI model",
+            "zh": "DataTecx 資料層・VoiceTecx Enterprise 語音輸入・AI 模型"
           }
         },
         {
@@ -129,5 +129,5 @@
       ]
     }
   ],
-  "metaDescription": "CoreTecx: enterprise AI infrastructure that runs offline on your own servers, with the DataTecx data layer and VoiceTecx Enterprise voice input inside."
+  "metaDescription": "CoreTecx: your company's own AI system, with an assistant, permissions, files and knowledge. It can use a cloud model, or run offline on your own computer or server."
 }
