@@ -10,8 +10,8 @@
     "zh": "我們協助企業建立專屬的 AI 系統：AI 助理、決定誰能查看哪些資料的權限，以及整理好、可供 AI 使用的檔案與知識。可搭配雲端模型，也可在自己的電腦或伺服器上離線運作。"
   },
   "summary": {
-    "en": "Seeking first pilots with companies and agencies.",
-    "zh": "正在尋找首批企業與機關試行單位。"
+    "en": "We help your company build its own AI system. We are looking for the first pilot companies and agencies.",
+    "zh": "我們協助企業建立專屬的 AI 系統，目前正在尋找首批試行的企業與機關。"
   },
   "status": {
     "en": "Pilot wanted",
@@ -102,28 +102,48 @@
     },
     {
       "title": {
-        "en": "DataTecx, the data layer",
-        "zh": "DataTecx 資料層"
+        "en": "What the system includes",
+        "zh": "系統內容"
       },
       "rows": [
         {
           "label": {
-            "en": "Sources",
-            "zh": "來源"
+            "en": "AI assistant",
+            "zh": "AI 助理"
           },
           "value": {
-            "en": "Sourced records of Taiwan's agencies",
-            "zh": "臺灣各機關有來源的紀錄"
+            "en": "Answers from your company's files, with the file and the page",
+            "zh": "依據公司檔案回答，並註明檔案與頁碼"
           }
         },
         {
           "label": {
-            "en": "Every answer",
-            "zh": "每個回答"
+            "en": "Permissions",
+            "zh": "權限"
           },
           "value": {
-            "en": "With source and date",
-            "zh": "附來源與日期"
+            "en": "Set for each person and project: owner, can edit, or can only ask",
+            "zh": "依人員與專案設定：擁有者、可編輯、只能提問"
+          }
+        },
+        {
+          "label": {
+            "en": "Files and knowledge",
+            "zh": "檔案與知識"
+          },
+          "value": {
+            "en": "PDF, Word, Excel and text files, kept by project and ready to search",
+            "zh": "PDF、Word、Excel 與文字檔，依專案整理，隨時可搜尋"
+          }
+        },
+        {
+          "label": {
+            "en": "Meetings",
+            "zh": "會議"
+          },
+          "value": {
+            "en": "A recording becomes a transcript that you can search",
+            "zh": "會議錄音轉成可搜尋的逐字稿"
           }
         }
       ]
