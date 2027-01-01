@@ -38,8 +38,9 @@ const WRITES: { what: { en: string; zh: string }; wrong: [string, string, string
   { what: { en: "Phone numbers", zh: "電話號碼" }, wrong: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], right: ["電話是 ", "0912-345-678", ""] },
 ]
 
-// VoiceTecx's scores (91.9, 81.7) are a new user's: version 1.0.12, VoiceTecx-zh-TW Light, no own words and no professional
-// lists (the M5, 2026-12-28, the same again on 2026-12-31). Its wait is still the one of an earlier version, 1.9 s on battery
+// NOT FINAL, don't publish: VoiceTecx's scores (91.9, 81.7) were measured with VoiceTecx-zh-TW Light, and new users get the
+// full model. The M5 runs the same 25 sentences on it; those numbers go here, higher or lower (PM, 2027-01-01).
+// Its wait is still the one of an earlier version, 1.9 s on battery
 // in Low Power Mode: the new one, 0.49 s, was measured on power and can't stand in its place until it is measured the same way.
 // The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
