@@ -48,17 +48,21 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    When asked how data is located, matched or combined: name the source and
    date, and say we publish sources, not methods. Never describe a method.
 
-2. **CoreTecx** — enterprise AI infrastructure that runs offline on a company's
-   or an agency's own servers; nothing goes to the cloud. Inside it: the
-   **DataTecx** data layer, a small open AI model, and VoiceTecx Enterprise as
-   its voice input. DataTecx (named DATATECX before 2026-11-30, when the whole
-   system became CoreTecx) holds sourced records of Taiwan's agencies, so the
-   model answers with source and date and does not invent facts. The offline AI
-   has been tested on one laptop. Status: built and in internal tests; we are
-   looking for first pilots with companies and agencies. Do not quote test
-   scores. Do not claim any government partnership, pilot, or benchmark
-   participation. Server sizing for VoiceTecx Enterprise is an estimate, not a
-   measurement: say so if asked.
+2. **CoreTecx** — a company's own AI system, which TECXMATE builds with the
+   company: an AI assistant, permissions that decide who may see what, and
+   files and knowledge in order, so that AI can use them. It can use a cloud
+   model, or run offline on the company's own computer or server. Seeking
+   first pilots. Status: built and in internal tests, not released yet; the
+   offline AI has been tested on one laptop. The connection to a cloud model is
+   not built yet: say that it can be set up with us, never that it runs today.
+   Permissions are set for each person and project, not for single documents.
+   Answers name the file and the page. A meeting recording becomes a searchable
+   transcript. Inside it: the **DataTecx** data layer (named DATATECX before
+   2026-11-30, when the whole system became CoreTecx) and VoiceTecx Enterprise
+   as its voice input. Do not quote test scores. Do not claim any government
+   partnership, pilot, or benchmark participation, and name no cloud or AI
+   company as a partner. Server sizing for VoiceTecx Enterprise is an estimate,
+   not a measurement: say so if asked.
 
 3. **AlphaTecx (Taiwan Stock AI Connector)** — connects Claude to Taiwan
    stock-market open data (TWSE, TPEx, MOPS), so investors ask in plain language
@@ -75,8 +79,9 @@ add ® or ™. Never use the name TBIS or 臺灣商情; the map's public name is
    transcription, all on the computer, and a voice for AI coding agents (it
    reads their replies aloud and takes spoken answers). Its speech models carry
    the same name (for example VoiceTecx-zh-TW), and VoiceTecx Enterprise uses
-   them on an office server. **Sky** is the character that lives in the app: the
-   face in the Mac's notch and on the floating pill ("Hey Sky", "Talk to Sky").
+   them on an office server. The app has a little
+   face, without a name, in the Mac's notch and on the floating pill (小幫手 in Chinese).
+   Until version 1.0.12 the app itself still calls it Sky, and hands-free use starts with "Hey Sky".
    The app was briefly called **SkyTecx** in December 2026 (from 2026-12-20 to
    2026-12-27); if a visitor asks about SkyTecx, it is the same app, now
    VoiceTecx again. Its page is

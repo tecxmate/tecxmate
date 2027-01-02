@@ -159,10 +159,10 @@ function Wide() {
       {outY.map((y) => <line key={`o${y}`} x1={fan} y1={y} x2={outX - 75} y2={y} className="hbg-line" />)}
 
       {/* in, through the network, into the server; out through the shield to the screens */}
-      {inY.map((y, i) => <Flow key={`fi${y}`} d={`M${inX + 55},${y} L${bus.x},${y}`} delay={1.6 + i * 0.45} duration={1.4} />)}
-      {mods.map((y, i) => <Flow key={`fm${y}`} d={`M${bus.x + bus.w},${y + mh / 2} L${rack.x},${y + mh / 2}`} delay={2.2 + i * 0.4} duration={1} />)}
+      {inY.map((y, i) => <Flow box={[1600, 880]} key={`fi${y}`} d={`M${inX + 55},${y} L${bus.x},${y}`} delay={1.6 + i * 0.45} duration={1.4} />)}
+      {mods.map((y, i) => <Flow box={[1600, 880]} key={`fm${y}`} d={`M${bus.x + bus.w},${y + mh / 2} L${rack.x},${y + mh / 2}`} delay={2.2 + i * 0.4} duration={1} />)}
       {outY.map((y, i) => (
-        <Flow key={`fo${y}`} d={`M${sh.x + 50},${sh.y} L${fan},${sh.y} L${fan},${y} L${outX - 75},${y}`} delay={2.8 + i * 0.5} duration={1.8} />
+        <Flow box={[1600, 880]} key={`fo${y}`} d={`M${sh.x + 50},${sh.y} L${fan},${sh.y} L${fan},${y} L${outX - 75},${y}`} delay={2.8 + i * 0.5} duration={1.8} />
       ))}
 
       {INPUTS.map((icon, i) => (
@@ -225,10 +225,10 @@ function Tall() {
       <path d={`M${sh.x},${sh.y + 40} V${fan} M${outX[0]},${fan} H${sh.x}`} className="hbg-line" />
       {outX.map((x) => <line key={`o${x}`} x1={x} y1={fan} x2={x} y2={outY - 50} className="hbg-line" />)}
 
-      {inX.map((x, i) => <Flow key={`fi${x}`} d={`M${x},${inY + 42} L${x},${bus.y}`} delay={1.6 + i * 0.45} duration={1} />)}
-      {mods.map((x, i) => <Flow key={`fm${x}`} d={`M${x + mw / 2},${bus.y + bus.h} L${x + mw / 2},${rack.y}`} delay={2.2 + i * 0.4} duration={0.8} />)}
+      {inX.map((x, i) => <Flow box={[840, 790]} key={`fi${x}`} d={`M${x},${inY + 42} L${x},${bus.y}`} delay={1.6 + i * 0.45} duration={1} />)}
+      {mods.map((x, i) => <Flow box={[840, 790]} key={`fm${x}`} d={`M${x + mw / 2},${bus.y + bus.h} L${x + mw / 2},${rack.y}`} delay={2.2 + i * 0.4} duration={0.8} />)}
       {outX.map((x, i) => (
-        <Flow key={`fo${x}`} d={`M${sh.x},${sh.y + 40} L${sh.x},${fan} L${x},${fan} L${x},${outY - 50}`} delay={2.8 + i * 0.5} duration={1.6} />
+        <Flow box={[840, 790]} key={`fo${x}`} d={`M${sh.x},${sh.y + 40} L${sh.x},${fan} L${x},${fan} L${x},${outY - 50}`} delay={2.8 + i * 0.5} duration={1.6} />
       ))}
 
       {INPUTS.map((icon, i) => (

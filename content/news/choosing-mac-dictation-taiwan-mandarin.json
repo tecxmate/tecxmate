@@ -4,6 +4,7 @@
   "image": "/news/choosing-mac-dictation-taiwan-mandarin-light.jpg",
   "imageDark": "/news/choosing-mac-dictation-taiwan-mandarin-dark.jpg",
   "category": "AI Guides",
+  "hidden": true,
   "author": {
     "en": "Nikolas Doan",
     "zh": "段皇方"

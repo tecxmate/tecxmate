@@ -398,16 +398,16 @@ export const defaultContent: SiteContent = {
     },
   },
   about: {
-    subtitle: M("TECXMATE builds AI products and brings AI into companies.", "", "TECXMATE 開發 AI 產品，也協助企業導入 AI。"),
+    subtitle: M("TECXMATE builds frontier AI products and brings AI into companies.", "", "TECXMATE 打造前沿 AI 產品，也協助企業導入 AI。"),
     sections: [
       {
         id: "who-we-are",
         heading: M("Who We Are", "", "關於我們"),
         paragraphs: [
           M(
-            "TECXMATE COMPANY LIMITED builds AI products and brings AI into companies. We are a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, and we operate in Taiwan, the US and Vietnam.",
+            "TECXMATE COMPANY LIMITED builds frontier AI products and brings AI into companies. We are a Limited Liability Company headquartered in Ho Chi Minh City, Vietnam, and we operate in Taiwan, the US and Vietnam.",
             "",
-            "TECXMATE COMPANY LIMITED 開發 AI 產品，也協助企業導入 AI。我們是總部位於越南胡志明市的有限責任公司，在臺灣、美國與越南營運。",
+            "TECXMATE COMPANY LIMITED 打造前沿 AI 產品，也協助企業導入 AI。我們是總部位於越南胡志明市的有限責任公司，在臺灣、美國與越南營運。",
           ),
           M(
             "Our products run in the browser, on the Mac and on our customers' own servers.",
@@ -433,7 +433,7 @@ export const defaultContent: SiteContent = {
             "",
             "VoiceTecx：Mac 上的私人語音與音訊應用程式。VoiceTecx Enterprise 讓團隊在自有伺服器上使用。",
           ),
-          M("CoreTecx: enterprise AI that runs on your own servers.", "", "CoreTecx：在企業自有伺服器上運作的企業 AI。"),
+          M("CoreTecx: a company's own AI system, with an assistant, permissions, files and knowledge.", "", "CoreTecx：企業專屬的 AI 系統，包含 AI 助理、權限、檔案與知識。"),
         ],
       },
       {
@@ -470,7 +470,7 @@ export const defaultContent: SiteContent = {
     // Kept under ~60 characters so Google does not truncate it in results.
     title: "TECXMATE — Frontier AI products",
     description:
-      "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (enterprise AI infrastructure).",
+      "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (AI systems for companies).",
     keywords: [
       "Frontier AI products",
       "Taiwan business map",
@@ -484,7 +484,7 @@ export const defaultContent: SiteContent = {
       "app development",
     ],
     ogTitle: "TECXMATE — Frontier AI products",
-    ogDescription: "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (enterprise AI infrastructure).",
+    ogDescription: "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (AI systems for companies).",
     twitterDescription: "Frontier AI products: VoiceTecx, BizMap, Voltecx and CoreTecx.",
     twitterCreator: "@tecxmate",
   },
@@ -581,10 +581,10 @@ function mergeHomepage(stored?: Partial<HomepageBlocks>): HomepageBlocks {
 
 /** The company line changed in code (Niko, 2026-12-29); the About text saved in Admin still carries the old one. */
 const OLD_LINES: [string, string][] = [
-  ["We build frontier AI products.", "TECXMATE builds AI products and brings AI into companies."],
-  ["TECXMATE COMPANY LIMITED builds frontier AI products.", "TECXMATE COMPANY LIMITED builds AI products and brings AI into companies."],
-  ["TECXMATE COMPANY LIMITED 打造前沿 AI 產品。", "TECXMATE COMPANY LIMITED 開發 AI 產品，也協助企業導入 AI。"],
-  ["我們打造前沿 AI 產品。", "TECXMATE 開發 AI 產品，也協助企業導入 AI。"],
+  ["We build frontier AI products.", "TECXMATE builds frontier AI products and brings AI into companies."],
+  ["TECXMATE COMPANY LIMITED builds frontier AI products.", "TECXMATE COMPANY LIMITED builds frontier AI products and brings AI into companies."],
+  ["TECXMATE COMPANY LIMITED 打造前沿 AI 產品。", "TECXMATE COMPANY LIMITED 打造前沿 AI 產品，也協助企業導入 AI。"],
+  ["我們打造前沿 AI 產品。", "TECXMATE 打造前沿 AI 產品，也協助企業導入 AI。"],
 ]
 function withCurrentLine<T>(value: T): T {
   if (typeof value === "string") return OLD_LINES.reduce((s, [a, b]) => s.replace(a, b), value as string) as T

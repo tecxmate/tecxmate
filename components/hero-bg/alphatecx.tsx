@@ -65,7 +65,7 @@ function Market({ a }: { a: Area }) {
 }
 
 // suppliers (left) → the company (middle, purple) → customers (right); links drawn first, boxes over them
-function SupplyChain({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+function SupplyChain({ x, y, w, h, box }: { box: readonly [number, number]; x: number; y: number; w: number; h: number }) {
   const col = [x, x + w / 2, x + w]
   const sup = [y, y + h / 2, y + h]
   const cus = [y + h * 0.15, y + h * 0.5, y + h * 0.85]
@@ -80,7 +80,7 @@ function SupplyChain({ x, y, w, h }: { x: number; y: number; w: number; h: numbe
         <path key={`l${i}`} d={d} className="hbg-line" />
       ))}
       {links.map((d, i) => (
-        <Flow key={`f${i}`} d={d} delay={i * 0.45} />
+        <Flow box={box} key={`f${i}`} d={d} delay={i * 0.45} />
       ))}
       {[...sup.map((sy) => [col[0], sy]), ...cus.map((cy) => [col[2], cy])].map(([cx, cy], i) => (
         <g key={`n${i}`}>
@@ -101,12 +101,12 @@ export default function AlphaTecxBg() {
       {/* phones: price, flows, then the supply chain under them */}
       <svg className="hbg-svg md:hidden" viewBox="0 0 800 820" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <Market a={{ x0: 0, x1: 800, top: 50, bottom: 300, zero: 400, amp: 80, step: 50, id: "hbg-at-p" }} />
-        <SupplyChain x={120} y={540} w={560} h={220} />
+        <SupplyChain box={[800, 820]} x={120} y={540} w={560} h={220} />
       </svg>
       {/* wider screens: price and flows across the frame (under the text on the left), the supply chain on the right */}
       <svg className="hbg-svg hidden md:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <Market a={{ x0: 0, x1: 1040, top: 110, bottom: 470, zero: 640, amp: 120, step: 56, id: "hbg-at-d" }} />
-        <SupplyChain x={1130} y={200} w={360} h={460} />
+        <SupplyChain box={[1600, 880]} x={1130} y={200} w={360} h={460} />
       </svg>
     </>
   )

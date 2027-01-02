@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { WORLD_LANGS, WORLD_NAMES } from "@/lib/world-langs"
 import Link from "@/components/local-link"
 import { Wordmark } from "@/components/brand/logo"
 import { CalendarDays } from "lucide-react"
@@ -167,6 +168,10 @@ export function Footer() {
 
         {/* Cookie settings sits in the link list above; the admin pages have no link: open /admin directly. */}
         <div className="mt-6 text-sm text-white md:mt-10">
+          {/* one page each in other languages (Niko, 2026-12-28) */}
+          <nav aria-label="Languages" className="mb-3 flex flex-wrap gap-x-5 text-sm text-gray-300">
+            {WORLD_LANGS.map((l) => <a key={l} href={`/${l}`} lang={l} hrefLang={l} className="inline-flex min-h-9 items-center transition-colors duration-200 hover:text-white">{WORLD_NAMES[l]}</a>)}
+          </nav>
           <p className="whitespace-nowrap text-white">
             © {new Date().getFullYear()} {co.name.toUpperCase()}. {t("all_rights_reserved")}
           </p>

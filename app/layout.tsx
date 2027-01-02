@@ -1,4 +1,5 @@
 import { LANGUAGE_BOOT } from "@/lib/local-path"
+import { WORLD_LANGS } from "@/lib/world-langs"
 import { STALE_BUILD_RELOAD } from "@/lib/stale-build-reload"
 import { siteUrl } from "@/lib/site-url"
 import type React from "react"
@@ -20,6 +21,9 @@ import { Sora } from "next/font/google"
 const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora", display: "swap" })
 
 const baseUrl = siteUrl()
+
+/** The one-page versions in other languages (lib/world.ts). */
+const worldLinks = Object.fromEntries(WORLD_LANGS.map((l) => [l, `${siteUrl()}/${l}`]))
 
 export async function generateMetadata(): Promise<Metadata> {
   // ISR-cached read so editable SEO doesn't force every page to render dynamically.
@@ -50,17 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   alternates: {
     canonical: baseUrl,
-    languages: {
-      'en': baseUrl,
-      'en-TW': baseUrl,
-      'en-VN': baseUrl,
-      'en-CN': baseUrl,
-      // Note: Language routes don't exist yet - pointing to English for now
-      'zh': baseUrl, // Will be `${baseUrl}/zh` when route exists
-      'zh-TW': baseUrl,
-      'zh-CN': baseUrl,
-      'x-default': baseUrl,
-    },
+    languages: { en: baseUrl, "x-default": baseUrl, ...worldLinks },
   },
   openGraph: {
     title: seo.ogTitle,

@@ -1,5 +1,6 @@
 "use client"
 
+import { FIELD, FIELD_AREA } from "@/components/ui/field"
 import { pageButton } from "@/components/ui/page-button"
 import { useState, type FormEvent } from "react"
 import { Check, Loader2 } from "lucide-react"
@@ -63,7 +64,7 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-workflow", "AI workflow setup and training"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"],
-    ["voicetecx", "VoiceTecx (voice and AI for Mac and Windows)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["coretecx", "CoreTecx (enterprise AI infrastructure)"], ["robotecx", "RoboTecx (robotics lessons and simulation)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
+    ["voicetecx", "VoiceTecx (voice and AI for Mac and Windows)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["coretecx", "CoreTecx (AI system for companies)"], ["robotecx", "RoboTecx (robotics lessons and simulation)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
     ["not-sure", "Not sure yet — help me work it out"],
   ],
   zh: [
@@ -72,7 +73,7 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-workflow", "AI 工作流程設定與教育訓練"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"],
-    ["voicetecx", "VoiceTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["coretecx", "CoreTecx（企業地端 AI 基礎設施）"], ["robotecx", "RoboTecx（機器人課程與模擬）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
+    ["voicetecx", "VoiceTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["coretecx", "CoreTecx（企業 AI 系統）"], ["robotecx", "RoboTecx（機器人課程與模擬）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
     ["not-sure", "還不確定——希望有人幫我釐清"],
   ],
 }
@@ -92,7 +93,6 @@ const CONTACTS: Record<Locale, [string, string][]> = {
   zh: [["email", "電子郵件"], ["phone", "電話"], ["line", "LINE"], ["whatsapp", "WhatsApp"], ["wechat", "WeChat"]],
 }
 
-const field = "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base md:text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 
 function Label({ children, note }: { children: string; note?: string }) {
@@ -157,11 +157,11 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
       <div className="grid gap-4 sm:grid-cols-2">
         <label>
           <Label note={c.required}>{c.name}</Label>
-          <input name="name" required maxLength={120} className={field} />
+          <input name="name" required maxLength={120} className={FIELD} />
         </label>
         <label>
           <Label note={c.optional}>{c.company}</Label>
-          <input name="company" maxLength={160} className={field} />
+          <input name="company" maxLength={160} className={FIELD} />
         </label>
       </div>
 
@@ -169,11 +169,11 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
         <div className="grid gap-4 sm:grid-cols-2">
           <label>
             <Label>{c.email}</Label>
-            <input type="email" name="email" maxLength={200} className={field} />
+            <input type="email" name="email" maxLength={200} className={FIELD} />
           </label>
           <label>
             <Label>{c.phone}</Label>
-            <input name="phone" maxLength={60} className={field} />
+            <input name="phone" maxLength={60} className={FIELD} />
           </label>
         </div>
         <p className="mt-1.5 text-xs text-muted-foreground">{c.contactHint}</p>
@@ -182,25 +182,25 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
       <div className="grid gap-4 sm:grid-cols-2">
         <label>
           <Label>{c.preferred}</Label>
-          <select name="preferredContact" defaultValue="email" className={field}>
+          <select name="preferredContact" defaultValue="email" className={FIELD}>
             {CONTACTS[locale].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
         <label>
           <Label>{c.service}</Label>
-          <select name="service" defaultValue={product ?? "not-sure"} className={field}>
+          <select name="service" defaultValue={product ?? "not-sure"} className={FIELD}>
             {SERVICES[locale].filter(([v]) => isShownProduct(v)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
         <label>
           <Label>{c.budget}</Label>
-          <select name="budget" defaultValue="not-decided" className={field}>
+          <select name="budget" defaultValue="not-decided" className={FIELD}>
             {BUDGETS[locale].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
         <label>
           <Label>{c.timeline}</Label>
-          <select name="timeline" defaultValue="exploring" className={field}>
+          <select name="timeline" defaultValue="exploring" className={FIELD}>
             {TIMELINES[locale].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
@@ -208,7 +208,7 @@ export function QuoteForm({ conversationId, product }: { conversationId?: string
 
       <label className="block">
         <Label note={c.required}>{c.details}</Label>
-        <textarea name="details" required rows={5} maxLength={4000} placeholder={c.detailsPlaceholder} className={`${field} resize-y`} />
+        <textarea name="details" required rows={5} maxLength={4000} placeholder={c.detailsPlaceholder} className={FIELD_AREA} />
       </label>
 
       {error && (

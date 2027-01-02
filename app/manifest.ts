@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'TECXMATE',
     short_name: 'TECXMATE',
-    description: 'TECXMATE builds AI products and brings AI into companies.',
+    description: 'TECXMATE builds frontier AI products and brings AI into companies.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F6F3F1',

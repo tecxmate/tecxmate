@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/blog"
 import { isSectionEnabled, readContent } from "@/lib/site-content"
 import { siteUrl } from "@/lib/site-url"
 import { LEARN_TRACKS } from "@/lib/learn"
+import { WORLD_LANGS } from "@/lib/world-langs"
 import { isLocalizedPath, languageLinks, localPath } from "@/lib/local-path"
 import { publicStudies } from "@/lib/research"
 
@@ -40,6 +41,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: p === "voicetecx" ? 0.9 : 0.8,
     })),
+    // one page each in other languages (lib/world.ts)
+    ...WORLD_LANGS.map((l) => ({ url: `${rootUrl}/${l}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${rootUrl}/services`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     {
       url: `${rootUrl}/research/voicetecx`,

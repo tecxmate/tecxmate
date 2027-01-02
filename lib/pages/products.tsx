@@ -49,10 +49,10 @@ const PAGES = {
       en: "VoiceTecx: type by voice in any app, in Taiwan Mandarin, English and Traditional Chinese. Your recordings are not uploaded.",
       zh: spec("voicetecx").metaDescriptionZh || spec("voicetecx").line.zh,
     },
-    // The hero scene (MacBook screen, the person speaking, no shortcut keys, since people set their own), then the app
-    // icon, wordmark and tagline in both languages. The main parts sit in the middle, so apps that crop it to a square
-    // still show them. The address serves the file directly: some link-preview apps do not follow redirects.
-    image: { url: "https://www.tecxmate.com/products/voicetecx-share-6.png", width: 1200, height: 630, alt: "VoiceTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧" },
+    // The page's own laptop, open, with the name and the line above it (Niko, 2026-12-31; scripts/share). The main parts
+    // sit in the middle, so apps that crop it to a square still show them. The address serves the file directly: some
+    // link-preview apps do not follow redirects.
+    image: { url: "https://www.tecxmate.com/products/voicetecx-share-7.png", width: 1200, height: 630, alt: "VoiceTecx – Private Assistant and Audio Intelligence / 私人助理・語音智慧" },
     skytecxLinks: true,
   },
   enterprise: {
@@ -62,7 +62,7 @@ const PAGES = {
       en: "VoiceTecx Enterprise: your office server does the speech recognition for every Mac in the office. Speech and text stay in the building, nothing is kept. The voice input for CoreTecx. Now looking for pilot firms.",
       zh: spec("voicetecx-enterprise").metaDescriptionZh || spec("voicetecx-enterprise").line.zh,
     },
-    image: { url: "https://www.tecxmate.com/products/voicetecx-share.png?v=2", width: 1200, height: 630, alt: "VoiceTecx – Private Voice Typing and Transcription / 私密語音輸入・逐字稿" },
+    image: { url: "https://www.tecxmate.com/products/voicetecx-share-7.png", width: 1200, height: 630, alt: "VoiceTecx – Audio Intelligence / 語音智慧" },
     skytecxLinks: true,
   },
   support: {

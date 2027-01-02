@@ -41,7 +41,7 @@ const WRITES: { what: { en: string; zh: string }; wrong: [string, string, string
 // The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
 // behind components/voicetecx-content.tsx COMPARE. Sorted by score, whoever is first. Full scale from 0 to 100.
-// Overall is the plain average of the two scores, and says so. Words a minute is an estimate from published studies, with
+// Words a minute is an estimate from published studies, with
 // its sources under it (components/voicetecx-content.tsx WPM). Niko, 2026-12-27: "that one should come back".
 type Bar = { name: Key | "VoiceTecx"; value: number; ours?: boolean; shown?: string }
 const ACCURACY: Bar[] = [
@@ -58,11 +58,7 @@ const PUNCTUATION: Bar[] = [
   { name: "vt_c_macos", value: 34 },
   { name: "vt_c_breeze", value: 9 },
 ]
-const OVERALL: Bar[] = ACCURACY
-  .map((a) => ({ ...a, value: (a.value + PUNCTUATION.find((x) => x.name === a.name)!.value) / 2 }))
-  .sort((a, b) => b.value - a.value)
 const RESULTS: { title: Key; scale: Key; max: number; digits: number; rows: Bar[]; source?: Key }[] = [
-  { title: "sky_ov_t", scale: "sky_ov_s", max: 100, digits: 0, rows: OVERALL },
   { title: "vt_c1_title", scale: "vt_c_scale", max: 100, digits: 1, rows: ACCURACY },
   { title: "vt_c2_title", scale: "vt_c_scale", max: 100, digits: 0, rows: PUNCTUATION },
   {
@@ -123,7 +119,7 @@ export function SkyTecxStory({ spec }: { spec: ProductSpec }) {
           <StoryChapter id="results" title={phrases(t("sky_rs_t"))} lead={t("sky_rs_l")}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
               {RESULTS.map((c) => (
-                <figure key={c.title} className={`${CARD} p-6 md:p-8`}>
+                <figure key={c.title} className={`${CARD} p-6 md:p-8 ${c.source ? "md:col-span-2" : ""}`}>
                   <figcaption>
                     <span className="block text-xl font-semibold text-foreground">{t(c.title)}</span>
                     <span className="block text-sm text-muted-foreground">{t(c.scale)}</span>

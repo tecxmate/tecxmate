@@ -1,5 +1,6 @@
 "use client"
 
+import { FIELD } from "@/components/ui/field"
 import { pageButton } from "@/components/ui/page-button"
 import { useState, type FormEvent } from "react"
 import { Check, Download, Loader2, Mail, Tag } from "lucide-react"
@@ -17,8 +18,6 @@ const MACS: { id: string; label: Key }[] = [
 ]
 const DMG = "https://huggingface.co/tecxmate/SkyTecx-releases/resolve/main/VoiceTecx.dmg"
 
-const field =
-  "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
 const labelCls = "mb-1.5 block text-sm font-medium text-foreground"
 const chip = (on: boolean) =>
   `rounded-[8px] border px-3.5 py-1.5 text-sm transition-colors ${
@@ -107,19 +106,19 @@ export function VoiceTecxEarlyBird() {
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
               <label className="block">
                 <span className={labelCls}>{t("vt_eb_email")}</span>
-                <input type="email" name="email" required maxLength={200} autoComplete="email" inputMode="email" className={field} />
+                <input type="email" name="email" required maxLength={200} autoComplete="email" inputMode="email" className={FIELD} />
               </label>
               <label className="block">
                 <span className={labelCls}>
                   {t("vt_eb_name")} <span className="ml-1 text-xs font-normal text-muted-foreground">({t("vt_eb_optional")})</span>
                 </span>
-                <input name="name" maxLength={120} autoComplete="name" className={field} />
+                <input name="name" maxLength={120} autoComplete="name" className={FIELD} />
               </label>
               <label className="block">
                 <span className={labelCls}>
                   {t("vt_eb_industry")} <span className="ml-1 text-xs font-normal text-muted-foreground">({t("vt_eb_optional")})</span>
                 </span>
-                <select name="industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className={`${field} ${industry ? "" : "text-muted-foreground"}`}>
+                <select name="industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className={`${FIELD} ${industry ? "" : "text-muted-foreground"}`}>
                   <option value="">{t("vt_eb_industry_pick")}</option>
                   <optgroup label={t("vt_eb_industry_top")}>
                     {TOP_INDUSTRIES.map((id) => (
