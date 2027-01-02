@@ -63,10 +63,6 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     title: b("Fix a problem", "解決問題"),
     items: [
       {
-        q: b("The app on my Mac is called SkyTecx", "我 Mac 上的 App 叫 SkyTecx"),
-        a: b("It is the same app. It shows the name SkyTecx until the next update, in System Settings too.", "是同一個 App。下次更新之前，App 和「系統設定」裡都會顯示 SkyTecx。"),
-      },
-      {
         q: b("The text doesn't appear in my app", "文字沒有出現在 App 裡"),
         steps: [
           b("On your Mac, open System Settings › Privacy & Security › Accessibility.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 輔助使用」。"),
@@ -76,11 +72,15 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
       },
       {
         q: b("VoiceTecx doesn't hear me", "VoiceTecx 聽不到我說話"),
-        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check that the right microphone is chosen in System Settings › Sound.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再到「系統設定 › 聲音」確認選對了麥克風。"),
+        a: b("On your Mac, open System Settings › Privacy & Security › Microphone and switch VoiceTecx on. Then check which microphone it uses: click VoiceTecx in the menu bar and choose Quick Settings › Mic.", "在 Mac 打開「系統設定 › 隱私權與安全性 › 麥克風」，把 VoiceTecx 打開。再確認它用的是哪個麥克風：按選單列上的 VoiceTecx 圖示，選「快速設定 › 麥克風」。"),
+      },
+      {
+        q: b("Using AirPods", "使用 AirPods"),
+        a: b("VoiceTecx records with your Mac's own microphone, also when AirPods are connected. To speak through the AirPods, choose them in Quick Settings › Mic in the app's menu.", "連接 AirPods 時，VoiceTecx 預設仍用 Mac 內建的麥克風錄音。想用 AirPods 說話，請在 App 選單的「快速設定 › 麥克風」中選擇。"),
       },
       {
         q: b("The app says my free minutes are used up", "App 說我的免費時間用完了"),
-        a: b("The first 7 days have no limit, then you get 300 free minutes of speech a month. If the app shows fewer, open Settings › General and choose Updates.", "前 7 天不限時間，之後每月免費 300 分鐘語音。如果 App 顯示的數字比較少，請打開「設定 › 一般」，按「更新」。"),
+        a: b("Voice typing on your own computer has no limit. If the app still shows one, it is an older version: open Settings › General and choose Updates.", "在自己的電腦上語音輸入不限使用。如果 App 仍顯示上限，表示版本較舊：請打開「設定 › 一般」，按「更新」。"),
       },
       {
         q: b("Report a problem", "回報問題"),
@@ -114,7 +114,7 @@ const GROUPS: { id: string; title: Bi; items: Item[] }[] = [
     items: [
       {
         q: b("Do I have to pay?", "需要付費嗎？"),
-        a: b("No. You get 300 free minutes a month after a first week with no limit. We will tell you 30 days before Premium opens, and a free plan stays.", "不用。第一週不限時間，之後每月免費 300 分鐘。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
+        a: b("No. VoiceTecx is free, and voice typing on your own computer has no limit. We will tell you 30 days before Premium opens, and a free plan stays.", "不用。VoiceTecx 免費，在自己的電腦上語音輸入不限使用。Premium 開放前 30 天我們會通知你，之後仍有免費方案。"),
         link: { href: "/products/voicetecx#pricing", label: b("See what is free", "看免費包含什麼") },
       },
       {

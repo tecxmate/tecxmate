@@ -38,6 +38,10 @@ const WRITES: { what: { en: string; zh: string }; wrong: [string, string, string
   { what: { en: "Phone numbers", zh: "電話號碼" }, wrong: ["電話是 ", "0 9 1 2 3 4 5 6 7 8", ""], right: ["電話是 ", "0912-345-678", ""] },
 ]
 
+// VoiceTecx's scores (91.7, 83.7) are version 1.0.12 as a new user gets it: VoiceTecx-zh-TW, the full model, no own words and no
+// professional lists (the M5, 2027-01-02, candidate 4).
+// Its wait is still the one of an earlier version, 1.9 s on battery
+// in Low Power Mode: the new one, 0.49 s, was measured on power and can't stand in its place until it is measured the same way.
 // The model VoiceTecx for Mac uses since 1.0.10 (VoiceTecx-zh-TW) and four other systems on the same 25 recordings:
 // tecxmate/voicetecx docs/beta/MODEL-RELEASE.md (character error 7.7, punctuation F1 84) and, for the others, the run
 // behind components/voicetecx-content.tsx COMPARE. Sorted by score, whoever is first. Full scale from 0 to 100.
@@ -46,13 +50,13 @@ const WRITES: { what: { en: string; zh: string }; wrong: [string, string, string
 type Bar = { name: Key | "VoiceTecx"; value: number; ours?: boolean; shown?: string }
 const ACCURACY: Bar[] = [
   { name: "vt_c_breeze", value: 92.8 },
-  { name: "VoiceTecx", value: 92.3, ours: true },
+  { name: "VoiceTecx", value: 91.7, ours: true },
   { name: "vt_c_whisper", value: 90.2 },
   { name: "vt_c_macos", value: 87.2 },
   { name: "vt_c_apple_sa", value: 84.5 },
 ]
 const PUNCTUATION: Bar[] = [
-  { name: "VoiceTecx", value: 84, ours: true },
+  { name: "VoiceTecx", value: 83.7, ours: true },
   { name: "vt_c_whisper", value: 74 },
   { name: "vt_c_apple_sa", value: 70 },
   { name: "vt_c_macos", value: 34 },

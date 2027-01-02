@@ -13,7 +13,7 @@ export const VOICETECX_SUPPORT_EMAIL = company.contactEmail
  * terms, refund and privacy pages linked from the product). The contact is in the site footer (Niko, 2026-12-28).
  */
 export function VoiceTecxFooterLinks() {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const links: [string, Parameters<typeof t>[0]][] = [
     ["/products/voicetecx/support", "vtf_support"],
     ["/products/voicetecx#specs", "vtf_specs"],
@@ -34,8 +34,6 @@ export function VoiceTecxFooterLinks() {
             <Link key={href} href={href} className="whitespace-nowrap text-muted-foreground hover:text-primary">{t(key)}</Link>
           ))}
         </div>
-        {/* Until the renamed build is out (planned 12 January 2027). */}
-        <p className="text-muted-foreground">{language === "zh" ? "下次更新之前，App 仍顯示舊名 SkyTecx。" : "The app shows its earlier name, SkyTecx, until the next update."}</p>
       </div>
     </nav>
   )

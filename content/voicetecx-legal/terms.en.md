@@ -1,14 +1,20 @@
 # VoiceTecx Licence Agreement
 
-VoiceTecx was also distributed as SkyTecx from December 2026, and the current version still shows that name.
+VoiceTecx was also distributed as SkyTecx from December 2026 until version 1.0.12.
 
-Effective 23 December 2026 · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
+Effective [release day] · between you and TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089) ("we"). By installing or using VoiceTecx you agree to these terms.
 
 ## 1. Free use
-VoiceTecx is free to use with no limit for the first 7 days, then for 300 minutes of speech a month (voice typing and
-files counted together). Older versions may allow less; update the app to get this amount. Nothing is for sale yet. We
-will tell you at least 30 days before Premium opens, and a free plan stays after that; if we change how much is free, we
-will update this page first. The Windows version is a beta, for you to try.
+Voice typing in VoiceTecx, with speech recognised on your own computer, is free and has no limit on minutes. This
+stays so when paid plans are offered. Transcribing audio files, voice commands, your own word list and your History
+are also free at present. The professional word lists and the connection to coding agents are Premium features: from
+version 1.0.12 they are not offered to new users of the free app. If one of them is turned on in your app when you
+update to version 1.0.12, you keep that feature free until Premium opens; we will tell you at least 30 days before
+that, in the app and on our website.
+Nothing is on sale yet. Paid plans, when they come, will add features; we will announce them at least 30 days ahead
+in the app and on our website, and what is free at that point will be stated there. We may change these terms
+later as section 11 (changes) describes, with at least 30 days' notice; a change does not take away what you have already paid for. Older versions of the
+app keep the monthly limit they show until you update to version 1.0.12 or later.
 
 ## 2. Plans and subscriptions
 Paid plans are not open yet. This section applies from the day Premium opens. We will show the final plans and prices
@@ -72,7 +78,13 @@ You may stop using VoiceTecx at any time (Mac: Settings › General › Advanced
 Trash). If
 you break these terms, your licence may end, and you must stop using the app.
 
-## 11. Law and courts
+## 11. Changes to these terms
+We may change these terms. We will post the new terms on this page with a new date, and tell you in the app or by email
+at least 30 days before a change that reduces your rights takes effect. A change required by law, or one that only adds
+features or fixes errors, may take effect sooner. If you do not agree to a change, stop using the app before it takes
+effect; the terms in force when you paid apply to any period you have already paid for.
+
+## 12. Law and courts
 These terms are governed by the laws of the Republic of China (Taiwan). The Taiwan Taipei District Court is the
 court of first instance, unless the law gives you, as a consumer, the right to another court.
 

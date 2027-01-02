@@ -1,12 +1,14 @@
 # VoiceTecx Privacy Policy
 
-Effective 25 December 2026 · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
+Effective [release day] · TECXMATE COMPANY LIMITED (Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam; tax ID 0319431089)
 
-VoiceTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. VoiceTecx was also distributed as SkyTecx from December 2026, and the current version still shows that name.
+VoiceTecx turns speech into text **on your own computer**, and lets you talk with the AI agents you choose. This page says what the app, the Premium waitlist and our shop do with your data. VoiceTecx was also distributed as SkyTecx from December 2026 until version 1.0.12.
 
 Sections 1 to 3 describe VoiceTecx for Mac. VoiceTecx for Windows is a beta: it also turns speech into text on the PC itself, and downloads its speech models from the internet the first time.
 
 ## 1. What stays on your computer
+
+Some features below are not offered to new users of the free app: meeting recording, and the connection to coding agents with the AirPods nods it uses.
 
 - **Voice typing and file transcription** are done by models running on your computer. The audio goes only to VoiceTecx's own engine on the same computer, and is **not sent to us or anyone else**. The audio of your voice typing is held in memory and is not saved.
 - **History** (the text you dictated, the app it went into and the time) is stored only on your Mac, for as long as you choose in Settings: 30 days unless you change it, or not at all. You can delete it at any time.
@@ -55,7 +57,7 @@ Our website's own cookies and forms are covered by the [TECXMATE Privacy Policy]
 
 ## 6. Deleting your data
 
-In VoiceTecx for Mac, open Settings › General › Advanced › **Delete All Data…**. It deletes the language files, History, clipboard history, logs, recordings, voice print, settings and any Premium key. A count of free use and a download code stay in your Mac's Keychain. If you connected an AI agent, choose Disconnect in Settings first, to remove what VoiceTecx added to that agent's settings. For anything held by us, write to official@tecxmate.com.
+In VoiceTecx for Mac, open Settings › General › Advanced › **Delete All Data…**. It deletes the language files, History, clipboard history, logs, recordings, voice print, settings and any Premium key. On a Mac that used an earlier version, an old count of free use and a download code may stay in the Keychain; the app no longer uses that count to limit you. If you connected an AI agent, choose Disconnect in Settings first, to remove what VoiceTecx added to that agent's settings. For anything held by us, write to official@tecxmate.com.
 
 ## 7. Your rights
 

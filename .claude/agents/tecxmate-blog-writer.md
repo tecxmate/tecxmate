@@ -58,7 +58,7 @@ founder) reviews every post before it goes live. Write so he only has to say yes
 - **Plain verbs.** joins, launches, brings, builds, opens, connects. Never "revolutionise", "unleash",
   "game-changing", "cutting-edge", "leverage", "seamless".
 - The legal name is TECXMATE COMPANY LIMITED; in running text, TECXMATE. No ® or ™.
-- Product names exactly: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; never TecxMap, Taiwan Atlas or 臺灣地圖集), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; never SkyTecx, its name for a week in December 2026; Sky is the character in the notch and the pill), CoreTecx, TecxWork.
+- Product names exactly: BizMap (Taiwan Business Map; 商業地圖 / 台灣商業地圖; never TecxMap, Taiwan Atlas or 臺灣地圖集), Voltecx, VoiceTecx (the Mac voice app, its speech models and VoiceTecx Enterprise; never SkyTecx, its name for a week in December 2026; the face in the app has no name since 2026-12-30: write VoiceTecx, never Sky, "the little face" or 小幫手), CoreTecx, TecxWork.
 - Never say we work with 數位發展部. For BizMap, name sources, never methods.
 - People join programmes "with" TECXMATE; never phrase it as if anyone left TECXMATE to join something else.
 - No Vietnamese anywhere. No partner logos.

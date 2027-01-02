@@ -52,8 +52,8 @@ const nextConfig = {
       { source: "/products/etecx", destination: "/products/voltecx", permanent: true },
       // TecxMap was renamed BizMap (Niko, 2026-12-15)
       { source: "/products/tecxmap", destination: "/products/bizmap", permanent: true },
-      // The Mac app is VoiceTecx again (Niko, 2026-12-27); it was called SkyTecx from 2026-12-20, and Sky stays the name
-      // of the face in the notch and the pill. The SkyTecx addresses keep working, permanently redirected. The pages are
+      // The Mac app is VoiceTecx again (Niko, 2026-12-27); it was called SkyTecx from 2026-12-20. The face in the
+      // app has no name since 2026-12-30 (Niko). The SkyTecx addresses keep working, permanently redirected. The pages are
       // listed by name because public/products/skytecx/ holds the page's pictures, which must not be redirected.
       { source: "/products/skytecx", destination: "/products/voicetecx", permanent: true },
       { source: "/zh/products/skytecx", destination: "/zh/products/voicetecx", permanent: true },

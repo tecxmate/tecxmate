@@ -1,12 +1,14 @@
 # VoiceTecx 隱私權政策
 
-生效日期：2026 年 12 月 25 日・TECXMATE COMPANY LIMITED（越南公司，稅號 0319431089，地址：Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam）
+生效日期：［發布日］・TECXMATE COMPANY LIMITED（越南公司，稅號 0319431089，地址：Villa Park Villa Compound, Bung Ong Thoan Street, Long Truong Ward, Ho Chi Minh City, Vietnam）
 
-VoiceTecx 在**您自己的電腦上**把語音轉成文字，也讓您用說的跟自己選擇的 AI 助理溝通。本頁說明 App、Premium 候補名單與我們的商店如何處理您的資料。VoiceTecx 自 2026 年 12 月起也曾以 SkyTecx 為名提供，目前的版本仍顯示該名稱。
+VoiceTecx 在**您自己的電腦上**把語音轉成文字，也讓您用說的跟自己選擇的 AI 助理溝通。本頁說明 App、Premium 候補名單與我們的商店如何處理您的資料。VoiceTecx 曾於 2026 年 12 月起至 1.0.12 版推出前，以 SkyTecx 之名發行。
 
 第一至三節說明 Mac 版。Windows 版為測試版：同樣在電腦本機把語音轉成文字，第一次使用時會從網路下載語音模型。
 
 ## 一、留在您電腦上的資料
+
+以下部分功能目前不提供給免費版的新使用者：會議錄音，以及程式代理（coding agent）連線與其使用的 AirPods 點頭回應。
 
 - **語音輸入與檔案轉錄**由在您電腦上執行的模型完成。聲音只送到同一台電腦上 VoiceTecx 自己的引擎，**不會傳給我們或任何人**。語音輸入的聲音只在記憶體中處理，不會存檔。
 - **歷史紀錄**（您說出的文字、輸入到哪個 App、時間）只存在您的 Mac，保留天數由您在設定中決定：預設 30 天，也可以選擇不保存。您可隨時刪除。
@@ -55,7 +57,7 @@ VoiceTecx 在**您自己的電腦上**把語音轉成文字，也讓您用說的
 
 ## 六、刪除您的資料
 
-在 Mac 版 VoiceTecx，打開「設定 › 一般 › 進階 › **刪除所有資料⋯**」，會刪除語言檔、歷史紀錄、剪貼簿紀錄、紀錄檔、錄音、聲紋、設定與 Premium 金鑰。免費使用的計數與一組下載代碼會留在 Mac 的「鑰匙圈」。若您連接過 AI 助理，請先在設定中中斷連接，移除 VoiceTecx 加在該助理設定中的內容。由我們保存的資料，請來信 official@tecxmate.com。
+在 Mac 版 VoiceTecx，打開「設定 › 一般 › 進階 › **刪除所有資料⋯**」，會刪除語言檔、歷史紀錄、剪貼簿紀錄、紀錄檔、錄音、聲紋、設定與 Premium 金鑰。曾使用舊版的 Mac，鑰匙圈中可能仍留有舊的免費使用計數及下載碼；App 已不再以該計數限制使用。若您連接過 AI 助理，請先在設定中中斷連接，移除 VoiceTecx 加在該助理設定中的內容。由我們保存的資料，請來信 official@tecxmate.com。
 
 ## 七、您的權利
 
