@@ -19,7 +19,7 @@ import { productSpec, type ProductSpec } from "@/lib/product-specs"
  * 2026-11-30, "use estimates"): how many staff one server serves, labelled as an estimate (SIZING, below).
  * Niko (2026-11-29): VoiceTecx Enterprise is part of the upcoming DataTecx system, its voice input: what the team says
  * becomes text that DataTecx (the knowledge system on the same server) can search and answer from. Since 2026-11-30
- * the system is CoreTecx, enterprise AI infrastructure, and DataTecx is its data layer (Niko).
+ * the system is CoreTecx, an AI system for companies, and DataTecx is its data layer (Niko).
  */
 
 type T = ReturnType<typeof useLanguage>["t"]

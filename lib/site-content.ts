@@ -433,7 +433,7 @@ export const defaultContent: SiteContent = {
             "",
             "VoiceTecx：Mac 上的私人語音與音訊應用程式。VoiceTecx Enterprise 讓團隊在自有伺服器上使用。",
           ),
-          M("CoreTecx: enterprise AI that runs on your own servers.", "", "CoreTecx：在企業自有伺服器上運作的企業 AI。"),
+          M("CoreTecx: a company's own AI system, with an assistant, permissions, files and knowledge.", "", "CoreTecx：企業專屬的 AI 系統，包含 AI 助理、權限、檔案與知識。"),
         ],
       },
       {
@@ -470,7 +470,7 @@ export const defaultContent: SiteContent = {
     // Kept under ~60 characters so Google does not truncate it in results.
     title: "TECXMATE — Frontier AI products",
     description:
-      "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (enterprise AI infrastructure).",
+      "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (AI systems for companies).",
     keywords: [
       "Frontier AI products",
       "Taiwan business map",
@@ -484,7 +484,7 @@ export const defaultContent: SiteContent = {
       "app development",
     ],
     ogTitle: "TECXMATE — Frontier AI products",
-    ogDescription: "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (enterprise AI infrastructure).",
+    ogDescription: "TECXMATE builds frontier AI products: VoiceTecx (voice and AI for Mac and Windows), BizMap (Taiwan Business Map), Voltecx (power electronics and PCB simulator) and CoreTecx (AI systems for companies).",
     twitterDescription: "Frontier AI products: VoiceTecx, BizMap, Voltecx and CoreTecx.",
     twitterCreator: "@tecxmate",
   },
