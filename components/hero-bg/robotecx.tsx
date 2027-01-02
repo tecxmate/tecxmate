@@ -212,9 +212,9 @@ function Wide() {
   return (
     <svg className="hbg-svg hidden xl:block" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d={`M${req.x + 115},${req.y} H${sim.x - 120} M${sim.x + 120},${sim.y} H${sh.x} V${foot.y} H${foot.x}`} className="hbg-line" />
-      <Flow d={`M${req.x + 115},${req.y} L${sim.x - 120},${sim.y}`} delay={1.5} duration={1.2} />
-      <Flow d={`M${sim.x + 120},${sim.y} L${sh.x - 48},${sh.y}`} delay={2} duration={1.2} />
-      <Flow d={`M${sh.x},${sh.y + 66} L${sh.x},${foot.y} L${foot.x},${foot.y}`} delay={2.4} duration={1.8} />
+      <Flow box={[1600, 880]} d={`M${req.x + 115},${req.y} L${sim.x - 120},${sim.y}`} delay={1.5} duration={1.2} />
+      <Flow box={[1600, 880]} d={`M${sim.x + 120},${sim.y} L${sh.x - 48},${sh.y}`} delay={2} duration={1.2} />
+      <Flow box={[1600, 880]} d={`M${sh.x},${sh.y + 66} L${sh.x},${foot.y} L${foot.x},${foot.y}`} delay={2.4} duration={1.8} />
       <Part at={0.15} x={req.x} y={req.y}><Request /></Part>
       <Part at={0.6} x={sim.x} y={sim.y} scale={1.6}><Screen accent><Simulation /></Screen></Part>
       <Part at={1} x={sh.x} y={sh.y} scale={1.5}><Shield /></Part>
@@ -233,9 +233,9 @@ function Tall() {
   return (
     <svg className="hbg-svg xl:hidden" viewBox="0 0 840 790" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
       <path d={`M${req.x},${req.y + 46} V${sim.y - 67} M${sim.x + 98},${sim.y} H770 V${base.y + 40} H${base.x + 134}`} className="hbg-line" />
-      <Flow d={`M${req.x},${req.y + 46} L${req.x},${sim.y - 67}`} delay={1.5} duration={0.8} />
-      <Flow d={`M${sim.x + 98},${sim.y} L${sh.x - 40},${sh.y}`} delay={2} duration={1.2} />
-      <Flow d={`M${sh.x + 40},${sh.y} L770,${sh.y} L770,${base.y + 40} L${base.x + 134},${base.y + 40}`} delay={2.4} duration={2.2} />
+      <Flow box={[840, 790]} d={`M${req.x},${req.y + 46} L${req.x},${sim.y - 67}`} delay={1.5} duration={0.8} />
+      <Flow box={[840, 790]} d={`M${sim.x + 98},${sim.y} L${sh.x - 40},${sh.y}`} delay={2} duration={1.2} />
+      <Flow box={[840, 790]} d={`M${sh.x + 40},${sh.y} L770,${sh.y} L770,${base.y + 40} L${base.x + 134},${base.y + 40}`} delay={2.4} duration={2.2} />
       <Part at={0.15} x={req.x} y={req.y}><Request /></Part>
       <Part at={0.6} x={sim.x} y={sim.y} scale={1.3}><Screen accent><Simulation /></Screen></Part>
       <Part at={1} x={sh.x} y={sh.y} scale={1.3}><Shield /></Part>
