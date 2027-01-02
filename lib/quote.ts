@@ -32,12 +32,13 @@ export const SERVICE_OPTIONS = [
   "tecxmap",
   "voltecx",
   "coretecx",
+  "robotecx",
   "alphatecx",
   "not-sure",
 ] as const
 
 /** Products a visitor can preselect on /quote with ?product=<id>. */
-export const PRODUCT_OPTIONS = ["voicetecx", "voicetecx-enterprise", "tecxmap", "voltecx", "coretecx", "alphatecx"] as const
+export const PRODUCT_OPTIONS = ["voicetecx", "voicetecx-enterprise", "tecxmap", "voltecx", "coretecx", "robotecx", "alphatecx"] as const
 /** Services a visitor can preselect on /quote with ?service=<id> (those on /services). */
 export const SERVICE_PAGE_OPTIONS = ["system-integration", "on-premises-ai", "forward-deployed", "custom-projects", "ai-workflow"] as const
 export type ProductOption = (typeof PRODUCT_OPTIONS)[number]

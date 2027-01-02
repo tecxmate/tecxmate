@@ -40,6 +40,7 @@ const PAGES = {
   bizmap: product("tecxmap", "/products/bizmap"),
   voltecx: product("voltecx", "/products/voltecx"),
   coretecx: product("coretecx", "/products/coretecx"),
+  robotecx: product("robotecx", "/products/robotecx"),
   skytecx: {
     path: "/products/voicetecx",
     // Niko, 2026-12-23. When the picture changes, give it a new file name: chat apps keep the old one by address.

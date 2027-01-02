@@ -64,7 +64,7 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-workflow", "AI workflow setup and training"], ["apps", "iOS & Android apps"],
     ["modernize", "Modernize legacy operations"], ["ai-seo", "Get found in AI search"],
     ["data", "Data analytics and processing"],
-    ["voicetecx", "VoiceTecx (voice and AI for Mac and Windows)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["coretecx", "CoreTecx (AI system for companies)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
+    ["voicetecx", "VoiceTecx (voice and AI for Mac and Windows)"], ["voicetecx-enterprise", "VoiceTecx Enterprise (on your own server)"], ["tecxmap", "BizMap (Taiwan Business Map)"], ["voltecx", "Voltecx (power electronics and PCB simulator)"], ["coretecx", "CoreTecx (AI system for companies)"], ["robotecx", "RoboTecx (robotics lessons and simulation)"], ["alphatecx", "AlphaTecx (Taiwan Stock AI Connector)"],
     ["not-sure", "Not sure yet — help me work it out"],
   ],
   zh: [
@@ -73,7 +73,7 @@ const SERVICES: Record<Locale, [string, string][]> = {
     ["ai-workflow", "AI 工作流程設定與教育訓練"], ["apps", "iOS 與 Android 應用程式"],
     ["modernize", "傳統營運現代化"], ["ai-seo", "讓 AI 搜尋找到您"],
     ["data", "資料分析與處理"],
-    ["voicetecx", "VoiceTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["coretecx", "CoreTecx（企業 AI 系統）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
+    ["voicetecx", "VoiceTecx（Mac 與 Windows 語音 AI）"], ["voicetecx-enterprise", "VoiceTecx Enterprise（自有伺服器）"], ["tecxmap", "商業地圖（台灣商業地圖）"], ["voltecx", "Voltecx（電力電子與 PCB 模擬器）"], ["coretecx", "CoreTecx（企業 AI 系統）"], ["robotecx", "RoboTecx（機器人課程與模擬）"], ["alphatecx", "AlphaTecx（臺股 AI 連接器）"],
     ["not-sure", "還不確定——希望有人幫我釐清"],
   ],
 }

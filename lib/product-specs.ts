@@ -1,6 +1,7 @@
 import type { ProductName } from "@/components/brand/product-wordmark"
 import alphatecx from "@/content/products/alphatecx.json"
 import coretecx from "@/content/products/coretecx.json"
+import robotecx from "@/content/products/robotecx.json"
 import tecxmap from "@/content/products/tecxmap.json"
 import tecxwork from "@/content/products/tecxwork.json"
 import voicetecxEnterprise from "@/content/products/voicetecx-enterprise.json"
@@ -119,7 +120,7 @@ export function toSpec(f: SpecFile): ProductSpec {
 }
 
 export const PRODUCT_SPECS: ProductSpec[] = (
-  [voicetecx, voicetecxEnterprise, tecxmap, voltecx, coretecx, alphatecx, tecxwork] as SpecFile[]
+  [voicetecx, voicetecxEnterprise, tecxmap, voltecx, coretecx, robotecx, alphatecx, tecxwork] as SpecFile[]
 ).map(toSpec)
 
 export function productSpec(id: string): ProductSpec | undefined {

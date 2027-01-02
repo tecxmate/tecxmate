@@ -1,0 +1,264 @@
+{
+  "id": "robotecx",
+  "name": "RoboTecx",
+  "sub": {
+    "en": "Robot simulation and learning system",
+    "zh": "機器人模擬與學習系統"
+  },
+  "line": {
+    "en": "Robotics lessons and five simulated robots that take typed requests, in your browser. A research simulation.",
+    "zh": "在瀏覽器裡學機器人：25 課實驗課程，以及五台會聽從打字要求的模擬機器人。這是研究用的模擬。"
+  },
+  "summary": {
+    "en": "We are looking for a university course or a laboratory that would like to try it with us.",
+    "zh": "我們正在尋找願意一起試用的大學課程或實驗室。"
+  },
+  "status": {
+    "en": "Research simulation",
+    "zh": "研究用的模擬"
+  },
+  "statusLink": {
+    "label": {
+      "en": "robo.tecxmate.com",
+      "zh": "robo.tecxmate.com"
+    },
+    "href": "https://robo.tecxmate.com/",
+    "joiner": "at"
+  },
+  "buttons": [
+    {
+      "label": {
+        "en": "Open RoboTecx",
+        "zh": "開啟 RoboTecx"
+      },
+      "href": "https://robo.tecxmate.com/",
+      "primary": true
+    },
+    {
+      "label": {
+        "en": "Contact us",
+        "zh": "聯絡我們"
+      },
+      "href": "/quote?product=robotecx",
+      "primary": false
+    }
+  ],
+  "groups": [
+    {
+      "title": {
+        "en": "General specifications",
+        "zh": "基本規格"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Runs in",
+            "zh": "執行環境"
+          },
+          "value": {
+            "en": "A web browser with WebGL and WebAssembly. Nothing to install, no account",
+            "zh": "支援 WebGL 和 WebAssembly 的瀏覽器，不需要安裝程式或帳號"
+          }
+        },
+        {
+          "label": {
+            "en": "Lessons",
+            "zh": "課程"
+          },
+          "value": {
+            "en": "25 lessons, each with an experiment",
+            "zh": "25 課，每一課都有實驗"
+          }
+        },
+        {
+          "label": {
+            "en": "Robots",
+            "zh": "機器人"
+          },
+          "value": {
+            "en": "Five simulated robots",
+            "zh": "五台模擬機器人"
+          }
+        },
+        {
+          "label": {
+            "en": "Workbench",
+            "zh": "工作台"
+          },
+          "value": {
+            "en": "Four small machines, six Python labs, and training",
+            "zh": "四台小機器、六個 Python 實作題目，以及訓練功能"
+          }
+        },
+        {
+          "label": {
+            "en": "Physics",
+            "zh": "物理引擎"
+          },
+          "value": {
+            "en": "MuJoCo, running inside the page",
+            "zh": "MuJoCo，直接在網頁中執行"
+          }
+        },
+        {
+          "label": {
+            "en": "Giving instructions",
+            "zh": "下指令"
+          },
+          "value": {
+            "en": "By typing. The site does not use the microphone",
+            "zh": "用打字的方式，網站不使用麥克風"
+          }
+        },
+        {
+          "label": {
+            "en": "Offline",
+            "zh": "離線使用"
+          },
+          "value": {
+            "en": "Yes, after the pages are saved in the browser",
+            "zh": "可以，先在瀏覽器存好頁面即可"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "zh": "語言"
+          },
+          "value": {
+            "en": "Traditional Chinese and English",
+            "zh": "繁體中文與英文"
+          }
+        },
+        {
+          "label": {
+            "en": "Tested on",
+            "zh": "測試環境"
+          },
+          "value": {
+            "en": "Chromium on Linux. Other browsers and phones are still to be tested",
+            "zh": "Linux 上的 Chromium，其他瀏覽器和手機尚待測試"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "From a request to a motion",
+        "zh": "從一句要求到一個動作"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Voice",
+            "zh": "語音"
+          },
+          "value": {
+            "en": "Receives your request and answers in short sentences. When you type “stop”, the robot stops at once, without waiting for the mind.",
+            "zh": "接收您的要求，並用短句回答。收到「停」時，機器人會立刻停止，不需要等待大腦。"
+          }
+        },
+        {
+          "label": {
+            "en": "Mind",
+            "zh": "大腦"
+          },
+          "value": {
+            "en": "Chooses a skill by its name, such as go to a place, pick up, or hand over. It never controls the motors directly.",
+            "zh": "依照名稱挑選技能，例如走過去、拿起來或遞給人。大腦不會直接控制馬達。"
+          }
+        },
+        {
+          "label": {
+            "en": "Safety gate",
+            "zh": "安全檢查"
+          },
+          "value": {
+            "en": "Checks every action the robot is asked to do. The result is pass, fail or not checked, and the robot moves only after a pass.",
+            "zh": "檢查每一個要執行的動作，結果是通過、不通過或無法確認。只有通過檢查，機器人才會移動。"
+          }
+        },
+        {
+          "label": {
+            "en": "Skills",
+            "zh": "技能"
+          },
+          "value": {
+            "en": "Turn a request such as “pick up the orange” into a path, a grip and a lift.",
+            "zh": "把「拿起橘子」這樣的要求，轉換成移動的路徑、夾取和抬起的動作。"
+          }
+        },
+        {
+          "label": {
+            "en": "Senses",
+            "zh": "感測"
+          },
+          "value": {
+            "en": "The camera, the lidar, and the touch and weight sensors tell the robot what really happened.",
+            "zh": "相機、光達、觸覺和重量感測器會告訴機器人實際發生了什麼事。"
+          }
+        },
+        {
+          "label": {
+            "en": "Reflexes",
+            "zh": "反射"
+          },
+          "value": {
+            "en": "Adjust the joints many times a second, so the robot stays upright.",
+            "zh": "每秒多次調整關節，讓機器人保持平衡。"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where it stands",
+        "zh": "目前的狀態"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Stage",
+            "zh": "階段"
+          },
+          "value": {
+            "en": "Early research. Nothing is on sale here.",
+            "zh": "這是早期研究，我們沒有在這裡販售任何東西。"
+          }
+        },
+        {
+          "label": {
+            "en": "Real robots",
+            "zh": "真實機器人"
+          },
+          "value": {
+            "en": "Everything is a simulation. These programs have not run on a real robot.",
+            "zh": "所有內容都是模擬，這些程式還沒有在真實的機器人上執行過。"
+          }
+        },
+        {
+          "label": {
+            "en": "Students",
+            "zh": "學生試用"
+          },
+          "value": {
+            "en": "No student has tried the lessons yet.",
+            "zh": "目前還沒有學生試用過這些課程。"
+          }
+        },
+        {
+          "label": {
+            "en": "Safety",
+            "zh": "安全"
+          },
+          "value": {
+            "en": "Do not use it to judge whether a real robot may work near people.",
+            "zh": "請勿用它判斷真實的機器人能不能在人的附近工作。"
+          }
+        }
+      ]
+    }
+  ],
+  "metaDescription": "RoboTecx: robotics lessons with experiments and five simulated robots that take typed requests, in your browser. A research simulation by TECXMATE.",
+  "metaDescriptionZh": "RoboTecx：在瀏覽器裡做機器人實驗、上 25 堂課，並用打字指揮五台模擬機器人。TECXMATE 的研究用模擬。"
+}

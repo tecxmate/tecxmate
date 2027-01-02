@@ -106,6 +106,8 @@
   "ph_tecxmap_p2": "For sales teams: lead lists, territories and visit routes, starting with a free pilot",
   "ph_tecxmap_p3": "AI connector (MCP): Claude answers with source and date",
   "ph_tecxmap_link": "Open the map",
+  "ph_robotecx_sub": "Robot simulation and learning system",
+  "nav_short_robotecx": "Robot simulation",
   "ph_coretecx_sub": "Your company's own AI system",
   "ph_coretecx_line": "We help your company build its own AI system: an AI assistant, permissions that decide who may see what, and files and knowledge in order, so that AI can use them. It can use a cloud model, or run offline on your own computer or server.",
   "ph_coretecx_p1": "Every answer with its source and date, from the DataTecx data layer",
