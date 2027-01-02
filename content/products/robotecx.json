@@ -2,8 +2,8 @@
   "id": "robotecx",
   "name": "RoboTecx",
   "sub": {
-    "en": "Learn robots in your browser",
-    "zh": "在瀏覽器裡學機器人"
+    "en": "Robot simulation and learning system",
+    "zh": "機器人模擬與學習系統"
   },
   "line": {
     "en": "Robotics lessons and five simulated robots that take typed requests, in your browser. A research simulation.",
